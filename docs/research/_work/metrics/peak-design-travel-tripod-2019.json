@@ -1,0 +1,39 @@
+{
+ "id": "peak-design-travel-tripod-2019",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=P4h2YDgACqE",
+  "video_id": "P4h2YDgACqE",
+  "title": "Travel Tripod by Peak Design",
+  "channel": "Peak Design",
+  "channel_id": "UCCXxVerycxB08muPJta5WBQ",
+  "channel_url": "https://www.youtube.com/channel/UCCXxVerycxB08muPJta5WBQ",
+  "channel_followers": 119000,
+  "upload_date": "20190521",
+  "duration": 212,
+  "views": 261558,
+  "likes": 2765,
+  "comments": 239,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 236,
+   "channel_uploads_listed": 367,
+   "neighbours": 30,
+   "median_views": 58000,
+   "p25_views": 18000,
+   "p75_views": 156000
+  }
+ },
+ "derived": {
+  "days_since_publish": 2760,
+  "views_per_day": 94.8,
+  "like_rate": 0.01057,
+  "comment_rate": 0.000914,
+  "outperformance": 4.51,
+  "views_per_follower_today": 2.198
+ }
+}

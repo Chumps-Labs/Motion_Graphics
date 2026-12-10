@@ -1,0 +1,226 @@
+{
+ "id": "test-linear-releases",
+ "url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "6dIwFoQ0eVg",
+  "title": "Introducing Linear Releases",
+  "channel": "Linear",
+  "channel_id": "UCWivgq8xSp7QcXVyPHml-Aw",
+  "channel_url": "https://www.youtube.com/channel/UCWivgq8xSp7QcXVyPHml-Aw",
+  "uploader": "Linear",
+  "uploader_id": "@linear",
+  "channel_follower_count": 15900,
+  "upload_date": "20260430",
+  "timestamp": 1777569028,
+  "duration": 30,
+  "view_count": 14273,
+  "like_count": 157,
+  "comment_count": 4,
+  "webpage_url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 640,
+  "fps": 60,
+  "format_note": "720p60+medium",
+  "vcodec": "avc1.640020",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 30.07,
+  "width": 1280,
+  "height": 640,
+  "fps": 60.0,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "2:1",
+  "active_w": 1102,
+  "active_h": 546,
+  "active_aspect": "2:1"
+ },
+ "ffmpeg_scene": {
+  "hard_cuts_030": {
+   "events": 0,
+   "per_min": 0.0,
+   "median_gap_s": 30.07,
+   "p10_gap_s": 30.07,
+   "p90_gap_s": 30.07,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 100.0
+  },
+  "visual_changes_010": {
+   "events": 4,
+   "per_min": 7.981,
+   "median_gap_s": 6.167,
+   "p10_gap_s": 4.503,
+   "p90_gap_s": 7.602,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 100.0
+  },
+  "hard_cut_times": [],
+  "visual_change_times": [
+   4.683,
+   9.067,
+   15.567,
+   21.733
+  ],
+  "activity_per_s": [
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.002,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.002,
+   0.0,
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.002,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.001,
+   0.0,
+   0.002,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "shots": {
+  "shots": 1,
+  "cuts": 0,
+  "cuts_per_min": 0.0,
+  "shot_len_s": {
+   "median": 30.07,
+   "mean": 30.07,
+   "p10": 30.07,
+   "p90": 30.07,
+   "min": 30.07,
+   "max": 30.07
+  },
+  "first_cut_s": null,
+  "cuts_first_5s": 0,
+  "shot_bounds": [
+   [
+    0.0,
+    30.07
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -29.11,
+  "true_peak_dbtp": -12.45,
+  "lra_lu": 11.9,
+  "tempo_bpm": 112.347,
+  "beat_count": 50,
+  "beat_regularity_cv": 0.031,
+  "beat_strength": 2.113,
+  "beat_times": [
+   0.093,
+   0.58,
+   1.091,
+   1.602,
+   2.113,
+   2.647,
+   3.158,
+   3.715,
+   4.249,
+   4.783,
+   5.341,
+   5.898,
+   6.409,
+   6.943,
+   7.5,
+   8.057,
+   8.591,
+   9.125,
+   9.683,
+   10.217,
+   10.774,
+   11.331,
+   11.889,
+   12.423,
+   12.98,
+   13.514,
+   14.048,
+   14.582,
+   15.139,
+   15.697,
+   16.231,
+   16.788,
+   17.322,
+   17.856,
+   18.413,
+   18.971,
+   19.505,
+   20.039,
+   20.596,
+   21.153,
+   21.687,
+   22.245,
+   22.779,
+   23.336,
+   23.87,
+   24.404,
+   24.961,
+   25.496,
+   26.053,
+   26.587
+  ],
+  "hit_times": [
+   0.07,
+   0.395,
+   9.125,
+   17.856,
+   22.152,
+   22.639,
+   22.732,
+   23.87,
+   24.381,
+   24.567,
+   24.729,
+   24.961,
+   25.078,
+   25.217,
+   25.774
+  ],
+  "onsets_per_min": 65.847
+ },
+ "sync": {
+  "hits_vs_visual_events_100ms": null
+ },
+ "speech": {
+  "captions": "none"
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\test-linear-releases\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\test-linear-releases\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\test-linear-releases\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\test-linear-releases\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\test-linear-releases\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 89.7
+}

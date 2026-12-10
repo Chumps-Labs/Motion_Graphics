@@ -1,0 +1,814 @@
+{
+ "id": "notion-notion-ai-2023",
+ "url": "https://www.youtube.com/watch?v=RDZ3mY10zY8",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "RDZ3mY10zY8",
+  "title": "Notion AI is here, for everyone",
+  "channel": "Notion",
+  "channel_id": "UCoSvlWS5XcwaSzIcbuJ-Ysg",
+  "channel_url": "https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg",
+  "uploader": "Notion",
+  "uploader_id": "@Notion",
+  "channel_follower_count": 351000,
+  "upload_date": "20230222",
+  "timestamp": 1677078295,
+  "duration": 45,
+  "view_count": 12344101,
+  "like_count": 13746,
+  "comment_count": 395,
+  "webpage_url": "https://www.youtube.com/watch?v=RDZ3mY10zY8",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "format_note": "720p+English (US) original (default), medium",
+  "vcodec": "avc1.4D401F",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 45.14,
+  "width": 1280,
+  "height": 720,
+  "fps": 29.97,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1280,
+  "active_h": 720,
+  "active_aspect": "16:9"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 1,
+   "per_min": 1.329,
+   "median_gap_s": 22.57,
+   "p10_gap_s": 8.793,
+   "p90_gap_s": 36.347,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 100.0
+  },
+  "visual_changes_010": {
+   "events": 11,
+   "per_min": 14.621,
+   "median_gap_s": 2.354,
+   "p10_gap_s": 0.196,
+   "p90_gap_s": 9.083,
+   "pct_gaps_le_1s": 41.667,
+   "pct_gaps_gt_4s": 41.667
+  },
+  "hard_cut_times": [
+   39.792
+  ],
+  "visual_change_times": [
+   9.292,
+   15.167,
+   16.5,
+   23.708,
+   27.083,
+   27.583,
+   28.042,
+   28.208,
+   28.333,
+   29.25,
+   39.792
+  ],
+  "fade_black_times": [],
+  "activity_per_s": [
+   0.001,
+   0.001,
+   0.011,
+   0.006,
+   0.003,
+   0.017,
+   0.02,
+   0.006,
+   0.018,
+   0.019,
+   0.001,
+   0.001,
+   0.002,
+   0.003,
+   0.011,
+   0.018,
+   0.015,
+   0.0,
+   0.0,
+   0.001,
+   0.002,
+   0.001,
+   0.014,
+   0.036,
+   0.012,
+   0.007,
+   0.024,
+   0.037,
+   0.032,
+   0.021,
+   0.0,
+   0.003,
+   0.001,
+   0.001,
+   0.001,
+   0.0,
+   0.001,
+   0.018,
+   0.0,
+   0.042,
+   0.0,
+   0.0,
+   0.002,
+   0.001,
+   0.0,
+   0.0
+  ],
+  "luma_per_s": [
+   0.91,
+   0.91,
+   0.9,
+   0.877,
+   0.877,
+   0.867,
+   0.871,
+   0.879,
+   0.87,
+   0.888,
+   0.906,
+   0.902,
+   0.907,
+   0.9,
+   0.893,
+   0.889,
+   0.876,
+   0.918,
+   0.918,
+   0.916,
+   0.904,
+   0.892,
+   0.895,
+   0.865,
+   0.868,
+   0.881,
+   0.87,
+   0.842,
+   0.796,
+   0.835,
+   0.908,
+   0.916,
+   0.911,
+   0.904,
+   0.899,
+   0.897,
+   0.894,
+   0.869,
+   0.885,
+   0.714,
+   0.067,
+   0.071,
+   0.067,
+   0.069,
+   0.071,
+   0.071
+  ],
+  "saturation_per_s": [
+   0.0,
+   0.001,
+   0.011,
+   0.015,
+   0.015,
+   0.005,
+   0.016,
+   0.048,
+   0.004,
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.003,
+   0.002,
+   0.0,
+   0.001,
+   0.0,
+   0.051,
+   0.041,
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.033,
+   0.035,
+   0.028,
+   0.0,
+   0.0,
+   0.001,
+   0.001,
+   0.0,
+   0.0
+  ],
+  "luma_median": 0.89
+ },
+ "shots": {
+  "shots": 2,
+  "cuts": 1,
+  "cuts_per_min": 1.329,
+  "shot_len_s": {
+   "median": 22.539,
+   "mean": 22.539,
+   "p10": 8.752,
+   "p90": 36.326,
+   "min": 5.305,
+   "max": 39.773
+  },
+  "first_cut_s": 39.773,
+  "cuts_first_5s": 0,
+  "shot_bounds": [
+   [
+    0.0,
+    39.773
+   ],
+   [
+    39.773,
+    45.078
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -18.41,
+  "true_peak_dbtp": 0.18,
+  "lra_lu": 7.9,
+  "silent_track": false,
+  "tempo_bpm": 129.199,
+  "beat_count": 95,
+  "beat_regularity_cv": 0.056,
+  "beat_strength": 3.503,
+  "beat_times": [
+   0.093,
+   0.557,
+   1.022,
+   1.579,
+   2.136,
+   2.601,
+   3.042,
+   3.506,
+   3.947,
+   4.412,
+   4.853,
+   5.317,
+   5.782,
+   6.246,
+   6.687,
+   7.129,
+   7.616,
+   8.104,
+   8.545,
+   9.009,
+   9.451,
+   9.915,
+   10.356,
+   10.82,
+   11.262,
+   11.726,
+   12.19,
+   12.655,
+   13.096,
+   13.56,
+   14.002,
+   14.42,
+   14.884,
+   15.372,
+   15.813,
+   16.277,
+   16.718,
+   17.183,
+   17.624,
+   18.088,
+   18.553,
+   18.994,
+   19.458,
+   19.923,
+   20.364,
+   20.759,
+   21.246,
+   21.734,
+   22.175,
+   22.639,
+   23.081,
+   23.568,
+   23.986,
+   24.451,
+   24.892,
+   25.356,
+   25.821,
+   26.285,
+   26.726,
+   27.191,
+   27.632,
+   28.096,
+   28.537,
+   29.002,
+   29.42,
+   29.838,
+   30.256,
+   30.697,
+   31.138,
+   31.626,
+   32.136,
+   32.624,
+   33.065,
+   33.53,
+   33.971,
+   34.435,
+   34.876,
+   35.294,
+   35.782,
+   36.246,
+   36.688,
+   37.152,
+   37.593,
+   38.058,
+   38.475,
+   38.917,
+   39.404,
+   39.869,
+   40.287,
+   40.751,
+   41.192,
+   41.68,
+   42.098,
+   42.562,
+   43.003
+  ],
+  "hit_times": [
+   0.302,
+   0.789,
+   1.463,
+   1.904,
+   2.136,
+   2.577,
+   3.019,
+   3.274,
+   3.738,
+   4.83,
+   6.687,
+   6.92,
+   7.941,
+   9.218,
+   10.124,
+   12.864,
+   13.746,
+   14.211,
+   14.884,
+   18.088,
+   20.735,
+   22.872,
+   23.081,
+   23.986,
+   24.451,
+   24.892,
+   25.124,
+   26.494,
+   27.074,
+   31.138,
+   32.485,
+   34.319,
+   34.644,
+   35.782,
+   38.197,
+   39.149,
+   40.751,
+   40.983,
+   41.192,
+   42.098,
+   42.562,
+   43.003
+  ],
+  "onsets_per_min": 292.426,
+  "tags_top": [
+   {
+    "label": "Music",
+    "p": 0.722
+   },
+   {
+    "label": "Speech",
+    "p": 0.688
+   },
+   {
+    "label": "Chink, clink",
+    "p": 0.092
+   },
+   {
+    "label": "Typewriter",
+    "p": 0.037
+   },
+   {
+    "label": "Inside, small room",
+    "p": 0.031
+   },
+   {
+    "label": "Bow-wow",
+    "p": 0.029
+   },
+   {
+    "label": "Ping",
+    "p": 0.026
+   },
+   {
+    "label": "Music for children",
+    "p": 0.026
+   },
+   {
+    "label": "Ding",
+    "p": 0.023
+   },
+   {
+    "label": "Dishes, pots, and pans",
+    "p": 0.023
+   },
+   {
+    "label": "Thunk",
+    "p": 0.02
+   },
+   {
+    "label": "Animal",
+    "p": 0.019
+   },
+   {
+    "label": "Crumpling, crinkling",
+    "p": 0.019
+   },
+   {
+    "label": "Cutlery, silverware",
+    "p": 0.018
+   },
+   {
+    "label": "Ding-dong",
+    "p": 0.016
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Music for children",
+    "p": 0.026
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.003
+   },
+   {
+    "label": "Swing music",
+    "p": 0.003
+   }
+  ],
+  "music_share": 0.913,
+  "speech_share": 0.5,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.534,
+    "speech": 0.008
+   },
+   {
+    "t": 1,
+    "music": 0.172,
+    "speech": 0.011
+   },
+   {
+    "t": 2,
+    "music": 0.037,
+    "speech": 0.472
+   },
+   {
+    "t": 3,
+    "music": 0.532,
+    "speech": 0.472
+   },
+   {
+    "t": 4,
+    "music": 0.603,
+    "speech": 0.403
+   },
+   {
+    "t": 5,
+    "music": 0.389,
+    "speech": 0.543
+   },
+   {
+    "t": 6,
+    "music": 0.281,
+    "speech": 0.38
+   },
+   {
+    "t": 7,
+    "music": 0.542,
+    "speech": 0.509
+   },
+   {
+    "t": 8,
+    "music": 0.53,
+    "speech": 0.492
+   },
+   {
+    "t": 9,
+    "music": 0.459,
+    "speech": 0.026
+   },
+   {
+    "t": 10,
+    "music": 0.469,
+    "speech": 0.014
+   },
+   {
+    "t": 11,
+    "music": 0.41,
+    "speech": 0.012
+   },
+   {
+    "t": 12,
+    "music": 0.448,
+    "speech": 0.306
+   },
+   {
+    "t": 13,
+    "music": 0.58,
+    "speech": 0.527
+   },
+   {
+    "t": 14,
+    "music": 0.58,
+    "speech": 0.596
+   },
+   {
+    "t": 15,
+    "music": 0.508,
+    "speech": 0.574
+   },
+   {
+    "t": 16,
+    "music": 0.458,
+    "speech": 0.015
+   },
+   {
+    "t": 17,
+    "music": 0.388,
+    "speech": 0.011
+   },
+   {
+    "t": 18,
+    "music": 0.393,
+    "speech": 0.014
+   },
+   {
+    "t": 19,
+    "music": 0.51,
+    "speech": 0.045
+   },
+   {
+    "t": 20,
+    "music": 0.531,
+    "speech": 0.426
+   },
+   {
+    "t": 21,
+    "music": 0.562,
+    "speech": 0.528
+   },
+   {
+    "t": 22,
+    "music": 0.588,
+    "speech": 0.458
+   },
+   {
+    "t": 23,
+    "music": 0.542,
+    "speech": 0.018
+   },
+   {
+    "t": 24,
+    "music": 0.592,
+    "speech": 0.167
+   },
+   {
+    "t": 25,
+    "music": 0.597,
+    "speech": 0.174
+   },
+   {
+    "t": 26,
+    "music": 0.597,
+    "speech": 0.021
+   },
+   {
+    "t": 27,
+    "music": 0.591,
+    "speech": 0.007
+   },
+   {
+    "t": 28,
+    "music": 0.591,
+    "speech": 0.042
+   },
+   {
+    "t": 29,
+    "music": 0.582,
+    "speech": 0.393
+   },
+   {
+    "t": 30,
+    "music": 0.549,
+    "speech": 0.372
+   },
+   {
+    "t": 31,
+    "music": 0.611,
+    "speech": 0.565
+   },
+   {
+    "t": 32,
+    "music": 0.583,
+    "speech": 0.106
+   },
+   {
+    "t": 33,
+    "music": 0.484,
+    "speech": 0.014
+   },
+   {
+    "t": 34,
+    "music": 0.652,
+    "speech": 0.373
+   },
+   {
+    "t": 35,
+    "music": 0.64,
+    "speech": 0.62
+   },
+   {
+    "t": 36,
+    "music": 0.64,
+    "speech": 0.603
+   },
+   {
+    "t": 37,
+    "music": 0.518,
+    "speech": 0.581
+   },
+   {
+    "t": 38,
+    "music": 0.573,
+    "speech": 0.653
+   },
+   {
+    "t": 39,
+    "music": 0.635,
+    "speech": 0.634
+   },
+   {
+    "t": 40,
+    "music": 0.666,
+    "speech": 0.013
+   },
+   {
+    "t": 41,
+    "music": 0.65,
+    "speech": 0.017
+   },
+   {
+    "t": 42,
+    "music": 0.616,
+    "speech": 0.016
+   },
+   {
+    "t": 43,
+    "music": 0.623,
+    "speech": 0.018
+   },
+   {
+    "t": 44,
+    "music": 0.53,
+    "speech": 0.018
+   },
+   {
+    "t": 45,
+    "music": 0.002,
+    "speech": 0.002
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 1,
+   "note": "too few events inside the beat range"
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 1,
+   "note": "too few events inside the beat range"
+  },
+  "cut_beat_phase": null,
+  "visual_events_vs_beats_100ms": {
+   "n": 10,
+   "tol_ms": 100,
+   "on_grid_pct": 30.0,
+   "chance_pct": 48.65,
+   "lift": 0.617
+  },
+  "visual_event_beat_phase": {
+   "n": 10,
+   "R": 0.536,
+   "rayleigh_p": 0.053,
+   "mean_offset_ms": -158
+  },
+  "hits_vs_visual_events_100ms": {
+   "n": 22,
+   "tol_ms": 100,
+   "on_grid_pct": 4.545,
+   "chance_pct": 4.648,
+   "lift": 0.978
+  },
+  "edits_vs_beats_100ms": {
+   "n": 7,
+   "tol_ms": 100,
+   "on_grid_pct": 85.714,
+   "chance_pct": 42.0,
+   "lift": 2.041
+  },
+  "edit_beat_phase": {
+   "n": 7,
+   "R": 0.56,
+   "rayleigh_p": 0.11,
+   "mean_offset_ms": -6
+  }
+ },
+ "speech": {
+  "captions": "video.en.vtt",
+  "words": 33,
+  "wpm_over_video": 43.864,
+  "first_word_s": 2.498,
+  "music_markers": 0
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\notion-notion-ai-2023\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\notion-notion-ai-2023\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\notion-notion-ai-2023\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\notion-notion-ai-2023\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\notion-notion-ai-2023\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 32.2,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 8,
+  "per_min": 10.634,
+  "swap_only": 7,
+  "segment_len_s": {
+   "median": 1.596,
+   "p10": 0.247,
+   "p90": 13.68
+  },
+  "first_edit_s": 13.046,
+  "edits_first_5s": 0,
+  "times": [
+   13.046,
+   13.213,
+   13.48,
+   14.915,
+   31.131,
+   39.773,
+   42.175,
+   43.544
+  ],
+  "swap_only_times": [
+   13.046,
+   13.213,
+   13.48,
+   14.915,
+   31.131,
+   42.175,
+   43.544
+  ]
+ }
+}

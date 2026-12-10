@@ -1,0 +1,38 @@
+{
+ "id": "spec-linear-launch-film-bhaskar",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=lKwyrKUEPS4",
+  "video_id": "lKwyrKUEPS4",
+  "title": "Linear — Product Launch Film",
+  "channel": "Bhaskar Visuals",
+  "channel_id": "UCEzII4ufhEF3r1IGGn9OABQ",
+  "channel_url": "https://www.youtube.com/channel/UCEzII4ufhEF3r1IGGn9OABQ",
+  "channel_followers": 7,
+  "upload_date": "20260825",
+  "duration": 26,
+  "views": 4552,
+  "likes": 21,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 1,
+   "channel_uploads_listed": 11,
+   "neighbours": 10,
+   "median_views": 23,
+   "p25_views": 13,
+   "p75_views": 45
+  }
+ },
+ "derived": {
+  "days_since_publish": 107,
+  "views_per_day": 42.5,
+  "like_rate": 0.00461,
+  "outperformance": 197.91,
+  "views_per_follower_today": 650.286
+ }
+}

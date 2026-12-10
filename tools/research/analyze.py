@@ -16,6 +16,9 @@ sheet needs, so sheets rest on numbers instead of eyeballing:
 Commands (run with the research venv):
   python analyze.py run     --id ID --url URL [--section START-END] [--max-height 720] [--force]
   python analyze.py strip   --id ID --start S --end E [--fps N]    dense frames + speed graph (easing)
+  python analyze.py edits   --id ID                                  add edit events (cuts + instant swaps)
+  python analyze.py palette --id ID [--k 8]                          dominant colours (hex, share, luminance)
+  python analyze.py frame   --id ID --t SECONDS                      one full-resolution still
   python analyze.py cleanup --id ID                                  delete raw media, keep frames + json
   python analyze.py batch   --manifest FILE [--workers 2]            run many: [{"id","url","section"?}]
 """
@@ -119,18 +122,36 @@ def find_video(d: Path) -> Path | None:
 
 def download(d: Path, url: str, section, max_height: int, notes: list) -> dict:
     d.mkdir(parents=True, exist_ok=True)
-    args = [YTDLP, "--cache-dir", CACHE / "yt-dlp", "--js-runtimes", "node", "--no-playlist",
-            "--no-progress", "-f", f"bv*[height<={max_height}]+ba/b[height<={max_height}]/bv*+ba/b",
-            "-S", f"res:{max_height},vcodec:h264,acodec:m4a", "--merge-output-format", "mp4",
-            "--write-info-json", "--write-subs", "--write-auto-subs", "--sub-langs", "en.*,en",
-            "--sub-format", "vtt", "--paths", f"temp:{TMP}", "-o", str(d / "video.%(ext)s"), url]
+    base = [YTDLP, "--cache-dir", CACHE / "yt-dlp", "--js-runtimes", "node", "--no-playlist", "--no-progress",
+            "-o", str(d / "video.%(ext)s")]
+    args = base + ["-f", f"bv*[height<={max_height}]+ba/b[height<={max_height}]/bv*+ba/b",
+                   "-S", f"res:{max_height},vcodec:h264,acodec:m4a", "--merge-output-format", "mp4",
+                   "--write-info-json", url]
     if section:
         args[1:1] = ["--download-sections", f"*{section[0]}-{section[1]}", "--force-keyframes-at-cuts"]
     p = run(args, timeout=1800, check=False)
+    if find_video(d) is None and section:
+        # Section downloads go through ffmpeg, which can time out against YouTube's streams. Fall back to
+        # fetching the whole video natively (<=480p to bound size), cutting locally, and deleting it.
+        run(base[:-2] + ["-o", str(d / "full.%(ext)s"), "-f", "bv*[height<=480]+ba/b[height<=480]",
+                         "-S", "res:480,vcodec:h264,acodec:m4a", "--merge-output-format", "mp4", url],
+            timeout=1800, check=False)
+        full = next((d / f"full.{e}" for e in ("mp4", "mkv", "webm") if (d / f"full.{e}").exists()), None)
+        if full:
+            run(["ffmpeg", "-hide_banner", "-y", "-ss", f"{section[0]:.3f}", "-i", full, "-t",
+                 f"{section[1] - section[0]:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                 "-c:a", "aac", d / "video.mp4"], timeout=1800)
+            full.unlink()
+            notes.append("section cut locally from a <=480p full download (ffmpeg section download failed)")
     if find_video(d) is None:
         raise RuntimeError(f"download failed: {p.stderr[-600:]}")
-    if p.returncode != 0:
+    if p.returncode != 0 and not section:
         notes.append(f"yt-dlp exit {p.returncode} (video present): {p.stderr.strip()[-200:]}")
+    # Captions are optional, so they are fetched separately and their failure is ignored. Exact language
+    # codes only: a wildcard such as "en.*" also matches auto-translated tracks (en-zh-Hans), which
+    # YouTube answers with HTTP 429, and that used to abort the whole download.
+    run(base + ["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en,en-orig,en-US,en-GB",
+                "--sub-format", "vtt", "--sleep-subtitles", "1", url], timeout=600, check=False)
     info = {}
     ij = d / "video.info.json"
     if ij.exists():
@@ -537,6 +558,24 @@ def make_sheets(video: Path, d: Path, dur: float, shot_bounds: list) -> dict:
 # ----------------------------------------------------------------------------------------- commands
 
 def cmd_run(a) -> int:
+    """Per-video lock, so two batches working the same manifest never process one video twice."""
+    d = vid_dir(a.id)
+    d.mkdir(parents=True, exist_ok=True)
+    lock = d / ".lock"
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, str(os.getpid()).encode())
+        os.close(fd)
+    except FileExistsError:
+        print(f"{a.id}: locked by another run; skipped")
+        return 0
+    try:
+        return _run(a)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def _run(a) -> int:
     d = vid_dir(a.id)
     section = parse_section(a.section)
     notes: list[str] = []
@@ -572,7 +611,15 @@ def cmd_run(a) -> int:
     if res["video"]["has_audio"]:
         try:
             wav = extract_audio(video, d)
+            import soundfile as sf
+            import numpy as np
+            samples, _ = sf.read(str(wav), dtype="float32")
+            if samples.size == 0 or float(np.max(np.abs(samples))) < 1e-4:
+                res["audio"] = {"silent_track": True}
+                notes.append("audio track present but silent (the video has no sound)")
+                raise StopIteration
             res["audio"] = loudness(wav)
+            res["audio"]["silent_track"] = False
             try:
                 res["audio"].update(beats_and_onsets(wav))
             except Exception as e:
@@ -601,6 +648,8 @@ def cmd_run(a) -> int:
                     res["audio"].update(audioset_tags(wav, dur))
                 except Exception as e:
                     notes.append(f"audioset tags failed: {e}")
+        except StopIteration:
+            pass
         except Exception as e:
             notes.append(f"audio failed: {e}")
     try:
@@ -690,6 +739,226 @@ def cmd_strip(a) -> int:
     return 0
 
 
+def cmd_palette(a) -> int:
+    """Dominant colours across ~40 evenly spaced frames (median-cut on downscaled pixels)."""
+    from PIL import Image
+    import cv2
+    d = vid_dir(a.id)
+    video = find_video(d)
+    if video is None:
+        print("raw video already deleted", file=sys.stderr)
+        return 2
+    dur = probe(video)["duration_s"]
+    times = [round((i + 0.5) * dur / 40, 2) for i in range(40)]
+    frames = grab_frames(video, times)
+    tiles = [Image.fromarray(cv2.cvtColor(cv2.resize(f, (96, 54)), cv2.COLOR_BGR2RGB)) for f in frames.values()]
+    canvas = Image.new("RGB", (96, 54 * len(tiles)))
+    for k, t in enumerate(tiles):
+        canvas.paste(t, (0, 54 * k))
+    import colorsys
+    n = max(a.k, 16)  # quantise finely, so a small accent isn't merged into the background
+    q = canvas.quantize(colors=n, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()[:n * 3]
+    counts = sorted(q.getcolors(), reverse=True)
+    total = sum(c for c, _ in counts)
+    rows = []
+    for c, idx in counts:
+        r, g, b = pal[idx * 3:idx * 3 + 3]
+        lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+        sat = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)[1]
+        rows.append({"hex": f"#{r:02x}{g:02x}{b:02x}", "share": round(c / total, 3), "luminance": round(lum, 2),
+                     "saturation": round(sat, 2)})
+    dark = sum(r["share"] for r in rows if r["luminance"] < 0.2)
+    accents = sorted([r for r in rows if r["share"] >= 0.005 and r["saturation"] >= 0.35 and r["luminance"] > 0.08],
+                     key=lambda r: -r["saturation"])[:4]
+    print(json.dumps({"id": a.id, "frames_sampled": len(tiles), "dominant": rows[:a.k], "accents": accents,
+                      "dark_share": round(dark, 2), "light_share": round(sum(r["share"] for r in rows
+                                                                              if r["luminance"] > 0.75), 2)},
+                     indent=1))
+    return 0
+
+
+def cmd_frame(a) -> int:
+    """One full-resolution still (for reading type, UI detail, logos)."""
+    import cv2
+    d = vid_dir(a.id)
+    video = find_video(d)
+    if video is None:
+        print("raw video already deleted", file=sys.stderr)
+        return 2
+    got = grab_frames(video, [a.t])
+    if a.t not in got:
+        print("time beyond end of video", file=sys.stderr)
+        return 2
+    out = d / "frames" / f"frame_{a.t:.2f}.jpg"
+    out.parent.mkdir(exist_ok=True)
+    cv2.imwrite(str(out), got[a.t], [cv2.IMWRITE_JPEG_QUALITY, 90])
+    print(str(out))
+    return 0
+
+
+def detect_swaps(video: Path) -> tuple[list[float], float]:
+    """Instant edits the global detectors miss (e.g. text cards swapping on a plain background):
+    per sampled frame (~24 fps, 160 px wide, grey), the fraction of pixels that changed by > 24 levels;
+    an isolated spike (>= 1.5% of pixels and >= 4x its neighbours' median + 1%) is an edit."""
+    import cv2
+    import numpy as np
+    cap = cv2.VideoCapture(str(video))
+    src_fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    step = max(1, int(round(src_fps / 24)))
+    prev, fracs, times, i = None, [], [], 0
+    while True:
+        if not cap.grab():
+            break
+        if i % step == 0:
+            ok, fr = cap.retrieve()
+            if ok:
+                h, w = fr.shape[:2]
+                g = cv2.cvtColor(cv2.resize(fr, (160, max(1, int(160 * h / w))), interpolation=cv2.INTER_AREA),
+                                 cv2.COLOR_BGR2GRAY)
+                if prev is not None:
+                    fracs.append(float((cv2.absdiff(g, prev) > 24).mean()))
+                    times.append(i / src_fps)
+                prev = g
+        i += 1
+    cap.release()
+    f = np.asarray(fracs)
+    out = []
+    for k in range(len(f)):
+        neigh = np.concatenate([f[max(0, k - 2):k], f[k + 1:k + 3]])
+        base = float(np.median(neigh)) if len(neigh) else 0.0
+        if f[k] >= 0.015 and f[k] >= 4 * base + 0.01:
+            if not out or times[k] - out[-1] > 0.1:
+                out.append(round(times[k], 3))
+    return out, src_fps
+
+
+def cmd_edits(a) -> int:
+    """Add an `edits` block (adaptive cuts + instant swaps) and its beat sync to an existing analysis."""
+    d = vid_dir(a.id)
+    ap = d / "analysis.json"
+    video = find_video(d)
+    if not ap.exists() or video is None:
+        print(f"{a.id}: needs analysis.json and the raw video", file=sys.stderr)
+        return 2
+    res = json.loads(ap.read_text(encoding="utf-8"))
+    dur = res["video"]["duration_s"]
+    swaps, _ = detect_swaps(video)
+    cuts = [b[0] for b in res.get("shots", {}).get("shot_bounds", [])[1:]]
+    merged = []
+    for t in sorted(set(r3(c) for c in cuts) | set(swaps)):
+        if not merged or t - merged[-1] > 0.15:
+            merged.append(t)
+    swap_only = [t for t in swaps if all(abs(t - c) > 0.15 for c in cuts)]
+    bounds = [0.0] + merged + [dur]
+    segs = [b - x for x, b in zip(bounds, bounds[1:]) if b - x > 0.04]
+    res["edits"] = {
+        "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+        "events": len(merged), "per_min": r3(len(merged) / dur * 60) if dur else None,
+        "swap_only": len(swap_only), "segment_len_s": {"median": r3(statistics.median(segs)) if segs else None,
+                                                     "p10": r3(pct(segs, 0.1)), "p90": r3(pct(segs, 0.9))},
+        "first_edit_s": merged[0] if merged else None, "edits_first_5s": sum(t < 5 for t in merged),
+        "times": merged, "swap_only_times": swap_only}
+    beats = (res.get("audio") or {}).get("beat_times") or []
+    if beats and merged:
+        res.setdefault("sync", {})
+        res["sync"]["edits_vs_beats_100ms"] = alignment(merged, beats, 0.10)
+        res["sync"]["edit_beat_phase"] = phase_concentration(merged, beats)
+    au = res.get("audio") or {}
+    if res["video"].get("has_audio") and "silent_track" not in au and au.get("lufs_integrated") is None:
+        wav = d / "audio_32k.wav"
+        if wav.exists():
+            import soundfile as sf
+            import numpy as np
+            s, _ = sf.read(str(wav), dtype="float32")
+            if s.size == 0 or float(np.max(np.abs(s))) < 1e-4:
+                res["audio"] = {"silent_track": True}
+                res.setdefault("notes", []).append("audio track present but silent (the video has no sound)")
+    ap.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    compact = json.loads(json.dumps(res))
+    compact.get("source", {}).pop("description", None)
+    (REPO_ANALYSIS / f"{a.id}.json").write_text(json.dumps(compact, indent=1, ensure_ascii=False), encoding="utf-8")
+    e = res["edits"]
+    print(f"{a.id}: edits {e['events']} ({e['per_min']}/min, {e['swap_only']} swap-only) vs cuts {len(cuts)}; "
+          f"median segment {e['segment_len_s']['median']}s; first edit {e['first_edit_s']}")
+    return 0
+
+
+def cmd_digest(a) -> int:
+    """Compact, hype-blind summary of one video for the sheet analysts: no view, like or rank numbers
+    (so craft ratings are not biased by popularity), and a fraction of the size of analysis.json."""
+    d = vid_dir(a.id)
+    ap = d / "analysis.json"
+    if not ap.exists():
+        print(f"{a.id}: no analysis.json", file=sys.stderr)
+        return 2
+    res = json.loads(ap.read_text(encoding="utf-8"))
+    sel = json.loads((REPO / "docs" / "research" / "_work" / "selection.json").read_text(encoding="utf-8"))
+    v = next((x for x in sel["videos"] if x["id"] == a.id), {})
+    out: list[str] = []
+    add = out.append
+    vi, sh, e = res.get("video", {}), res.get("shots", {}), res.get("edits")
+    sc, au, sy, sp = res.get("ffmpeg_scene", {}), res.get("audio") or {}, res.get("sync") or {}, res.get("speech") or {}
+    add(f"# Digest: {a.id}")
+    add(f"title: {v.get('title')} | company: {v.get('company')} | product: {v.get('product') or ''} | "
+        f"category: {v.get('category')} | format: {v.get('format')} | release_date: {v.get('release_date') or ''}")
+    add(f"primary_url: {(v.get('urls') or [{}])[0].get('url', res.get('url'))} | section: {v.get('section') or ''}")
+    add(f"video: {vi.get('duration_s')} s, {vi.get('width')}x{vi.get('height')}, {vi.get('fps')} fps, "
+        f"container {vi.get('aspect')}, active picture {vi.get('active_aspect')}")
+    sl = sh.get("shot_len_s") or {}
+    add(f"hard cuts: {sh.get('shots')} shots, {sh.get('cuts_per_min')} cuts/min, shot length median {sl.get('median')} "
+        f"p10 {sl.get('p10')} p90 {sl.get('p90')} s; first cut {sh.get('first_cut_s')} s; "
+        f"cuts in first 5 s: {sh.get('cuts_first_5s')}")
+    if e:
+        seg = e.get("segment_len_s") or {}
+        add(f"instant picture changes (cuts, text swaps, instant UI state changes): {e.get('events')} events, "
+            f"{e.get('per_min')}/min, segment median "
+            f"{seg.get('median')} s (p10 {seg.get('p10')}, p90 {seg.get('p90')}); first edit {e.get('first_edit_s')} s; "
+            f"edits in first 5 s: {e.get('edits_first_5s')}")
+        t = e.get("times") or []
+        add(f"edit times (s): {t[:70]}" + (f" ... ({len(t) - 70} more)" if len(t) > 70 else ""))
+    vc = sc.get("visual_changes_010") or {}
+    add(f"visual changes (incl. footage/camera motion): {vc.get('per_min')}/min; fades through black at (s): "
+        f"{sc.get('fade_black_times')}; median frame brightness {sc.get('luma_median')} (0-1)")
+    act = sc.get("activity_per_s") or []
+    peaks = sorted((i for i in range(len(act)) if act[i] is not None), key=lambda i: -act[i])[:8]
+    add("activity peaks (second=value): " + ", ".join(f"{i}={act[i]}" for i in sorted(peaks)))
+    if au.get("silent_track"):
+        add("AUDIO: the track is silent (the video has no sound at all).")
+    elif au:
+        add(f"audio: {au.get('lufs_integrated')} LUFS, true peak {au.get('true_peak_dbtp')} dBTP; tempo "
+            f"{au.get('tempo_bpm')} BPM (librosa; may be half or double); beat regularity CV "
+            f"{au.get('beat_regularity_cv')} (<0.05 = steady); beat strength {au.get('beat_strength')} "
+            f"(>1.5 = clear pulse); onsets/min {au.get('onsets_per_min')}")
+        add(f"music in {round(100 * (au.get('music_share') or 0))}% of seconds, speech in "
+            f"{round(100 * (au.get('speech_share') or 0))}%")
+        add("AudioSet top tags: " + ", ".join(f"{t['label']} {t['p']}" for t in (au.get("tags_top") or [])[:8]))
+        ev = au.get("sfx_events") or []
+        add(f"sound-effect-like events ({len(ev)}): " + "; ".join(f"{x['t']}s {x['label']}" for x in ev[:30]))
+        add(f"strong audio hits (s): {(au.get('hit_times') or [])[:30]}")
+    else:
+        add("audio: no audio data")
+    for key, label in (("cuts_vs_beats_100ms", "hard cuts"), ("edits_vs_beats_100ms", "edits"),
+                       ("visual_events_vs_beats_100ms", "visual events"),
+                       ("hits_vs_visual_events_100ms", "audio hits near a visual event")):
+        x = sy.get(key)
+        if x and "on_grid_pct" in x:
+            add(f"sync: {label} within 100 ms of the target: {x['on_grid_pct']}% (chance {x['chance_pct']}%), "
+                f"lift {x['lift']}")
+    ph = sy.get("edit_beat_phase") or sy.get("cut_beat_phase")
+    if ph:
+        add(f"sync: edit-to-beat phase lock R={ph['R']}, p={ph['rayleigh_p']}, mean offset {ph['mean_offset_ms']} ms")
+    add(f"captions: {sp.get('captions')}; words {sp.get('words')}; wpm {sp.get('wpm_over_video')}; "
+        f"first word at {sp.get('first_word_s')} s")
+    if (d / "transcript.txt").exists():
+        add(f"transcript file: {d / 'transcript.txt'}")
+    frames = res.get("frames") or {}
+    for k in ("hook_strip", "shot_sheets", "timeline_sheets", "ending_strip"):
+        add(f"{k}: " + ", ".join(frames.get(k) or []))
+    print("\n".join(out))
+    return 0
+
+
 def cmd_cleanup(a) -> int:
     d = vid_dir(a.id)
     freed = 0
@@ -742,12 +1011,23 @@ def main() -> int:
     s.add_argument("--fps", type=float, help="sample rate for the strip (default: every frame)")
     c = sub.add_parser("cleanup")
     c.add_argument("--id", required=True)
+    pl = sub.add_parser("palette")
+    pl.add_argument("--id", required=True)
+    pl.add_argument("--k", type=int, default=8)
+    fr = sub.add_parser("frame")
+    fr.add_argument("--id", required=True)
+    fr.add_argument("--t", type=float, required=True)
+    ed = sub.add_parser("edits")
+    ed.add_argument("--id", required=True)
+    dg = sub.add_parser("digest")
+    dg.add_argument("--id", required=True)
     b = sub.add_parser("batch")
     b.add_argument("--manifest", required=True)
     b.add_argument("--workers", type=int, default=2)
     b.add_argument("--force", action="store_true")
     a = ap.parse_args()
-    return {"run": cmd_run, "strip": cmd_strip, "cleanup": cmd_cleanup, "batch": cmd_batch}[a.cmd](a)
+    return {"run": cmd_run, "strip": cmd_strip, "cleanup": cmd_cleanup, "batch": cmd_batch,
+            "palette": cmd_palette, "frame": cmd_frame, "edits": cmd_edits, "digest": cmd_digest}[a.cmd](a)
 
 
 if __name__ == "__main__":

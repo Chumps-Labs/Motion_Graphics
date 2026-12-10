@@ -20,12 +20,18 @@ proposals into the next version of this file.
 | `hook:face-to-camera` | A person speaks to camera |
 | `hook:sound-led` | A distinctive sound or music hit carries the open |
 | `hook:logo-first` | Opens on the logo or brand |
+| `hook:text-only` | Opens on a static text card with no product visual |
+
+## src — what the pictures are (tag all that fill ≥ 15% of the runtime)
+`src:motion-design` (designed 2D/2.5D graphics) · `src:cg-render` (3D product or abstract CG) ·
+`src:live-action` · `src:generated-footage` (AI video) · `src:stock-footage` · `src:keynote-stage` ·
+`src:talking-head`. Screen capture is already `ui:screen-recording`; rebuilt UI is `ui:rebuilt-vector`.
 
 ## arc — narrative shape
 `arc:problem-solution-cta` · `arc:feature-montage` · `arc:demo-walkthrough` (one flow, end to end) ·
 `arc:manifesto` (vision or values over visuals) · `arc:teaser` (withhold, then a date or waitlist) ·
 `arc:story` (characters and narrative) · `arc:before-after` · `arc:list` (n features, one card each) ·
-`arc:changelog`
+`arc:changelog` · `arc:prompt-then-result` (each output is preceded by the input that made it)
 
 ## pace — rhythm (back it with the measured numbers)
 | Tag | Meaning |
@@ -76,7 +82,7 @@ proposals into the next version of this file.
 ## snd — sound
 `snd:cut-on-beat` · `snd:riser-to-reveal` · `snd:impact-on-logo` · `snd:ui-foley` (synced clicks and typing) ·
 `snd:whoosh-on-transition` · `snd:silence-drop` (music cuts out for emphasis) · `snd:music-only` ·
-`snd:licensed-hit-song`
+`snd:licensed-hit-song` · `snd:silent` (no audio at all)
 
 ## vo — voice
 `vo:none` · `vo:founder` · `vo:pro-narrator` · `vo:tts` · `vo:dialogue` · `vo:burned-captions`
@@ -85,7 +91,8 @@ proposals into the next version of this file.
 `proof:customer-logos` · `proof:metrics` · `proof:testimonials` · `proof:press` · `proof:creator`
 
 ## human
-`human:none` · `human:hands-on-product` · `human:lifestyle-actors` · `human:founder-on-camera` · `human:humour-skit`
+`human:none` · `human:hands-on-product` · `human:lifestyle-actors` · `human:founder-on-camera` · `human:humour-skit` ·
+`human:generated-people` (only AI-generated figures)
 
 ## end — ending and CTA
 `end:logo-sting` · `end:url` · `end:cta-button` · `end:date-reveal` · `end:price` · `end:qr` ·

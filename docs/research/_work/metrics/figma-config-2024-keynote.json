@@ -1,0 +1,39 @@
+{
+ "id": "figma-config-2024-keynote",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=n5gJgkO2Dg0",
+  "video_id": "n5gJgkO2Dg0",
+  "title": "Config 2024: Figma product launch keynote",
+  "channel": "Figma",
+  "channel_id": "UCQsVmhSa4X-G3lHlUtejzLA",
+  "channel_url": "https://www.youtube.com/channel/UCQsVmhSa4X-G3lHlUtejzLA",
+  "channel_followers": 800000,
+  "upload_date": "20240626",
+  "duration": 4054,
+  "views": 339472,
+  "likes": 6544,
+  "comments": 278,
+  "live_status": "was_live",
+  "was_live": true,
+  "baseline": {
+   "found": true,
+   "tab": "streams",
+   "position": 19,
+   "channel_uploads_listed": 35,
+   "neighbours": 30,
+   "median_views": 18500,
+   "p25_views": 13000,
+   "p75_views": 38000
+  }
+ },
+ "derived": {
+  "days_since_publish": 897,
+  "views_per_day": 378.5,
+  "like_rate": 0.01928,
+  "comment_rate": 0.000819,
+  "outperformance": 18.35,
+  "views_per_follower_today": 0.424
+ }
+}

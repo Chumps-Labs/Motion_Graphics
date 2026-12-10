@@ -1,0 +1,885 @@
+{
+ "id": "the-browser-company-arc-1-0-2023",
+ "url": "https://www.youtube.com/watch?v=n5Vwrj1gEWs",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "n5Vwrj1gEWs",
+  "title": "Arc 1.0 | Everything or nothing",
+  "channel": "The Browser Company",
+  "channel_id": "UCT5qXmLacW_a4DE-3EgeOiQ",
+  "channel_url": "https://www.youtube.com/channel/UCT5qXmLacW_a4DE-3EgeOiQ",
+  "uploader": "The Browser Company",
+  "uploader_id": "@TheBrowserCompany",
+  "channel_follower_count": 95900,
+  "upload_date": "20230725",
+  "timestamp": 1690293425,
+  "duration": 34,
+  "view_count": 36133,
+  "like_count": 1747,
+  "comment_count": 165,
+  "webpage_url": "https://www.youtube.com/watch?v=n5Vwrj1gEWs",
+  "extractor": "youtube",
+  "width": 1114,
+  "height": 720,
+  "fps": 30,
+  "format_note": "720p+medium",
+  "vcodec": "avc1.64001F",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 34.319,
+  "width": 1114,
+  "height": 720,
+  "fps": 29.97,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1110,
+  "active_h": 720,
+  "active_aspect": "16:9"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 19,
+   "per_min": 33.218,
+   "median_gap_s": 1.312,
+   "p10_gap_s": 0.708,
+   "p90_gap_s": 3.283,
+   "pct_gaps_le_1s": 40.0,
+   "pct_gaps_gt_4s": 5.0
+  },
+  "visual_changes_010": {
+   "events": 25,
+   "per_min": 43.708,
+   "median_gap_s": 0.917,
+   "p10_gap_s": 0.646,
+   "p90_gap_s": 2.833,
+   "pct_gaps_le_1s": 57.692,
+   "pct_gaps_gt_4s": 0.0
+  },
+  "hard_cut_times": [
+   5.125,
+   5.792,
+   6.583,
+   7.458,
+   8.167,
+   9.625,
+   10.542,
+   12.417,
+   13.625,
+   14.833,
+   15.75,
+   16.458,
+   17.875,
+   18.708,
+   21.208,
+   24.375,
+   25.917,
+   29.625,
+   31.083
+  ],
+  "visual_change_times": [
+   1.125,
+   1.208,
+   5.125,
+   5.792,
+   6.583,
+   7.458,
+   8.167,
+   9.625,
+   10.542,
+   11.458,
+   12.417,
+   13.625,
+   14.833,
+   15.75,
+   16.458,
+   17.167,
+   17.875,
+   18.708,
+   21.208,
+   24.375,
+   25.917,
+   28.375,
+   29.0,
+   29.625,
+   31.083
+  ],
+  "fade_black_times": [
+   8.875,
+   14.208,
+   24.75,
+   30.333
+  ],
+  "activity_per_s": [
+   0.011,
+   0.027,
+   0.012,
+   0.017,
+   0.003,
+   0.06,
+   0.019,
+   0.035,
+   0.043,
+   0.022,
+   0.016,
+   0.017,
+   0.039,
+   0.04,
+   0.031,
+   0.033,
+   0.015,
+   0.03,
+   0.018,
+   0.017,
+   0.025,
+   0.056,
+   0.037,
+   0.022,
+   0.049,
+   0.046,
+   0.009,
+   0.013,
+   0.029,
+   0.051,
+   0.002,
+   0.026,
+   0.001,
+   0.0,
+   0.0
+  ],
+  "luma_per_s": [
+   0.643,
+   0.626,
+   0.635,
+   0.654,
+   0.664,
+   0.346,
+   0.288,
+   0.409,
+   0.152,
+   0.145,
+   0.205,
+   0.139,
+   0.22,
+   0.201,
+   0.112,
+   0.314,
+   0.281,
+   0.271,
+   0.203,
+   0.271,
+   0.249,
+   0.625,
+   0.764,
+   0.782,
+   0.355,
+   0.152,
+   0.854,
+   0.84,
+   0.654,
+   0.449,
+   0.074,
+   0.28,
+   0.299,
+   0.297,
+   0.297
+  ],
+  "saturation_per_s": [
+   0.017,
+   0.017,
+   0.017,
+   0.017,
+   0.016,
+   0.002,
+   0.022,
+   0.029,
+   0.001,
+   0.003,
+   0.016,
+   0.03,
+   0.026,
+   0.017,
+   0.002,
+   0.021,
+   0.031,
+   0.038,
+   0.001,
+   0.004,
+   0.004,
+   0.01,
+   0.009,
+   0.009,
+   0.003,
+   0.004,
+   0.048,
+   0.063,
+   0.043,
+   0.023,
+   0.0,
+   0.682,
+   0.744,
+   0.747,
+   0.747
+  ],
+  "luma_median": 0.298
+ },
+ "shots": {
+  "shots": 23,
+  "cuts": 22,
+  "cuts_per_min": 38.463,
+  "shot_len_s": {
+   "median": 0.934,
+   "mean": 1.49,
+   "p10": 0.707,
+   "p90": 3.056,
+   "min": 0.667,
+   "max": 5.138
+  },
+  "first_cut_s": 5.138,
+  "cuts_first_5s": 0,
+  "shot_bounds": [
+   [
+    0.0,
+    5.138
+   ],
+   [
+    5.138,
+    5.806
+   ],
+   [
+    5.806,
+    6.573
+   ],
+   [
+    6.573,
+    7.441
+   ],
+   [
+    7.441,
+    8.175
+   ],
+   [
+    8.175,
+    9.61
+   ],
+   [
+    9.61,
+    10.544
+   ],
+   [
+    10.544,
+    11.445
+   ],
+   [
+    11.445,
+    12.412
+   ],
+   [
+    12.412,
+    13.614
+   ],
+   [
+    13.614,
+    14.815
+   ],
+   [
+    14.815,
+    15.749
+   ],
+   [
+    15.749,
+    16.45
+   ],
+   [
+    16.45,
+    17.15
+   ],
+   [
+    17.15,
+    17.885
+   ],
+   [
+    17.885,
+    18.719
+   ],
+   [
+    18.719,
+    21.188
+   ],
+   [
+    21.188,
+    22.055
+   ],
+   [
+    22.055,
+    24.391
+   ],
+   [
+    24.391,
+    25.926
+   ],
+   [
+    25.926,
+    29.63
+   ],
+   [
+    29.63,
+    31.064
+   ],
+   [
+    31.064,
+    34.268
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -15.43,
+  "true_peak_dbtp": 0.0,
+  "lra_lu": 1.7,
+  "silent_track": false,
+  "tempo_bpm": 135.999,
+  "beat_count": 78,
+  "beat_regularity_cv": 0.036,
+  "beat_strength": 4.849,
+  "beat_times": [
+   0.093,
+   0.441,
+   0.836,
+   1.254,
+   1.695,
+   2.113,
+   2.554,
+   2.972,
+   3.413,
+   3.855,
+   4.272,
+   4.69,
+   5.132,
+   5.55,
+   5.991,
+   6.409,
+   6.85,
+   7.291,
+   7.709,
+   8.15,
+   8.568,
+   9.009,
+   9.427,
+   9.868,
+   10.286,
+   10.728,
+   11.146,
+   11.587,
+   12.028,
+   12.446,
+   12.887,
+   13.305,
+   13.746,
+   14.164,
+   14.605,
+   15.023,
+   15.464,
+   15.882,
+   16.324,
+   16.742,
+   17.183,
+   17.624,
+   18.042,
+   18.46,
+   18.901,
+   19.319,
+   19.76,
+   20.178,
+   20.619,
+   21.06,
+   21.478,
+   21.92,
+   22.338,
+   22.779,
+   23.197,
+   23.638,
+   24.056,
+   24.497,
+   24.915,
+   25.356,
+   25.797,
+   26.215,
+   26.657,
+   27.074,
+   27.516,
+   27.934,
+   28.375,
+   28.793,
+   29.234,
+   29.652,
+   30.093,
+   30.511,
+   30.952,
+   31.393,
+   31.811,
+   32.229,
+   32.67,
+   33.088
+  ],
+  "hit_times": [
+   0.07,
+   0.395,
+   0.813,
+   1.254,
+   2.113,
+   2.554,
+   2.972,
+   3.204,
+   5.132,
+   5.55,
+   5.991,
+   6.409,
+   6.641,
+   6.85,
+   7.709,
+   8.568,
+   8.986,
+   9.427,
+   10.286,
+   10.728,
+   11.146,
+   11.587,
+   13.305,
+   14.164,
+   14.582,
+   15.023,
+   15.882,
+   16.324,
+   16.742,
+   19.319,
+   20.619,
+   21.478,
+   22.756,
+   24.497,
+   24.915,
+   27.074,
+   27.934,
+   28.793,
+   30.511,
+   33.088
+  ],
+  "onsets_per_min": 234.272,
+  "tags_top": [
+   {
+    "label": "Music",
+    "p": 0.696
+   },
+   {
+    "label": "Angry music",
+    "p": 0.246
+   },
+   {
+    "label": "Drum and bass",
+    "p": 0.117
+   },
+   {
+    "label": "Electronic music",
+    "p": 0.09
+   },
+   {
+    "label": "Speech",
+    "p": 0.084
+   },
+   {
+    "label": "Rock music",
+    "p": 0.059
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.056
+   },
+   {
+    "label": "Dubstep",
+    "p": 0.04
+   },
+   {
+    "label": "Heavy metal",
+    "p": 0.031
+   },
+   {
+    "label": "Psychedelic rock",
+    "p": 0.026
+   },
+   {
+    "label": "Throbbing",
+    "p": 0.026
+   },
+   {
+    "label": "Video game music",
+    "p": 0.021
+   },
+   {
+    "label": "Progressive rock",
+    "p": 0.019
+   },
+   {
+    "label": "Soundtrack music",
+    "p": 0.019
+   },
+   {
+    "label": "Ambient music",
+    "p": 0.018
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Angry music",
+    "p": 0.246
+   },
+   {
+    "label": "Drum and bass",
+    "p": 0.117
+   },
+   {
+    "label": "Electronic music",
+    "p": 0.09
+   },
+   {
+    "label": "Rock music",
+    "p": 0.059
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.056
+   },
+   {
+    "label": "Dubstep",
+    "p": 0.04
+   }
+  ],
+  "music_share": 1.0,
+  "speech_share": 0.0,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.556,
+    "speech": 0.004
+   },
+   {
+    "t": 1,
+    "music": 0.505,
+    "speech": 0.004
+   },
+   {
+    "t": 2,
+    "music": 0.429,
+    "speech": 0.005
+   },
+   {
+    "t": 3,
+    "music": 0.454,
+    "speech": 0.004
+   },
+   {
+    "t": 4,
+    "music": 0.496,
+    "speech": 0.004
+   },
+   {
+    "t": 5,
+    "music": 0.496,
+    "speech": 0.003
+   },
+   {
+    "t": 6,
+    "music": 0.543,
+    "speech": 0.002
+   },
+   {
+    "t": 7,
+    "music": 0.547,
+    "speech": 0.003
+   },
+   {
+    "t": 8,
+    "music": 0.463,
+    "speech": 0.003
+   },
+   {
+    "t": 9,
+    "music": 0.456,
+    "speech": 0.003
+   },
+   {
+    "t": 10,
+    "music": 0.466,
+    "speech": 0.005
+   },
+   {
+    "t": 11,
+    "music": 0.476,
+    "speech": 0.005
+   },
+   {
+    "t": 12,
+    "music": 0.453,
+    "speech": 0.005
+   },
+   {
+    "t": 13,
+    "music": 0.495,
+    "speech": 0.004
+   },
+   {
+    "t": 14,
+    "music": 0.495,
+    "speech": 0.003
+   },
+   {
+    "t": 15,
+    "music": 0.498,
+    "speech": 0.004
+   },
+   {
+    "t": 16,
+    "music": 0.503,
+    "speech": 0.004
+   },
+   {
+    "t": 17,
+    "music": 0.503,
+    "speech": 0.007
+   },
+   {
+    "t": 18,
+    "music": 0.489,
+    "speech": 0.009
+   },
+   {
+    "t": 19,
+    "music": 0.406,
+    "speech": 0.009
+   },
+   {
+    "t": 20,
+    "music": 0.401,
+    "speech": 0.006
+   },
+   {
+    "t": 21,
+    "music": 0.325,
+    "speech": 0.006
+   },
+   {
+    "t": 22,
+    "music": 0.325,
+    "speech": 0.006
+   },
+   {
+    "t": 23,
+    "music": 0.3,
+    "speech": 0.007
+   },
+   {
+    "t": 24,
+    "music": 0.4,
+    "speech": 0.004
+   },
+   {
+    "t": 25,
+    "music": 0.4,
+    "speech": 0.003
+   },
+   {
+    "t": 26,
+    "music": 0.341,
+    "speech": 0.005
+   },
+   {
+    "t": 27,
+    "music": 0.358,
+    "speech": 0.007
+   },
+   {
+    "t": 28,
+    "music": 0.551,
+    "speech": 0.008
+   },
+   {
+    "t": 29,
+    "music": 0.551,
+    "speech": 0.011
+   },
+   {
+    "t": 30,
+    "music": 0.466,
+    "speech": 0.007
+   },
+   {
+    "t": 31,
+    "music": 0.407,
+    "speech": 0.004
+   },
+   {
+    "t": 32,
+    "music": 0.51,
+    "speech": 0.003
+   },
+   {
+    "t": 33,
+    "music": 0.51,
+    "speech": 0.003
+   },
+   {
+    "t": 34,
+    "music": 0.415,
+    "speech": 0.003
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 22,
+   "tol_ms": 100,
+   "on_grid_pct": 22.727,
+   "chance_pct": 47.659,
+   "lift": 0.477
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 22,
+   "tol_ms": 50,
+   "on_grid_pct": 22.727,
+   "chance_pct": 23.068,
+   "lift": 0.985
+  },
+  "cut_beat_phase": {
+   "n": 22,
+   "R": 0.202,
+   "rayleigh_p": 0.41,
+   "mean_offset_ms": -219
+  },
+  "visual_events_vs_beats_100ms": {
+   "n": 29,
+   "tol_ms": 100,
+   "on_grid_pct": 24.138,
+   "chance_pct": 48.241,
+   "lift": 0.5
+  },
+  "visual_event_beat_phase": {
+   "n": 29,
+   "R": 0.23,
+   "rayleigh_p": 0.22,
+   "mean_offset_ms": -198
+  },
+  "hits_vs_visual_events_100ms": {
+   "n": 36,
+   "tol_ms": 100,
+   "on_grid_pct": 8.333,
+   "chance_pct": 21.285,
+   "lift": 0.392
+  },
+  "edits_vs_beats_100ms": {
+   "n": 37,
+   "tol_ms": 100,
+   "on_grid_pct": 24.324,
+   "chance_pct": 48.743,
+   "lift": 0.499
+  },
+  "edit_beat_phase": {
+   "n": 37,
+   "R": 0.225,
+   "rayleigh_p": 0.15,
+   "mean_offset_ms": -200
+  }
+ },
+ "speech": {
+  "captions": "none"
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-1-0-2023\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-1-0-2023\\frames\\shots_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-1-0-2023\\frames\\shots_02.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-1-0-2023\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-1-0-2023\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-1-0-2023\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 33.0,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 37,
+  "per_min": 64.687,
+  "swap_only": 15,
+  "segment_len_s": {
+   "median": 0.734,
+   "p10": 0.247,
+   "p90": 2.056
+  },
+  "first_edit_s": 0.3,
+  "edits_first_5s": 6,
+  "times": [
+   0.3,
+   1.134,
+   3.07,
+   3.27,
+   3.971,
+   4.538,
+   5.138,
+   5.806,
+   6.573,
+   7.441,
+   8.175,
+   8.842,
+   9.61,
+   10.544,
+   11.445,
+   12.412,
+   12.946,
+   13.146,
+   13.347,
+   13.614,
+   14.147,
+   14.815,
+   15.749,
+   16.45,
+   17.15,
+   17.885,
+   18.719,
+   21.188,
+   21.355,
+   22.055,
+   24.391,
+   25.158,
+   25.926,
+   29.63,
+   30.33,
+   31.064,
+   31.932
+  ],
+  "swap_only_times": [
+   0.3,
+   1.134,
+   3.07,
+   3.27,
+   3.971,
+   4.538,
+   8.842,
+   12.946,
+   13.146,
+   13.347,
+   14.147,
+   21.355,
+   25.158,
+   30.33,
+   31.932
+  ]
+ }
+}

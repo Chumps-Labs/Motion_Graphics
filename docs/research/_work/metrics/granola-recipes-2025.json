@@ -1,0 +1,39 @@
+{
+ "id": "granola-recipes-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=ekSyfD7uoiU",
+  "video_id": "ekSyfD7uoiU",
+  "title": "Say hello to Recipes",
+  "channel": "Granola",
+  "channel_id": "UCXOsZ703abbay5t-wbLnZrA",
+  "channel_url": "https://www.youtube.com/channel/UCXOsZ703abbay5t-wbLnZrA",
+  "channel_followers": 4800,
+  "upload_date": "20250930",
+  "duration": 43,
+  "views": 1929426,
+  "likes": 14,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 38,
+   "channel_uploads_listed": 45,
+   "neighbours": 21,
+   "median_views": 825,
+   "p25_views": 362,
+   "p75_views": 1350
+  }
+ },
+ "derived": {
+  "days_since_publish": 436,
+  "views_per_day": 4425.3,
+  "like_rate": 1e-05,
+  "outperformance": 2338.7,
+  "views_per_follower_today": 401.964,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

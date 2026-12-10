@@ -1,0 +1,39 @@
+{
+ "id": "dji-osmo-pocket-3-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=_Bpwo7JlmII",
+  "video_id": "_Bpwo7JlmII",
+  "title": "Introducing DJI Osmo Pocket 3",
+  "channel": "DJI",
+  "channel_id": "UCsNGtpqGsyw0U6qEG-WHadA",
+  "channel_url": "https://www.youtube.com/channel/UCsNGtpqGsyw0U6qEG-WHadA",
+  "channel_followers": 6800000,
+  "upload_date": "20231025",
+  "duration": 144,
+  "views": 3668812,
+  "likes": 26971,
+  "comments": 1100,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 441,
+   "channel_uploads_listed": 1512,
+   "neighbours": 30,
+   "median_views": 45500,
+   "p25_views": 25750,
+   "p75_views": 109250
+  }
+ },
+ "derived": {
+  "days_since_publish": 1142,
+  "views_per_day": 3212.6,
+  "like_rate": 0.00735,
+  "comment_rate": 0.0003,
+  "outperformance": 80.63,
+  "views_per_follower_today": 0.54
+ }
+}

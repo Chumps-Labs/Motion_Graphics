@@ -1,0 +1,39 @@
+{
+ "id": "perplexity-comet-launch-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=YeldJ4UezDQ",
+  "video_id": "YeldJ4UezDQ",
+  "title": "Introducing Comet: Browse at the Speed of Thought",
+  "channel": "Perplexity",
+  "channel_id": "UCYqxnCFtaC4-iC_bwt2bRLg",
+  "channel_url": "https://www.youtube.com/channel/UCYqxnCFtaC4-iC_bwt2bRLg",
+  "channel_followers": 78300,
+  "upload_date": "20250709",
+  "duration": 72,
+  "views": 240629,
+  "likes": 4340,
+  "comments": 244,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 41,
+   "channel_uploads_listed": 366,
+   "neighbours": 29,
+   "median_views": 12000,
+   "p25_views": 3750,
+   "p75_views": 67000
+  }
+ },
+ "derived": {
+  "days_since_publish": 519,
+  "views_per_day": 463.6,
+  "like_rate": 0.01804,
+  "comment_rate": 0.001014,
+  "outperformance": 20.05,
+  "views_per_follower_today": 3.073
+ }
+}

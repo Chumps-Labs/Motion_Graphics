@@ -1,0 +1,40 @@
+{
+ "id": "elevenlabs-eleven-v4-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=th_tXR2QQ6U",
+  "video_id": "th_tXR2QQ6U",
+  "title": "Introducing Eleven v4 and Eleven v4 Turbo",
+  "channel": "ElevenLabs",
+  "channel_id": "UC-ew9TfeD887qUSiWWAAj1w",
+  "channel_url": "https://www.youtube.com/channel/UC-ew9TfeD887qUSiWWAAj1w",
+  "channel_followers": 293000,
+  "upload_date": "20260928",
+  "duration": 156,
+  "views": 2208190,
+  "likes": 3607,
+  "comments": 270,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 50,
+   "channel_uploads_listed": 387,
+   "neighbours": 30,
+   "median_views": 12500,
+   "p25_views": 4100,
+   "p75_views": 39750
+  }
+ },
+ "derived": {
+  "days_since_publish": 73,
+  "views_per_day": 30249.2,
+  "like_rate": 0.00163,
+  "comment_rate": 0.000122,
+  "outperformance": 176.66,
+  "views_per_follower_today": 7.536,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

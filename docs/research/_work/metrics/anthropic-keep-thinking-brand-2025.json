@@ -1,0 +1,39 @@
+{
+ "id": "anthropic-keep-thinking-brand-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=FDNkDBNR7AM",
+  "video_id": "FDNkDBNR7AM",
+  "title": "Keep thinking with Claude",
+  "channel": "Anthropic",
+  "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA",
+  "channel_url": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+  "channel_followers": 876,
+  "upload_date": "20250918",
+  "duration": 90,
+  "views": 550328,
+  "likes": 12293,
+  "comments": 983,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 62,
+   "channel_uploads_listed": 147,
+   "neighbours": 30,
+   "median_views": 90000,
+   "p25_views": 54500,
+   "p75_views": 211000
+  }
+ },
+ "derived": {
+  "days_since_publish": 448,
+  "views_per_day": 1228.4,
+  "like_rate": 0.02234,
+  "comment_rate": 0.001786,
+  "outperformance": 6.11,
+  "views_per_follower_today": 628.228
+ }
+}

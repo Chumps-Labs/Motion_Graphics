@@ -1,0 +1,38 @@
+{
+ "id": "openai-gpt-4o-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=DQacCB9tDaw",
+  "video_id": "DQacCB9tDaw",
+  "title": "Introducing GPT-4o",
+  "channel": "OpenAI",
+  "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+  "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+  "channel_followers": 2140000,
+  "upload_date": "20240513",
+  "duration": 1573,
+  "views": 4927640,
+  "likes": 121768,
+  "comments": null,
+  "live_status": "was_live",
+  "was_live": true,
+  "baseline": {
+   "found": true,
+   "tab": "streams",
+   "position": 30,
+   "channel_uploads_listed": 36,
+   "neighbours": 20,
+   "median_views": 301500,
+   "p25_views": 218000,
+   "p75_views": 535500
+  }
+ },
+ "derived": {
+  "days_since_publish": 941,
+  "views_per_day": 5236.6,
+  "like_rate": 0.02471,
+  "outperformance": 16.34,
+  "views_per_follower_today": 2.303
+ }
+}

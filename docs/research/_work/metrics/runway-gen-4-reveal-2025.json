@@ -1,0 +1,39 @@
+{
+ "id": "runway-gen-4-reveal-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=uRkfzKYFOxc",
+  "video_id": "uRkfzKYFOxc",
+  "title": "Introducing Runway Gen-4 | Runway",
+  "channel": "Runway",
+  "channel_id": "UCUBqu_z5uP0AZhYtuyFZB3g",
+  "channel_url": "https://www.youtube.com/channel/UCUBqu_z5uP0AZhYtuyFZB3g",
+  "channel_followers": 142000,
+  "upload_date": "20250331",
+  "duration": 501,
+  "views": 324468,
+  "likes": 7112,
+  "comments": 737,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 149,
+   "channel_uploads_listed": 202,
+   "neighbours": 30,
+   "median_views": 43000,
+   "p25_views": 24750,
+   "p75_views": 56750
+  }
+ },
+ "derived": {
+  "days_since_publish": 619,
+  "views_per_day": 524.2,
+  "like_rate": 0.02192,
+  "comment_rate": 0.002271,
+  "outperformance": 7.55,
+  "views_per_follower_today": 2.285
+ }
+}

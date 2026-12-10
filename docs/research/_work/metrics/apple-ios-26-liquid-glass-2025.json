@@ -1,0 +1,38 @@
+{
+ "id": "apple-ios-26-liquid-glass-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=jGztGfRujSE",
+  "video_id": "jGztGfRujSE",
+  "title": "iOS 26: Introducing Liquid Glass",
+  "channel": "Apple",
+  "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_followers": 21100000,
+  "upload_date": "20250609",
+  "duration": 274,
+  "views": 4424068,
+  "likes": 79096,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 82,
+   "channel_uploads_listed": 119,
+   "neighbours": 30,
+   "median_views": 759000,
+   "p25_views": 348250,
+   "p75_views": 1725000
+  }
+ },
+ "derived": {
+  "days_since_publish": 549,
+  "views_per_day": 8058.4,
+  "like_rate": 0.01788,
+  "outperformance": 5.83,
+  "views_per_follower_today": 0.21
+ }
+}

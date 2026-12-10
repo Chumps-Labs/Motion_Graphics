@@ -1,0 +1,40 @@
+{
+ "id": "replit-replit-agent-4-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=-2xHmkpmCBM",
+  "video_id": "-2xHmkpmCBM",
+  "title": "Replit Agent 4 Launch Announcement",
+  "channel": "Replit",
+  "channel_id": "UCgoJjdR6-7AMu9fDitb6nVw",
+  "channel_url": "https://www.youtube.com/channel/UCgoJjdR6-7AMu9fDitb6nVw",
+  "channel_followers": 129000,
+  "upload_date": "20260311",
+  "duration": 506,
+  "views": 974414,
+  "likes": 2156,
+  "comments": 189,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 87,
+   "channel_uploads_listed": 180,
+   "neighbours": 27,
+   "median_views": 15000,
+   "p25_views": 1800,
+   "p75_views": 742000
+  }
+ },
+ "derived": {
+  "days_since_publish": 274,
+  "views_per_day": 3556.3,
+  "like_rate": 0.00221,
+  "comment_rate": 0.000194,
+  "outperformance": 64.96,
+  "views_per_follower_today": 7.554,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

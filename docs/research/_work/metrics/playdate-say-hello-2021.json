@@ -1,0 +1,39 @@
+{
+ "id": "playdate-say-hello-2021",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=HdF3CnFvxg4",
+  "video_id": "HdF3CnFvxg4",
+  "title": "Say Hello to Playdate!!",
+  "channel": "Panic",
+  "channel_id": "UCbvvt1cHeiZTJHIwRv8mGjw",
+  "channel_url": "https://www.youtube.com/channel/UCbvvt1cHeiZTJHIwRv8mGjw",
+  "channel_followers": 27000,
+  "upload_date": "20210609",
+  "duration": 123,
+  "views": 474691,
+  "likes": 12965,
+  "comments": 1100,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 155,
+   "channel_uploads_listed": 216,
+   "neighbours": 30,
+   "median_views": 2250,
+   "p25_views": 351,
+   "p75_views": 10625
+  }
+ },
+ "derived": {
+  "days_since_publish": 2010,
+  "views_per_day": 236.2,
+  "like_rate": 0.02731,
+  "comment_rate": 0.002317,
+  "outperformance": 210.97,
+  "views_per_follower_today": 17.581
+ }
+}

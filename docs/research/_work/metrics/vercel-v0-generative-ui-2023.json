@@ -1,0 +1,39 @@
+{
+ "id": "vercel-v0-generative-ui-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=By9wCB9IZp0",
+  "video_id": "By9wCB9IZp0",
+  "title": "Introducing v0: Generative UI",
+  "channel": "Vercel",
+  "channel_id": "UCLq8gNoee7oXM7MvTdjyQvA",
+  "channel_url": "https://www.youtube.com/channel/UCLq8gNoee7oXM7MvTdjyQvA",
+  "channel_followers": 116000,
+  "upload_date": "20231011",
+  "duration": 48,
+  "views": 64373,
+  "likes": 1263,
+  "comments": 47,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 210,
+   "channel_uploads_listed": 430,
+   "neighbours": 30,
+   "median_views": 3050,
+   "p25_views": 2175,
+   "p75_views": 7525
+  }
+ },
+ "derived": {
+  "days_since_publish": 1156,
+  "views_per_day": 55.7,
+  "like_rate": 0.01962,
+  "comment_rate": 0.00073,
+  "outperformance": 21.11,
+  "views_per_follower_today": 0.555
+ }
+}

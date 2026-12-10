@@ -1,0 +1,38 @@
+{
+ "id": "rabbit-r1-introducing-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=22wlLy7hKP4",
+  "video_id": "22wlLy7hKP4",
+  "title": "Introducing r1",
+  "channel": "rabbit",
+  "channel_id": "UCeIw62Yv8KFehD152q8_iYA",
+  "channel_url": "https://www.youtube.com/channel/UCeIw62Yv8KFehD152q8_iYA",
+  "channel_followers": 48200,
+  "upload_date": "20240109",
+  "duration": 1530,
+  "views": 5435647,
+  "likes": 61465,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 51,
+   "channel_uploads_listed": 53,
+   "neighbours": 16,
+   "median_views": 2900,
+   "p25_views": 2225,
+   "p75_views": 8350
+  }
+ },
+ "derived": {
+  "days_since_publish": 1066,
+  "views_per_day": 5099.1,
+  "like_rate": 0.01131,
+  "outperformance": 1874.36,
+  "views_per_follower_today": 112.773
+ }
+}

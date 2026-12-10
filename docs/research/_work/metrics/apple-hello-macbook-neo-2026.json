@@ -1,0 +1,38 @@
+{
+ "id": "apple-hello-macbook-neo-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=u3SIKAmPXY4",
+  "video_id": "u3SIKAmPXY4",
+  "title": "Hello, MacBook Neo",
+  "channel": "Apple",
+  "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_followers": 21100000,
+  "upload_date": "20260304",
+  "duration": 230,
+  "views": 36710184,
+  "likes": 189271,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 64,
+   "channel_uploads_listed": 119,
+   "neighbours": 29,
+   "median_views": 793000,
+   "p25_views": 331000,
+   "p75_views": 3100000
+  }
+ },
+ "derived": {
+  "days_since_publish": 281,
+  "views_per_day": 130641.2,
+  "like_rate": 0.00516,
+  "outperformance": 46.29,
+  "views_per_follower_today": 1.74
+ }
+}

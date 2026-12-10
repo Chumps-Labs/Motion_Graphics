@@ -1,0 +1,40 @@
+{
+ "id": "wispr-flow-iphone-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=0bB8_-wOmLs",
+  "video_id": "0bB8_-wOmLs",
+  "title": "Wispr Flow for iPhone",
+  "channel": "Wispr Flow",
+  "channel_id": "UCzaXlOt3J2_rYQT1aEJMMFQ",
+  "channel_url": "https://www.youtube.com/channel/UCzaXlOt3J2_rYQT1aEJMMFQ",
+  "channel_followers": 11400,
+  "upload_date": "20250603",
+  "duration": 83,
+  "views": 14186242,
+  "likes": 277,
+  "comments": 27,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 19,
+   "channel_uploads_listed": 42,
+   "neighbours": 29,
+   "median_views": 3400,
+   "p25_views": 2150,
+   "p75_views": 6550
+  }
+ },
+ "derived": {
+  "days_since_publish": 555,
+  "views_per_day": 25560.8,
+  "like_rate": 2e-05,
+  "comment_rate": 2e-06,
+  "outperformance": 4172.42,
+  "views_per_follower_today": 1244.407,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

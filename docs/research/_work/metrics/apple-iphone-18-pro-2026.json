@@ -1,0 +1,38 @@
+{
+ "id": "apple-iphone-18-pro-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=Q3zwkxqh1t0",
+  "video_id": "Q3zwkxqh1t0",
+  "title": "Introducing the new iPhone 18 Pro",
+  "channel": "Apple",
+  "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_followers": 21100000,
+  "upload_date": "20260909",
+  "duration": 177,
+  "views": 24631987,
+  "likes": 116604,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 35,
+   "channel_uploads_listed": 119,
+   "neighbours": 30,
+   "median_views": 783000,
+   "p25_views": 384000,
+   "p75_views": 2300000
+  }
+ },
+ "derived": {
+  "days_since_publish": 92,
+  "views_per_day": 267739.0,
+  "like_rate": 0.00473,
+  "outperformance": 31.46,
+  "views_per_follower_today": 1.167
+ }
+}

@@ -1,0 +1,819 @@
+{
+ "id": "granola-recipes-2025",
+ "url": "https://www.youtube.com/watch?v=ekSyfD7uoiU",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "ekSyfD7uoiU",
+  "title": "Say hello to Recipes",
+  "channel": "Granola",
+  "channel_id": "UCXOsZ703abbay5t-wbLnZrA",
+  "channel_url": "https://www.youtube.com/channel/UCXOsZ703abbay5t-wbLnZrA",
+  "uploader": "Granola",
+  "uploader_id": "@meetgranola",
+  "channel_follower_count": 4800,
+  "upload_date": "20250930",
+  "timestamp": 1759250307,
+  "duration": 43,
+  "view_count": 1929426,
+  "like_count": 14,
+  "webpage_url": "https://www.youtube.com/watch?v=ekSyfD7uoiU",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "format_note": "720p+medium",
+  "vcodec": "avc1.4D401F",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 43.259,
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1280,
+  "active_h": 720,
+  "active_aspect": "16:9"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 6,
+   "per_min": 8.322,
+   "median_gap_s": 5.792,
+   "p10_gap_s": 3.637,
+   "p90_gap_s": 9.442,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 71.429
+  },
+  "visual_changes_010": {
+   "events": 12,
+   "per_min": 16.644,
+   "median_gap_s": 2.083,
+   "p10_gap_s": 0.133,
+   "p90_gap_s": 8.125,
+   "pct_gaps_le_1s": 30.769,
+   "pct_gaps_gt_4s": 30.769
+  },
+  "hard_cut_times": [
+   4.375,
+   14.917,
+   23.625,
+   30.25,
+   34.0,
+   39.792
+  ],
+  "visual_change_times": [
+   0.583,
+   2.125,
+   2.25,
+   2.292,
+   4.375,
+   14.917,
+   23.625,
+   28.583,
+   28.75,
+   30.25,
+   34.0,
+   39.792
+  ],
+  "fade_black_times": [],
+  "activity_per_s": [
+   0.013,
+   0.004,
+   0.023,
+   0.002,
+   0.042,
+   0.002,
+   0.004,
+   0.005,
+   0.002,
+   0.004,
+   0.002,
+   0.003,
+   0.004,
+   0.0,
+   0.039,
+   0.003,
+   0.003,
+   0.003,
+   0.002,
+   0.003,
+   0.002,
+   0.003,
+   0.002,
+   0.037,
+   0.022,
+   0.018,
+   0.014,
+   0.029,
+   0.028,
+   0.002,
+   0.043,
+   0.002,
+   0.009,
+   0.001,
+   0.045,
+   0.003,
+   0.002,
+   0.002,
+   0.001,
+   0.041,
+   0.0,
+   0.001,
+   0.0,
+   0.0
+  ],
+  "luma_per_s": [
+   0.873,
+   0.814,
+   0.567,
+   0.476,
+   0.685,
+   0.81,
+   0.809,
+   0.816,
+   0.824,
+   0.831,
+   0.835,
+   0.834,
+   0.838,
+   0.832,
+   0.802,
+   0.476,
+   0.478,
+   0.476,
+   0.478,
+   0.476,
+   0.475,
+   0.476,
+   0.477,
+   0.592,
+   0.779,
+   0.778,
+   0.764,
+   0.759,
+   0.674,
+   0.463,
+   0.764,
+   0.854,
+   0.864,
+   0.877,
+   0.476,
+   0.477,
+   0.477,
+   0.477,
+   0.477,
+   0.554,
+   0.845,
+   0.845,
+   0.839,
+   0.839
+  ],
+  "saturation_per_s": [
+   0.068,
+   0.149,
+   0.094,
+   0.116,
+   0.129,
+   0.136,
+   0.136,
+   0.108,
+   0.103,
+   0.091,
+   0.083,
+   0.083,
+   0.082,
+   0.082,
+   0.085,
+   0.118,
+   0.118,
+   0.118,
+   0.119,
+   0.118,
+   0.116,
+   0.117,
+   0.119,
+   0.109,
+   0.088,
+   0.085,
+   0.092,
+   0.106,
+   0.108,
+   0.116,
+   0.074,
+   0.038,
+   0.065,
+   0.058,
+   0.118,
+   0.117,
+   0.117,
+   0.117,
+   0.118,
+   0.11,
+   0.081,
+   0.084,
+   0.087,
+   0.087
+  ],
+  "luma_median": 0.78
+ },
+ "shots": {
+  "shots": 7,
+  "cuts": 6,
+  "cuts_per_min": 8.322,
+  "shot_len_s": {
+   "median": 5.8,
+   "mean": 6.171,
+   "p10": 3.6,
+   "p90": 9.447,
+   "min": 3.4,
+   "max": 10.567
+  },
+  "first_cut_s": 4.367,
+  "cuts_first_5s": 1,
+  "shot_bounds": [
+   [
+    0.0,
+    4.367
+   ],
+   [
+    4.367,
+    14.933
+   ],
+   [
+    14.933,
+    23.633
+   ],
+   [
+    23.633,
+    30.267
+   ],
+   [
+    30.267,
+    34.0
+   ],
+   [
+    34.0,
+    39.8
+   ],
+   [
+    39.8,
+    43.2
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -26.72,
+  "true_peak_dbtp": -7.33,
+  "lra_lu": 6.3,
+  "silent_track": false,
+  "tempo_bpm": 107.666,
+  "beat_count": 77,
+  "beat_regularity_cv": 0.04,
+  "beat_strength": 3.258,
+  "beat_times": [
+   0.139,
+   0.72,
+   1.277,
+   1.834,
+   2.392,
+   2.926,
+   3.529,
+   4.11,
+   4.644,
+   5.224,
+   5.782,
+   6.339,
+   6.873,
+   7.5,
+   8.081,
+   8.638,
+   9.195,
+   9.752,
+   10.333,
+   10.89,
+   11.471,
+   12.028,
+   12.608,
+   13.166,
+   13.723,
+   14.303,
+   14.861,
+   15.348,
+   15.952,
+   16.556,
+   17.183,
+   17.694,
+   18.228,
+   18.831,
+   19.365,
+   19.946,
+   20.503,
+   21.084,
+   21.664,
+   22.221,
+   22.779,
+   23.359,
+   23.917,
+   24.474,
+   25.054,
+   25.635,
+   26.169,
+   26.749,
+   27.307,
+   27.887,
+   28.444,
+   29.002,
+   29.559,
+   30.14,
+   30.72,
+   31.277,
+   31.858,
+   32.415,
+   32.972,
+   33.53,
+   34.11,
+   34.691,
+   35.248,
+   35.805,
+   36.362,
+   36.92,
+   37.454,
+   38.058,
+   38.638,
+   39.195,
+   39.776,
+   40.333,
+   40.89,
+   41.471,
+   42.028,
+   42.585,
+   43.166
+  ],
+  "hit_times": [
+   0.116,
+   4.551,
+   5.991,
+   6.084,
+   6.85,
+   8.243,
+   8.916,
+   9.752,
+   11.471,
+   12.028,
+   12.771,
+   13.142,
+   14.303,
+   15.325,
+   16.556,
+   19.946,
+   20.248,
+   23.266,
+   23.359,
+   23.638,
+   23.8,
+   26.726,
+   27.028,
+   27.887,
+   28.793,
+   30.883,
+   32.972,
+   33.53,
+   34.575,
+   35.248,
+   38.058,
+   38.359,
+   38.847,
+   39.938,
+   40.89,
+   41.471,
+   41.749,
+   42.585,
+   42.887,
+   43.166
+  ],
+  "onsets_per_min": 330.106,
+  "tags_top": [
+   {
+    "label": "Speech",
+    "p": 0.572
+   },
+   {
+    "label": "Music",
+    "p": 0.475
+   },
+   {
+    "label": "Heart sounds, heartbeat",
+    "p": 0.275
+   },
+   {
+    "label": "Throbbing",
+    "p": 0.249
+   },
+   {
+    "label": "Hum",
+    "p": 0.198
+   },
+   {
+    "label": "Heart murmur",
+    "p": 0.158
+   },
+   {
+    "label": "Thunk",
+    "p": 0.124
+   },
+   {
+    "label": "Door",
+    "p": 0.022
+   },
+   {
+    "label": "Inside, small room",
+    "p": 0.019
+   },
+   {
+    "label": "Computer keyboard",
+    "p": 0.018
+   },
+   {
+    "label": "Typing",
+    "p": 0.017
+   },
+   {
+    "label": "Tap",
+    "p": 0.012
+   },
+   {
+    "label": "Mains hum",
+    "p": 0.011
+   },
+   {
+    "label": "Stomach rumble",
+    "p": 0.01
+   },
+   {
+    "label": "Sidetone",
+    "p": 0.01
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Ambient music",
+    "p": 0.009
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.003
+   },
+   {
+    "label": "Drum machine",
+    "p": 0.003
+   },
+   {
+    "label": "Synthesizer",
+    "p": 0.002
+   }
+  ],
+  "music_share": 0.841,
+  "speech_share": 0.818,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.507,
+    "speech": 0.002
+   },
+   {
+    "t": 1,
+    "music": 0.15,
+    "speech": 0.11
+   },
+   {
+    "t": 2,
+    "music": 0.15,
+    "speech": 0.493
+   },
+   {
+    "t": 3,
+    "music": 0.187,
+    "speech": 0.493
+   },
+   {
+    "t": 4,
+    "music": 0.173,
+    "speech": 0.442
+   },
+   {
+    "t": 5,
+    "music": 0.058,
+    "speech": 0.442
+   },
+   {
+    "t": 6,
+    "music": 0.083,
+    "speech": 0.472
+   },
+   {
+    "t": 7,
+    "music": 0.452,
+    "speech": 0.602
+   },
+   {
+    "t": 8,
+    "music": 0.495,
+    "speech": 0.461
+   },
+   {
+    "t": 9,
+    "music": 0.046,
+    "speech": 0.517
+   },
+   {
+    "t": 10,
+    "music": 0.454,
+    "speech": 0.517
+   },
+   {
+    "t": 11,
+    "music": 0.456,
+    "speech": 0.486
+   },
+   {
+    "t": 12,
+    "music": 0.557,
+    "speech": 0.451
+   },
+   {
+    "t": 13,
+    "music": 0.573,
+    "speech": 0.005
+   },
+   {
+    "t": 14,
+    "music": 0.573,
+    "speech": 0.028
+   },
+   {
+    "t": 15,
+    "music": 0.54,
+    "speech": 0.449
+   },
+   {
+    "t": 16,
+    "music": 0.575,
+    "speech": 0.458
+   },
+   {
+    "t": 17,
+    "music": 0.495,
+    "speech": 0.56
+   },
+   {
+    "t": 18,
+    "music": 0.606,
+    "speech": 0.558
+   },
+   {
+    "t": 19,
+    "music": 0.642,
+    "speech": 0.52
+   },
+   {
+    "t": 20,
+    "music": 0.642,
+    "speech": 0.492
+   },
+   {
+    "t": 21,
+    "music": 0.454,
+    "speech": 0.56
+   },
+   {
+    "t": 22,
+    "music": 0.702,
+    "speech": 0.663
+   },
+   {
+    "t": 23,
+    "music": 0.703,
+    "speech": 0.621
+   },
+   {
+    "t": 24,
+    "music": 0.405,
+    "speech": 0.483
+   },
+   {
+    "t": 25,
+    "music": 0.563,
+    "speech": 0.579
+   },
+   {
+    "t": 26,
+    "music": 0.569,
+    "speech": 0.579
+   },
+   {
+    "t": 27,
+    "music": 0.566,
+    "speech": 0.016
+   },
+   {
+    "t": 28,
+    "music": 0.572,
+    "speech": 0.41
+   },
+   {
+    "t": 29,
+    "music": 0.336,
+    "speech": 0.558
+   },
+   {
+    "t": 30,
+    "music": 0.713,
+    "speech": 0.605
+   },
+   {
+    "t": 31,
+    "music": 0.713,
+    "speech": 0.625
+   },
+   {
+    "t": 32,
+    "music": 0.589,
+    "speech": 0.57
+   },
+   {
+    "t": 33,
+    "music": 0.589,
+    "speech": 0.389
+   },
+   {
+    "t": 34,
+    "music": 0.52,
+    "speech": 0.51
+   },
+   {
+    "t": 35,
+    "music": 0.522,
+    "speech": 0.601
+   },
+   {
+    "t": 36,
+    "music": 0.563,
+    "speech": 0.601
+   },
+   {
+    "t": 37,
+    "music": 0.563,
+    "speech": 0.551
+   },
+   {
+    "t": 38,
+    "music": 0.59,
+    "speech": 0.481
+   },
+   {
+    "t": 39,
+    "music": 0.558,
+    "speech": 0.592
+   },
+   {
+    "t": 40,
+    "music": 0.7,
+    "speech": 0.629
+   },
+   {
+    "t": 41,
+    "music": 0.7,
+    "speech": 0.103
+   },
+   {
+    "t": 42,
+    "music": 0.565,
+    "speech": 0.005
+   },
+   {
+    "t": 43,
+    "music": 0.478,
+    "speech": 0.004
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 6,
+   "tol_ms": 100,
+   "on_grid_pct": 33.333,
+   "chance_pct": 35.75,
+   "lift": 0.932
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 6,
+   "tol_ms": 50,
+   "on_grid_pct": 16.667,
+   "chance_pct": 18.375,
+   "lift": 0.907
+  },
+  "cut_beat_phase": {
+   "n": 6,
+   "R": 0.217,
+   "rayleigh_p": 0.77,
+   "mean_offset_ms": 130
+  },
+  "visual_events_vs_beats_100ms": {
+   "n": 9,
+   "tol_ms": 100,
+   "on_grid_pct": 22.222,
+   "chance_pct": 36.75,
+   "lift": 0.605
+  },
+  "visual_event_beat_phase": {
+   "n": 9,
+   "R": 0.117,
+   "rayleigh_p": 0.89,
+   "mean_offset_ms": 174
+  },
+  "hits_vs_visual_events_100ms": {
+   "n": 32,
+   "tol_ms": 100,
+   "on_grid_pct": 3.125,
+   "chance_pct": 3.672,
+   "lift": 0.851
+  },
+  "edits_vs_beats_100ms": {
+   "n": 11,
+   "tol_ms": 100,
+   "on_grid_pct": 27.273,
+   "chance_pct": 35.341,
+   "lift": 0.772
+  },
+  "edit_beat_phase": {
+   "n": 11,
+   "R": 0.221,
+   "rayleigh_p": 0.6,
+   "mean_offset_ms": 156
+  }
+ },
+ "speech": {
+  "captions": "video.en.vtt",
+  "words": 119,
+  "wpm_over_video": 165.052,
+  "first_word_s": 2.0,
+  "music_markers": 0
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\granola-recipes-2025\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\granola-recipes-2025\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\granola-recipes-2025\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\granola-recipes-2025\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\granola-recipes-2025\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 38.7,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 11,
+  "per_min": 15.257,
+  "swap_only": 5,
+  "segment_len_s": {
+   "median": 3.167,
+   "p10": 0.694,
+   "p90": 6.551
+  },
+  "first_edit_s": 4.367,
+  "edits_first_5s": 1,
+  "times": [
+   4.367,
+   8.2,
+   8.733,
+   9.367,
+   14.933,
+   23.633,
+   30.267,
+   32.767,
+   34.0,
+   39.8,
+   41.3
+  ],
+  "swap_only_times": [
+   8.2,
+   8.733,
+   9.367,
+   32.767,
+   41.3
+  ]
+ }
+}

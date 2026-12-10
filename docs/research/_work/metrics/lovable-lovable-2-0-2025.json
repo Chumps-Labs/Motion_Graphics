@@ -1,0 +1,40 @@
+{
+ "id": "lovable-lovable-2-0-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=xDwR1_vrIg8",
+  "video_id": "xDwR1_vrIg8",
+  "title": "Lovable 2.0 is here. Multiplayer vibe coding. Smarter & more secure.",
+  "channel": "Lovable",
+  "channel_id": "UCds72zs2EzQRmhqbLLCmD4A",
+  "channel_url": "https://www.youtube.com/channel/UCds72zs2EzQRmhqbLLCmD4A",
+  "channel_followers": 72800,
+  "upload_date": "20250424",
+  "duration": 80,
+  "views": 10744937,
+  "likes": 2653,
+  "comments": 559,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 57,
+   "channel_uploads_listed": 64,
+   "neighbours": 21,
+   "median_views": 20000,
+   "p25_views": 9900,
+   "p75_views": 97500
+  }
+ },
+ "derived": {
+  "days_since_publish": 595,
+  "views_per_day": 18058.7,
+  "like_rate": 0.00025,
+  "comment_rate": 5.2e-05,
+  "outperformance": 537.25,
+  "views_per_follower_today": 147.595,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "resend-6-new-features-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=LOvckd7DGcQ",
+  "video_id": "LOvckd7DGcQ",
+  "title": "6 new features in the last 7 days",
+  "channel": "Resend",
+  "channel_id": "UC0FkhoSz2kYqHVBk4L0QYIg",
+  "channel_url": "https://www.youtube.com/channel/UC0FkhoSz2kYqHVBk4L0QYIg",
+  "channel_followers": 21400,
+  "upload_date": "20240826",
+  "duration": 490,
+  "views": 387,
+  "likes": 23,
+  "comments": 3,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 157,
+   "channel_uploads_listed": 169,
+   "neighbours": 26,
+   "median_views": 1200,
+   "p25_views": 445,
+   "p75_views": 6575
+  }
+ },
+ "derived": {
+  "days_since_publish": 836,
+  "views_per_day": 0.5,
+  "like_rate": 0.05943,
+  "comment_rate": 0.007752,
+  "outperformance": 0.32,
+  "views_per_follower_today": 0.018
+ }
+}

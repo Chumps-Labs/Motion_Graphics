@@ -1,0 +1,39 @@
+{
+ "id": "screen-studio-4-0-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=MxAa8g8qFz4",
+  "video_id": "MxAa8g8qFz4",
+  "title": "Introducing Screen Studio 4.0",
+  "channel": "Screen Studio",
+  "channel_id": "UCe2fTisJZEE4JJBOfYdgyiA",
+  "channel_url": "https://www.youtube.com/channel/UCe2fTisJZEE4JJBOfYdgyiA",
+  "channel_followers": 1370,
+  "upload_date": "20261101",
+  "duration": 83,
+  "views": 77596,
+  "likes": 1007,
+  "comments": 71,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 0,
+   "channel_uploads_listed": 9,
+   "neighbours": 8,
+   "median_views": 2400,
+   "p25_views": 1175,
+   "p75_views": 5300
+  }
+ },
+ "derived": {
+  "days_since_publish": 39,
+  "views_per_day": 1989.6,
+  "like_rate": 0.01298,
+  "comment_rate": 0.000915,
+  "outperformance": 32.33,
+  "views_per_follower_today": 56.639
+ }
+}

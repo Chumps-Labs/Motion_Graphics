@@ -1,0 +1,39 @@
+{
+ "id": "teenage-engineering-op-1-field-2022",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=Fab7sp30pg0",
+  "video_id": "Fab7sp30pg0",
+  "title": "introducing OP–1 field",
+  "channel": "teenage engineering",
+  "channel_id": "UCJaEGe7IYRz4_f42DyeUU1w",
+  "channel_url": "https://www.youtube.com/channel/UCJaEGe7IYRz4_f42DyeUU1w",
+  "channel_followers": 102000,
+  "upload_date": "20220512",
+  "duration": 28,
+  "views": 138570,
+  "likes": 1281,
+  "comments": 433,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 43,
+   "channel_uploads_listed": 132,
+   "neighbours": 30,
+   "median_views": 31000,
+   "p25_views": 20000,
+   "p75_views": 81500
+  }
+ },
+ "derived": {
+  "days_since_publish": 1673,
+  "views_per_day": 82.8,
+  "like_rate": 0.00924,
+  "comment_rate": 0.003125,
+  "outperformance": 4.47,
+  "views_per_follower_today": 1.359
+ }
+}

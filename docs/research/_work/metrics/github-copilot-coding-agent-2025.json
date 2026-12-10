@@ -1,0 +1,39 @@
+{
+ "id": "github-copilot-coding-agent-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=EPyyyB23NUU",
+  "video_id": "EPyyyB23NUU",
+  "title": "Introducing the GitHub Copilot coding agent",
+  "channel": "GitHub",
+  "channel_id": "UC7c3Kb6jYCRj4JOHHZTxKsQ",
+  "channel_url": "https://www.youtube.com/channel/UC7c3Kb6jYCRj4JOHHZTxKsQ",
+  "channel_followers": 721000,
+  "upload_date": "20250519",
+  "duration": 50,
+  "views": 203406,
+  "likes": 2216,
+  "comments": 136,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 294,
+   "channel_uploads_listed": 1843,
+   "neighbours": 30,
+   "median_views": 11000,
+   "p25_views": 3075,
+   "p75_views": 29000
+  }
+ },
+ "derived": {
+  "days_since_publish": 570,
+  "views_per_day": 356.9,
+  "like_rate": 0.01089,
+  "comment_rate": 0.000669,
+  "outperformance": 18.49,
+  "views_per_follower_today": 0.282
+ }
+}

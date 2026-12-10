@@ -24,6 +24,7 @@ import re
 import statistics
 import subprocess
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -108,8 +109,15 @@ def x_status(url: str) -> dict:
         return {"url": url, "error": "not an X status URL"}
     req = urllib.request.Request(f"https://api.fxtwitter.com/{m.group(1)}/status/{m.group(2)}",
                                  headers={"User-Agent": "Mozilla/5.0 (research script)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        j = json.loads(r.read().decode("utf-8"))
+    for attempt in range(4):  # the service times out and drops TLS handshakes now and then
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                j = json.loads(r.read().decode("utf-8"))
+            break
+        except OSError:
+            if attempt == 3:
+                raise
+            time.sleep(3 * (attempt + 1))
     t = j.get("tweet") or {}
     a = t.get("author") or {}
     return {"url": url, "views": t.get("views"), "likes": t.get("likes"), "reposts": t.get("retweets"),

@@ -1,0 +1,38 @@
+{
+ "id": "apple-airpods-max-2-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=RrfJVP-6Quw",
+  "video_id": "RrfJVP-6Quw",
+  "title": "AirPods Max 2: The ultimate over-ear listening experience",
+  "channel": "Apple",
+  "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_followers": 21100000,
+  "upload_date": "20260822",
+  "duration": 39,
+  "views": 761441,
+  "likes": 7726,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 40,
+   "channel_uploads_listed": 119,
+   "neighbours": 29,
+   "median_views": 929000,
+   "p25_views": 369000,
+   "p75_views": 2450000
+  }
+ },
+ "derived": {
+  "days_since_publish": 110,
+  "views_per_day": 6922.2,
+  "like_rate": 0.01015,
+  "outperformance": 0.82,
+  "views_per_follower_today": 0.036
+ }
+}

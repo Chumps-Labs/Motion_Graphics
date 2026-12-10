@@ -1,0 +1,39 @@
+{
+ "id": "linear-linear-agent-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=mRql2VJ99gM",
+  "video_id": "mRql2VJ99gM",
+  "title": "Introducing Linear Agent",
+  "channel": "Linear",
+  "channel_id": "UCWivgq8xSp7QcXVyPHml-Aw",
+  "channel_url": "https://www.youtube.com/channel/UCWivgq8xSp7QcXVyPHml-Aw",
+  "channel_followers": 15900,
+  "upload_date": "20260324",
+  "duration": 55,
+  "views": 33275,
+  "likes": 397,
+  "comments": 15,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 26,
+   "channel_uploads_listed": 86,
+   "neighbours": 30,
+   "median_views": 6050,
+   "p25_views": 4475,
+   "p75_views": 9350
+  }
+ },
+ "derived": {
+  "days_since_publish": 261,
+  "views_per_day": 127.5,
+  "like_rate": 0.01193,
+  "comment_rate": 0.000451,
+  "outperformance": 5.5,
+  "views_per_follower_today": 2.093
+ }
+}

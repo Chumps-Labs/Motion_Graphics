@@ -1,0 +1,55 @@
+{
+ "id": "the-browser-company-dia-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=YVOw0TAO9ok",
+  "video_id": "YVOw0TAO9ok",
+  "title": "Dia Browser | Never Explain Yourself Again",
+  "channel": "The Browser Company",
+  "channel_id": "UCT5qXmLacW_a4DE-3EgeOiQ",
+  "channel_url": "https://www.youtube.com/channel/UCT5qXmLacW_a4DE-3EgeOiQ",
+  "channel_followers": 95900,
+  "upload_date": "20250611",
+  "duration": 78,
+  "views": 293909,
+  "likes": 1188,
+  "comments": 308,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 12,
+   "channel_uploads_listed": 99,
+   "neighbours": 27,
+   "median_views": 32000,
+   "p25_views": 9500,
+   "p75_views": 73000
+  }
+ },
+ "x": {
+  "url": "https://x.com/joshm/status/1922639507033149597",
+  "views": 876386,
+  "likes": 3624,
+  "reposts": 155,
+  "replies": 262,
+  "quotes": 119,
+  "bookmarks": 2083,
+  "created_at": "Wed May 14 13:05:54 +0000 2025",
+  "author": "joshm",
+  "author_followers_today": 94457,
+  "has_video": false
+ },
+ "derived": {
+  "days_since_publish": 547,
+  "views_per_day": 537.3,
+  "like_rate": 0.00404,
+  "comment_rate": 0.001048,
+  "outperformance": 9.18,
+  "views_per_follower_today": 3.065,
+  "x_like_rate": 0.00414,
+  "x_repost_rate": 0.000177,
+  "x_views_per_follower_today": 9.278
+ }
+}

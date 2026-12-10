@@ -1,0 +1,39 @@
+{
+ "id": "omi-pendant-launch-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=MZLzvN3vmtI",
+  "video_id": "MZLzvN3vmtI",
+  "title": "Omi Launch Video",
+  "channel": "Omi",
+  "channel_id": "UCZ8cQ2Jnd_bQATllbSvc3WQ",
+  "channel_url": "https://www.youtube.com/channel/UCZ8cQ2Jnd_bQATllbSvc3WQ",
+  "channel_followers": 3810,
+  "upload_date": "20250108",
+  "duration": 97,
+  "views": 212647,
+  "likes": 2133,
+  "comments": 105,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 24,
+   "channel_uploads_listed": 35,
+   "neighbours": 25,
+   "median_views": 1800,
+   "p25_views": 818,
+   "p75_views": 3550
+  }
+ },
+ "derived": {
+  "days_since_publish": 701,
+  "views_per_day": 303.3,
+  "like_rate": 0.01003,
+  "comment_rate": 0.000494,
+  "outperformance": 118.14,
+  "views_per_follower_today": 55.813
+ }
+}

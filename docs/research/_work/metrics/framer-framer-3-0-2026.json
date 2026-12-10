@@ -1,0 +1,40 @@
+{
+ "id": "framer-framer-3-0-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=6aioEoCdBJw",
+  "video_id": "6aioEoCdBJw",
+  "title": "Framer 3.0 with Agents, Branching, and a new Community",
+  "channel": "Framer",
+  "channel_id": "UCW5gUZ7lKGrAbLOkHv2xfbw",
+  "channel_url": "https://www.youtube.com/channel/UCW5gUZ7lKGrAbLOkHv2xfbw",
+  "channel_followers": 360000,
+  "upload_date": "20260616",
+  "duration": 75,
+  "views": 2129997,
+  "likes": 939,
+  "comments": 72,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 49,
+   "channel_uploads_listed": 345,
+   "neighbours": 30,
+   "median_views": 6150,
+   "p25_views": 3575,
+   "p75_views": 17000
+  }
+ },
+ "derived": {
+  "days_since_publish": 177,
+  "views_per_day": 12033.9,
+  "like_rate": 0.00044,
+  "comment_rate": 3.4e-05,
+  "outperformance": 346.34,
+  "views_per_follower_today": 5.917,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

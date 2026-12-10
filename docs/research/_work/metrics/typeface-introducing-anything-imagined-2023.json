@@ -1,0 +1,39 @@
+{
+ "id": "typeface-introducing-anything-imagined-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=eB114trabo8",
+  "video_id": "eB114trabo8",
+  "title": "Introducing Typeface: Anything Imagined",
+  "channel": "Typeface",
+  "channel_id": "UC1CAvOTb1aMI85ZTF8ZP92A",
+  "channel_url": "https://www.youtube.com/channel/UC1CAvOTb1aMI85ZTF8ZP92A",
+  "channel_followers": 555,
+  "upload_date": "20230227",
+  "duration": 63,
+  "views": 7942,
+  "likes": 56,
+  "comments": 2,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 47,
+   "channel_uploads_listed": 48,
+   "neighbours": 15,
+   "median_views": 976,
+   "p25_views": 270,
+   "p75_views": 1200
+  }
+ },
+ "derived": {
+  "days_since_publish": 1382,
+  "views_per_day": 5.7,
+  "like_rate": 0.00705,
+  "comment_rate": 0.000252,
+  "outperformance": 8.14,
+  "views_per_follower_today": 14.31
+ }
+}

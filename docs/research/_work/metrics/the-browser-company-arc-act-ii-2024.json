@@ -1,0 +1,23 @@
+{
+ "id": "the-browser-company-arc-act-ii-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "x": {
+  "url": "https://x.com/joshm/status/1753129075487478157",
+  "views": 1893812,
+  "likes": 4216,
+  "reposts": 459,
+  "replies": 241,
+  "quotes": 546,
+  "bookmarks": 1448,
+  "created_at": "Thu Feb 01 18:51:57 +0000 2024",
+  "author": "joshm",
+  "author_followers_today": 94457,
+  "has_video": true
+ },
+ "derived": {
+  "x_like_rate": 0.00223,
+  "x_repost_rate": 0.000242,
+  "x_views_per_follower_today": 20.049
+ }
+}

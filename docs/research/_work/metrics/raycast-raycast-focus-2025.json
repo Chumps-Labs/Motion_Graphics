@@ -1,0 +1,39 @@
+{
+ "id": "raycast-raycast-focus-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=ykaj0pS4A1A",
+  "video_id": "ykaj0pS4A1A",
+  "title": "Raycast Focus: Enter Flow State",
+  "channel": "Raycast",
+  "channel_id": "UCPvOHaaP9E6FqSqG1NMV_Hw",
+  "channel_url": "https://www.youtube.com/channel/UCPvOHaaP9E6FqSqG1NMV_Hw",
+  "channel_followers": 51800,
+  "upload_date": "20250116",
+  "duration": 51,
+  "views": 144488,
+  "likes": 851,
+  "comments": 59,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 63,
+   "channel_uploads_listed": 133,
+   "neighbours": 30,
+   "median_views": 20000,
+   "p25_views": 12750,
+   "p75_views": 45000
+  }
+ },
+ "derived": {
+  "days_since_publish": 693,
+  "views_per_day": 208.5,
+  "like_rate": 0.00589,
+  "comment_rate": 0.000408,
+  "outperformance": 7.22,
+  "views_per_follower_today": 2.789
+ }
+}

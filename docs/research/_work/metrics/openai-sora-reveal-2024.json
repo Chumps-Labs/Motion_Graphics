@@ -1,0 +1,38 @@
+{
+ "id": "openai-sora-reveal-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+  "video_id": "HK6y8DAPN_0",
+  "title": "Introducing Sora — OpenAI’s text-to-video model",
+  "channel": "OpenAI",
+  "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+  "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+  "channel_followers": 2140000,
+  "upload_date": "20240217",
+  "duration": 623,
+  "views": 4228733,
+  "likes": 57522,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 782,
+   "channel_uploads_listed": 866,
+   "neighbours": 30,
+   "median_views": 107500,
+   "p25_views": 49000,
+   "p75_views": 298750
+  }
+ },
+ "derived": {
+  "days_since_publish": 1027,
+  "views_per_day": 4117.6,
+  "like_rate": 0.0136,
+  "outperformance": 39.34,
+  "views_per_follower_today": 1.976
+ }
+}

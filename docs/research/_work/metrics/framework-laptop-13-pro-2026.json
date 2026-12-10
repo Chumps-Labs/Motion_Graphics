@@ -1,0 +1,39 @@
+{
+ "id": "framework-laptop-13-pro-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=GnOpIQJnYWU",
+  "video_id": "GnOpIQJnYWU",
+  "title": "We heard you: the new Framework Laptop 13 Pro.",
+  "channel": "Framework",
+  "channel_id": "UCDiKw3GnFIwyNJBzhCoRI-Q",
+  "channel_url": "https://www.youtube.com/channel/UCDiKw3GnFIwyNJBzhCoRI-Q",
+  "channel_followers": 202000,
+  "upload_date": "20260421",
+  "duration": 809,
+  "views": 1744481,
+  "likes": 109475,
+  "comments": 7100,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 12,
+   "channel_uploads_listed": 44,
+   "neighbours": 24,
+   "median_views": 133500,
+   "p25_views": 32750,
+   "p75_views": 268250
+  }
+ },
+ "derived": {
+  "days_since_publish": 233,
+  "views_per_day": 7487.0,
+  "like_rate": 0.06276,
+  "comment_rate": 0.00407,
+  "outperformance": 13.07,
+  "views_per_follower_today": 8.636
+ }
+}

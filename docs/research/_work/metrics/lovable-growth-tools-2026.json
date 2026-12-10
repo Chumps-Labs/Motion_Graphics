@@ -1,0 +1,40 @@
+{
+ "id": "lovable-growth-tools-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=EOxxULOG8SI",
+  "video_id": "EOxxULOG8SI",
+  "title": "Announcing Lovable Growth Tools!",
+  "channel": "Lovable",
+  "channel_id": "UCds72zs2EzQRmhqbLLCmD4A",
+  "channel_url": "https://www.youtube.com/channel/UCds72zs2EzQRmhqbLLCmD4A",
+  "channel_followers": 72800,
+  "upload_date": "20261015",
+  "duration": 51,
+  "views": 2251763,
+  "likes": 219,
+  "comments": 12,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 3,
+   "channel_uploads_listed": 64,
+   "neighbours": 18,
+   "median_views": 4650,
+   "p25_views": 1975,
+   "p75_views": 8700
+  }
+ },
+ "derived": {
+  "days_since_publish": 56,
+  "views_per_day": 40210.1,
+  "like_rate": 0.0001,
+  "comment_rate": 5e-06,
+  "outperformance": 484.25,
+  "views_per_follower_today": 30.931,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

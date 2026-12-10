@@ -1,0 +1,39 @@
+{
+ "id": "openai-gpt-5-launch-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=boJG84Jcf-4",
+  "video_id": "boJG84Jcf-4",
+  "title": "Introducing GPT-5",
+  "channel": "OpenAI",
+  "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+  "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+  "channel_followers": 2140000,
+  "upload_date": "20250808",
+  "duration": 89,
+  "views": 628457,
+  "likes": 18117,
+  "comments": 2000,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 595,
+   "channel_uploads_listed": 866,
+   "neighbours": 30,
+   "median_views": 71000,
+   "p25_views": 18750,
+   "p75_views": 212250
+  }
+ },
+ "derived": {
+  "days_since_publish": 489,
+  "views_per_day": 1285.2,
+  "like_rate": 0.02883,
+  "comment_rate": 0.003182,
+  "outperformance": 8.85,
+  "views_per_follower_today": 0.294
+ }
+}

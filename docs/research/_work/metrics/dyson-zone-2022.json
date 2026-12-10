@@ -1,0 +1,39 @@
+{
+ "id": "dyson-zone-2022",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=KW0nyPCQbjY",
+  "video_id": "KW0nyPCQbjY",
+  "title": "Dyson launches new Dyson Zone™️ noise-cancelling headphones​",
+  "channel": "Dyson",
+  "channel_id": "UCiEDKBFjGOT-zdxU9RApxDA",
+  "channel_url": "https://www.youtube.com/channel/UCiEDKBFjGOT-zdxU9RApxDA",
+  "channel_followers": 684000,
+  "upload_date": "20220330",
+  "duration": 86,
+  "views": 432579,
+  "likes": 2919,
+  "comments": 2,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 562,
+   "channel_uploads_listed": 1396,
+   "neighbours": 30,
+   "median_views": 24500,
+   "p25_views": 3550,
+   "p75_views": 134500
+  }
+ },
+ "derived": {
+  "days_since_publish": 1716,
+  "views_per_day": 252.1,
+  "like_rate": 0.00675,
+  "comment_rate": 5e-06,
+  "outperformance": 17.66,
+  "views_per_follower_today": 0.632
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "google-notebooklm-video-overviews-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=KA_pExdDSUo",
+  "video_id": "KA_pExdDSUo",
+  "title": "Introducing NotebookLM Video Overviews",
+  "channel": "Google",
+  "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_followers": 14800000,
+  "upload_date": "20250729",
+  "duration": 37,
+  "views": 306554,
+  "likes": 3524,
+  "comments": 232,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 151,
+   "channel_uploads_listed": 2036,
+   "neighbours": 30,
+   "median_views": 197500,
+   "p25_views": 103000,
+   "p75_views": 2425000
+  }
+ },
+ "derived": {
+  "days_since_publish": 499,
+  "views_per_day": 614.3,
+  "like_rate": 0.0115,
+  "comment_rate": 0.000757,
+  "outperformance": 1.55,
+  "views_per_follower_today": 0.021
+ }
+}

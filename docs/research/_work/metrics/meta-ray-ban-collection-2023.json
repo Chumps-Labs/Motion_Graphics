@@ -1,0 +1,39 @@
+{
+ "id": "meta-ray-ban-collection-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=E1LW_MteTho",
+  "video_id": "E1LW_MteTho",
+  "title": "Introducing the Ray-Ban Meta Smart Glasses Collection",
+  "channel": "Meta",
+  "channel_id": "UC04FyDIvYXNecpbG8gyOw4A",
+  "channel_url": "https://www.youtube.com/channel/UC04FyDIvYXNecpbG8gyOw4A",
+  "channel_followers": 502000,
+  "upload_date": "20231013",
+  "duration": 30,
+  "views": 30860558,
+  "likes": 14580,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 68,
+   "channel_uploads_listed": 227,
+   "neighbours": 30,
+   "median_views": 4950,
+   "p25_views": 4075,
+   "p75_views": 161500
+  }
+ },
+ "derived": {
+  "days_since_publish": 1154,
+  "views_per_day": 26742.3,
+  "like_rate": 0.00047,
+  "outperformance": 6234.46,
+  "views_per_follower_today": 61.475,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

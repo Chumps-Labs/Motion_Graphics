@@ -1,0 +1,39 @@
+{
+ "id": "attio-ask-attio-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=HSVVMgExV9U",
+  "video_id": "HSVVMgExV9U",
+  "title": "Introducing Ask Attio",
+  "channel": "Attio",
+  "channel_id": "UCmm608-FuzXG49WEnY7cZzQ",
+  "channel_url": "https://www.youtube.com/channel/UCmm608-FuzXG49WEnY7cZzQ",
+  "channel_followers": 2540,
+  "upload_date": "20260204",
+  "duration": 47,
+  "views": 17515417,
+  "likes": 171,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 6,
+   "channel_uploads_listed": 64,
+   "neighbours": 21,
+   "median_views": 857,
+   "p25_views": 476,
+   "p75_views": 1550
+  }
+ },
+ "derived": {
+  "days_since_publish": 309,
+  "views_per_day": 56684.2,
+  "like_rate": 1e-05,
+  "outperformance": 20438.06,
+  "views_per_follower_today": 6895.833,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

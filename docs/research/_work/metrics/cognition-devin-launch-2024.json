@@ -1,0 +1,39 @@
+{
+ "id": "cognition-devin-launch-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=fjHtjT7GO1c",
+  "video_id": "fjHtjT7GO1c",
+  "title": "Introducing Devin, the first AI software engineer",
+  "channel": "Cognition",
+  "channel_id": "UCk_Il3HoK3qTz1tvzyphozg",
+  "channel_url": "https://www.youtube.com/channel/UCk_Il3HoK3qTz1tvzyphozg",
+  "channel_followers": 31400,
+  "upload_date": "20240312",
+  "duration": 110,
+  "views": 1237358,
+  "likes": 12955,
+  "comments": 2200,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 82,
+   "channel_uploads_listed": 84,
+   "neighbours": 16,
+   "median_views": 11000,
+   "p25_views": 2075,
+   "p75_views": 101500
+  }
+ },
+ "derived": {
+  "days_since_publish": 1003,
+  "views_per_day": 1233.7,
+  "like_rate": 0.01047,
+  "comment_rate": 0.001778,
+  "outperformance": 112.49,
+  "views_per_follower_today": 39.406
+ }
+}

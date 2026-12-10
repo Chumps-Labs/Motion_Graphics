@@ -1,0 +1,3020 @@
+{
+ "1x-neo-home-robot-order-2025": {
+  "id": "1x-neo-home-robot-order-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=LTYMWadOW7c",
+   "video_id": "LTYMWadOW7c",
+   "title": "NEO The Home Robot | Order Today",
+   "channel": "1X",
+   "channel_id": "UCoHslVexR2q57wUoCRfdUsg",
+   "channel_url": "https://www.youtube.com/channel/UCoHslVexR2q57wUoCRfdUsg",
+   "channel_followers": 62500,
+   "upload_date": "20251028",
+   "duration": 593,
+   "views": 1951054,
+   "likes": 38999,
+   "comments": 10000,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 5,
+    "channel_uploads_listed": 20,
+    "neighbours": 19,
+    "median_views": 94000,
+    "p25_views": 49000,
+    "p75_views": 114000
+   }
+  },
+  "derived": {
+   "days_since_publish": 408,
+   "views_per_day": 4782.0,
+   "like_rate": 0.01999,
+   "comment_rate": 0.005125,
+   "outperformance": 20.76,
+   "views_per_follower_today": 31.217
+  }
+ },
+ "anthropic-claude-code-launch-2025": {
+  "id": "anthropic-claude-code-launch-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+   "video_id": "AJpK3YTTKZ4",
+   "title": "Introducing Claude Code",
+   "channel": "Anthropic",
+   "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA",
+   "channel_url": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+   "channel_followers": 876000,
+   "upload_date": "20250224",
+   "duration": 234,
+   "views": 985600,
+   "likes": 20887,
+   "comments": 1600,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 107,
+    "channel_uploads_listed": 147,
+    "neighbours": 30,
+    "median_views": 71000,
+    "p25_views": 23250,
+    "p75_views": 304250
+   }
+  },
+  "derived": {
+   "days_since_publish": 654,
+   "views_per_day": 1507.0,
+   "like_rate": 0.02119,
+   "comment_rate": 0.001623,
+   "outperformance": 13.88,
+   "views_per_follower_today": 1.125
+  }
+ },
+ "anthropic-keep-thinking-brand-2025": {
+  "id": "anthropic-keep-thinking-brand-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=FDNkDBNR7AM",
+   "video_id": "FDNkDBNR7AM",
+   "title": "Keep thinking with Claude",
+   "channel": "Anthropic",
+   "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA",
+   "channel_url": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+   "channel_followers": 876,
+   "upload_date": "20250918",
+   "duration": 90,
+   "views": 550328,
+   "likes": 12293,
+   "comments": 983,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 62,
+    "channel_uploads_listed": 147,
+    "neighbours": 30,
+    "median_views": 90000,
+    "p25_views": 54500,
+    "p75_views": 211000
+   }
+  },
+  "derived": {
+   "days_since_publish": 448,
+   "views_per_day": 1228.4,
+   "like_rate": 0.02234,
+   "comment_rate": 0.001786,
+   "outperformance": 6.11,
+   "views_per_follower_today": 628.228
+  }
+ },
+ "apple-airpods-max-2-2026": {
+  "id": "apple-airpods-max-2-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=RrfJVP-6Quw",
+   "video_id": "RrfJVP-6Quw",
+   "title": "AirPods Max 2: The ultimate over-ear listening experience",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20260822",
+   "duration": 39,
+   "views": 761441,
+   "likes": 7726,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 40,
+    "channel_uploads_listed": 119,
+    "neighbours": 29,
+    "median_views": 929000,
+    "p25_views": 369000,
+    "p75_views": 2450000
+   }
+  },
+  "derived": {
+   "days_since_publish": 110,
+   "views_per_day": 6922.2,
+   "like_rate": 0.01015,
+   "outperformance": 0.82,
+   "views_per_follower_today": 0.036
+  }
+ },
+ "apple-airpods-pro-3-2025": {
+  "id": "apple-airpods-pro-3-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=EMmKs8vMKhU",
+   "video_id": "EMmKs8vMKhU",
+   "title": "AirPods Pro 3",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20250909",
+   "duration": 48,
+   "views": 3476670,
+   "likes": 41636,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 80,
+    "channel_uploads_listed": 119,
+    "neighbours": 30,
+    "median_views": 759000,
+    "p25_views": 348250,
+    "p75_views": 1900000
+   }
+  },
+  "derived": {
+   "days_since_publish": 457,
+   "views_per_day": 7607.6,
+   "like_rate": 0.01198,
+   "outperformance": 4.58,
+   "views_per_follower_today": 0.165
+  }
+ },
+ "apple-event-2020-m1-macs-one-more-thing": {
+  "id": "apple-event-2020-m1-macs-one-more-thing",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=5AwdkGKmZ0I",
+   "video_id": "5AwdkGKmZ0I",
+   "title": "Apple Event — November 10, 2020",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20201110",
+   "duration": 2939,
+   "views": 13590879,
+   "likes": 301427,
+   "comments": null,
+   "live_status": "was_live",
+   "was_live": true,
+   "baseline": {
+    "found": true,
+    "tab": "streams",
+    "position": 17,
+    "channel_uploads_listed": 21,
+    "neighbours": 18,
+    "median_views": 13500000,
+    "p25_views": 9950000,
+    "p75_views": 29000000
+   }
+  },
+  "derived": {
+   "days_since_publish": 2221,
+   "views_per_day": 6119.3,
+   "like_rate": 0.02218,
+   "outperformance": 1.01,
+   "views_per_follower_today": 0.644
+  }
+ },
+ "apple-hello-macbook-neo-2026": {
+  "id": "apple-hello-macbook-neo-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=u3SIKAmPXY4",
+   "video_id": "u3SIKAmPXY4",
+   "title": "Hello, MacBook Neo",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20260304",
+   "duration": 230,
+   "views": 36710184,
+   "likes": 189271,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 64,
+    "channel_uploads_listed": 119,
+    "neighbours": 29,
+    "median_views": 793000,
+    "p25_views": 331000,
+    "p75_views": 3100000
+   }
+  },
+  "derived": {
+   "days_since_publish": 281,
+   "views_per_day": 130641.2,
+   "like_rate": 0.00516,
+   "outperformance": 46.29,
+   "views_per_follower_today": 1.74
+  }
+ },
+ "apple-ios-26-liquid-glass-2025": {
+  "id": "apple-ios-26-liquid-glass-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=jGztGfRujSE",
+   "video_id": "jGztGfRujSE",
+   "title": "iOS 26: Introducing Liquid Glass",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20250609",
+   "duration": 274,
+   "views": 4424068,
+   "likes": 79096,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 82,
+    "channel_uploads_listed": 119,
+    "neighbours": 30,
+    "median_views": 759000,
+    "p25_views": 348250,
+    "p75_views": 1725000
+   }
+  },
+  "derived": {
+   "days_since_publish": 549,
+   "views_per_day": 8058.4,
+   "like_rate": 0.01788,
+   "outperformance": 5.83,
+   "views_per_follower_today": 0.21
+  }
+ },
+ "apple-iphone-17-pro-2025": {
+  "id": "apple-iphone-17-pro-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=TNhX1uR2vO8",
+   "video_id": "TNhX1uR2vO8",
+   "title": "iPhone 17 Pro: The most powerful iPhone ever",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20260820",
+   "duration": 60,
+   "views": 805453,
+   "likes": 9553,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 42,
+    "channel_uploads_listed": 119,
+    "neighbours": 29,
+    "median_views": 817000,
+    "p25_views": 294000,
+    "p75_views": 2450000
+   }
+  },
+  "derived": {
+   "days_since_publish": 112,
+   "views_per_day": 7191.5,
+   "like_rate": 0.01186,
+   "outperformance": 0.99,
+   "views_per_follower_today": 0.038
+  }
+ },
+ "apple-iphone-18-pro-2026": {
+  "id": "apple-iphone-18-pro-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=Q3zwkxqh1t0",
+   "video_id": "Q3zwkxqh1t0",
+   "title": "Introducing the new iPhone 18 Pro",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20260909",
+   "duration": 177,
+   "views": 24631987,
+   "likes": 116604,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 35,
+    "channel_uploads_listed": 119,
+    "neighbours": 30,
+    "median_views": 783000,
+    "p25_views": 384000,
+    "p75_views": 2300000
+   }
+  },
+  "derived": {
+   "days_since_publish": 92,
+   "views_per_day": 267739.0,
+   "like_rate": 0.00473,
+   "outperformance": 31.46,
+   "views_per_follower_today": 1.167
+  }
+ },
+ "apple-iphone-duo-2026": {
+  "id": "apple-iphone-duo-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=FUfGcZ092b0",
+   "video_id": "FUfGcZ092b0",
+   "title": "Introducing the new iPhone Duo",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20260909",
+   "duration": 187,
+   "views": 33141299,
+   "likes": 150246,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 36,
+    "channel_uploads_listed": 119,
+    "neighbours": 30,
+    "median_views": 783000,
+    "p25_views": 384000,
+    "p75_views": 2300000
+   }
+  },
+  "derived": {
+   "days_since_publish": 92,
+   "views_per_day": 360231.5,
+   "like_rate": 0.00453,
+   "outperformance": 42.33,
+   "views_per_follower_today": 1.571
+  }
+ },
+ "apple-wwdc-2023-vision-pro": {
+  "id": "apple-wwdc-2023-vision-pro",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=GYkq9Rgoj8E",
+   "video_id": "GYkq9Rgoj8E",
+   "title": "WWDC 2023 — June 5 | Apple",
+   "channel": "Apple",
+   "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+   "channel_followers": 21100000,
+   "upload_date": "20230605",
+   "duration": 7570,
+   "views": 20484098,
+   "likes": 346998,
+   "comments": null,
+   "live_status": "was_live",
+   "was_live": true,
+   "baseline": {
+    "found": true,
+    "tab": "streams",
+    "position": 9,
+    "channel_uploads_listed": 21,
+    "neighbours": 19,
+    "median_views": 13000000,
+    "p25_views": 10000000,
+    "p75_views": 32000000
+   }
+  },
+  "derived": {
+   "days_since_publish": 1284,
+   "views_per_day": 15953.3,
+   "like_rate": 0.01694,
+   "outperformance": 1.58,
+   "views_per_follower_today": 0.971
+  }
+ },
+ "attio-ask-attio-2026": {
+  "id": "attio-ask-attio-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=HSVVMgExV9U",
+   "video_id": "HSVVMgExV9U",
+   "title": "Introducing Ask Attio",
+   "channel": "Attio",
+   "channel_id": "UCmm608-FuzXG49WEnY7cZzQ",
+   "channel_url": "https://www.youtube.com/channel/UCmm608-FuzXG49WEnY7cZzQ",
+   "channel_followers": 2540,
+   "upload_date": "20260204",
+   "duration": 47,
+   "views": 17515417,
+   "likes": 171,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 6,
+    "channel_uploads_listed": 64,
+    "neighbours": 21,
+    "median_views": 857,
+    "p25_views": 476,
+    "p75_views": 1550
+   }
+  },
+  "derived": {
+   "days_since_publish": 309,
+   "views_per_day": 56684.2,
+   "like_rate": 1e-05,
+   "outperformance": 20438.06,
+   "views_per_follower_today": 6895.833,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "cardboard-yc-w26-launch-2026": {
+  "id": "cardboard-yc-w26-launch-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=wUshe13d2aw",
+   "video_id": "wUshe13d2aw",
+   "title": "Cardboard Launch (YC W26)",
+   "channel": "Cardboard",
+   "channel_id": "UCdBya9R2MC0kD1gXHGJVi5w",
+   "channel_url": "https://www.youtube.com/channel/UCdBya9R2MC0kD1gXHGJVi5w",
+   "channel_followers": 150,
+   "upload_date": "20260627",
+   "duration": 61,
+   "views": 1140,
+   "likes": 7,
+   "comments": 2,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 6,
+    "channel_uploads_listed": 7,
+    "neighbours": 6,
+    "median_views": 215,
+    "p25_views": 73,
+    "p75_views": 1288
+   }
+  },
+  "derived": {
+   "days_since_publish": 166,
+   "views_per_day": 6.9,
+   "like_rate": 0.00614,
+   "comment_rate": 0.001754,
+   "outperformance": 5.3,
+   "views_per_follower_today": 7.6
+  }
+ },
+ "cluely-cheat-on-everything-2025": {
+  "id": "cluely-cheat-on-everything-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=Rz3LD7u2KX8",
+   "video_id": "Rz3LD7u2KX8",
+   "title": "Cluely (Cheating Tool for Literally Everything)",
+   "channel": "Cluely",
+   "channel_id": "UC0icYK7vhQxoG20U0PRDivg",
+   "channel_url": "https://www.youtube.com/channel/UC0icYK7vhQxoG20U0PRDivg",
+   "channel_followers": 387000,
+   "upload_date": "20250420",
+   "duration": 99,
+   "views": 199957,
+   "likes": 2718,
+   "comments": 281,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 25,
+    "channel_uploads_listed": 45,
+    "neighbours": 30,
+    "median_views": 8950,
+    "p25_views": 1000,
+    "p75_views": 42250
+   }
+  },
+  "x": {
+   "url": "https://x.com/im_roy_lee/status/1914061483149001132",
+   "views": 13350752,
+   "likes": 24964,
+   "reposts": 1316,
+   "replies": 1764,
+   "quotes": 3102,
+   "bookmarks": 11895,
+   "created_at": "Sun Apr 20 20:59:53 +0000 2025",
+   "author": "im_roy_lee",
+   "author_followers_today": 255647,
+   "has_video": true
+  },
+  "derived": {
+   "days_since_publish": 599,
+   "views_per_day": 333.8,
+   "like_rate": 0.01359,
+   "comment_rate": 0.001405,
+   "outperformance": 22.34,
+   "views_per_follower_today": 0.517,
+   "x_like_rate": 0.00187,
+   "x_repost_rate": 9.9e-05,
+   "x_views_per_follower_today": 52.223
+  }
+ },
+ "cognition-devin-launch-2024": {
+  "id": "cognition-devin-launch-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=fjHtjT7GO1c",
+   "video_id": "fjHtjT7GO1c",
+   "title": "Introducing Devin, the first AI software engineer",
+   "channel": "Cognition",
+   "channel_id": "UCk_Il3HoK3qTz1tvzyphozg",
+   "channel_url": "https://www.youtube.com/channel/UCk_Il3HoK3qTz1tvzyphozg",
+   "channel_followers": 31400,
+   "upload_date": "20240312",
+   "duration": 110,
+   "views": 1237358,
+   "likes": 12955,
+   "comments": 2200,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 82,
+    "channel_uploads_listed": 84,
+    "neighbours": 16,
+    "median_views": 11000,
+    "p25_views": 2075,
+    "p75_views": 101500
+   }
+  },
+  "derived": {
+   "days_since_publish": 1003,
+   "views_per_day": 1233.7,
+   "like_rate": 0.01047,
+   "comment_rate": 0.001778,
+   "outperformance": 112.49,
+   "views_per_follower_today": 39.406
+  }
+ },
+ "dji-osmo-pocket-3-2023": {
+  "id": "dji-osmo-pocket-3-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=_Bpwo7JlmII",
+   "video_id": "_Bpwo7JlmII",
+   "title": "Introducing DJI Osmo Pocket 3",
+   "channel": "DJI",
+   "channel_id": "UCsNGtpqGsyw0U6qEG-WHadA",
+   "channel_url": "https://www.youtube.com/channel/UCsNGtpqGsyw0U6qEG-WHadA",
+   "channel_followers": 6800000,
+   "upload_date": "20231025",
+   "duration": 144,
+   "views": 3668812,
+   "likes": 26971,
+   "comments": 1100,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 441,
+    "channel_uploads_listed": 1512,
+    "neighbours": 30,
+    "median_views": 45500,
+    "p25_views": 25750,
+    "p75_views": 109250
+   }
+  },
+  "derived": {
+   "days_since_publish": 1142,
+   "views_per_day": 3212.6,
+   "like_rate": 0.00735,
+   "comment_rate": 0.0003,
+   "outperformance": 80.63,
+   "views_per_follower_today": 0.54
+  }
+ },
+ "dyson-zone-2022": {
+  "id": "dyson-zone-2022",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=KW0nyPCQbjY",
+   "video_id": "KW0nyPCQbjY",
+   "title": "Dyson launches new Dyson Zone™️ noise-cancelling headphones​",
+   "channel": "Dyson",
+   "channel_id": "UCiEDKBFjGOT-zdxU9RApxDA",
+   "channel_url": "https://www.youtube.com/channel/UCiEDKBFjGOT-zdxU9RApxDA",
+   "channel_followers": 684000,
+   "upload_date": "20220330",
+   "duration": 86,
+   "views": 432579,
+   "likes": 2919,
+   "comments": 2,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 562,
+    "channel_uploads_listed": 1396,
+    "neighbours": 30,
+    "median_views": 24500,
+    "p25_views": 3550,
+    "p75_views": 134500
+   }
+  },
+  "derived": {
+   "days_since_publish": 1716,
+   "views_per_day": 252.1,
+   "like_rate": 0.00675,
+   "comment_rate": 5e-06,
+   "outperformance": 17.66,
+   "views_per_follower_today": 0.632
+  }
+ },
+ "elevenlabs-eleven-v4-2026": {
+  "id": "elevenlabs-eleven-v4-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=th_tXR2QQ6U",
+   "video_id": "th_tXR2QQ6U",
+   "title": "Introducing Eleven v4 and Eleven v4 Turbo",
+   "channel": "ElevenLabs",
+   "channel_id": "UC-ew9TfeD887qUSiWWAAj1w",
+   "channel_url": "https://www.youtube.com/channel/UC-ew9TfeD887qUSiWWAAj1w",
+   "channel_followers": 293000,
+   "upload_date": "20260928",
+   "duration": 156,
+   "views": 2208190,
+   "likes": 3607,
+   "comments": 270,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 50,
+    "channel_uploads_listed": 387,
+    "neighbours": 30,
+    "median_views": 12500,
+    "p25_views": 4100,
+    "p75_views": 39750
+   }
+  },
+  "derived": {
+   "days_since_publish": 73,
+   "views_per_day": 30249.2,
+   "like_rate": 0.00163,
+   "comment_rate": 0.000122,
+   "outperformance": 176.66,
+   "views_per_follower_today": 7.536,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "figma-config-2024-keynote": {
+  "id": "figma-config-2024-keynote",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=n5gJgkO2Dg0",
+   "video_id": "n5gJgkO2Dg0",
+   "title": "Config 2024: Figma product launch keynote",
+   "channel": "Figma",
+   "channel_id": "UCQsVmhSa4X-G3lHlUtejzLA",
+   "channel_url": "https://www.youtube.com/channel/UCQsVmhSa4X-G3lHlUtejzLA",
+   "channel_followers": 800000,
+   "upload_date": "20240626",
+   "duration": 4054,
+   "views": 339472,
+   "likes": 6544,
+   "comments": 278,
+   "live_status": "was_live",
+   "was_live": true,
+   "baseline": {
+    "found": true,
+    "tab": "streams",
+    "position": 19,
+    "channel_uploads_listed": 35,
+    "neighbours": 30,
+    "median_views": 18500,
+    "p25_views": 13000,
+    "p75_views": 38000
+   }
+  },
+  "derived": {
+   "days_since_publish": 897,
+   "views_per_day": 378.5,
+   "like_rate": 0.01928,
+   "comment_rate": 0.000819,
+   "outperformance": 18.35,
+   "views_per_follower_today": 0.424
+  }
+ },
+ "figure-01-openai-speech-2024": {
+  "id": "figure-01-openai-speech-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=Sq1QZB5baNw",
+   "video_id": "Sq1QZB5baNw",
+   "title": "Figure Status Update - OpenAI Speech-to-Speech Reasoning",
+   "channel": "Figure",
+   "channel_id": "UCYlq-KmwPjc1DtsGmthFqSQ",
+   "channel_url": "https://www.youtube.com/channel/UCYlq-KmwPjc1DtsGmthFqSQ",
+   "channel_followers": 260000,
+   "upload_date": "20240313",
+   "duration": 155,
+   "views": 3094245,
+   "likes": 67248,
+   "comments": 6600,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 45,
+    "channel_uploads_listed": 51,
+    "neighbours": 20,
+    "median_views": 260000,
+    "p25_views": 213000,
+    "p75_views": 386750
+   }
+  },
+  "derived": {
+   "days_since_publish": 1002,
+   "views_per_day": 3088.1,
+   "like_rate": 0.02173,
+   "comment_rate": 0.002133,
+   "outperformance": 11.9,
+   "views_per_follower_today": 11.901
+  }
+ },
+ "framer-framer-3-0-2026": {
+  "id": "framer-framer-3-0-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=6aioEoCdBJw",
+   "video_id": "6aioEoCdBJw",
+   "title": "Framer 3.0 with Agents, Branching, and a new Community",
+   "channel": "Framer",
+   "channel_id": "UCW5gUZ7lKGrAbLOkHv2xfbw",
+   "channel_url": "https://www.youtube.com/channel/UCW5gUZ7lKGrAbLOkHv2xfbw",
+   "channel_followers": 360000,
+   "upload_date": "20260616",
+   "duration": 75,
+   "views": 2129997,
+   "likes": 939,
+   "comments": 72,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 49,
+    "channel_uploads_listed": 345,
+    "neighbours": 30,
+    "median_views": 6150,
+    "p25_views": 3575,
+    "p75_views": 17000
+   }
+  },
+  "derived": {
+   "days_since_publish": 177,
+   "views_per_day": 12033.9,
+   "like_rate": 0.00044,
+   "comment_rate": 3.4e-05,
+   "outperformance": 346.34,
+   "views_per_follower_today": 5.917,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "framework-laptop-13-pro-2026": {
+  "id": "framework-laptop-13-pro-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=GnOpIQJnYWU",
+   "video_id": "GnOpIQJnYWU",
+   "title": "We heard you: the new Framework Laptop 13 Pro.",
+   "channel": "Framework",
+   "channel_id": "UCDiKw3GnFIwyNJBzhCoRI-Q",
+   "channel_url": "https://www.youtube.com/channel/UCDiKw3GnFIwyNJBzhCoRI-Q",
+   "channel_followers": 202000,
+   "upload_date": "20260421",
+   "duration": 809,
+   "views": 1744481,
+   "likes": 109475,
+   "comments": 7100,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 12,
+    "channel_uploads_listed": 44,
+    "neighbours": 24,
+    "median_views": 133500,
+    "p25_views": 32750,
+    "p75_views": 268250
+   }
+  },
+  "derived": {
+   "days_since_publish": 233,
+   "views_per_day": 7487.0,
+   "like_rate": 0.06276,
+   "comment_rate": 0.00407,
+   "outperformance": 13.07,
+   "views_per_follower_today": 8.636
+  }
+ },
+ "friend-pendant-reveal-2024": {
+  "id": "friend-pendant-reveal-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=O_Q1hoEhfk4",
+   "video_id": "O_Q1hoEhfk4",
+   "title": "Friend Reveal Trailer",
+   "channel": "@friend",
+   "channel_id": "UCIPALoy5CbdnOIKv6JIeYQA",
+   "channel_url": "https://www.youtube.com/channel/UCIPALoy5CbdnOIKv6JIeYQA",
+   "channel_followers": 2730,
+   "upload_date": "20240730",
+   "duration": 104,
+   "views": 703933,
+   "likes": 4294,
+   "comments": 3100,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 6,
+    "channel_uploads_listed": 7,
+    "neighbours": 6,
+    "median_views": 2600,
+    "p25_views": 928,
+    "p75_views": 10175
+   }
+  },
+  "derived": {
+   "days_since_publish": 863,
+   "views_per_day": 815.7,
+   "like_rate": 0.0061,
+   "comment_rate": 0.004404,
+   "outperformance": 270.74,
+   "views_per_follower_today": 257.851
+  }
+ },
+ "github-copilot-coding-agent-2025": {
+  "id": "github-copilot-coding-agent-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=EPyyyB23NUU",
+   "video_id": "EPyyyB23NUU",
+   "title": "Introducing the GitHub Copilot coding agent",
+   "channel": "GitHub",
+   "channel_id": "UC7c3Kb6jYCRj4JOHHZTxKsQ",
+   "channel_url": "https://www.youtube.com/channel/UC7c3Kb6jYCRj4JOHHZTxKsQ",
+   "channel_followers": 721000,
+   "upload_date": "20250519",
+   "duration": 50,
+   "views": 203406,
+   "likes": 2216,
+   "comments": 136,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 294,
+    "channel_uploads_listed": 1843,
+    "neighbours": 30,
+    "median_views": 11000,
+    "p25_views": 3075,
+    "p75_views": 29000
+   }
+  },
+  "derived": {
+   "days_since_publish": 570,
+   "views_per_day": 356.9,
+   "like_rate": 0.01089,
+   "comment_rate": 0.000669,
+   "outperformance": 18.49,
+   "views_per_follower_today": 0.282
+  }
+ },
+ "google-gemini-era-io-2024": {
+  "id": "google-gemini-era-io-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+   "video_id": "_fuimO6ErKI",
+   "title": "Google – Welcome to the Gemini era",
+   "channel": "Google",
+   "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+   "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+   "channel_followers": 14800000,
+   "upload_date": "20240514",
+   "duration": 60,
+   "views": 55699157,
+   "likes": 40067,
+   "comments": 1100,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 294,
+    "channel_uploads_listed": 2036,
+    "neighbours": 30,
+    "median_views": 79000,
+    "p25_views": 49750,
+    "p75_views": 147250
+   }
+  },
+  "derived": {
+   "days_since_publish": 940,
+   "views_per_day": 59254.4,
+   "like_rate": 0.00072,
+   "comment_rate": 2e-05,
+   "outperformance": 705.05,
+   "views_per_follower_today": 3.763,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "google-notebooklm-video-overviews-2025": {
+  "id": "google-notebooklm-video-overviews-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=KA_pExdDSUo",
+   "video_id": "KA_pExdDSUo",
+   "title": "Introducing NotebookLM Video Overviews",
+   "channel": "Google",
+   "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+   "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+   "channel_followers": 14800000,
+   "upload_date": "20250729",
+   "duration": 37,
+   "views": 306554,
+   "likes": 3524,
+   "comments": 232,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 151,
+    "channel_uploads_listed": 2036,
+    "neighbours": 30,
+    "median_views": 197500,
+    "p25_views": 103000,
+    "p75_views": 2425000
+   }
+  },
+  "derived": {
+   "days_since_publish": 499,
+   "views_per_day": 614.3,
+   "like_rate": 0.0115,
+   "comment_rate": 0.000757,
+   "outperformance": 1.55,
+   "views_per_follower_today": 0.021
+  }
+ },
+ "google-project-astra-io-2024": {
+  "id": "google-project-astra-io-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=nXVvvRhiGjI",
+   "video_id": "nXVvvRhiGjI",
+   "title": "Project Astra: Our vision for the future of AI assistants",
+   "channel": "Google",
+   "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+   "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+   "channel_followers": 14800000,
+   "upload_date": "20240514",
+   "duration": 137,
+   "views": 1301277,
+   "likes": 15805,
+   "comments": 1200,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 301,
+    "channel_uploads_listed": 2036,
+    "neighbours": 30,
+    "median_views": 80500,
+    "p25_views": 49750,
+    "p75_views": 151000
+   }
+  },
+  "derived": {
+   "days_since_publish": 940,
+   "views_per_day": 1384.3,
+   "like_rate": 0.01215,
+   "comment_rate": 0.000922,
+   "outperformance": 16.16,
+   "views_per_follower_today": 0.088
+  }
+ },
+ "google-veo-3-reveal-2025": {
+  "id": "google-veo-3-reveal-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+   "video_id": "ODyROOW1dCo",
+   "title": "Meet Veo 3, our latest video generation model",
+   "channel": "Google",
+   "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+   "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+   "channel_followers": 14800000,
+   "upload_date": "20250530",
+   "duration": 71,
+   "views": 361083,
+   "likes": 1839,
+   "comments": 205,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 162,
+    "channel_uploads_listed": 2036,
+    "neighbours": 30,
+    "median_views": 155500,
+    "p25_views": 74250,
+    "p75_views": 287250
+   }
+  },
+  "derived": {
+   "days_since_publish": 559,
+   "views_per_day": 645.9,
+   "like_rate": 0.00509,
+   "comment_rate": 0.000568,
+   "outperformance": 2.32,
+   "views_per_follower_today": 0.024
+  }
+ },
+ "granola-recipes-2025": {
+  "id": "granola-recipes-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=ekSyfD7uoiU",
+   "video_id": "ekSyfD7uoiU",
+   "title": "Say hello to Recipes",
+   "channel": "Granola",
+   "channel_id": "UCXOsZ703abbay5t-wbLnZrA",
+   "channel_url": "https://www.youtube.com/channel/UCXOsZ703abbay5t-wbLnZrA",
+   "channel_followers": 4800,
+   "upload_date": "20250930",
+   "duration": 43,
+   "views": 1929426,
+   "likes": 14,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 38,
+    "channel_uploads_listed": 45,
+    "neighbours": 21,
+    "median_views": 825,
+    "p25_views": 362,
+    "p75_views": 1350
+   }
+  },
+  "derived": {
+   "days_since_publish": 436,
+   "views_per_day": 4425.3,
+   "like_rate": 1e-05,
+   "outperformance": 2338.7,
+   "views_per_follower_today": 401.964,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "langfuse-1-0-producthunt-2023": {
+  "id": "langfuse-1-0-producthunt-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=9i4QrHs_dzk",
+   "video_id": "9i4QrHs_dzk",
+   "title": "Langfuse in 2 Minutes - 1.0 Launch on ProductHunt",
+   "channel": "Langfuse",
+   "channel_id": "UC3ffLxTztPNsQs754fSLI8Q",
+   "channel_url": "https://www.youtube.com/channel/UC3ffLxTztPNsQs754fSLI8Q",
+   "channel_followers": 4910,
+   "upload_date": "20230817",
+   "duration": 131,
+   "views": 13643,
+   "likes": 106,
+   "comments": 5,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 83,
+    "channel_uploads_listed": 84,
+    "neighbours": 15,
+    "median_views": 1000,
+    "p25_views": 878,
+    "p75_views": 2000
+   }
+  },
+  "derived": {
+   "days_since_publish": 1211,
+   "views_per_day": 11.3,
+   "like_rate": 0.00777,
+   "comment_rate": 0.000366,
+   "outperformance": 13.64,
+   "views_per_follower_today": 2.779
+  }
+ },
+ "linear-intro-to-linear": {
+  "id": "linear-intro-to-linear",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=9Q5BoiIFBiY",
+   "video_id": "9Q5BoiIFBiY",
+   "title": "Intro to Linear",
+   "channel": "Linear",
+   "channel_id": "UCWivgq8xSp7QcXVyPHml-Aw",
+   "channel_url": "https://www.youtube.com/channel/UCWivgq8xSp7QcXVyPHml-Aw",
+   "channel_followers": 15900,
+   "upload_date": "20250609",
+   "duration": 241,
+   "views": 233156,
+   "likes": 1776,
+   "comments": 56,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 52,
+    "channel_uploads_listed": 86,
+    "neighbours": 30,
+    "median_views": 7750,
+    "p25_views": 5275,
+    "p75_views": 13000
+   }
+  },
+  "derived": {
+   "days_since_publish": 549,
+   "views_per_day": 424.7,
+   "like_rate": 0.00762,
+   "comment_rate": 0.00024,
+   "outperformance": 30.08,
+   "views_per_follower_today": 14.664
+  }
+ },
+ "linear-linear-agent-2026": {
+  "id": "linear-linear-agent-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=mRql2VJ99gM",
+   "video_id": "mRql2VJ99gM",
+   "title": "Introducing Linear Agent",
+   "channel": "Linear",
+   "channel_id": "UCWivgq8xSp7QcXVyPHml-Aw",
+   "channel_url": "https://www.youtube.com/channel/UCWivgq8xSp7QcXVyPHml-Aw",
+   "channel_followers": 15900,
+   "upload_date": "20260324",
+   "duration": 55,
+   "views": 33275,
+   "likes": 397,
+   "comments": 15,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 26,
+    "channel_uploads_listed": 86,
+    "neighbours": 30,
+    "median_views": 6050,
+    "p25_views": 4475,
+    "p75_views": 9350
+   }
+  },
+  "derived": {
+   "days_since_publish": 261,
+   "views_per_day": 127.5,
+   "like_rate": 0.01193,
+   "comment_rate": 0.000451,
+   "outperformance": 5.5,
+   "views_per_follower_today": 2.093
+  }
+ },
+ "linear-releases-2025": {
+  "id": "linear-releases-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg",
+   "video_id": "6dIwFoQ0eVg",
+   "title": "Introducing Linear Releases",
+   "channel": "Linear",
+   "channel_id": "UCWivgq8xSp7QcXVyPHml-Aw",
+   "channel_url": "https://www.youtube.com/channel/UCWivgq8xSp7QcXVyPHml-Aw",
+   "channel_followers": 15900,
+   "upload_date": "20260430",
+   "duration": 30,
+   "views": 14273,
+   "likes": 157,
+   "comments": 4,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 22,
+    "channel_uploads_listed": 86,
+    "neighbours": 30,
+    "median_views": 6300,
+    "p25_views": 4250,
+    "p75_views": 9525
+   }
+  },
+  "derived": {
+   "days_since_publish": 224,
+   "views_per_day": 63.7,
+   "like_rate": 0.011,
+   "comment_rate": 0.00028,
+   "outperformance": 2.27,
+   "views_per_follower_today": 0.898
+  }
+ },
+ "lovable-growth-tools-2026": {
+  "id": "lovable-growth-tools-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=EOxxULOG8SI",
+   "video_id": "EOxxULOG8SI",
+   "title": "Announcing Lovable Growth Tools!",
+   "channel": "Lovable",
+   "channel_id": "UCds72zs2EzQRmhqbLLCmD4A",
+   "channel_url": "https://www.youtube.com/channel/UCds72zs2EzQRmhqbLLCmD4A",
+   "channel_followers": 72800,
+   "upload_date": "20261015",
+   "duration": 51,
+   "views": 2251763,
+   "likes": 219,
+   "comments": 12,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 3,
+    "channel_uploads_listed": 64,
+    "neighbours": 18,
+    "median_views": 4650,
+    "p25_views": 1975,
+    "p75_views": 8700
+   }
+  },
+  "derived": {
+   "days_since_publish": 56,
+   "views_per_day": 40210.1,
+   "like_rate": 0.0001,
+   "comment_rate": 5e-06,
+   "outperformance": 484.25,
+   "views_per_follower_today": 30.931,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "lovable-lovable-2-0-2025": {
+  "id": "lovable-lovable-2-0-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=xDwR1_vrIg8",
+   "video_id": "xDwR1_vrIg8",
+   "title": "Lovable 2.0 is here. Multiplayer vibe coding. Smarter & more secure.",
+   "channel": "Lovable",
+   "channel_id": "UCds72zs2EzQRmhqbLLCmD4A",
+   "channel_url": "https://www.youtube.com/channel/UCds72zs2EzQRmhqbLLCmD4A",
+   "channel_followers": 72800,
+   "upload_date": "20250424",
+   "duration": 80,
+   "views": 10744937,
+   "likes": 2653,
+   "comments": 559,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 57,
+    "channel_uploads_listed": 64,
+    "neighbours": 21,
+    "median_views": 20000,
+    "p25_views": 9900,
+    "p75_views": 97500
+   }
+  },
+  "derived": {
+   "days_since_publish": 595,
+   "views_per_day": 18058.7,
+   "like_rate": 0.00025,
+   "comment_rate": 5.2e-05,
+   "outperformance": 537.25,
+   "views_per_follower_today": 147.595,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "meta-ray-ban-collection-2023": {
+  "id": "meta-ray-ban-collection-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=E1LW_MteTho",
+   "video_id": "E1LW_MteTho",
+   "title": "Introducing the Ray-Ban Meta Smart Glasses Collection",
+   "channel": "Meta",
+   "channel_id": "UC04FyDIvYXNecpbG8gyOw4A",
+   "channel_url": "https://www.youtube.com/channel/UC04FyDIvYXNecpbG8gyOw4A",
+   "channel_followers": 502000,
+   "upload_date": "20231013",
+   "duration": 30,
+   "views": 30860558,
+   "likes": 14580,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 68,
+    "channel_uploads_listed": 227,
+    "neighbours": 30,
+    "median_views": 4950,
+    "p25_views": 4075,
+    "p75_views": 161500
+   }
+  },
+  "derived": {
+   "days_since_publish": 1154,
+   "views_per_day": 26742.3,
+   "like_rate": 0.00047,
+   "outperformance": 6234.46,
+   "views_per_follower_today": 61.475,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "nothing-phone-1-2022": {
+  "id": "nothing-phone-1-2022",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=YWV2XjoRKhk",
+   "video_id": "YWV2XjoRKhk",
+   "title": "Nothing Phone (1)",
+   "channel": "Nothing",
+   "channel_id": "UCuVQmkiETvqmLviDcBtQw4A",
+   "channel_url": "https://www.youtube.com/channel/UCuVQmkiETvqmLviDcBtQw4A",
+   "channel_followers": 1400000,
+   "upload_date": "20220712",
+   "duration": 23,
+   "views": 1128203,
+   "likes": 22516,
+   "comments": 1600,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 173,
+    "channel_uploads_listed": 188,
+    "neighbours": 27,
+    "median_views": 162000,
+    "p25_views": 101000,
+    "p75_views": 404000
+   }
+  },
+  "derived": {
+   "days_since_publish": 1612,
+   "views_per_day": 699.9,
+   "like_rate": 0.01996,
+   "comment_rate": 0.001418,
+   "outperformance": 6.96,
+   "views_per_follower_today": 0.806
+  }
+ },
+ "nothing-phone-3-2025": {
+  "id": "nothing-phone-3-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=MHGQRnvE9GQ",
+   "video_id": "MHGQRnvE9GQ",
+   "title": "Phone (3): Come to Play",
+   "channel": "Nothing",
+   "channel_id": "UCuVQmkiETvqmLviDcBtQw4A",
+   "channel_url": "https://www.youtube.com/channel/UCuVQmkiETvqmLviDcBtQw4A",
+   "channel_followers": 1400000,
+   "upload_date": "20250705",
+   "duration": 30,
+   "views": 177491,
+   "likes": 3889,
+   "comments": 1100,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 70,
+    "channel_uploads_listed": 188,
+    "neighbours": 22,
+    "median_views": 219500,
+    "p25_views": 65500,
+    "p75_views": 382500
+   }
+  },
+  "derived": {
+   "days_since_publish": 523,
+   "views_per_day": 339.4,
+   "like_rate": 0.02191,
+   "comment_rate": 0.006197,
+   "outperformance": 0.81,
+   "views_per_follower_today": 0.127
+  }
+ },
+ "notion-notion-3-0-agents-2025": {
+  "id": "notion-notion-3-0-agents-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=R1cF4T4lgI4",
+   "video_id": "R1cF4T4lgI4",
+   "title": "Introducing Notion 3.0: Agents",
+   "channel": "Notion",
+   "channel_id": "UCoSvlWS5XcwaSzIcbuJ-Ysg",
+   "channel_url": "https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg",
+   "channel_followers": 351000,
+   "upload_date": "20250918",
+   "duration": 90,
+   "views": 15762972,
+   "likes": 6379,
+   "comments": 183,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 137,
+    "channel_uploads_listed": 634,
+    "neighbours": 30,
+    "median_views": 5400,
+    "p25_views": 3250,
+    "p75_views": 16750
+   }
+  },
+  "derived": {
+   "days_since_publish": 448,
+   "views_per_day": 35185.2,
+   "like_rate": 0.0004,
+   "comment_rate": 1.2e-05,
+   "outperformance": 2919.07,
+   "views_per_follower_today": 44.909,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "notion-notion-ai-2023": {
+  "id": "notion-notion-ai-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=RDZ3mY10zY8",
+   "video_id": "RDZ3mY10zY8",
+   "title": "Notion AI is here, for everyone",
+   "channel": "Notion",
+   "channel_id": "UCoSvlWS5XcwaSzIcbuJ-Ysg",
+   "channel_url": "https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg",
+   "channel_followers": 351000,
+   "upload_date": "20230222",
+   "duration": 45,
+   "views": 12344101,
+   "likes": 13746,
+   "comments": 395,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 352,
+    "channel_uploads_listed": 634,
+    "neighbours": 30,
+    "median_views": 15500,
+    "p25_views": 5150,
+    "p75_views": 50500
+   }
+  },
+  "derived": {
+   "days_since_publish": 1387,
+   "views_per_day": 8899.9,
+   "like_rate": 0.00111,
+   "comment_rate": 3.2e-05,
+   "outperformance": 796.39,
+   "views_per_follower_today": 35.168,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "omi-pendant-launch-2025": {
+  "id": "omi-pendant-launch-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=MZLzvN3vmtI",
+   "video_id": "MZLzvN3vmtI",
+   "title": "Omi Launch Video",
+   "channel": "Omi",
+   "channel_id": "UCZ8cQ2Jnd_bQATllbSvc3WQ",
+   "channel_url": "https://www.youtube.com/channel/UCZ8cQ2Jnd_bQATllbSvc3WQ",
+   "channel_followers": 3810,
+   "upload_date": "20250108",
+   "duration": 97,
+   "views": 212647,
+   "likes": 2133,
+   "comments": 105,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 24,
+    "channel_uploads_listed": 35,
+    "neighbours": 25,
+    "median_views": 1800,
+    "p25_views": 818,
+    "p75_views": 3550
+   }
+  },
+  "derived": {
+   "days_since_publish": 701,
+   "views_per_day": 303.3,
+   "like_rate": 0.01003,
+   "comment_rate": 0.000494,
+   "outperformance": 118.14,
+   "views_per_follower_today": 55.813
+  }
+ },
+ "openai-gpt-4o-2024": {
+  "id": "openai-gpt-4o-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=DQacCB9tDaw",
+   "video_id": "DQacCB9tDaw",
+   "title": "Introducing GPT-4o",
+   "channel": "OpenAI",
+   "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+   "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+   "channel_followers": 2140000,
+   "upload_date": "20240513",
+   "duration": 1573,
+   "views": 4927640,
+   "likes": 121768,
+   "comments": null,
+   "live_status": "was_live",
+   "was_live": true,
+   "baseline": {
+    "found": true,
+    "tab": "streams",
+    "position": 30,
+    "channel_uploads_listed": 36,
+    "neighbours": 20,
+    "median_views": 301500,
+    "p25_views": 218000,
+    "p75_views": 535500
+   }
+  },
+  "derived": {
+   "days_since_publish": 941,
+   "views_per_day": 5236.6,
+   "like_rate": 0.02471,
+   "outperformance": 16.34,
+   "views_per_follower_today": 2.303
+  }
+ },
+ "openai-gpt-5-launch-2025": {
+  "id": "openai-gpt-5-launch-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=boJG84Jcf-4",
+   "video_id": "boJG84Jcf-4",
+   "title": "Introducing GPT-5",
+   "channel": "OpenAI",
+   "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+   "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+   "channel_followers": 2140000,
+   "upload_date": "20250808",
+   "duration": 89,
+   "views": 628457,
+   "likes": 18117,
+   "comments": 2000,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 595,
+    "channel_uploads_listed": 866,
+    "neighbours": 30,
+    "median_views": 71000,
+    "p25_views": 18750,
+    "p75_views": 212250
+   }
+  },
+  "derived": {
+   "days_since_publish": 489,
+   "views_per_day": 1285.2,
+   "like_rate": 0.02883,
+   "comment_rate": 0.003182,
+   "outperformance": 8.85,
+   "views_per_follower_today": 0.294
+  }
+ },
+ "openai-sora-2-launch-2025": {
+  "id": "openai-sora-2-launch-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+   "video_id": "gzneGhpXwjU",
+   "title": "Introducing Sora 2",
+   "channel": "OpenAI",
+   "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+   "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+   "channel_followers": 2140000,
+   "upload_date": "20250930",
+   "duration": 1239,
+   "views": 552902,
+   "likes": null,
+   "comments": 1700,
+   "live_status": "was_live",
+   "was_live": true,
+   "baseline": {
+    "found": true,
+    "tab": "streams",
+    "position": 8,
+    "channel_uploads_listed": 36,
+    "neighbours": 23,
+    "median_views": 382000,
+    "p25_views": 216000,
+    "p75_views": 708000
+   }
+  },
+  "derived": {
+   "days_since_publish": 436,
+   "views_per_day": 1268.1,
+   "comment_rate": 0.003075,
+   "outperformance": 1.45,
+   "views_per_follower_today": 0.258
+  }
+ },
+ "openai-sora-reveal-2024": {
+  "id": "openai-sora-reveal-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+   "video_id": "HK6y8DAPN_0",
+   "title": "Introducing Sora — OpenAI’s text-to-video model",
+   "channel": "OpenAI",
+   "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+   "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+   "channel_followers": 2140000,
+   "upload_date": "20240217",
+   "duration": 623,
+   "views": 4228733,
+   "likes": 57522,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 782,
+    "channel_uploads_listed": 866,
+    "neighbours": 30,
+    "median_views": 107500,
+    "p25_views": 49000,
+    "p75_views": 298750
+   }
+  },
+  "derived": {
+   "days_since_publish": 1027,
+   "views_per_day": 4117.6,
+   "like_rate": 0.0136,
+   "outperformance": 39.34,
+   "views_per_follower_today": 1.976
+  }
+ },
+ "oura-ring-4-2024": {
+  "id": "oura-ring-4-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=lCE7dmBojyg",
+   "video_id": "lCE7dmBojyg",
+   "title": "Introducing Oura Ring 4: Sleeker. Smarter. Made for you.",
+   "channel": "ŌURA",
+   "channel_id": "UCf-xFf4xPcT9DVdOkcCaScg",
+   "channel_url": "https://www.youtube.com/channel/UCf-xFf4xPcT9DVdOkcCaScg",
+   "channel_followers": 25000,
+   "upload_date": "20241003",
+   "duration": 30,
+   "views": 4443656,
+   "likes": 3425,
+   "comments": 171,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 46,
+    "channel_uploads_listed": 122,
+    "neighbours": 30,
+    "median_views": 4200,
+    "p25_views": 1750,
+    "p75_views": 54250
+   }
+  },
+  "derived": {
+   "days_since_publish": 798,
+   "views_per_day": 5568.5,
+   "like_rate": 0.00077,
+   "comment_rate": 3.8e-05,
+   "outperformance": 1058.01,
+   "views_per_follower_today": 177.746,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "peak-design-travel-tripod-2019": {
+  "id": "peak-design-travel-tripod-2019",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=P4h2YDgACqE",
+   "video_id": "P4h2YDgACqE",
+   "title": "Travel Tripod by Peak Design",
+   "channel": "Peak Design",
+   "channel_id": "UCCXxVerycxB08muPJta5WBQ",
+   "channel_url": "https://www.youtube.com/channel/UCCXxVerycxB08muPJta5WBQ",
+   "channel_followers": 119000,
+   "upload_date": "20190521",
+   "duration": 212,
+   "views": 261558,
+   "likes": 2765,
+   "comments": 239,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 236,
+    "channel_uploads_listed": 367,
+    "neighbours": 30,
+    "median_views": 58000,
+    "p25_views": 18000,
+    "p75_views": 156000
+   }
+  },
+  "derived": {
+   "days_since_publish": 2760,
+   "views_per_day": 94.8,
+   "like_rate": 0.01057,
+   "comment_rate": 0.000914,
+   "outperformance": 4.51,
+   "views_per_follower_today": 2.198
+  }
+ },
+ "perplexity-comet-launch-2025": {
+  "id": "perplexity-comet-launch-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=YeldJ4UezDQ",
+   "video_id": "YeldJ4UezDQ",
+   "title": "Introducing Comet: Browse at the Speed of Thought",
+   "channel": "Perplexity",
+   "channel_id": "UCYqxnCFtaC4-iC_bwt2bRLg",
+   "channel_url": "https://www.youtube.com/channel/UCYqxnCFtaC4-iC_bwt2bRLg",
+   "channel_followers": 78300,
+   "upload_date": "20250709",
+   "duration": 72,
+   "views": 240629,
+   "likes": 4340,
+   "comments": 244,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 41,
+    "channel_uploads_listed": 366,
+    "neighbours": 29,
+    "median_views": 12000,
+    "p25_views": 3750,
+    "p75_views": 67000
+   }
+  },
+  "derived": {
+   "days_since_publish": 519,
+   "views_per_day": 463.6,
+   "like_rate": 0.01804,
+   "comment_rate": 0.001014,
+   "outperformance": 20.05,
+   "views_per_follower_today": 3.073
+  }
+ },
+ "pika-1-0-idea-to-video-2023": {
+  "id": "pika-1-0-idea-to-video-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=6b10jGNNbXQ",
+   "video_id": "6b10jGNNbXQ",
+   "title": "Introducing Pika 1.0, An Idea-to-Video Platform",
+   "channel": "Pika Labs",
+   "channel_id": "UC0SclYU4iiQRihtmDnak-gQ",
+   "channel_url": "https://www.youtube.com/channel/UC0SclYU4iiQRihtmDnak-gQ",
+   "channel_followers": 14600,
+   "upload_date": "20231128",
+   "duration": 54,
+   "views": 200192,
+   "likes": 2893,
+   "comments": 195,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 74,
+    "channel_uploads_listed": 85,
+    "neighbours": 25,
+    "median_views": 6900,
+    "p25_views": 3900,
+    "p75_views": 14500
+   }
+  },
+  "derived": {
+   "days_since_publish": 1108,
+   "views_per_day": 180.7,
+   "like_rate": 0.01445,
+   "comment_rate": 0.000974,
+   "outperformance": 29.01,
+   "views_per_follower_today": 13.712
+  }
+ },
+ "playdate-say-hello-2021": {
+  "id": "playdate-say-hello-2021",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=HdF3CnFvxg4",
+   "video_id": "HdF3CnFvxg4",
+   "title": "Say Hello to Playdate!!",
+   "channel": "Panic",
+   "channel_id": "UCbvvt1cHeiZTJHIwRv8mGjw",
+   "channel_url": "https://www.youtube.com/channel/UCbvvt1cHeiZTJHIwRv8mGjw",
+   "channel_followers": 27000,
+   "upload_date": "20210609",
+   "duration": 123,
+   "views": 474691,
+   "likes": 12965,
+   "comments": 1100,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 155,
+    "channel_uploads_listed": 216,
+    "neighbours": 30,
+    "median_views": 2250,
+    "p25_views": 351,
+    "p75_views": 10625
+   }
+  },
+  "derived": {
+   "days_since_publish": 2010,
+   "views_per_day": 236.2,
+   "like_rate": 0.02731,
+   "comment_rate": 0.002317,
+   "outperformance": 210.97,
+   "views_per_follower_today": 17.581
+  }
+ },
+ "rabbit-r1-introducing-2024": {
+  "id": "rabbit-r1-introducing-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=22wlLy7hKP4",
+   "video_id": "22wlLy7hKP4",
+   "title": "Introducing r1",
+   "channel": "rabbit",
+   "channel_id": "UCeIw62Yv8KFehD152q8_iYA",
+   "channel_url": "https://www.youtube.com/channel/UCeIw62Yv8KFehD152q8_iYA",
+   "channel_followers": 48200,
+   "upload_date": "20240109",
+   "duration": 1530,
+   "views": 5435647,
+   "likes": 61465,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 51,
+    "channel_uploads_listed": 53,
+    "neighbours": 16,
+    "median_views": 2900,
+    "p25_views": 2225,
+    "p75_views": 8350
+   }
+  },
+  "derived": {
+   "days_since_publish": 1066,
+   "views_per_day": 5099.1,
+   "like_rate": 0.01131,
+   "outperformance": 1874.36,
+   "views_per_follower_today": 112.773
+  }
+ },
+ "raycast-raycast-focus-2025": {
+  "id": "raycast-raycast-focus-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=ykaj0pS4A1A",
+   "video_id": "ykaj0pS4A1A",
+   "title": "Raycast Focus: Enter Flow State",
+   "channel": "Raycast",
+   "channel_id": "UCPvOHaaP9E6FqSqG1NMV_Hw",
+   "channel_url": "https://www.youtube.com/channel/UCPvOHaaP9E6FqSqG1NMV_Hw",
+   "channel_followers": 51800,
+   "upload_date": "20250116",
+   "duration": 51,
+   "views": 144488,
+   "likes": 851,
+   "comments": 59,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 63,
+    "channel_uploads_listed": 133,
+    "neighbours": 30,
+    "median_views": 20000,
+    "p25_views": 12750,
+    "p75_views": 45000
+   }
+  },
+  "derived": {
+   "days_since_publish": 693,
+   "views_per_day": 208.5,
+   "like_rate": 0.00589,
+   "comment_rate": 0.000408,
+   "outperformance": 7.22,
+   "views_per_follower_today": 2.789
+  }
+ },
+ "replit-replit-agent-3-2025": {
+  "id": "replit-replit-agent-3-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=nr6qrQTv7QI",
+   "video_id": "nr6qrQTv7QI",
+   "title": "Now Available: Replit Agent 3",
+   "channel": "Replit",
+   "channel_id": "UCgoJjdR6-7AMu9fDitb6nVw",
+   "channel_url": "https://www.youtube.com/channel/UCgoJjdR6-7AMu9fDitb6nVw",
+   "channel_followers": 129000,
+   "upload_date": "20250910",
+   "duration": 139,
+   "views": 16115291,
+   "likes": 2073,
+   "comments": 320,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 120,
+    "channel_uploads_listed": 180,
+    "neighbours": 17,
+    "median_views": 14000,
+    "p25_views": 4000,
+    "p75_views": 1700000
+   }
+  },
+  "derived": {
+   "days_since_publish": 456,
+   "views_per_day": 35340.6,
+   "like_rate": 0.00013,
+   "comment_rate": 2e-05,
+   "outperformance": 1151.09,
+   "views_per_follower_today": 124.925,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "replit-replit-agent-4-2026": {
+  "id": "replit-replit-agent-4-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=-2xHmkpmCBM",
+   "video_id": "-2xHmkpmCBM",
+   "title": "Replit Agent 4 Launch Announcement",
+   "channel": "Replit",
+   "channel_id": "UCgoJjdR6-7AMu9fDitb6nVw",
+   "channel_url": "https://www.youtube.com/channel/UCgoJjdR6-7AMu9fDitb6nVw",
+   "channel_followers": 129000,
+   "upload_date": "20260311",
+   "duration": 506,
+   "views": 974414,
+   "likes": 2156,
+   "comments": 189,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 87,
+    "channel_uploads_listed": 180,
+    "neighbours": 27,
+    "median_views": 15000,
+    "p25_views": 1800,
+    "p75_views": 742000
+   }
+  },
+  "derived": {
+   "days_since_publish": 274,
+   "views_per_day": 3556.3,
+   "like_rate": 0.00221,
+   "comment_rate": 0.000194,
+   "outperformance": 64.96,
+   "views_per_follower_today": 7.554,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "resend-6-new-features-2024": {
+  "id": "resend-6-new-features-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=LOvckd7DGcQ",
+   "video_id": "LOvckd7DGcQ",
+   "title": "6 new features in the last 7 days",
+   "channel": "Resend",
+   "channel_id": "UC0FkhoSz2kYqHVBk4L0QYIg",
+   "channel_url": "https://www.youtube.com/channel/UC0FkhoSz2kYqHVBk4L0QYIg",
+   "channel_followers": 21400,
+   "upload_date": "20240826",
+   "duration": 490,
+   "views": 387,
+   "likes": 23,
+   "comments": 3,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 157,
+    "channel_uploads_listed": 169,
+    "neighbours": 26,
+    "median_views": 1200,
+    "p25_views": 445,
+    "p75_views": 6575
+   }
+  },
+  "derived": {
+   "days_since_publish": 836,
+   "views_per_day": 0.5,
+   "like_rate": 0.05943,
+   "comment_rate": 0.007752,
+   "outperformance": 0.32,
+   "views_per_follower_today": 0.018
+  }
+ },
+ "resend-launch-week-6-wrap-2026": {
+  "id": "resend-launch-week-6-wrap-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=S2iS1xZ12Ns",
+   "video_id": "S2iS1xZ12Ns",
+   "title": "Everything we launched last week",
+   "channel": "Resend",
+   "channel_id": "UC0FkhoSz2kYqHVBk4L0QYIg",
+   "channel_url": "https://www.youtube.com/channel/UC0FkhoSz2kYqHVBk4L0QYIg",
+   "channel_followers": 21400,
+   "upload_date": "20260418",
+   "duration": 549,
+   "views": 5065,
+   "likes": 104,
+   "comments": 23,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 85,
+    "channel_uploads_listed": 169,
+    "neighbours": 30,
+    "median_views": 1000,
+    "p25_views": 514,
+    "p75_views": 3025
+   }
+  },
+  "derived": {
+   "days_since_publish": 236,
+   "views_per_day": 21.5,
+   "like_rate": 0.02053,
+   "comment_rate": 0.004541,
+   "outperformance": 5.07,
+   "views_per_follower_today": 0.237
+  }
+ },
+ "runway-gen-4-reveal-2025": {
+  "id": "runway-gen-4-reveal-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=uRkfzKYFOxc",
+   "video_id": "uRkfzKYFOxc",
+   "title": "Introducing Runway Gen-4 | Runway",
+   "channel": "Runway",
+   "channel_id": "UCUBqu_z5uP0AZhYtuyFZB3g",
+   "channel_url": "https://www.youtube.com/channel/UCUBqu_z5uP0AZhYtuyFZB3g",
+   "channel_followers": 142000,
+   "upload_date": "20250331",
+   "duration": 501,
+   "views": 324468,
+   "likes": 7112,
+   "comments": 737,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 149,
+    "channel_uploads_listed": 202,
+    "neighbours": 30,
+    "median_views": 43000,
+    "p25_views": 24750,
+    "p75_views": 56750
+   }
+  },
+  "derived": {
+   "days_since_publish": 619,
+   "views_per_day": 524.2,
+   "like_rate": 0.02192,
+   "comment_rate": 0.002271,
+   "outperformance": 7.55,
+   "views_per_follower_today": 2.285
+  }
+ },
+ "screen-studio-3-0-2025": {
+  "id": "screen-studio-3-0-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=TPUDbN0XYuk",
+   "video_id": "TPUDbN0XYuk",
+   "title": "Introducing Shareable Links in Screen Studio 3.0",
+   "channel": "Screen Studio",
+   "channel_id": "UCe2fTisJZEE4JJBOfYdgyiA",
+   "channel_url": "https://www.youtube.com/channel/UCe2fTisJZEE4JJBOfYdgyiA",
+   "channel_followers": 1370,
+   "upload_date": "20250205",
+   "duration": 49,
+   "views": 2339,
+   "likes": 31,
+   "comments": 9,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 8,
+    "channel_uploads_listed": 9,
+    "neighbours": 8,
+    "median_views": 2850,
+    "p25_views": 1175,
+    "p75_views": 19500
+   }
+  },
+  "derived": {
+   "days_since_publish": 673,
+   "views_per_day": 3.5,
+   "like_rate": 0.01325,
+   "comment_rate": 0.003848,
+   "outperformance": 0.82,
+   "views_per_follower_today": 1.707
+  }
+ },
+ "screen-studio-4-0-2026": {
+  "id": "screen-studio-4-0-2026",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=MxAa8g8qFz4",
+   "video_id": "MxAa8g8qFz4",
+   "title": "Introducing Screen Studio 4.0",
+   "channel": "Screen Studio",
+   "channel_id": "UCe2fTisJZEE4JJBOfYdgyiA",
+   "channel_url": "https://www.youtube.com/channel/UCe2fTisJZEE4JJBOfYdgyiA",
+   "channel_followers": 1370,
+   "upload_date": "20261101",
+   "duration": 83,
+   "views": 77596,
+   "likes": 1007,
+   "comments": 71,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 0,
+    "channel_uploads_listed": 9,
+    "neighbours": 8,
+    "median_views": 2400,
+    "p25_views": 1175,
+    "p75_views": 5300
+   }
+  },
+  "derived": {
+   "days_since_publish": 39,
+   "views_per_day": 1989.6,
+   "like_rate": 0.01298,
+   "comment_rate": 0.000915,
+   "outperformance": 32.33,
+   "views_per_follower_today": 56.639
+  }
+ },
+ "spec-linear-concept-kroma": {
+  "id": "spec-linear-concept-kroma",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=KpOIJ5rGmmY",
+   "video_id": "KpOIJ5rGmmY",
+   "title": "Linear App - High-Converting SaaS Product Video Concept",
+   "channel": "Kroma Studio",
+   "channel_id": "UC0t-SwumgIUtBaTXVWNfZDw",
+   "channel_url": "https://www.youtube.com/channel/UC0t-SwumgIUtBaTXVWNfZDw",
+   "channel_followers": 13,
+   "upload_date": "20260620",
+   "duration": 44,
+   "views": 1245,
+   "likes": 26,
+   "comments": 4,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 5,
+    "channel_uploads_listed": 6,
+    "neighbours": 5,
+    "median_views": 106,
+    "p25_views": 38,
+    "p75_views": 134
+   }
+  },
+  "derived": {
+   "days_since_publish": 173,
+   "views_per_day": 7.2,
+   "like_rate": 0.02088,
+   "comment_rate": 0.003213,
+   "outperformance": 11.75,
+   "views_per_follower_today": 95.769
+  }
+ },
+ "spec-linear-launch-film-bhaskar": {
+  "id": "spec-linear-launch-film-bhaskar",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=lKwyrKUEPS4",
+   "video_id": "lKwyrKUEPS4",
+   "title": "Linear — Product Launch Film",
+   "channel": "Bhaskar Visuals",
+   "channel_id": "UCEzII4ufhEF3r1IGGn9OABQ",
+   "channel_url": "https://www.youtube.com/channel/UCEzII4ufhEF3r1IGGn9OABQ",
+   "channel_followers": 7,
+   "upload_date": "20260825",
+   "duration": 26,
+   "views": 4552,
+   "likes": 21,
+   "comments": null,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 1,
+    "channel_uploads_listed": 11,
+    "neighbours": 10,
+    "median_views": 23,
+    "p25_views": 13,
+    "p75_views": 45
+   }
+  },
+  "derived": {
+   "days_since_publish": 107,
+   "views_per_day": 42.5,
+   "like_rate": 0.00461,
+   "outperformance": 197.91,
+   "views_per_follower_today": 650.286
+  }
+ },
+ "stripe-sessions-2025-product-keynote": {
+  "id": "stripe-sessions-2025-product-keynote",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=AWXAd2GhHrg",
+   "video_id": "AWXAd2GhHrg",
+   "title": "Stripe Sessions 2025 | Product keynote",
+   "channel": "Stripe",
+   "channel_id": "UCM1guA1E-RHLO2OyfQPOkEQ",
+   "channel_url": "https://www.youtube.com/channel/UCM1guA1E-RHLO2OyfQPOkEQ",
+   "channel_followers": 123000,
+   "upload_date": "20250507",
+   "duration": 4350,
+   "views": 38613,
+   "likes": 413,
+   "comments": 17,
+   "live_status": "was_live",
+   "was_live": true,
+   "baseline": {
+    "found": true,
+    "tab": "streams",
+    "position": 1,
+    "channel_uploads_listed": 6,
+    "neighbours": 5,
+    "median_views": 34000,
+    "p25_views": 5850,
+    "p75_views": 43000
+   }
+  },
+  "derived": {
+   "days_since_publish": 582,
+   "views_per_day": 66.3,
+   "like_rate": 0.0107,
+   "comment_rate": 0.00044,
+   "outperformance": 1.14,
+   "views_per_follower_today": 0.314
+  }
+ },
+ "suno-v5-launch-2025": {
+  "id": "suno-v5-launch-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=lYaRuzzVRMc",
+   "video_id": "lYaRuzzVRMc",
+   "title": "Suno v5 - Introducing The World's Best AI Music Model",
+   "channel": "Suno Music",
+   "channel_id": "UCB80OYIR33HGCc-_cT0AsUA",
+   "channel_url": "https://www.youtube.com/channel/UCB80OYIR33HGCc-_cT0AsUA",
+   "channel_followers": 372000,
+   "upload_date": "20250923",
+   "duration": 586,
+   "views": 2264247,
+   "likes": 1467,
+   "comments": 240,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 90,
+    "channel_uploads_listed": 94,
+    "neighbours": 18,
+    "median_views": 90500,
+    "p25_views": 46000,
+    "p75_views": 338000
+   }
+  },
+  "derived": {
+   "days_since_publish": 443,
+   "views_per_day": 5111.2,
+   "like_rate": 0.00065,
+   "comment_rate": 0.000106,
+   "outperformance": 25.02,
+   "views_per_follower_today": 6.087,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "superlist-1-0": {
+  "id": "superlist-1-0",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=37qvcjmE51w",
+   "video_id": "37qvcjmE51w",
+   "title": "Superlist 1.0 – the new home to all your lists.",
+   "channel": "Superlist",
+   "channel_id": "UCRCV8UxVU5WEa7qbTgMw_8Q",
+   "channel_url": "https://www.youtube.com/channel/UCRCV8UxVU5WEa7qbTgMw_8Q",
+   "channel_followers": 2440,
+   "upload_date": "20240213",
+   "duration": 34,
+   "views": 12746,
+   "likes": 119,
+   "comments": 16,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 9,
+    "channel_uploads_listed": 21,
+    "neighbours": 20,
+    "median_views": 2500,
+    "p25_views": 1925,
+    "p75_views": 4650
+   }
+  },
+  "derived": {
+   "days_since_publish": 1031,
+   "views_per_day": 12.4,
+   "like_rate": 0.00934,
+   "comment_rate": 0.001255,
+   "outperformance": 5.1,
+   "views_per_follower_today": 5.224
+  }
+ },
+ "teenage-engineering-op-1-field-2022": {
+  "id": "teenage-engineering-op-1-field-2022",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=Fab7sp30pg0",
+   "video_id": "Fab7sp30pg0",
+   "title": "introducing OP–1 field",
+   "channel": "teenage engineering",
+   "channel_id": "UCJaEGe7IYRz4_f42DyeUU1w",
+   "channel_url": "https://www.youtube.com/channel/UCJaEGe7IYRz4_f42DyeUU1w",
+   "channel_followers": 102000,
+   "upload_date": "20220512",
+   "duration": 28,
+   "views": 138570,
+   "likes": 1281,
+   "comments": 433,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 43,
+    "channel_uploads_listed": 132,
+    "neighbours": 30,
+    "median_views": 31000,
+    "p25_views": 20000,
+    "p75_views": 81500
+   }
+  },
+  "derived": {
+   "days_since_publish": 1673,
+   "views_per_day": 82.8,
+   "like_rate": 0.00924,
+   "comment_rate": 0.003125,
+   "outperformance": 4.47,
+   "views_per_follower_today": 1.359
+  }
+ },
+ "tesla-cybercab-the-future-is-autonomous-2024": {
+  "id": "tesla-cybercab-the-future-is-autonomous-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=Qfj4urMF8CU",
+   "video_id": "Qfj4urMF8CU",
+   "title": "Cybercab | The Future is Autonomous",
+   "channel": "Tesla",
+   "channel_id": "UC5WjFrtBdufl6CZojX3D8dQ",
+   "channel_url": "https://www.youtube.com/channel/UC5WjFrtBdufl6CZojX3D8dQ",
+   "channel_followers": 3120000,
+   "upload_date": "20241029",
+   "duration": 51,
+   "views": 1740089,
+   "likes": 44922,
+   "comments": 3400,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 64,
+    "channel_uploads_listed": 387,
+    "neighbours": 30,
+    "median_views": 422000,
+    "p25_views": 219750,
+    "p75_views": 772750
+   }
+  },
+  "derived": {
+   "days_since_publish": 772,
+   "views_per_day": 2254.0,
+   "like_rate": 0.02582,
+   "comment_rate": 0.001954,
+   "outperformance": 4.12,
+   "views_per_follower_today": 0.558
+  }
+ },
+ "tesla-cybertruck-unveil-2019": {
+  "id": "tesla-cybertruck-unveil-2019",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=NcROXiN_cdE",
+   "video_id": "NcROXiN_cdE",
+   "title": "Tesla Cybertruck Unveil",
+   "channel": "Tesla",
+   "channel_id": "UC5WjFrtBdufl6CZojX3D8dQ",
+   "channel_url": "https://www.youtube.com/channel/UC5WjFrtBdufl6CZojX3D8dQ",
+   "channel_followers": 3120000,
+   "upload_date": "20261106",
+   "duration": 1484,
+   "views": 437626,
+   "likes": 4380,
+   "comments": 307,
+   "live_status": "was_live",
+   "was_live": true,
+   "baseline": {
+    "found": true,
+    "tab": "streams",
+    "position": 41,
+    "channel_uploads_listed": 44,
+    "neighbours": 17,
+    "median_views": 631000,
+    "p25_views": 169500,
+    "p75_views": 2800000
+   }
+  },
+  "derived": {
+   "days_since_publish": 34,
+   "views_per_day": 12871.4,
+   "like_rate": 0.01001,
+   "comment_rate": 0.000702,
+   "outperformance": 0.69,
+   "views_per_follower_today": 0.14
+  }
+ },
+ "tesla-optimus-gen-2-2023": {
+  "id": "tesla-optimus-gen-2-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+   "video_id": "cpraXaw7dyc",
+   "title": "Optimus - Gen 2 | Tesla",
+   "channel": "Tesla",
+   "channel_id": "UC5WjFrtBdufl6CZojX3D8dQ",
+   "channel_url": "https://www.youtube.com/channel/UC5WjFrtBdufl6CZojX3D8dQ",
+   "channel_followers": 3120000,
+   "upload_date": "20231213",
+   "duration": 103,
+   "views": 10906730,
+   "likes": 193024,
+   "comments": 15000,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 96,
+    "channel_uploads_listed": 387,
+    "neighbours": 30,
+    "median_views": 551500,
+    "p25_views": 250500,
+    "p75_views": 1100000
+   }
+  },
+  "derived": {
+   "days_since_publish": 1093,
+   "views_per_day": 9978.7,
+   "like_rate": 0.0177,
+   "comment_rate": 0.001375,
+   "outperformance": 19.78,
+   "views_per_follower_today": 3.496
+  }
+ },
+ "the-browser-company-arc-1-0-2023": {
+  "id": "the-browser-company-arc-1-0-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=n5Vwrj1gEWs",
+   "video_id": "n5Vwrj1gEWs",
+   "title": "Arc 1.0 | Everything or nothing",
+   "channel": "The Browser Company",
+   "channel_id": "UCT5qXmLacW_a4DE-3EgeOiQ",
+   "channel_url": "https://www.youtube.com/channel/UCT5qXmLacW_a4DE-3EgeOiQ",
+   "channel_followers": 95900,
+   "upload_date": "20230725",
+   "duration": 34,
+   "views": 36133,
+   "likes": 1747,
+   "comments": 165,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 51,
+    "channel_uploads_listed": 99,
+    "neighbours": 30,
+    "median_views": 60500,
+    "p25_views": 20500,
+    "p75_views": 107750
+   }
+  },
+  "derived": {
+   "days_since_publish": 1234,
+   "views_per_day": 29.3,
+   "like_rate": 0.04835,
+   "comment_rate": 0.004566,
+   "outperformance": 0.6,
+   "views_per_follower_today": 0.377
+  }
+ },
+ "the-browser-company-arc-act-ii-2024": {
+  "id": "the-browser-company-arc-act-ii-2024",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "x": {
+   "url": "https://x.com/joshm/status/1753129075487478157",
+   "views": 1893812,
+   "likes": 4216,
+   "reposts": 459,
+   "replies": 241,
+   "quotes": 546,
+   "bookmarks": 1448,
+   "created_at": "Thu Feb 01 18:51:57 +0000 2024",
+   "author": "joshm",
+   "author_followers_today": 94457,
+   "has_video": true
+  },
+  "derived": {
+   "x_like_rate": 0.00223,
+   "x_repost_rate": 0.000242,
+   "x_views_per_follower_today": 20.049
+  }
+ },
+ "the-browser-company-arc-max-2023": {
+  "id": "the-browser-company-arc-max-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=ttylMKwIe7c",
+   "video_id": "ttylMKwIe7c",
+   "title": "Arc Max | Bringing AI to Arc Browser",
+   "channel": "The Browser Company",
+   "channel_id": "UCT5qXmLacW_a4DE-3EgeOiQ",
+   "channel_url": "https://www.youtube.com/channel/UCT5qXmLacW_a4DE-3EgeOiQ",
+   "channel_followers": 95900,
+   "upload_date": "20231005",
+   "duration": 18,
+   "views": 46122,
+   "likes": 996,
+   "comments": 89,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 42,
+    "channel_uploads_listed": 99,
+    "neighbours": 30,
+    "median_views": 64500,
+    "p25_views": 32500,
+    "p75_views": 122500
+   }
+  },
+  "derived": {
+   "days_since_publish": 1162,
+   "views_per_day": 39.7,
+   "like_rate": 0.02159,
+   "comment_rate": 0.00193,
+   "outperformance": 0.72,
+   "views_per_follower_today": 0.481
+  }
+ },
+ "the-browser-company-dia-2025": {
+  "id": "the-browser-company-dia-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=YVOw0TAO9ok",
+   "video_id": "YVOw0TAO9ok",
+   "title": "Dia Browser | Never Explain Yourself Again",
+   "channel": "The Browser Company",
+   "channel_id": "UCT5qXmLacW_a4DE-3EgeOiQ",
+   "channel_url": "https://www.youtube.com/channel/UCT5qXmLacW_a4DE-3EgeOiQ",
+   "channel_followers": 95900,
+   "upload_date": "20250611",
+   "duration": 78,
+   "views": 293909,
+   "likes": 1188,
+   "comments": 308,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 12,
+    "channel_uploads_listed": 99,
+    "neighbours": 27,
+    "median_views": 32000,
+    "p25_views": 9500,
+    "p75_views": 73000
+   }
+  },
+  "x": {
+   "url": "https://x.com/joshm/status/1922639507033149597",
+   "views": 876386,
+   "likes": 3624,
+   "reposts": 155,
+   "replies": 262,
+   "quotes": 119,
+   "bookmarks": 2083,
+   "created_at": "Wed May 14 13:05:54 +0000 2025",
+   "author": "joshm",
+   "author_followers_today": 94457,
+   "has_video": false
+  },
+  "derived": {
+   "days_since_publish": 547,
+   "views_per_day": 537.3,
+   "like_rate": 0.00404,
+   "comment_rate": 0.001048,
+   "outperformance": 9.18,
+   "views_per_follower_today": 3.065,
+   "x_like_rate": 0.00414,
+   "x_repost_rate": 0.000177,
+   "x_views_per_follower_today": 9.278
+  }
+ },
+ "typeface-introducing-anything-imagined-2023": {
+  "id": "typeface-introducing-anything-imagined-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=eB114trabo8",
+   "video_id": "eB114trabo8",
+   "title": "Introducing Typeface: Anything Imagined",
+   "channel": "Typeface",
+   "channel_id": "UC1CAvOTb1aMI85ZTF8ZP92A",
+   "channel_url": "https://www.youtube.com/channel/UC1CAvOTb1aMI85ZTF8ZP92A",
+   "channel_followers": 555,
+   "upload_date": "20230227",
+   "duration": 63,
+   "views": 7942,
+   "likes": 56,
+   "comments": 2,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 47,
+    "channel_uploads_listed": 48,
+    "neighbours": 15,
+    "median_views": 976,
+    "p25_views": 270,
+    "p75_views": 1200
+   }
+  },
+  "derived": {
+   "days_since_publish": 1382,
+   "views_per_day": 5.7,
+   "like_rate": 0.00705,
+   "comment_rate": 0.000252,
+   "outperformance": 8.14,
+   "views_per_follower_today": 14.31
+  }
+ },
+ "vercel-v0-generative-ui-2023": {
+  "id": "vercel-v0-generative-ui-2023",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=By9wCB9IZp0",
+   "video_id": "By9wCB9IZp0",
+   "title": "Introducing v0: Generative UI",
+   "channel": "Vercel",
+   "channel_id": "UCLq8gNoee7oXM7MvTdjyQvA",
+   "channel_url": "https://www.youtube.com/channel/UCLq8gNoee7oXM7MvTdjyQvA",
+   "channel_followers": 116000,
+   "upload_date": "20231011",
+   "duration": 48,
+   "views": 64373,
+   "likes": 1263,
+   "comments": 47,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 210,
+    "channel_uploads_listed": 430,
+    "neighbours": 30,
+    "median_views": 3050,
+    "p25_views": 2175,
+    "p75_views": 7525
+   }
+  },
+  "derived": {
+   "days_since_publish": 1156,
+   "views_per_day": 55.7,
+   "like_rate": 0.01962,
+   "comment_rate": 0.00073,
+   "outperformance": 21.11,
+   "views_per_follower_today": 0.555
+  }
+ },
+ "warp-warp-2-0-2025": {
+  "id": "warp-warp-2-0-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=k9BRhSbVSpI",
+   "video_id": "k9BRhSbVSpI",
+   "title": "Introducing Warp 2.0: The Agentic Development Environment",
+   "channel": "Warp",
+   "channel_id": "UCKONdcQCTP3aozARj1ntKhw",
+   "channel_url": "https://www.youtube.com/channel/UCKONdcQCTP3aozARj1ntKhw",
+   "channel_followers": 114000,
+   "upload_date": "20250624",
+   "duration": 147,
+   "views": 1432675,
+   "likes": 1395,
+   "comments": 146,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 86,
+    "channel_uploads_listed": 144,
+    "neighbours": 30,
+    "median_views": 5400,
+    "p25_views": 2100,
+    "p75_views": 28500
+   }
+  },
+  "derived": {
+   "days_since_publish": 534,
+   "views_per_day": 2682.9,
+   "like_rate": 0.00097,
+   "comment_rate": 0.000102,
+   "outperformance": 265.31,
+   "views_per_follower_today": 12.567,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ },
+ "wispr-flow-iphone-2025": {
+  "id": "wispr-flow-iphone-2025",
+  "retrieved": "2026-12-10",
+  "errors": [],
+  "youtube": {
+   "url": "https://www.youtube.com/watch?v=0bB8_-wOmLs",
+   "video_id": "0bB8_-wOmLs",
+   "title": "Wispr Flow for iPhone",
+   "channel": "Wispr Flow",
+   "channel_id": "UCzaXlOt3J2_rYQT1aEJMMFQ",
+   "channel_url": "https://www.youtube.com/channel/UCzaXlOt3J2_rYQT1aEJMMFQ",
+   "channel_followers": 11400,
+   "upload_date": "20250603",
+   "duration": 83,
+   "views": 14186242,
+   "likes": 277,
+   "comments": 27,
+   "live_status": "not_live",
+   "was_live": false,
+   "baseline": {
+    "found": true,
+    "tab": "videos",
+    "position": 19,
+    "channel_uploads_listed": 42,
+    "neighbours": 29,
+    "median_views": 3400,
+    "p25_views": 2150,
+    "p75_views": 6550
+   }
+  },
+  "derived": {
+   "days_since_publish": 555,
+   "views_per_day": 25560.8,
+   "like_rate": 2e-05,
+   "comment_rate": 2e-06,
+   "outperformance": 4172.42,
+   "views_per_follower_today": 1244.407,
+   "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+  }
+ }
+}

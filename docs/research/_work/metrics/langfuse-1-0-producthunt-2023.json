@@ -1,0 +1,39 @@
+{
+ "id": "langfuse-1-0-producthunt-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=9i4QrHs_dzk",
+  "video_id": "9i4QrHs_dzk",
+  "title": "Langfuse in 2 Minutes - 1.0 Launch on ProductHunt",
+  "channel": "Langfuse",
+  "channel_id": "UC3ffLxTztPNsQs754fSLI8Q",
+  "channel_url": "https://www.youtube.com/channel/UC3ffLxTztPNsQs754fSLI8Q",
+  "channel_followers": 4910,
+  "upload_date": "20230817",
+  "duration": 131,
+  "views": 13643,
+  "likes": 106,
+  "comments": 5,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 83,
+   "channel_uploads_listed": 84,
+   "neighbours": 15,
+   "median_views": 1000,
+   "p25_views": 878,
+   "p75_views": 2000
+  }
+ },
+ "derived": {
+  "days_since_publish": 1211,
+  "views_per_day": 11.3,
+  "like_rate": 0.00777,
+  "comment_rate": 0.000366,
+  "outperformance": 13.64,
+  "views_per_follower_today": 2.779
+ }
+}

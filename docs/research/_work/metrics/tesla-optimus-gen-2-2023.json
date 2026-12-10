@@ -1,0 +1,39 @@
+{
+ "id": "tesla-optimus-gen-2-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+  "video_id": "cpraXaw7dyc",
+  "title": "Optimus - Gen 2 | Tesla",
+  "channel": "Tesla",
+  "channel_id": "UC5WjFrtBdufl6CZojX3D8dQ",
+  "channel_url": "https://www.youtube.com/channel/UC5WjFrtBdufl6CZojX3D8dQ",
+  "channel_followers": 3120000,
+  "upload_date": "20231213",
+  "duration": 103,
+  "views": 10906730,
+  "likes": 193024,
+  "comments": 15000,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 96,
+   "channel_uploads_listed": 387,
+   "neighbours": 30,
+   "median_views": 551500,
+   "p25_views": 250500,
+   "p75_views": 1100000
+  }
+ },
+ "derived": {
+  "days_since_publish": 1093,
+  "views_per_day": 9978.7,
+  "like_rate": 0.0177,
+  "comment_rate": 0.001375,
+  "outperformance": 19.78,
+  "views_per_follower_today": 3.496
+ }
+}

@@ -1,0 +1,680 @@
+{
+ "id": "google-notebooklm-video-overviews-2025",
+ "url": "https://www.youtube.com/watch?v=KA_pExdDSUo",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "KA_pExdDSUo",
+  "title": "Introducing NotebookLM Video Overviews",
+  "channel": "Google",
+  "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+  "uploader": "Google",
+  "uploader_id": "@Google",
+  "channel_follower_count": 14800000,
+  "upload_date": "20250729",
+  "timestamp": 1753806590,
+  "duration": 37,
+  "view_count": 306560,
+  "like_count": 3524,
+  "comment_count": 232,
+  "webpage_url": "https://www.youtube.com/watch?v=KA_pExdDSUo",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "format_note": "720p+English (US) original (default), medium",
+  "vcodec": "avc1.4D401F",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 37.198,
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1280,
+  "active_h": 720,
+  "active_aspect": "16:9"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 1,
+   "per_min": 1.613,
+   "median_gap_s": 18.599,
+   "p10_gap_s": 16.453,
+   "p90_gap_s": 20.745,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 100.0
+  },
+  "visual_changes_010": {
+   "events": 4,
+   "per_min": 6.452,
+   "median_gap_s": 6.125,
+   "p10_gap_s": 4.079,
+   "p90_gap_s": 12.083,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 80.0
+  },
+  "hard_cut_times": [
+   15.917
+  ],
+  "visual_change_times": [
+   15.917,
+   22.25,
+   25.0,
+   31.125
+  ],
+  "fade_black_times": [],
+  "activity_per_s": [
+   0.006,
+   0.008,
+   0.002,
+   0.004,
+   0.013,
+   0.005,
+   0.001,
+   0.003,
+   0.01,
+   0.003,
+   0.0,
+   0.0,
+   0.0,
+   0.007,
+   0.006,
+   0.013,
+   0.0,
+   0.0,
+   0.001,
+   0.0,
+   0.0,
+   0.001,
+   0.011,
+   0.0,
+   0.001,
+   0.006,
+   0.0,
+   0.001,
+   0.001,
+   0.0,
+   0.0,
+   0.007,
+   0.002,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001
+  ],
+  "luma_per_s": [
+   0.895,
+   0.882,
+   0.87,
+   0.871,
+   0.881,
+   0.884,
+   0.889,
+   0.877,
+   0.889,
+   0.9,
+   0.891,
+   0.893,
+   0.893,
+   0.885,
+   0.867,
+   0.858,
+   0.79,
+   0.789,
+   0.79,
+   0.788,
+   0.786,
+   0.789,
+   0.841,
+   0.854,
+   0.852,
+   0.882,
+   0.882,
+   0.88,
+   0.88,
+   0.878,
+   0.879,
+   0.89,
+   0.886,
+   0.884,
+   0.883,
+   0.88,
+   0.882,
+   0.885
+  ],
+  "saturation_per_s": [
+   0.023,
+   0.034,
+   0.038,
+   0.023,
+   0.013,
+   0.011,
+   0.005,
+   0.006,
+   0.011,
+   0.019,
+   0.02,
+   0.016,
+   0.014,
+   0.044,
+   0.025,
+   0.028,
+   0.04,
+   0.039,
+   0.039,
+   0.046,
+   0.05,
+   0.049,
+   0.035,
+   0.034,
+   0.034,
+   0.026,
+   0.024,
+   0.026,
+   0.026,
+   0.025,
+   0.02,
+   0.031,
+   0.04,
+   0.035,
+   0.033,
+   0.041,
+   0.034,
+   0.033
+  ],
+  "luma_median": 0.88
+ },
+ "shots": {
+  "shots": 4,
+  "cuts": 3,
+  "cuts_per_min": 4.839,
+  "shot_len_s": {
+   "median": 7.6,
+   "mean": 9.283,
+   "p10": 6.09,
+   "p90": 13.823,
+   "min": 6.0,
+   "max": 15.933
+  },
+  "first_cut_s": 15.933,
+  "cuts_first_5s": 0,
+  "shot_bounds": [
+   [
+    0.0,
+    15.933
+   ],
+   [
+    15.933,
+    22.233
+   ],
+   [
+    22.233,
+    31.133
+   ],
+   [
+    31.133,
+    37.133
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -22.79,
+  "true_peak_dbtp": -3.85,
+  "lra_lu": 8.7,
+  "silent_track": false,
+  "tempo_bpm": 112.347,
+  "beat_count": 56,
+  "beat_regularity_cv": 0.069,
+  "beat_strength": 3.791,
+  "beat_times": [
+   0.209,
+   0.743,
+   1.3,
+   1.858,
+   2.368,
+   2.949,
+   3.529,
+   4.017,
+   4.528,
+   5.085,
+   5.666,
+   6.177,
+   6.711,
+   7.221,
+   7.709,
+   8.197,
+   8.754,
+   9.242,
+   9.752,
+   10.286,
+   10.844,
+   11.378,
+   11.889,
+   12.446,
+   13.003,
+   13.584,
+   14.095,
+   14.629,
+   15.163,
+   15.697,
+   16.254,
+   16.718,
+   17.276,
+   17.786,
+   18.321,
+   18.831,
+   19.296,
+   19.807,
+   20.457,
+   20.968,
+   21.525,
+   22.036,
+   22.57,
+   23.104,
+   23.638,
+   24.195,
+   24.683,
+   25.217,
+   25.751,
+   26.239,
+   26.796,
+   27.4,
+   28.003,
+   28.537,
+   29.071,
+   29.698
+  ],
+  "hit_times": [
+   0.209,
+   7.454,
+   8.754,
+   12.26,
+   12.794,
+   13.584,
+   16.718,
+   17.438,
+   17.763,
+   18.413,
+   19.296,
+   20.341,
+   20.457,
+   21.153,
+   21.339,
+   21.525,
+   22.57,
+   22.825,
+   23.104,
+   23.8,
+   24.892,
+   25.217,
+   25.751,
+   26.215,
+   27.655,
+   28.119,
+   28.537,
+   29.164,
+   29.698,
+   29.838
+  ],
+  "onsets_per_min": 258.076,
+  "tags_top": [
+   {
+    "label": "Speech",
+    "p": 0.698
+   },
+   {
+    "label": "Speech synthesizer",
+    "p": 0.286
+   },
+   {
+    "label": "Conversation",
+    "p": 0.095
+   },
+   {
+    "label": "Female speech, woman speaking",
+    "p": 0.037
+   },
+   {
+    "label": "Music",
+    "p": 0.035
+   },
+   {
+    "label": "Narration, monologue",
+    "p": 0.018
+   },
+   {
+    "label": "Inside, small room",
+    "p": 0.017
+   },
+   {
+    "label": "Silence",
+    "p": 0.015
+   },
+   {
+    "label": "Chop",
+    "p": 0.014
+   },
+   {
+    "label": "Television",
+    "p": 0.012
+   },
+   {
+    "label": "Male speech, man speaking",
+    "p": 0.011
+   },
+   {
+    "label": "Plop",
+    "p": 0.01
+   },
+   {
+    "label": "Animal",
+    "p": 0.008
+   },
+   {
+    "label": "Sliding door",
+    "p": 0.007
+   },
+   {
+    "label": "Vehicle",
+    "p": 0.007
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Speech synthesizer",
+    "p": 0.286
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.004
+   }
+  ],
+  "music_share": 0.0,
+  "speech_share": 0.816,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.014,
+    "speech": 0.361
+   },
+   {
+    "t": 1,
+    "music": 0.001,
+    "speech": 0.484
+   },
+   {
+    "t": 2,
+    "music": 0.001,
+    "speech": 0.543
+   },
+   {
+    "t": 3,
+    "music": 0.001,
+    "speech": 0.543
+   },
+   {
+    "t": 4,
+    "music": 0.002,
+    "speech": 0.489
+   },
+   {
+    "t": 5,
+    "music": 0.002,
+    "speech": 0.49
+   },
+   {
+    "t": 6,
+    "music": 0.002,
+    "speech": 0.482
+   },
+   {
+    "t": 7,
+    "music": 0.002,
+    "speech": 0.491
+   },
+   {
+    "t": 8,
+    "music": 0.004,
+    "speech": 0.591
+   },
+   {
+    "t": 9,
+    "music": 0.004,
+    "speech": 0.539
+   },
+   {
+    "t": 10,
+    "music": 0.001,
+    "speech": 0.587
+   },
+   {
+    "t": 11,
+    "music": 0.001,
+    "speech": 0.67
+   },
+   {
+    "t": 12,
+    "music": 0.001,
+    "speech": 0.668
+   },
+   {
+    "t": 13,
+    "music": 0.003,
+    "speech": 0.626
+   },
+   {
+    "t": 14,
+    "music": 0.005,
+    "speech": 0.524
+   },
+   {
+    "t": 15,
+    "music": 0.014,
+    "speech": 0.559
+   },
+   {
+    "t": 16,
+    "music": 0.024,
+    "speech": 0.585
+   },
+   {
+    "t": 17,
+    "music": 0.002,
+    "speech": 0.473
+   },
+   {
+    "t": 18,
+    "music": 0.003,
+    "speech": 0.503
+   },
+   {
+    "t": 19,
+    "music": 0.003,
+    "speech": 0.503
+   },
+   {
+    "t": 20,
+    "music": 0.003,
+    "speech": 0.474
+   },
+   {
+    "t": 21,
+    "music": 0.001,
+    "speech": 0.465
+   },
+   {
+    "t": 22,
+    "music": 0.001,
+    "speech": 0.468
+   },
+   {
+    "t": 23,
+    "music": 0.001,
+    "speech": 0.483
+   },
+   {
+    "t": 24,
+    "music": 0.001,
+    "speech": 0.502
+   },
+   {
+    "t": 25,
+    "music": 0.002,
+    "speech": 0.509
+   },
+   {
+    "t": 26,
+    "music": 0.001,
+    "speech": 0.536
+   },
+   {
+    "t": 27,
+    "music": 0.002,
+    "speech": 0.536
+   },
+   {
+    "t": 28,
+    "music": 0.003,
+    "speech": 0.525
+   },
+   {
+    "t": 29,
+    "music": 0.005,
+    "speech": 0.572
+   },
+   {
+    "t": 30,
+    "music": 0.009,
+    "speech": 0.572
+   },
+   {
+    "t": 31,
+    "music": 0.004,
+    "speech": 0.008
+   },
+   {
+    "t": 32,
+    "music": 0.006,
+    "speech": 0.002
+   },
+   {
+    "t": 33,
+    "music": 0.006,
+    "speech": 0.002
+   },
+   {
+    "t": 34,
+    "music": 0.006,
+    "speech": 0.002
+   },
+   {
+    "t": 35,
+    "music": 0.006,
+    "speech": 0.002
+   },
+   {
+    "t": 36,
+    "music": 0.005,
+    "speech": 0.002
+   },
+   {
+    "t": 37,
+    "music": 0.002,
+    "speech": 0.002
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 2,
+   "note": "too few events inside the beat range"
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 2,
+   "note": "too few events inside the beat range"
+  },
+  "cut_beat_phase": null,
+  "visual_events_vs_beats_100ms": {
+   "n": 3,
+   "tol_ms": 100,
+   "on_grid_pct": 0.0,
+   "chance_pct": 36.333,
+   "lift": 0.0
+  },
+  "visual_event_beat_phase": null,
+  "edits_vs_beats_100ms": {
+   "n": 6,
+   "tol_ms": 100,
+   "on_grid_pct": 0.0,
+   "chance_pct": 37.333,
+   "lift": 0.0
+  },
+  "edit_beat_phase": {
+   "n": 6,
+   "R": 0.772,
+   "rayleigh_p": 0.021,
+   "mean_offset_ms": 218
+  }
+ },
+ "speech": {
+  "captions": "video.en.vtt",
+  "words": 89,
+  "wpm_over_video": 143.556,
+  "first_word_s": 0.08,
+  "music_markers": 0
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\google-notebooklm-video-overviews-2025\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\google-notebooklm-video-overviews-2025\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\google-notebooklm-video-overviews-2025\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\google-notebooklm-video-overviews-2025\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\google-notebooklm-video-overviews-2025\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 26.7,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 7,
+  "per_min": 11.291,
+  "swap_only": 4,
+  "segment_len_s": {
+   "median": 4.599,
+   "p10": 2.367,
+   "p90": 6.95
+  },
+  "first_edit_s": 3.133,
+  "edits_first_5s": 1,
+  "times": [
+   3.133,
+   5.8,
+   7.467,
+   15.933,
+   22.233,
+   25.0,
+   31.133
+  ],
+  "swap_only_times": [
+   3.133,
+   5.8,
+   7.467,
+   25.0
+  ]
+ }
+}

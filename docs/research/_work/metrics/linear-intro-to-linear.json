@@ -1,0 +1,39 @@
+{
+ "id": "linear-intro-to-linear",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=9Q5BoiIFBiY",
+  "video_id": "9Q5BoiIFBiY",
+  "title": "Intro to Linear",
+  "channel": "Linear",
+  "channel_id": "UCWivgq8xSp7QcXVyPHml-Aw",
+  "channel_url": "https://www.youtube.com/channel/UCWivgq8xSp7QcXVyPHml-Aw",
+  "channel_followers": 15900,
+  "upload_date": "20250609",
+  "duration": 241,
+  "views": 233156,
+  "likes": 1776,
+  "comments": 56,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 52,
+   "channel_uploads_listed": 86,
+   "neighbours": 30,
+   "median_views": 7750,
+   "p25_views": 5275,
+   "p75_views": 13000
+  }
+ },
+ "derived": {
+  "days_since_publish": 549,
+  "views_per_day": 424.7,
+  "like_rate": 0.00762,
+  "comment_rate": 0.00024,
+  "outperformance": 30.08,
+  "views_per_follower_today": 14.664
+ }
+}

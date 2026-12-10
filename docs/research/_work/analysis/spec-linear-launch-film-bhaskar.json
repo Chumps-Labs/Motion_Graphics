@@ -1,0 +1,616 @@
+{
+ "id": "spec-linear-launch-film-bhaskar",
+ "url": "https://www.youtube.com/watch?v=lKwyrKUEPS4",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "lKwyrKUEPS4",
+  "title": "Linear — Product Launch Film",
+  "channel": "Bhaskar Visuals",
+  "channel_id": "UCEzII4ufhEF3r1IGGn9OABQ",
+  "channel_url": "https://www.youtube.com/channel/UCEzII4ufhEF3r1IGGn9OABQ",
+  "uploader": "Bhaskar Visuals",
+  "uploader_id": "@BhaskarVisuals-q7",
+  "channel_follower_count": 7,
+  "upload_date": "20260825",
+  "timestamp": 1787666419,
+  "duration": 26,
+  "view_count": 4552,
+  "like_count": 21,
+  "webpage_url": "https://www.youtube.com/watch?v=lKwyrKUEPS4",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "format_note": "720p+medium",
+  "vcodec": "avc1.64001F",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 26.471,
+  "width": 1280,
+  "height": 720,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1280,
+  "active_h": 720,
+  "active_aspect": "16:9"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 2,
+   "per_min": 4.533,
+   "median_gap_s": 9.792,
+   "p10_gap_s": 4.568,
+   "p90_gap_s": 12.692,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 66.667
+  },
+  "visual_changes_010": {
+   "events": 11,
+   "per_min": 24.933,
+   "median_gap_s": 2.562,
+   "p10_gap_s": 0.042,
+   "p90_gap_s": 3.879,
+   "pct_gaps_le_1s": 41.667,
+   "pct_gaps_gt_4s": 8.333
+  },
+  "hard_cut_times": [
+   9.792,
+   23.208
+  ],
+  "visual_change_times": [
+   3.917,
+   7.458,
+   9.792,
+   9.917,
+   12.708,
+   12.75,
+   12.792,
+   12.833,
+   20.292,
+   20.375,
+   23.208
+  ],
+  "fade_black_times": [],
+  "activity_per_s": [
+   0.001,
+   0.006,
+   0.001,
+   0.008,
+   0.002,
+   0.011,
+   0.002,
+   0.017,
+   0.001,
+   0.035,
+   0.005,
+   0.001,
+   0.04,
+   0.007,
+   0.004,
+   0.014,
+   0.012,
+   0.002,
+   0.004,
+   0.001,
+   0.035,
+   0.001,
+   0.001,
+   0.046,
+   0.001,
+   0.0,
+   0.0
+  ],
+  "luma_per_s": [
+   0.102,
+   0.173,
+   0.125,
+   0.158,
+   0.115,
+   0.182,
+   0.225,
+   0.286,
+   0.289,
+   0.402,
+   0.838,
+   0.834,
+   0.762,
+   0.387,
+   0.411,
+   0.393,
+   0.37,
+   0.381,
+   0.383,
+   0.395,
+   0.28,
+   0.129,
+   0.153,
+   0.729,
+   0.831,
+   0.832,
+   0.832
+  ],
+  "saturation_per_s": [
+   0.0,
+   0.001,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.005,
+   0.006,
+   0.006,
+   0.006,
+   0.001,
+   0.001,
+   0.003,
+   0.012,
+   0.013,
+   0.012,
+   0.015,
+   0.014,
+   0.014,
+   0.014,
+   0.005,
+   0.0,
+   0.0,
+   0.002,
+   0.007,
+   0.007,
+   0.007
+  ],
+  "luma_median": 0.369
+ },
+ "shots": {
+  "shots": 5,
+  "cuts": 4,
+  "cuts_per_min": 9.067,
+  "shot_len_s": {
+   "median": 2.667,
+   "mean": 5.283,
+   "p10": 0.808,
+   "p90": 11.95,
+   "min": 0.542,
+   "max": 15.75
+  },
+  "first_cut_s": 6.25,
+  "cuts_first_5s": 0,
+  "shot_bounds": [
+   [
+    0.0,
+    6.25
+   ],
+   [
+    6.25,
+    7.458
+   ],
+   [
+    7.458,
+    23.208
+   ],
+   [
+    23.208,
+    23.75
+   ],
+   [
+    23.75,
+    26.417
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -18.7,
+  "true_peak_dbtp": -0.4,
+  "lra_lu": 15.6,
+  "tempo_bpm": 129.199,
+  "beat_count": 52,
+  "beat_regularity_cv": 0.047,
+  "beat_strength": 1.688,
+  "beat_times": [
+   0.209,
+   0.697,
+   1.231,
+   1.718,
+   2.206,
+   2.717,
+   3.228,
+   3.692,
+   4.156,
+   4.621,
+   5.085,
+   5.55,
+   6.014,
+   6.478,
+   6.92,
+   7.384,
+   7.848,
+   8.29,
+   8.754,
+   9.172,
+   9.613,
+   10.101,
+   10.542,
+   10.983,
+   11.471,
+   11.935,
+   12.376,
+   12.841,
+   13.305,
+   13.769,
+   14.234,
+   14.675,
+   15.139,
+   15.581,
+   16.022,
+   16.463,
+   16.927,
+   17.392,
+   17.856,
+   18.321,
+   18.762,
+   19.18,
+   19.644,
+   20.085,
+   20.55,
+   21.014,
+   21.478,
+   21.92,
+   22.361,
+   22.825,
+   23.266,
+   23.731
+  ],
+  "hit_times": [
+   0.209,
+   0.464,
+   0.604,
+   0.697,
+   0.859,
+   1.695,
+   1.858,
+   4.087,
+   4.133,
+   4.389,
+   4.621,
+   4.899,
+   4.992,
+   11.146,
+   11.773,
+   19.435,
+   22.709
+  ],
+  "onsets_per_min": 120.132,
+  "tags_top": [
+   {
+    "label": "Music",
+    "p": 0.793
+   },
+   {
+    "label": "Drip",
+    "p": 0.127
+   },
+   {
+    "label": "Heart sounds, heartbeat",
+    "p": 0.119
+   },
+   {
+    "label": "Scary music",
+    "p": 0.072
+   },
+   {
+    "label": "Hum",
+    "p": 0.057
+   },
+   {
+    "label": "Whale vocalization",
+    "p": 0.054
+   },
+   {
+    "label": "Squish",
+    "p": 0.051
+   },
+   {
+    "label": "Soundtrack music",
+    "p": 0.032
+   },
+   {
+    "label": "Speech",
+    "p": 0.031
+   },
+   {
+    "label": "Throbbing",
+    "p": 0.03
+   },
+   {
+    "label": "Heart murmur",
+    "p": 0.03
+   },
+   {
+    "label": "Ambient music",
+    "p": 0.025
+   },
+   {
+    "label": "Inside, small room",
+    "p": 0.018
+   },
+   {
+    "label": "Animal",
+    "p": 0.018
+   },
+   {
+    "label": "Gurgling",
+    "p": 0.016
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Scary music",
+    "p": 0.072
+   },
+   {
+    "label": "Soundtrack music",
+    "p": 0.032
+   },
+   {
+    "label": "Ambient music",
+    "p": 0.025
+   },
+   {
+    "label": "Background music",
+    "p": 0.016
+   },
+   {
+    "label": "New-age music",
+    "p": 0.013
+   },
+   {
+    "label": "Theme music",
+    "p": 0.004
+   }
+  ],
+  "music_share": 0.926,
+  "speech_share": 0.0,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.621,
+    "speech": 0.001
+   },
+   {
+    "t": 1,
+    "music": 0.673,
+    "speech": 0.001
+   },
+   {
+    "t": 2,
+    "music": 0.691,
+    "speech": 0.001
+   },
+   {
+    "t": 3,
+    "music": 0.624,
+    "speech": 0.001
+   },
+   {
+    "t": 4,
+    "music": 0.594,
+    "speech": 0.001
+   },
+   {
+    "t": 5,
+    "music": 0.634,
+    "speech": 0.0
+   },
+   {
+    "t": 6,
+    "music": 0.649,
+    "speech": 0.001
+   },
+   {
+    "t": 7,
+    "music": 0.649,
+    "speech": 0.001
+   },
+   {
+    "t": 8,
+    "music": 0.615,
+    "speech": 0.001
+   },
+   {
+    "t": 9,
+    "music": 0.622,
+    "speech": 0.001
+   },
+   {
+    "t": 10,
+    "music": 0.62,
+    "speech": 0.002
+   },
+   {
+    "t": 11,
+    "music": 0.548,
+    "speech": 0.003
+   },
+   {
+    "t": 12,
+    "music": 0.599,
+    "speech": 0.003
+   },
+   {
+    "t": 13,
+    "music": 0.674,
+    "speech": 0.001
+   },
+   {
+    "t": 14,
+    "music": 0.674,
+    "speech": 0.001
+   },
+   {
+    "t": 15,
+    "music": 0.633,
+    "speech": 0.001
+   },
+   {
+    "t": 16,
+    "music": 0.602,
+    "speech": 0.0
+   },
+   {
+    "t": 17,
+    "music": 0.591,
+    "speech": 0.001
+   },
+   {
+    "t": 18,
+    "music": 0.637,
+    "speech": 0.001
+   },
+   {
+    "t": 19,
+    "music": 0.652,
+    "speech": 0.004
+   },
+   {
+    "t": 20,
+    "music": 0.605,
+    "speech": 0.005
+   },
+   {
+    "t": 21,
+    "music": 0.574,
+    "speech": 0.003
+   },
+   {
+    "t": 22,
+    "music": 0.539,
+    "speech": 0.013
+   },
+   {
+    "t": 23,
+    "music": 0.539,
+    "speech": 0.019
+   },
+   {
+    "t": 24,
+    "music": 0.481,
+    "speech": 0.002
+   },
+   {
+    "t": 25,
+    "music": 0.252,
+    "speech": 0.002
+   },
+   {
+    "t": 26,
+    "music": 0.252,
+    "speech": 0.002
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 3,
+   "tol_ms": 100,
+   "on_grid_pct": 66.667,
+   "chance_pct": 43.167,
+   "lift": 1.544
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 3,
+   "tol_ms": 50,
+   "on_grid_pct": 0.0,
+   "chance_pct": 21.833,
+   "lift": 0.0
+  },
+  "cut_beat_phase": null,
+  "visual_events_vs_beats_100ms": {
+   "n": 7,
+   "tol_ms": 100,
+   "on_grid_pct": 28.571,
+   "chance_pct": 43.071,
+   "lift": 0.663
+  },
+  "visual_event_beat_phase": {
+   "n": 7,
+   "R": 0.375,
+   "rayleigh_p": 0.39,
+   "mean_offset_ms": 224
+  },
+  "hits_vs_visual_events_100ms": {
+   "n": 10,
+   "tol_ms": 100,
+   "on_grid_pct": 0.0,
+   "chance_pct": 8.775,
+   "lift": 0.0
+  },
+  "edits_vs_beats_100ms": {
+   "n": 7,
+   "tol_ms": 100,
+   "on_grid_pct": 57.143,
+   "chance_pct": 43.607,
+   "lift": 1.31
+  },
+  "edit_beat_phase": {
+   "n": 7,
+   "R": 0.144,
+   "rayleigh_p": 0.87,
+   "mean_offset_ms": -71
+  }
+ },
+ "speech": {
+  "captions": "none"
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\spec-linear-launch-film-bhaskar\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\spec-linear-launch-film-bhaskar\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\spec-linear-launch-film-bhaskar\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\spec-linear-launch-film-bhaskar\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\spec-linear-launch-film-bhaskar\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 41.4,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 8,
+  "per_min": 18.133,
+  "swap_only": 4,
+  "segment_len_s": {
+   "median": 1.625,
+   "p10": 0.675,
+   "p90": 4.794
+  },
+  "first_edit_s": 1.542,
+  "edits_first_5s": 2,
+  "times": [
+   1.542,
+   3.917,
+   5.542,
+   6.25,
+   7.458,
+   20.542,
+   23.208,
+   23.75
+  ],
+  "swap_only_times": [
+   1.542,
+   3.917,
+   5.542,
+   20.542
+  ]
+ }
+}

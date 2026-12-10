@@ -1,0 +1,38 @@
+{
+ "id": "apple-event-2020-m1-macs-one-more-thing",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=5AwdkGKmZ0I",
+  "video_id": "5AwdkGKmZ0I",
+  "title": "Apple Event — November 10, 2020",
+  "channel": "Apple",
+  "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_followers": 21100000,
+  "upload_date": "20201110",
+  "duration": 2939,
+  "views": 13590879,
+  "likes": 301427,
+  "comments": null,
+  "live_status": "was_live",
+  "was_live": true,
+  "baseline": {
+   "found": true,
+   "tab": "streams",
+   "position": 17,
+   "channel_uploads_listed": 21,
+   "neighbours": 18,
+   "median_views": 13500000,
+   "p25_views": 9950000,
+   "p75_views": 29000000
+  }
+ },
+ "derived": {
+  "days_since_publish": 2221,
+  "views_per_day": 6119.3,
+  "like_rate": 0.02218,
+  "outperformance": 1.01,
+  "views_per_follower_today": 0.644
+ }
+}

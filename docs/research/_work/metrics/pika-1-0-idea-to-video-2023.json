@@ -1,0 +1,39 @@
+{
+ "id": "pika-1-0-idea-to-video-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=6b10jGNNbXQ",
+  "video_id": "6b10jGNNbXQ",
+  "title": "Introducing Pika 1.0, An Idea-to-Video Platform",
+  "channel": "Pika Labs",
+  "channel_id": "UC0SclYU4iiQRihtmDnak-gQ",
+  "channel_url": "https://www.youtube.com/channel/UC0SclYU4iiQRihtmDnak-gQ",
+  "channel_followers": 14600,
+  "upload_date": "20231128",
+  "duration": 54,
+  "views": 200192,
+  "likes": 2893,
+  "comments": 195,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 74,
+   "channel_uploads_listed": 85,
+   "neighbours": 25,
+   "median_views": 6900,
+   "p25_views": 3900,
+   "p75_views": 14500
+  }
+ },
+ "derived": {
+  "days_since_publish": 1108,
+  "views_per_day": 180.7,
+  "like_rate": 0.01445,
+  "comment_rate": 0.000974,
+  "outperformance": 29.01,
+  "views_per_follower_today": 13.712
+ }
+}

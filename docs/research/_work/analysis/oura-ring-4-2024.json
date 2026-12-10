@@ -1,0 +1,736 @@
+{
+ "id": "oura-ring-4-2024",
+ "url": "https://www.youtube.com/watch?v=lCE7dmBojyg",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "lCE7dmBojyg",
+  "title": "Introducing Oura Ring 4: Sleeker. Smarter. Made for you.",
+  "channel": "ŌURA",
+  "channel_id": "UCf-xFf4xPcT9DVdOkcCaScg",
+  "channel_url": "https://www.youtube.com/channel/UCf-xFf4xPcT9DVdOkcCaScg",
+  "uploader": "ŌURA",
+  "uploader_id": "@oura_ring",
+  "channel_follower_count": 25000,
+  "upload_date": "20241003",
+  "timestamp": 1727938827,
+  "duration": 30,
+  "view_count": 4443656,
+  "like_count": 3425,
+  "comment_count": 171,
+  "webpage_url": "https://www.youtube.com/watch?v=lCE7dmBojyg",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "format_note": "720p+medium",
+  "vcodec": "avc1.4D401F",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 30.093,
+  "width": 1280,
+  "height": 720,
+  "fps": 29.97,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1280,
+  "active_h": 720,
+  "active_aspect": "16:9"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 13,
+   "per_min": 25.92,
+   "median_gap_s": 2.021,
+   "p10_gap_s": 1.296,
+   "p90_gap_s": 2.692,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 7.143
+  },
+  "visual_changes_010": {
+   "events": 18,
+   "per_min": 35.889,
+   "median_gap_s": 1.542,
+   "p10_gap_s": 0.35,
+   "p90_gap_s": 2.392,
+   "pct_gaps_le_1s": 26.316,
+   "pct_gaps_gt_4s": 5.263
+  },
+  "hard_cut_times": [
+   1.667,
+   3.208,
+   5.167,
+   7.458,
+   9.667,
+   10.875,
+   11.958,
+   14.0,
+   16.25,
+   18.25,
+   20.708,
+   23.5,
+   25.0
+  ],
+  "visual_change_times": [
+   1.667,
+   3.208,
+   5.167,
+   7.458,
+   9.667,
+   10.875,
+   10.917,
+   11.167,
+   11.958,
+   14.0,
+   16.25,
+   18.25,
+   19.667,
+   20.042,
+   20.708,
+   23.5,
+   25.0,
+   26.042
+  ],
+  "fade_black_times": [],
+  "activity_per_s": [
+   0.021,
+   0.029,
+   0.005,
+   0.039,
+   0.012,
+   0.029,
+   0.004,
+   0.023,
+   0.01,
+   0.046,
+   0.044,
+   0.051,
+   0.003,
+   0.002,
+   0.032,
+   0.005,
+   0.032,
+   0.003,
+   0.034,
+   0.028,
+   0.036,
+   0.008,
+   0.005,
+   0.021,
+   0.002,
+   0.05,
+   0.021,
+   0.006,
+   0.004,
+   0.003,
+   0.0
+  ],
+  "luma_per_s": [
+   0.568,
+   0.545,
+   0.545,
+   0.436,
+   0.391,
+   0.422,
+   0.518,
+   0.567,
+   0.612,
+   0.551,
+   0.381,
+   0.525,
+   0.344,
+   0.336,
+   0.355,
+   0.364,
+   0.442,
+   0.476,
+   0.328,
+   0.318,
+   0.48,
+   0.368,
+   0.371,
+   0.364,
+   0.359,
+   0.467,
+   0.585,
+   0.605,
+   0.603,
+   0.594,
+   0.591
+  ],
+  "saturation_per_s": [
+   0.119,
+   0.136,
+   0.171,
+   0.154,
+   0.15,
+   0.075,
+   0.078,
+   0.091,
+   0.099,
+   0.105,
+   0.115,
+   0.134,
+   0.104,
+   0.104,
+   0.113,
+   0.117,
+   0.14,
+   0.147,
+   0.127,
+   0.132,
+   0.156,
+   0.116,
+   0.116,
+   0.115,
+   0.114,
+   0.155,
+   0.107,
+   0.109,
+   0.111,
+   0.112,
+   0.113
+  ],
+  "luma_median": 0.466
+ },
+ "shots": {
+  "shots": 15,
+  "cuts": 14,
+  "cuts_per_min": 27.913,
+  "shot_len_s": {
+   "median": 2.002,
+   "mean": 2.002,
+   "p10": 1.141,
+   "p90": 2.649,
+   "min": 1.034,
+   "max": 4.004
+  },
+  "first_cut_s": 1.668,
+  "cuts_first_5s": 2,
+  "shot_bounds": [
+   [
+    0.0,
+    1.668
+   ],
+   [
+    1.668,
+    3.203
+   ],
+   [
+    3.203,
+    5.172
+   ],
+   [
+    5.172,
+    7.441
+   ],
+   [
+    7.441,
+    9.676
+   ],
+   [
+    9.676,
+    10.878
+   ],
+   [
+    10.878,
+    11.979
+   ],
+   [
+    11.979,
+    14.014
+   ],
+   [
+    14.014,
+    16.25
+   ],
+   [
+    16.25,
+    18.252
+   ],
+   [
+    18.252,
+    20.721
+   ],
+   [
+    20.721,
+    23.49
+   ],
+   [
+    23.49,
+    24.992
+   ],
+   [
+    24.992,
+    26.026
+   ],
+   [
+    26.026,
+    30.03
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -27.43,
+  "true_peak_dbtp": -11.93,
+  "lra_lu": 3.1,
+  "silent_track": false,
+  "tempo_bpm": 107.666,
+  "beat_count": 48,
+  "beat_regularity_cv": 0.019,
+  "beat_strength": 5.089,
+  "beat_times": [
+   1.858,
+   2.415,
+   2.972,
+   3.529,
+   4.087,
+   4.644,
+   5.201,
+   5.759,
+   6.316,
+   6.873,
+   7.43,
+   7.964,
+   8.522,
+   9.079,
+   9.636,
+   10.17,
+   10.728,
+   11.285,
+   11.842,
+   12.399,
+   12.957,
+   13.514,
+   14.071,
+   14.629,
+   15.186,
+   15.72,
+   16.3,
+   16.834,
+   17.392,
+   17.949,
+   18.506,
+   19.064,
+   19.621,
+   20.178,
+   20.735,
+   21.269,
+   21.827,
+   22.384,
+   22.965,
+   23.522,
+   24.079,
+   24.613,
+   25.194,
+   25.728,
+   26.285,
+   26.842,
+   27.4,
+   27.957
+  ],
+  "hit_times": [
+   1.858,
+   2.415,
+   2.694,
+   3.251,
+   3.529,
+   4.087,
+   4.923,
+   5.735,
+   6.316,
+   6.85,
+   7.686,
+   7.964,
+   9.079,
+   10.17,
+   11.285,
+   12.121,
+   15.72,
+   16.556,
+   16.834,
+   17.276,
+   17.392,
+   17.949,
+   18.228,
+   18.506,
+   18.646,
+   18.785,
+   18.924,
+   20.155,
+   20.434,
+   20.712,
+   20.991,
+   22.384,
+   24.613,
+   24.892,
+   25.17,
+   25.449,
+   25.728,
+   26.146,
+   26.285,
+   27.957
+  ],
+  "onsets_per_min": 283.121,
+  "tags_top": [
+   {
+    "label": "Music",
+    "p": 0.685
+   },
+   {
+    "label": "Hip hop music",
+    "p": 0.152
+   },
+   {
+    "label": "Singing",
+    "p": 0.119
+   },
+   {
+    "label": "Rapping",
+    "p": 0.111
+   },
+   {
+    "label": "Pop music",
+    "p": 0.081
+   },
+   {
+    "label": "Speech",
+    "p": 0.065
+   },
+   {
+    "label": "Reggae",
+    "p": 0.055
+   },
+   {
+    "label": "Rhythm and blues",
+    "p": 0.053
+   },
+   {
+    "label": "Funk",
+    "p": 0.039
+   },
+   {
+    "label": "Music of Asia",
+    "p": 0.027
+   },
+   {
+    "label": "Inside, small room",
+    "p": 0.025
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.024
+   },
+   {
+    "label": "Soul music",
+    "p": 0.022
+   },
+   {
+    "label": "Animal",
+    "p": 0.022
+   },
+   {
+    "label": "Jazz",
+    "p": 0.021
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Hip hop music",
+    "p": 0.152
+   },
+   {
+    "label": "Pop music",
+    "p": 0.081
+   },
+   {
+    "label": "Reggae",
+    "p": 0.055
+   },
+   {
+    "label": "Rhythm and blues",
+    "p": 0.053
+   },
+   {
+    "label": "Funk",
+    "p": 0.039
+   },
+   {
+    "label": "Music of Asia",
+    "p": 0.027
+   }
+  ],
+  "music_share": 1.0,
+  "speech_share": 0.0,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.416,
+    "speech": 0.008
+   },
+   {
+    "t": 1,
+    "music": 0.373,
+    "speech": 0.009
+   },
+   {
+    "t": 2,
+    "music": 0.522,
+    "speech": 0.007
+   },
+   {
+    "t": 3,
+    "music": 0.615,
+    "speech": 0.007
+   },
+   {
+    "t": 4,
+    "music": 0.569,
+    "speech": 0.003
+   },
+   {
+    "t": 5,
+    "music": 0.683,
+    "speech": 0.003
+   },
+   {
+    "t": 6,
+    "music": 0.683,
+    "speech": 0.003
+   },
+   {
+    "t": 7,
+    "music": 0.621,
+    "speech": 0.007
+   },
+   {
+    "t": 8,
+    "music": 0.548,
+    "speech": 0.008
+   },
+   {
+    "t": 9,
+    "music": 0.538,
+    "speech": 0.012
+   },
+   {
+    "t": 10,
+    "music": 0.658,
+    "speech": 0.019
+   },
+   {
+    "t": 11,
+    "music": 0.658,
+    "speech": 0.013
+   },
+   {
+    "t": 12,
+    "music": 0.541,
+    "speech": 0.004
+   },
+   {
+    "t": 13,
+    "music": 0.632,
+    "speech": 0.004
+   },
+   {
+    "t": 14,
+    "music": 0.632,
+    "speech": 0.004
+   },
+   {
+    "t": 15,
+    "music": 0.628,
+    "speech": 0.004
+   },
+   {
+    "t": 16,
+    "music": 0.593,
+    "speech": 0.005
+   },
+   {
+    "t": 17,
+    "music": 0.585,
+    "speech": 0.006
+   },
+   {
+    "t": 18,
+    "music": 0.596,
+    "speech": 0.005
+   },
+   {
+    "t": 19,
+    "music": 0.585,
+    "speech": 0.013
+   },
+   {
+    "t": 20,
+    "music": 0.445,
+    "speech": 0.013
+   },
+   {
+    "t": 21,
+    "music": 0.415,
+    "speech": 0.005
+   },
+   {
+    "t": 22,
+    "music": 0.472,
+    "speech": 0.006
+   },
+   {
+    "t": 23,
+    "music": 0.571,
+    "speech": 0.005
+   },
+   {
+    "t": 24,
+    "music": 0.603,
+    "speech": 0.013
+   },
+   {
+    "t": 25,
+    "music": 0.561,
+    "speech": 0.007
+   },
+   {
+    "t": 26,
+    "music": 0.575,
+    "speech": 0.007
+   },
+   {
+    "t": 27,
+    "music": 0.691,
+    "speech": 0.003
+   },
+   {
+    "t": 28,
+    "music": 0.711,
+    "speech": 0.003
+   },
+   {
+    "t": 29,
+    "music": 0.675,
+    "speech": 0.003
+   },
+   {
+    "t": 30,
+    "music": 0.442,
+    "speech": 0.001
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 13,
+   "tol_ms": 100,
+   "on_grid_pct": 53.846,
+   "chance_pct": 35.904,
+   "lift": 1.5
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 13,
+   "tol_ms": 50,
+   "on_grid_pct": 38.462,
+   "chance_pct": 17.577,
+   "lift": 2.188
+  },
+  "cut_beat_phase": {
+   "n": 13,
+   "R": 0.227,
+   "rayleigh_p": 0.52,
+   "mean_offset_ms": -5
+  },
+  "visual_events_vs_beats_100ms": {
+   "n": 16,
+   "tol_ms": 100,
+   "on_grid_pct": 50.0,
+   "chance_pct": 36.25,
+   "lift": 1.379
+  },
+  "visual_event_beat_phase": {
+   "n": 16,
+   "R": 0.294,
+   "rayleigh_p": 0.25,
+   "mean_offset_ms": -40
+  },
+  "hits_vs_visual_events_100ms": {
+   "n": 37,
+   "tol_ms": 100,
+   "on_grid_pct": 8.108,
+   "chance_pct": 14.311,
+   "lift": 0.567
+  },
+  "edits_vs_beats_100ms": {
+   "n": 14,
+   "tol_ms": 100,
+   "on_grid_pct": 50.0,
+   "chance_pct": 35.643,
+   "lift": 1.403
+  },
+  "edit_beat_phase": {
+   "n": 14,
+   "R": 0.221,
+   "rayleigh_p": 0.51,
+   "mean_offset_ms": 24
+  }
+ },
+ "speech": {
+  "captions": "none"
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\oura-ring-4-2024\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\oura-ring-4-2024\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\oura-ring-4-2024\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\oura-ring-4-2024\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\oura-ring-4-2024\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 36.5,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 15,
+  "per_min": 29.907,
+  "swap_only": 1,
+  "segment_len_s": {
+   "median": 1.902,
+   "p10": 1.067,
+   "p90": 2.619
+  },
+  "first_edit_s": 1.668,
+  "edits_first_5s": 2,
+  "times": [
+   1.668,
+   3.203,
+   5.172,
+   7.441,
+   9.676,
+   10.878,
+   11.979,
+   14.014,
+   16.25,
+   18.085,
+   18.252,
+   20.721,
+   23.49,
+   24.992,
+   26.026
+  ],
+  "swap_only_times": [
+   18.085
+  ]
+ }
+}

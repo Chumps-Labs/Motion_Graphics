@@ -1,0 +1,39 @@
+{
+ "id": "figure-01-openai-speech-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=Sq1QZB5baNw",
+  "video_id": "Sq1QZB5baNw",
+  "title": "Figure Status Update - OpenAI Speech-to-Speech Reasoning",
+  "channel": "Figure",
+  "channel_id": "UCYlq-KmwPjc1DtsGmthFqSQ",
+  "channel_url": "https://www.youtube.com/channel/UCYlq-KmwPjc1DtsGmthFqSQ",
+  "channel_followers": 260000,
+  "upload_date": "20240313",
+  "duration": 155,
+  "views": 3094245,
+  "likes": 67248,
+  "comments": 6600,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 45,
+   "channel_uploads_listed": 51,
+   "neighbours": 20,
+   "median_views": 260000,
+   "p25_views": 213000,
+   "p75_views": 386750
+  }
+ },
+ "derived": {
+  "days_since_publish": 1002,
+  "views_per_day": 3088.1,
+  "like_rate": 0.02173,
+  "comment_rate": 0.002133,
+  "outperformance": 11.9,
+  "views_per_follower_today": 11.901
+ }
+}

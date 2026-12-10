@@ -1,0 +1,39 @@
+{
+ "id": "linear-releases-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg",
+  "video_id": "6dIwFoQ0eVg",
+  "title": "Introducing Linear Releases",
+  "channel": "Linear",
+  "channel_id": "UCWivgq8xSp7QcXVyPHml-Aw",
+  "channel_url": "https://www.youtube.com/channel/UCWivgq8xSp7QcXVyPHml-Aw",
+  "channel_followers": 15900,
+  "upload_date": "20260430",
+  "duration": 30,
+  "views": 14273,
+  "likes": 157,
+  "comments": 4,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 22,
+   "channel_uploads_listed": 86,
+   "neighbours": 30,
+   "median_views": 6300,
+   "p25_views": 4250,
+   "p75_views": 9525
+  }
+ },
+ "derived": {
+  "days_since_publish": 224,
+  "views_per_day": 63.7,
+  "like_rate": 0.011,
+  "comment_rate": 0.00028,
+  "outperformance": 2.27,
+  "views_per_follower_today": 0.898
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "apple-wwdc-2023-vision-pro",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=GYkq9Rgoj8E",
+  "video_id": "GYkq9Rgoj8E",
+  "title": "WWDC 2023 — June 5 | Apple",
+  "channel": "Apple",
+  "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_followers": 21100000,
+  "upload_date": "20230605",
+  "duration": 7570,
+  "views": 20484098,
+  "likes": 346998,
+  "comments": null,
+  "live_status": "was_live",
+  "was_live": true,
+  "baseline": {
+   "found": true,
+   "tab": "streams",
+   "position": 9,
+   "channel_uploads_listed": 21,
+   "neighbours": 19,
+   "median_views": 13000000,
+   "p25_views": 10000000,
+   "p75_views": 32000000
+  }
+ },
+ "derived": {
+  "days_since_publish": 1284,
+  "views_per_day": 15953.3,
+  "like_rate": 0.01694,
+  "outperformance": 1.58,
+  "views_per_follower_today": 0.971
+ }
+}

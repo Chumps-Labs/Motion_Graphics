@@ -1,0 +1,39 @@
+{
+ "id": "stripe-sessions-2025-product-keynote",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=AWXAd2GhHrg",
+  "video_id": "AWXAd2GhHrg",
+  "title": "Stripe Sessions 2025 | Product keynote",
+  "channel": "Stripe",
+  "channel_id": "UCM1guA1E-RHLO2OyfQPOkEQ",
+  "channel_url": "https://www.youtube.com/channel/UCM1guA1E-RHLO2OyfQPOkEQ",
+  "channel_followers": 123000,
+  "upload_date": "20250507",
+  "duration": 4350,
+  "views": 38613,
+  "likes": 413,
+  "comments": 17,
+  "live_status": "was_live",
+  "was_live": true,
+  "baseline": {
+   "found": true,
+   "tab": "streams",
+   "position": 1,
+   "channel_uploads_listed": 6,
+   "neighbours": 5,
+   "median_views": 34000,
+   "p25_views": 5850,
+   "p75_views": 43000
+  }
+ },
+ "derived": {
+  "days_since_publish": 582,
+  "views_per_day": 66.3,
+  "like_rate": 0.0107,
+  "comment_rate": 0.00044,
+  "outperformance": 1.14,
+  "views_per_follower_today": 0.314
+ }
+}

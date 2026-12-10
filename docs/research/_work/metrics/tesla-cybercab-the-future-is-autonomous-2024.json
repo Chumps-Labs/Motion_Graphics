@@ -1,0 +1,39 @@
+{
+ "id": "tesla-cybercab-the-future-is-autonomous-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=Qfj4urMF8CU",
+  "video_id": "Qfj4urMF8CU",
+  "title": "Cybercab | The Future is Autonomous",
+  "channel": "Tesla",
+  "channel_id": "UC5WjFrtBdufl6CZojX3D8dQ",
+  "channel_url": "https://www.youtube.com/channel/UC5WjFrtBdufl6CZojX3D8dQ",
+  "channel_followers": 3120000,
+  "upload_date": "20241029",
+  "duration": 51,
+  "views": 1740089,
+  "likes": 44922,
+  "comments": 3400,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 64,
+   "channel_uploads_listed": 387,
+   "neighbours": 30,
+   "median_views": 422000,
+   "p25_views": 219750,
+   "p75_views": 772750
+  }
+ },
+ "derived": {
+  "days_since_publish": 772,
+  "views_per_day": 2254.0,
+  "like_rate": 0.02582,
+  "comment_rate": 0.001954,
+  "outperformance": 4.12,
+  "views_per_follower_today": 0.558
+ }
+}

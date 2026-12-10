@@ -23,11 +23,9 @@ reviewed_by: ""               # the lead fills this in
 Two to four sentences: what the video is, what it launches, who made it, and why it's in the corpus.
 
 ## 2. Hype numbers
-| Metric | Value | Platform | Source | Retrieved |
-|---|---|---|---|---|
-
-**Reach context** (each with a source): brand size at launch (followers or subscribers), the news cycle,
-paid promotion, distribution (who shared it).
+<!-- HYPE:AUTO -->
+Filled by `tools/research/build_corpus.py` from the metrics pull. Analysts are not shown these numbers, so
+popularity can't bias the craft ratings.
 
 ## 3. Structure
 **Measured** (copied from `analysis.json`, not eyeballed): duration · shots · cuts/min ·
@@ -65,10 +63,11 @@ median / p10 / p90 shot length · cuts in the first 5 s · time of the first cut
 CTA text and timing, end-card duration, logo sting, URL / handle / QR / price / date, aspect ratio(s)
 and the platform versions known to exist.
 
-## 7. Why it worked, or didn't
-- **Craft:** the specific moments that earn attention (with timestamps).
-- **Not craft:** product novelty, brand, timing and news cycle, audience size, distribution, paid push.
-- **Attribution estimate:** craft's share of the outcome (low / medium / high), with a paragraph of reasoning.
+## 7. Craft assessment
+- **Strongest craft moments:** the specific moments that would stop a viewer, with timestamps.
+- **Weakest points:** what a top motion studio would fix, with timestamps.
+- **Likely non-craft factors** (from the content only, no numbers): product novelty, brand, timing or
+  controversy that is visible or audible in the video itself.
 
 ## 8. Pattern tags
 Tags from [`../patterns.md`](../patterns.md), comma-separated; only what is visible or audible.
@@ -80,3 +79,11 @@ Proposed tags: `new:tag` — one-line definition.
   only, never redistributed.
 - Timestamps are seconds from the start of the primary URL's video (or of `section`, if set).
 - Open questions the frames couldn't settle:
+
+## 10. Scorecard
+Fill every field; use `null` only when the dimension doesn't apply. Anchors are in the sheet brief.
+
+```json
+{"hook": 0, "clarity": 0, "motion": 0, "product_shown": 0, "typography": 0, "sound": 0, "pacing": 0,
+ "ending": 0, "overall_craft": 0, "style": "", "best_moment_s": 0, "weakest": ""}
+```

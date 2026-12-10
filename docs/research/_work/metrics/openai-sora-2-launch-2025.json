@@ -1,0 +1,38 @@
+{
+ "id": "openai-sora-2-launch-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+  "video_id": "gzneGhpXwjU",
+  "title": "Introducing Sora 2",
+  "channel": "OpenAI",
+  "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+  "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+  "channel_followers": 2140000,
+  "upload_date": "20250930",
+  "duration": 1239,
+  "views": 552902,
+  "likes": null,
+  "comments": 1700,
+  "live_status": "was_live",
+  "was_live": true,
+  "baseline": {
+   "found": true,
+   "tab": "streams",
+   "position": 8,
+   "channel_uploads_listed": 36,
+   "neighbours": 23,
+   "median_views": 382000,
+   "p25_views": 216000,
+   "p75_views": 708000
+  }
+ },
+ "derived": {
+  "days_since_publish": 436,
+  "views_per_day": 1268.1,
+  "comment_rate": 0.003075,
+  "outperformance": 1.45,
+  "views_per_follower_today": 0.258
+ }
+}

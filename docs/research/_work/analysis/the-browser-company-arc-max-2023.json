@@ -1,0 +1,612 @@
+{
+ "id": "the-browser-company-arc-max-2023",
+ "url": "https://www.youtube.com/watch?v=ttylMKwIe7c",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "ttylMKwIe7c",
+  "title": "Arc Max | Bringing AI to Arc Browser",
+  "channel": "The Browser Company",
+  "channel_id": "UCT5qXmLacW_a4DE-3EgeOiQ",
+  "channel_url": "https://www.youtube.com/channel/UCT5qXmLacW_a4DE-3EgeOiQ",
+  "uploader": "The Browser Company",
+  "uploader_id": "@TheBrowserCompany",
+  "channel_follower_count": 95900,
+  "upload_date": "20231005",
+  "timestamp": 1696516786,
+  "duration": 18,
+  "view_count": 46125,
+  "like_count": 996,
+  "comment_count": 89,
+  "webpage_url": "https://www.youtube.com/watch?v=ttylMKwIe7c",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 720,
+  "fps": 29,
+  "format_note": "720p+medium",
+  "vcodec": "avc1.64001F",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 18.019,
+  "width": 1280,
+  "height": 720,
+  "fps": 29.383,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1076,
+  "active_h": 716,
+  "active_aspect": "4:3"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 14,
+   "per_min": 46.617,
+   "median_gap_s": 0.917,
+   "p10_gap_s": 0.25,
+   "p90_gap_s": 2.517,
+   "pct_gaps_le_1s": 53.333,
+   "pct_gaps_gt_4s": 0.0
+  },
+  "visual_changes_010": {
+   "events": 18,
+   "per_min": 59.937,
+   "median_gap_s": 0.792,
+   "p10_gap_s": 0.042,
+   "p90_gap_s": 1.983,
+   "pct_gaps_le_1s": 63.158,
+   "pct_gaps_gt_4s": 0.0
+  },
+  "hard_cut_times": [
+   0.042,
+   0.542,
+   3.292,
+   5.458,
+   6.583,
+   7.917,
+   8.833,
+   9.583,
+   10.667,
+   11.167,
+   11.958,
+   12.042,
+   13.833,
+   17.375
+  ],
+  "visual_change_times": [
+   0.042,
+   0.542,
+   3.292,
+   4.167,
+   5.458,
+   6.583,
+   7.917,
+   8.833,
+   9.292,
+   9.583,
+   10.667,
+   11.167,
+   11.958,
+   12.042,
+   13.833,
+   17.375,
+   17.417,
+   17.458
+  ],
+  "fade_black_times": [
+   17.375
+  ],
+  "activity_per_s": [
+   0.052,
+   0.013,
+   0.011,
+   0.045,
+   0.011,
+   0.048,
+   0.045,
+   0.028,
+   0.013,
+   0.039,
+   0.022,
+   0.048,
+   0.019,
+   0.022,
+   0.001,
+   0.001,
+   0.002,
+   0.05,
+   null
+  ],
+  "luma_per_s": [
+   0.47,
+   0.573,
+   0.579,
+   0.359,
+   0.266,
+   0.511,
+   0.544,
+   0.299,
+   0.384,
+   0.493,
+   0.482,
+   0.649,
+   0.447,
+   0.419,
+   0.267,
+   0.265,
+   0.269,
+   0.319,
+   null
+  ],
+  "saturation_per_s": [
+   0.012,
+   0.028,
+   0.028,
+   0.055,
+   0.066,
+   0.053,
+   0.05,
+   0.05,
+   0.096,
+   0.061,
+   0.055,
+   0.063,
+   0.294,
+   0.333,
+   0.555,
+   0.557,
+   0.553,
+   0.217,
+   null
+  ],
+  "luma_median": 0.382
+ },
+ "shots": {
+  "shots": 14,
+  "cuts": 13,
+  "cuts_per_min": 43.288,
+  "shot_len_s": {
+   "median": 0.987,
+   "mean": 1.284,
+   "p10": 0.555,
+   "p90": 2.501,
+   "min": 0.476,
+   "max": 3.539
+  },
+  "first_cut_s": 0.545,
+  "cuts_first_5s": 3,
+  "shot_bounds": [
+   [
+    0.0,
+    0.545
+   ],
+   [
+    0.545,
+    3.301
+   ],
+   [
+    3.301,
+    4.152
+   ],
+   [
+    4.152,
+    5.445
+   ],
+   [
+    5.445,
+    6.602
+   ],
+   [
+    6.602,
+    7.93
+   ],
+   [
+    7.93,
+    8.815
+   ],
+   [
+    8.815,
+    9.597
+   ],
+   [
+    9.597,
+    10.686
+   ],
+   [
+    10.686,
+    11.163
+   ],
+   [
+    11.163,
+    11.946
+   ],
+   [
+    11.946,
+    13.852
+   ],
+   [
+    13.852,
+    17.391
+   ],
+   [
+    17.391,
+    17.97
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -26.12,
+  "true_peak_dbtp": -7.98,
+  "lra_lu": 3.0,
+  "silent_track": false,
+  "tempo_bpm": 129.199,
+  "beat_count": 39,
+  "beat_regularity_cv": 0.038,
+  "beat_strength": 5.036,
+  "beat_times": [
+   0.209,
+   0.72,
+   1.184,
+   1.625,
+   2.09,
+   2.554,
+   2.995,
+   3.437,
+   3.901,
+   4.365,
+   4.83,
+   5.271,
+   5.712,
+   6.153,
+   6.641,
+   7.082,
+   7.523,
+   7.988,
+   8.452,
+   8.893,
+   9.358,
+   9.799,
+   10.263,
+   10.704,
+   11.146,
+   11.61,
+   12.098,
+   12.585,
+   13.026,
+   13.468,
+   13.932,
+   14.396,
+   14.838,
+   15.279,
+   15.743,
+   16.208,
+   16.649,
+   17.09,
+   17.531
+  ],
+  "hit_times": [
+   0.07,
+   0.72,
+   1.184,
+   2.995,
+   4.69,
+   6.153,
+   7.964,
+   8.452,
+   9.799,
+   10.263,
+   11.61,
+   12.423,
+   13.444,
+   13.932,
+   15.279,
+   15.743,
+   16.184,
+   16.625,
+   17.09,
+   17.508
+  ],
+  "onsets_per_min": 206.452,
+  "tags_top": [
+   {
+    "label": "Music",
+    "p": 0.906
+   },
+   {
+    "label": "Camera",
+    "p": 0.094
+   },
+   {
+    "label": "Pink noise",
+    "p": 0.058
+   },
+   {
+    "label": "Mouse",
+    "p": 0.052
+   },
+   {
+    "label": "Speech",
+    "p": 0.042
+   },
+   {
+    "label": "Inside, small room",
+    "p": 0.036
+   },
+   {
+    "label": "Scissors",
+    "p": 0.033
+   },
+   {
+    "label": "Animal",
+    "p": 0.032
+   },
+   {
+    "label": "Single-lens reflex camera",
+    "p": 0.032
+   },
+   {
+    "label": "Static",
+    "p": 0.031
+   },
+   {
+    "label": "Outside, rural or natural",
+    "p": 0.03
+   },
+   {
+    "label": "Spray",
+    "p": 0.023
+   },
+   {
+    "label": "White noise",
+    "p": 0.021
+   },
+   {
+    "label": "Scrape",
+    "p": 0.018
+   },
+   {
+    "label": "Rub",
+    "p": 0.014
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Music for children",
+    "p": 0.005
+   }
+  ],
+  "music_share": 0.947,
+  "speech_share": 0.0,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.61,
+    "speech": 0.006
+   },
+   {
+    "t": 1,
+    "music": 0.61,
+    "speech": 0.008
+   },
+   {
+    "t": 2,
+    "music": 0.497,
+    "speech": 0.006
+   },
+   {
+    "t": 3,
+    "music": 0.478,
+    "speech": 0.006
+   },
+   {
+    "t": 4,
+    "music": 0.424,
+    "speech": 0.009
+   },
+   {
+    "t": 5,
+    "music": 0.396,
+    "speech": 0.012
+   },
+   {
+    "t": 6,
+    "music": 0.481,
+    "speech": 0.005
+   },
+   {
+    "t": 7,
+    "music": 0.473,
+    "speech": 0.025
+   },
+   {
+    "t": 8,
+    "music": 0.567,
+    "speech": 0.071
+   },
+   {
+    "t": 9,
+    "music": 0.627,
+    "speech": 0.068
+   },
+   {
+    "t": 10,
+    "music": 0.616,
+    "speech": 0.011
+   },
+   {
+    "t": 11,
+    "music": 0.588,
+    "speech": 0.018
+   },
+   {
+    "t": 12,
+    "music": 0.516,
+    "speech": 0.009
+   },
+   {
+    "t": 13,
+    "music": 0.382,
+    "speech": 0.014
+   },
+   {
+    "t": 14,
+    "music": 0.487,
+    "speech": 0.028
+   },
+   {
+    "t": 15,
+    "music": 0.579,
+    "speech": 0.028
+   },
+   {
+    "t": 16,
+    "music": 0.741,
+    "speech": 0.005
+   },
+   {
+    "t": 17,
+    "music": 0.715,
+    "speech": 0.004
+   },
+   {
+    "t": 18,
+    "music": 0.149,
+    "speech": 0.001
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 13,
+   "tol_ms": 100,
+   "on_grid_pct": 46.154,
+   "chance_pct": 45.308,
+   "lift": 1.019
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 13,
+   "tol_ms": 50,
+   "on_grid_pct": 23.077,
+   "chance_pct": 23.615,
+   "lift": 0.977
+  },
+  "cut_beat_phase": {
+   "n": 13,
+   "R": 0.5,
+   "rayleigh_p": 0.036,
+   "mean_offset_ms": -112
+  },
+  "visual_events_vs_beats_100ms": {
+   "n": 14,
+   "tol_ms": 100,
+   "on_grid_pct": 50.0,
+   "chance_pct": 45.357,
+   "lift": 1.102
+  },
+  "visual_event_beat_phase": {
+   "n": 14,
+   "R": 0.539,
+   "rayleigh_p": 0.014,
+   "mean_offset_ms": -116
+  },
+  "hits_vs_visual_events_100ms": {
+   "n": 19,
+   "tol_ms": 100,
+   "on_grid_pct": 15.789,
+   "chance_pct": 16.513,
+   "lift": 0.956
+  },
+  "edits_vs_beats_100ms": {
+   "n": 24,
+   "tol_ms": 100,
+   "on_grid_pct": 41.667,
+   "chance_pct": 45.083,
+   "lift": 0.924
+  },
+  "edit_beat_phase": {
+   "n": 24,
+   "R": 0.284,
+   "rayleigh_p": 0.14,
+   "mean_offset_ms": -118
+  }
+ },
+ "speech": {
+  "captions": "none"
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-max-2023\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-max-2023\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-max-2023\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-max-2023\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\the-browser-company-arc-max-2023\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 56.8,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 24,
+  "per_min": 79.916,
+  "swap_only": 14,
+  "segment_len_s": {
+   "median": 0.613,
+   "p10": 0.306,
+   "p90": 1.069
+  },
+  "first_edit_s": 0.545,
+  "edits_first_5s": 5,
+  "times": [
+   0.545,
+   3.301,
+   3.88,
+   4.152,
+   4.697,
+   5.445,
+   5.922,
+   6.602,
+   7.317,
+   7.93,
+   8.815,
+   9.291,
+   9.597,
+   9.904,
+   10.21,
+   10.686,
+   11.163,
+   11.946,
+   12.694,
+   13.852,
+   14.804,
+   15.928,
+   16.404,
+   17.391
+  ],
+  "swap_only_times": [
+   3.88,
+   4.697,
+   5.922,
+   7.317,
+   9.291,
+   9.427,
+   9.904,
+   10.006,
+   10.21,
+   10.346,
+   12.694,
+   14.804,
+   15.928,
+   16.404
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "google-veo-3-reveal-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+  "video_id": "ODyROOW1dCo",
+  "title": "Meet Veo 3, our latest video generation model",
+  "channel": "Google",
+  "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_followers": 14800000,
+  "upload_date": "20250530",
+  "duration": 71,
+  "views": 361083,
+  "likes": 1839,
+  "comments": 205,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 162,
+   "channel_uploads_listed": 2036,
+   "neighbours": 30,
+   "median_views": 155500,
+   "p25_views": 74250,
+   "p75_views": 287250
+  }
+ },
+ "derived": {
+  "days_since_publish": 559,
+  "views_per_day": 645.9,
+  "like_rate": 0.00509,
+  "comment_rate": 0.000568,
+  "outperformance": 2.32,
+  "views_per_follower_today": 0.024
+ }
+}

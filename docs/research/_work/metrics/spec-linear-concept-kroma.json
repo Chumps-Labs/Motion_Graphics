@@ -1,0 +1,39 @@
+{
+ "id": "spec-linear-concept-kroma",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=KpOIJ5rGmmY",
+  "video_id": "KpOIJ5rGmmY",
+  "title": "Linear App - High-Converting SaaS Product Video Concept",
+  "channel": "Kroma Studio",
+  "channel_id": "UC0t-SwumgIUtBaTXVWNfZDw",
+  "channel_url": "https://www.youtube.com/channel/UC0t-SwumgIUtBaTXVWNfZDw",
+  "channel_followers": 13,
+  "upload_date": "20260620",
+  "duration": 44,
+  "views": 1245,
+  "likes": 26,
+  "comments": 4,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 5,
+   "channel_uploads_listed": 6,
+   "neighbours": 5,
+   "median_views": 106,
+   "p25_views": 38,
+   "p75_views": 134
+  }
+ },
+ "derived": {
+  "days_since_publish": 173,
+  "views_per_day": 7.2,
+  "like_rate": 0.02088,
+  "comment_rate": 0.003213,
+  "outperformance": 11.75,
+  "views_per_follower_today": 95.769
+ }
+}

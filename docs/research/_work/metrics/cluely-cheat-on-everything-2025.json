@@ -1,0 +1,55 @@
+{
+ "id": "cluely-cheat-on-everything-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=Rz3LD7u2KX8",
+  "video_id": "Rz3LD7u2KX8",
+  "title": "Cluely (Cheating Tool for Literally Everything)",
+  "channel": "Cluely",
+  "channel_id": "UC0icYK7vhQxoG20U0PRDivg",
+  "channel_url": "https://www.youtube.com/channel/UC0icYK7vhQxoG20U0PRDivg",
+  "channel_followers": 387000,
+  "upload_date": "20250420",
+  "duration": 99,
+  "views": 199957,
+  "likes": 2718,
+  "comments": 281,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 25,
+   "channel_uploads_listed": 45,
+   "neighbours": 30,
+   "median_views": 8950,
+   "p25_views": 1000,
+   "p75_views": 42250
+  }
+ },
+ "x": {
+  "url": "https://x.com/im_roy_lee/status/1914061483149001132",
+  "views": 13350752,
+  "likes": 24964,
+  "reposts": 1316,
+  "replies": 1764,
+  "quotes": 3102,
+  "bookmarks": 11895,
+  "created_at": "Sun Apr 20 20:59:53 +0000 2025",
+  "author": "im_roy_lee",
+  "author_followers_today": 255647,
+  "has_video": true
+ },
+ "derived": {
+  "days_since_publish": 599,
+  "views_per_day": 333.8,
+  "like_rate": 0.01359,
+  "comment_rate": 0.001405,
+  "outperformance": 22.34,
+  "views_per_follower_today": 0.517,
+  "x_like_rate": 0.00187,
+  "x_repost_rate": 9.9e-05,
+  "x_views_per_follower_today": 52.223
+ }
+}

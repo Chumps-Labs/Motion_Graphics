@@ -1,0 +1,40 @@
+{
+ "id": "notion-notion-3-0-agents-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=R1cF4T4lgI4",
+  "video_id": "R1cF4T4lgI4",
+  "title": "Introducing Notion 3.0: Agents",
+  "channel": "Notion",
+  "channel_id": "UCoSvlWS5XcwaSzIcbuJ-Ysg",
+  "channel_url": "https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg",
+  "channel_followers": 351000,
+  "upload_date": "20250918",
+  "duration": 90,
+  "views": 15762972,
+  "likes": 6379,
+  "comments": 183,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 137,
+   "channel_uploads_listed": 634,
+   "neighbours": 30,
+   "median_views": 5400,
+   "p25_views": 3250,
+   "p75_views": 16750
+  }
+ },
+ "derived": {
+  "days_since_publish": 448,
+  "views_per_day": 35185.2,
+  "like_rate": 0.0004,
+  "comment_rate": 1.2e-05,
+  "outperformance": 2919.07,
+  "views_per_follower_today": 44.909,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "apple-airpods-pro-3-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=EMmKs8vMKhU",
+  "video_id": "EMmKs8vMKhU",
+  "title": "AirPods Pro 3",
+  "channel": "Apple",
+  "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_followers": 21100000,
+  "upload_date": "20250909",
+  "duration": 48,
+  "views": 3476670,
+  "likes": 41636,
+  "comments": null,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 80,
+   "channel_uploads_listed": 119,
+   "neighbours": 30,
+   "median_views": 759000,
+   "p25_views": 348250,
+   "p75_views": 1900000
+  }
+ },
+ "derived": {
+  "days_since_publish": 457,
+  "views_per_day": 7607.6,
+  "like_rate": 0.01198,
+  "outperformance": 4.58,
+  "views_per_follower_today": 0.165
+ }
+}

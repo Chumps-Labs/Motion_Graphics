@@ -1,0 +1,942 @@
+{
+ "id": "apple-airpods-pro-3-2025",
+ "url": "https://www.youtube.com/watch?v=EMmKs8vMKhU",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "EMmKs8vMKhU",
+  "title": "AirPods Pro 3",
+  "channel": "Apple",
+  "channel_id": "UCE_M8A5yxnLfW0KghEeajjw",
+  "channel_url": "https://www.youtube.com/channel/UCE_M8A5yxnLfW0KghEeajjw",
+  "uploader": "Apple",
+  "uploader_id": "@Apple",
+  "channel_follower_count": 21100000,
+  "upload_date": "20250909",
+  "timestamp": 1757443214,
+  "duration": 48,
+  "view_count": 3476756,
+  "like_count": 41637,
+  "webpage_url": "https://www.youtube.com/watch?v=EMmKs8vMKhU",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "format_note": "720p+English original (default), medium",
+  "vcodec": "avc1.4D401F",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 47.926,
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1280,
+  "active_h": 720,
+  "active_aspect": "16:9"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 10,
+   "per_min": 12.519,
+   "median_gap_s": 4.625,
+   "p10_gap_s": 1.208,
+   "p90_gap_s": 6.167,
+   "pct_gaps_le_1s": 9.091,
+   "pct_gaps_gt_4s": 63.636
+  },
+  "visual_changes_010": {
+   "events": 33,
+   "per_min": 41.314,
+   "median_gap_s": 0.5,
+   "p10_gap_s": 0.042,
+   "p90_gap_s": 4.358,
+   "pct_gaps_le_1s": 58.824,
+   "pct_gaps_gt_4s": 11.765
+  },
+  "hard_cut_times": [
+   2.458,
+   2.5,
+   11.583,
+   17.75,
+   18.958,
+   23.583,
+   28.167,
+   32.0,
+   37.958,
+   42.875
+  ],
+  "visual_change_times": [
+   2.458,
+   2.5,
+   2.625,
+   4.25,
+   4.292,
+   6.708,
+   10.25,
+   10.292,
+   11.583,
+   11.917,
+   11.958,
+   14.375,
+   14.417,
+   15.375,
+   16.625,
+   16.667,
+   16.792,
+   17.75,
+   18.417,
+   18.458,
+   18.583,
+   18.625,
+   18.792,
+   18.958,
+   22.375,
+   23.583,
+   28.167,
+   32.0,
+   32.042,
+   32.083,
+   32.125,
+   37.958,
+   42.875
+  ],
+  "fade_black_times": [],
+  "activity_per_s": [
+   0.014,
+   0.007,
+   0.068,
+   0.016,
+   0.03,
+   0.011,
+   0.021,
+   0.009,
+   0.013,
+   0.031,
+   0.041,
+   0.076,
+   0.009,
+   0.001,
+   0.03,
+   0.026,
+   0.043,
+   0.054,
+   0.078,
+   0.004,
+   0.003,
+   0.002,
+   0.023,
+   0.041,
+   0.003,
+   0.003,
+   0.002,
+   0.003,
+   0.051,
+   0.001,
+   0.001,
+   0.004,
+   0.063,
+   0.017,
+   0.023,
+   0.009,
+   0.008,
+   0.016,
+   0.004,
+   0.004,
+   0.006,
+   0.001,
+   0.043,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "luma_per_s": [
+   0.87,
+   0.876,
+   0.766,
+   0.803,
+   0.824,
+   0.854,
+   0.845,
+   0.853,
+   0.85,
+   0.769,
+   0.684,
+   0.546,
+   0.829,
+   0.837,
+   0.795,
+   0.799,
+   0.772,
+   0.665,
+   0.678,
+   0.871,
+   0.863,
+   0.866,
+   0.826,
+   0.724,
+   0.604,
+   0.594,
+   0.592,
+   0.592,
+   0.769,
+   0.85,
+   0.853,
+   0.852,
+   0.754,
+   0.812,
+   0.825,
+   0.878,
+   0.788,
+   0.755,
+   0.875,
+   0.868,
+   0.865,
+   0.875,
+   0.773,
+   0.063,
+   0.063,
+   0.063,
+   0.063,
+   0.063
+  ],
+  "saturation_per_s": [
+   0.025,
+   0.02,
+   0.022,
+   0.015,
+   0.024,
+   0.025,
+   0.015,
+   0.003,
+   0.01,
+   0.028,
+   0.009,
+   0.006,
+   0.011,
+   0.013,
+   0.011,
+   0.01,
+   0.011,
+   0.01,
+   0.008,
+   0.008,
+   0.008,
+   0.008,
+   0.011,
+   0.015,
+   0.017,
+   0.019,
+   0.019,
+   0.02,
+   0.013,
+   0.01,
+   0.011,
+   0.012,
+   0.014,
+   0.011,
+   0.01,
+   0.008,
+   0.041,
+   0.059,
+   0.009,
+   0.009,
+   0.01,
+   0.008,
+   0.007,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "luma_median": 0.814
+ },
+ "shots": {
+  "shots": 14,
+  "cuts": 13,
+  "cuts_per_min": 16.275,
+  "shot_len_s": {
+   "median": 3.7,
+   "mean": 3.419,
+   "p10": 1.02,
+   "p90": 5.677,
+   "min": 0.233,
+   "max": 6.7
+  },
+  "first_cut_s": 6.7,
+  "cuts_first_5s": 0,
+  "shot_bounds": [
+   [
+    0.0,
+    6.7
+   ],
+   [
+    6.7,
+    6.933
+   ],
+   [
+    6.933,
+    8.0
+   ],
+   [
+    8.0,
+    11.567
+   ],
+   [
+    11.567,
+    14.367
+   ],
+   [
+    14.367,
+    15.367
+   ],
+   [
+    15.367,
+    17.733
+   ],
+   [
+    17.733,
+    18.967
+   ],
+   [
+    18.967,
+    23.567
+   ],
+   [
+    23.567,
+    28.167
+   ],
+   [
+    28.167,
+    32.0
+   ],
+   [
+    32.0,
+    37.967
+   ],
+   [
+    37.967,
+    42.867
+   ],
+   [
+    42.867,
+    47.867
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -18.95,
+  "true_peak_dbtp": -1.78,
+  "lra_lu": 2.8,
+  "silent_track": false,
+  "tempo_bpm": 129.199,
+  "beat_count": 79,
+  "beat_regularity_cv": 0.038,
+  "beat_strength": 4.479,
+  "beat_times": [
+   3.32,
+   3.785,
+   4.249,
+   4.714,
+   5.155,
+   5.619,
+   6.084,
+   6.548,
+   7.012,
+   7.5,
+   8.011,
+   8.499,
+   9.033,
+   9.543,
+   10.031,
+   10.495,
+   10.96,
+   11.401,
+   11.865,
+   12.33,
+   12.794,
+   13.235,
+   13.723,
+   14.187,
+   14.629,
+   15.093,
+   15.581,
+   16.045,
+   16.509,
+   16.951,
+   17.415,
+   17.879,
+   18.344,
+   18.785,
+   19.249,
+   19.714,
+   20.178,
+   20.643,
+   21.107,
+   21.595,
+   22.036,
+   22.5,
+   22.965,
+   23.429,
+   23.87,
+   24.311,
+   24.776,
+   25.24,
+   25.728,
+   26.169,
+   26.633,
+   27.074,
+   27.562,
+   28.003,
+   28.468,
+   28.955,
+   29.42,
+   29.861,
+   30.325,
+   30.79,
+   31.254,
+   31.695,
+   32.16,
+   32.647,
+   33.112,
+   33.553,
+   34.017,
+   34.482,
+   34.946,
+   35.41,
+   35.852,
+   36.339,
+   36.804,
+   37.245,
+   37.709,
+   38.174,
+   38.638,
+   39.079,
+   39.544
+  ],
+  "hit_times": [
+   3.32,
+   4.481,
+   4.807,
+   5.062,
+   5.155,
+   6.548,
+   6.664,
+   7.709,
+   8.499,
+   8.847,
+   9.311,
+   10.356,
+   10.96,
+   11.378,
+   11.865,
+   12.19,
+   12.446,
+   13.003,
+   13.235,
+   13.932,
+   14.048,
+   14.629,
+   15.093,
+   15.882,
+   16.231,
+   16.695,
+   16.951,
+   17.415,
+   17.74,
+   18.112,
+   18.344,
+   18.553,
+   19.249,
+   19.574,
+   20.387,
+   20.643,
+   22.5,
+   22.686,
+   23.29,
+   23.615,
+   23.87,
+   24.079,
+   24.311,
+   24.776,
+   26.146,
+   26.958,
+   29.141,
+   29.605,
+   29.838,
+   30.325,
+   31.022,
+   31.463,
+   31.695,
+   32.16,
+   32.833,
+   33.297,
+   33.53,
+   34.691,
+   35.852,
+   37.709,
+   38.847,
+   39.079,
+   39.544
+  ],
+  "onsets_per_min": 234.111,
+  "tags_top": [
+   {
+    "label": "Music",
+    "p": 0.694
+   },
+   {
+    "label": "Heart murmur",
+    "p": 0.499
+   },
+   {
+    "label": "Heart sounds, heartbeat",
+    "p": 0.354
+   },
+   {
+    "label": "Speech",
+    "p": 0.266
+   },
+   {
+    "label": "Throbbing",
+    "p": 0.115
+   },
+   {
+    "label": "Hum",
+    "p": 0.082
+   },
+   {
+    "label": "Child speech, kid speaking",
+    "p": 0.049
+   },
+   {
+    "label": "Inside, small room",
+    "p": 0.035
+   },
+   {
+    "label": "Sidetone",
+    "p": 0.03
+   },
+   {
+    "label": "Stomach rumble",
+    "p": 0.025
+   },
+   {
+    "label": "Knock",
+    "p": 0.024
+   },
+   {
+    "label": "Music for children",
+    "p": 0.019
+   },
+   {
+    "label": "Skateboard",
+    "p": 0.019
+   },
+   {
+    "label": "Baby laughter",
+    "p": 0.018
+   },
+   {
+    "label": "Singing",
+    "p": 0.017
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Music for children",
+    "p": 0.019
+   },
+   {
+    "label": "Swing music",
+    "p": 0.01
+   },
+   {
+    "label": "Musical instrument",
+    "p": 0.008
+   },
+   {
+    "label": "Funny music",
+    "p": 0.008
+   },
+   {
+    "label": "Jazz",
+    "p": 0.006
+   },
+   {
+    "label": "Music of Latin America",
+    "p": 0.005
+   }
+  ],
+  "music_share": 0.833,
+  "speech_share": 0.042,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.16,
+    "speech": 0.002
+   },
+   {
+    "t": 1,
+    "music": 0.562,
+    "speech": 0.001
+   },
+   {
+    "t": 2,
+    "music": 0.633,
+    "speech": 0.02
+   },
+   {
+    "t": 3,
+    "music": 0.581,
+    "speech": 0.403
+   },
+   {
+    "t": 4,
+    "music": 0.572,
+    "speech": 0.403
+   },
+   {
+    "t": 5,
+    "music": 0.572,
+    "speech": 0.017
+   },
+   {
+    "t": 6,
+    "music": 0.711,
+    "speech": 0.017
+   },
+   {
+    "t": 7,
+    "music": 0.711,
+    "speech": 0.076
+   },
+   {
+    "t": 8,
+    "music": 0.63,
+    "speech": 0.075
+   },
+   {
+    "t": 9,
+    "music": 0.567,
+    "speech": 0.007
+   },
+   {
+    "t": 10,
+    "music": 0.589,
+    "speech": 0.046
+   },
+   {
+    "t": 11,
+    "music": 0.576,
+    "speech": 0.089
+   },
+   {
+    "t": 12,
+    "music": 0.615,
+    "speech": 0.053
+   },
+   {
+    "t": 13,
+    "music": 0.626,
+    "speech": 0.016
+   },
+   {
+    "t": 14,
+    "music": 0.638,
+    "speech": 0.157
+   },
+   {
+    "t": 15,
+    "music": 0.647,
+    "speech": 0.157
+   },
+   {
+    "t": 16,
+    "music": 0.6,
+    "speech": 0.008
+   },
+   {
+    "t": 17,
+    "music": 0.517,
+    "speech": 0.009
+   },
+   {
+    "t": 18,
+    "music": 0.658,
+    "speech": 0.007
+   },
+   {
+    "t": 19,
+    "music": 0.658,
+    "speech": 0.008
+   },
+   {
+    "t": 20,
+    "music": 0.548,
+    "speech": 0.012
+   },
+   {
+    "t": 21,
+    "music": 0.609,
+    "speech": 0.012
+   },
+   {
+    "t": 22,
+    "music": 0.59,
+    "speech": 0.009
+   },
+   {
+    "t": 23,
+    "music": 0.599,
+    "speech": 0.01
+   },
+   {
+    "t": 24,
+    "music": 0.581,
+    "speech": 0.013
+   },
+   {
+    "t": 25,
+    "music": 0.579,
+    "speech": 0.006
+   },
+   {
+    "t": 26,
+    "music": 0.584,
+    "speech": 0.008
+   },
+   {
+    "t": 27,
+    "music": 0.61,
+    "speech": 0.009
+   },
+   {
+    "t": 28,
+    "music": 0.617,
+    "speech": 0.009
+   },
+   {
+    "t": 29,
+    "music": 0.627,
+    "speech": 0.005
+   },
+   {
+    "t": 30,
+    "music": 0.632,
+    "speech": 0.008
+   },
+   {
+    "t": 31,
+    "music": 0.674,
+    "speech": 0.008
+   },
+   {
+    "t": 32,
+    "music": 0.669,
+    "speech": 0.011
+   },
+   {
+    "t": 33,
+    "music": 0.571,
+    "speech": 0.022
+   },
+   {
+    "t": 34,
+    "music": 0.64,
+    "speech": 0.02
+   },
+   {
+    "t": 35,
+    "music": 0.646,
+    "speech": 0.008
+   },
+   {
+    "t": 36,
+    "music": 0.627,
+    "speech": 0.018
+   },
+   {
+    "t": 37,
+    "music": 0.596,
+    "speech": 0.023
+   },
+   {
+    "t": 38,
+    "music": 0.598,
+    "speech": 0.03
+   },
+   {
+    "t": 39,
+    "music": 0.595,
+    "speech": 0.037
+   },
+   {
+    "t": 40,
+    "music": 0.457,
+    "speech": 0.135
+   },
+   {
+    "t": 41,
+    "music": 0.097,
+    "speech": 0.061
+   },
+   {
+    "t": 42,
+    "music": 0.007,
+    "speech": 0.002
+   },
+   {
+    "t": 43,
+    "music": 0.007,
+    "speech": 0.002
+   },
+   {
+    "t": 44,
+    "music": 0.006,
+    "speech": 0.002
+   },
+   {
+    "t": 45,
+    "music": 0.006,
+    "speech": 0.002
+   },
+   {
+    "t": 46,
+    "music": 0.006,
+    "speech": 0.002
+   },
+   {
+    "t": 47,
+    "music": 0.003,
+    "speech": 0.001
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 12,
+   "tol_ms": 100,
+   "on_grid_pct": 16.667,
+   "chance_pct": 43.375,
+   "lift": 0.384
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 12,
+   "tol_ms": 50,
+   "on_grid_pct": 8.333,
+   "chance_pct": 21.438,
+   "lift": 0.389
+  },
+  "cut_beat_phase": {
+   "n": 12,
+   "R": 0.43,
+   "rayleigh_p": 0.11,
+   "mean_offset_ms": 216
+  },
+  "visual_events_vs_beats_100ms": {
+   "n": 17,
+   "tol_ms": 100,
+   "on_grid_pct": 29.412,
+   "chance_pct": 42.926,
+   "lift": 0.685
+  },
+  "visual_event_beat_phase": {
+   "n": 17,
+   "R": 0.249,
+   "rayleigh_p": 0.36,
+   "mean_offset_ms": 167
+  },
+  "hits_vs_visual_events_100ms": {
+   "n": 63,
+   "tol_ms": 100,
+   "on_grid_pct": 9.524,
+   "chance_pct": 10.258,
+   "lift": 0.928
+  },
+  "edits_vs_beats_100ms": {
+   "n": 15,
+   "tol_ms": 100,
+   "on_grid_pct": 26.667,
+   "chance_pct": 43.117,
+   "lift": 0.618
+  },
+  "edit_beat_phase": {
+   "n": 15,
+   "R": 0.284,
+   "rayleigh_p": 0.3,
+   "mean_offset_ms": 204
+  }
+ },
+ "speech": {
+  "captions": "video.en.vtt",
+  "words": 10,
+  "wpm_over_video": 12.519,
+  "first_word_s": 3.433,
+  "music_markers": 0
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\apple-airpods-pro-3-2025\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\apple-airpods-pro-3-2025\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\apple-airpods-pro-3-2025\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\apple-airpods-pro-3-2025\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\apple-airpods-pro-3-2025\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 36.5,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 17,
+  "per_min": 21.283,
+  "swap_only": 4,
+  "segment_len_s": {
+   "median": 2.583,
+   "p10": 1.047,
+   "p90": 4.738
+  },
+  "first_edit_s": 5.233,
+  "edits_first_5s": 0,
+  "times": [
+   5.233,
+   6.7,
+   6.933,
+   8.0,
+   11.567,
+   14.367,
+   15.367,
+   17.733,
+   18.967,
+   22.367,
+   23.567,
+   28.167,
+   32.0,
+   35.9,
+   37.967,
+   40.867,
+   42.867
+  ],
+  "swap_only_times": [
+   5.233,
+   22.367,
+   35.9,
+   40.867
+  ]
+ }
+}

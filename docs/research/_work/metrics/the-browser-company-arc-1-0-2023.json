@@ -1,0 +1,39 @@
+{
+ "id": "the-browser-company-arc-1-0-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=n5Vwrj1gEWs",
+  "video_id": "n5Vwrj1gEWs",
+  "title": "Arc 1.0 | Everything or nothing",
+  "channel": "The Browser Company",
+  "channel_id": "UCT5qXmLacW_a4DE-3EgeOiQ",
+  "channel_url": "https://www.youtube.com/channel/UCT5qXmLacW_a4DE-3EgeOiQ",
+  "channel_followers": 95900,
+  "upload_date": "20230725",
+  "duration": 34,
+  "views": 36133,
+  "likes": 1747,
+  "comments": 165,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 51,
+   "channel_uploads_listed": 99,
+   "neighbours": 30,
+   "median_views": 60500,
+   "p25_views": 20500,
+   "p75_views": 107750
+  }
+ },
+ "derived": {
+  "days_since_publish": 1234,
+  "views_per_day": 29.3,
+  "like_rate": 0.04835,
+  "comment_rate": 0.004566,
+  "outperformance": 0.6,
+  "views_per_follower_today": 0.377
+ }
+}

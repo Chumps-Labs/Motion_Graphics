@@ -1,0 +1,39 @@
+{
+ "id": "screen-studio-3-0-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=TPUDbN0XYuk",
+  "video_id": "TPUDbN0XYuk",
+  "title": "Introducing Shareable Links in Screen Studio 3.0",
+  "channel": "Screen Studio",
+  "channel_id": "UCe2fTisJZEE4JJBOfYdgyiA",
+  "channel_url": "https://www.youtube.com/channel/UCe2fTisJZEE4JJBOfYdgyiA",
+  "channel_followers": 1370,
+  "upload_date": "20250205",
+  "duration": 49,
+  "views": 2339,
+  "likes": 31,
+  "comments": 9,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 8,
+   "channel_uploads_listed": 9,
+   "neighbours": 8,
+   "median_views": 2850,
+   "p25_views": 1175,
+   "p75_views": 19500
+  }
+ },
+ "derived": {
+  "days_since_publish": 673,
+  "views_per_day": 3.5,
+  "like_rate": 0.01325,
+  "comment_rate": 0.003848,
+  "outperformance": 0.82,
+  "views_per_follower_today": 1.707
+ }
+}

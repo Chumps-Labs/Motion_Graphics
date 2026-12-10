@@ -1,0 +1,40 @@
+{
+ "id": "google-gemini-era-io-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+  "video_id": "_fuimO6ErKI",
+  "title": "Google – Welcome to the Gemini era",
+  "channel": "Google",
+  "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_followers": 14800000,
+  "upload_date": "20240514",
+  "duration": 60,
+  "views": 55699157,
+  "likes": 40067,
+  "comments": 1100,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 294,
+   "channel_uploads_listed": 2036,
+   "neighbours": 30,
+   "median_views": 79000,
+   "p25_views": 49750,
+   "p75_views": 147250
+  }
+ },
+ "derived": {
+  "days_since_publish": 940,
+  "views_per_day": 59254.4,
+  "like_rate": 0.00072,
+  "comment_rate": 2e-05,
+  "outperformance": 705.05,
+  "views_per_follower_today": 3.763,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

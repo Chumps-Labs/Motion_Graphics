@@ -1,0 +1,39 @@
+{
+ "id": "the-browser-company-arc-max-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=ttylMKwIe7c",
+  "video_id": "ttylMKwIe7c",
+  "title": "Arc Max | Bringing AI to Arc Browser",
+  "channel": "The Browser Company",
+  "channel_id": "UCT5qXmLacW_a4DE-3EgeOiQ",
+  "channel_url": "https://www.youtube.com/channel/UCT5qXmLacW_a4DE-3EgeOiQ",
+  "channel_followers": 95900,
+  "upload_date": "20231005",
+  "duration": 18,
+  "views": 46122,
+  "likes": 996,
+  "comments": 89,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 42,
+   "channel_uploads_listed": 99,
+   "neighbours": 30,
+   "median_views": 64500,
+   "p25_views": 32500,
+   "p75_views": 122500
+  }
+ },
+ "derived": {
+  "days_since_publish": 1162,
+  "views_per_day": 39.7,
+  "like_rate": 0.02159,
+  "comment_rate": 0.00193,
+  "outperformance": 0.72,
+  "views_per_follower_today": 0.481
+ }
+}

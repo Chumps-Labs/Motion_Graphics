@@ -1,0 +1,40 @@
+{
+ "id": "warp-warp-2-0-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=k9BRhSbVSpI",
+  "video_id": "k9BRhSbVSpI",
+  "title": "Introducing Warp 2.0: The Agentic Development Environment",
+  "channel": "Warp",
+  "channel_id": "UCKONdcQCTP3aozARj1ntKhw",
+  "channel_url": "https://www.youtube.com/channel/UCKONdcQCTP3aozARj1ntKhw",
+  "channel_followers": 114000,
+  "upload_date": "20250624",
+  "duration": 147,
+  "views": 1432675,
+  "likes": 1395,
+  "comments": 146,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 86,
+   "channel_uploads_listed": 144,
+   "neighbours": 30,
+   "median_views": 5400,
+   "p25_views": 2100,
+   "p75_views": 28500
+  }
+ },
+ "derived": {
+  "days_since_publish": 534,
+  "views_per_day": 2682.9,
+  "like_rate": 0.00097,
+  "comment_rate": 0.000102,
+  "outperformance": 265.31,
+  "views_per_follower_today": 12.567,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

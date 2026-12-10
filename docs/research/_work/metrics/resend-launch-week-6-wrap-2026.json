@@ -1,0 +1,39 @@
+{
+ "id": "resend-launch-week-6-wrap-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=S2iS1xZ12Ns",
+  "video_id": "S2iS1xZ12Ns",
+  "title": "Everything we launched last week",
+  "channel": "Resend",
+  "channel_id": "UC0FkhoSz2kYqHVBk4L0QYIg",
+  "channel_url": "https://www.youtube.com/channel/UC0FkhoSz2kYqHVBk4L0QYIg",
+  "channel_followers": 21400,
+  "upload_date": "20260418",
+  "duration": 549,
+  "views": 5065,
+  "likes": 104,
+  "comments": 23,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 85,
+   "channel_uploads_listed": 169,
+   "neighbours": 30,
+   "median_views": 1000,
+   "p25_views": 514,
+   "p75_views": 3025
+  }
+ },
+ "derived": {
+  "days_since_publish": 236,
+  "views_per_day": 21.5,
+  "like_rate": 0.02053,
+  "comment_rate": 0.004541,
+  "outperformance": 5.07,
+  "views_per_follower_today": 0.237
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "suno-v5-launch-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=lYaRuzzVRMc",
+  "video_id": "lYaRuzzVRMc",
+  "title": "Suno v5 - Introducing The World's Best AI Music Model",
+  "channel": "Suno Music",
+  "channel_id": "UCB80OYIR33HGCc-_cT0AsUA",
+  "channel_url": "https://www.youtube.com/channel/UCB80OYIR33HGCc-_cT0AsUA",
+  "channel_followers": 372000,
+  "upload_date": "20250923",
+  "duration": 586,
+  "views": 2264247,
+  "likes": 1467,
+  "comments": 240,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 90,
+   "channel_uploads_listed": 94,
+   "neighbours": 18,
+   "median_views": 90500,
+   "p25_views": 46000,
+   "p75_views": 338000
+  }
+ },
+ "derived": {
+  "days_since_publish": 443,
+  "views_per_day": 5111.2,
+  "like_rate": 0.00065,
+  "comment_rate": 0.000106,
+  "outperformance": 25.02,
+  "views_per_follower_today": 6.087,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

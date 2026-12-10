@@ -1,0 +1,39 @@
+{
+ "id": "cardboard-yc-w26-launch-2026",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=wUshe13d2aw",
+  "video_id": "wUshe13d2aw",
+  "title": "Cardboard Launch (YC W26)",
+  "channel": "Cardboard",
+  "channel_id": "UCdBya9R2MC0kD1gXHGJVi5w",
+  "channel_url": "https://www.youtube.com/channel/UCdBya9R2MC0kD1gXHGJVi5w",
+  "channel_followers": 150,
+  "upload_date": "20260627",
+  "duration": 61,
+  "views": 1140,
+  "likes": 7,
+  "comments": 2,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 6,
+   "channel_uploads_listed": 7,
+   "neighbours": 6,
+   "median_views": 215,
+   "p25_views": 73,
+   "p75_views": 1288
+  }
+ },
+ "derived": {
+  "days_since_publish": 166,
+  "views_per_day": 6.9,
+  "like_rate": 0.00614,
+  "comment_rate": 0.001754,
+  "outperformance": 5.3,
+  "views_per_follower_today": 7.6
+ }
+}

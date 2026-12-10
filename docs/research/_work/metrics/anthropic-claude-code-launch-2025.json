@@ -1,0 +1,39 @@
+{
+ "id": "anthropic-claude-code-launch-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+  "video_id": "AJpK3YTTKZ4",
+  "title": "Introducing Claude Code",
+  "channel": "Anthropic",
+  "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA",
+  "channel_url": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+  "channel_followers": 876000,
+  "upload_date": "20250224",
+  "duration": 234,
+  "views": 985600,
+  "likes": 20887,
+  "comments": 1600,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 107,
+   "channel_uploads_listed": 147,
+   "neighbours": 30,
+   "median_views": 71000,
+   "p25_views": 23250,
+   "p75_views": 304250
+  }
+ },
+ "derived": {
+  "days_since_publish": 654,
+  "views_per_day": 1507.0,
+  "like_rate": 0.02119,
+  "comment_rate": 0.001623,
+  "outperformance": 13.88,
+  "views_per_follower_today": 1.125
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "friend-pendant-reveal-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=O_Q1hoEhfk4",
+  "video_id": "O_Q1hoEhfk4",
+  "title": "Friend Reveal Trailer",
+  "channel": "@friend",
+  "channel_id": "UCIPALoy5CbdnOIKv6JIeYQA",
+  "channel_url": "https://www.youtube.com/channel/UCIPALoy5CbdnOIKv6JIeYQA",
+  "channel_followers": 2730,
+  "upload_date": "20240730",
+  "duration": 104,
+  "views": 703933,
+  "likes": 4294,
+  "comments": 3100,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 6,
+   "channel_uploads_listed": 7,
+   "neighbours": 6,
+   "median_views": 2600,
+   "p25_views": 928,
+   "p75_views": 10175
+  }
+ },
+ "derived": {
+  "days_since_publish": 863,
+  "views_per_day": 815.7,
+  "like_rate": 0.0061,
+  "comment_rate": 0.004404,
+  "outperformance": 270.74,
+  "views_per_follower_today": 257.851
+ }
+}

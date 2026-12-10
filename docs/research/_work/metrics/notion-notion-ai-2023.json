@@ -1,0 +1,40 @@
+{
+ "id": "notion-notion-ai-2023",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=RDZ3mY10zY8",
+  "video_id": "RDZ3mY10zY8",
+  "title": "Notion AI is here, for everyone",
+  "channel": "Notion",
+  "channel_id": "UCoSvlWS5XcwaSzIcbuJ-Ysg",
+  "channel_url": "https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg",
+  "channel_followers": 351000,
+  "upload_date": "20230222",
+  "duration": 45,
+  "views": 12344101,
+  "likes": 13746,
+  "comments": 395,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 352,
+   "channel_uploads_listed": 634,
+   "neighbours": 30,
+   "median_views": 15500,
+   "p25_views": 5150,
+   "p75_views": 50500
+  }
+ },
+ "derived": {
+  "days_since_publish": 1387,
+  "views_per_day": 8899.9,
+  "like_rate": 0.00111,
+  "comment_rate": 3.2e-05,
+  "outperformance": 796.39,
+  "views_per_follower_today": 35.168,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}

@@ -1,0 +1,932 @@
+{
+ "id": "github-copilot-coding-agent-2025",
+ "url": "https://www.youtube.com/watch?v=EPyyyB23NUU",
+ "section": null,
+ "tool_version": "0.1.0",
+ "analysed": "2026-12-10",
+ "notes": [],
+ "source": {
+  "id": "EPyyyB23NUU",
+  "title": "Introducing the GitHub Copilot coding agent",
+  "channel": "GitHub",
+  "channel_id": "UC7c3Kb6jYCRj4JOHHZTxKsQ",
+  "channel_url": "https://www.youtube.com/channel/UC7c3Kb6jYCRj4JOHHZTxKsQ",
+  "uploader": "GitHub",
+  "uploader_id": "@GitHub",
+  "channel_follower_count": 721000,
+  "upload_date": "20250519",
+  "timestamp": 1747670434,
+  "duration": 50,
+  "view_count": 203406,
+  "like_count": 2216,
+  "comment_count": 136,
+  "webpage_url": "https://www.youtube.com/watch?v=EPyyyB23NUU",
+  "extractor": "youtube",
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "format_note": "720p60+English (US) original (default), medium",
+  "vcodec": "avc1.4D4020",
+  "acodec": "mp4a.40.2"
+ },
+ "video": {
+  "duration_s": 50.318,
+  "width": 1280,
+  "height": 720,
+  "fps": 59.94,
+  "vcodec": "h264",
+  "has_audio": true,
+  "aspect": "16:9",
+  "active_w": 1280,
+  "active_h": 720,
+  "active_aspect": "16:9"
+ },
+ "ffmpeg_scene": {
+  "sampled_fps": 24,
+  "hard_cuts_030": {
+   "events": 0,
+   "per_min": 0.0,
+   "median_gap_s": 50.318,
+   "p10_gap_s": 50.318,
+   "p90_gap_s": 50.318,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 100.0
+  },
+  "visual_changes_010": {
+   "events": 9,
+   "per_min": 10.732,
+   "median_gap_s": 4.221,
+   "p10_gap_s": 1.925,
+   "p90_gap_s": 8.125,
+   "pct_gaps_le_1s": 0.0,
+   "pct_gaps_gt_4s": 50.0
+  },
+  "hard_cut_times": [],
+  "visual_change_times": [
+   7.292,
+   14.917,
+   27.542,
+   30.0,
+   33.167,
+   34.792,
+   36.75,
+   40.25,
+   45.375
+  ],
+  "fade_black_times": [
+   28.75,
+   33.958
+  ],
+  "activity_per_s": [
+   0.003,
+   0.004,
+   0.009,
+   0.01,
+   0.001,
+   0.024,
+   0.009,
+   0.016,
+   0.008,
+   0.004,
+   0.001,
+   0.001,
+   0.002,
+   0.001,
+   0.007,
+   0.0,
+   0.011,
+   0.004,
+   0.018,
+   0.005,
+   0.002,
+   0.002,
+   0.004,
+   0.001,
+   0.007,
+   0.003,
+   0.0,
+   0.011,
+   0.001,
+   0.0,
+   0.023,
+   0.032,
+   0.015,
+   0.011,
+   0.009,
+   0.0,
+   0.008,
+   0.002,
+   0.0,
+   0.0,
+   0.006,
+   0.004,
+   0.003,
+   0.0,
+   0.0,
+   0.017,
+   0.002,
+   0.003,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "luma_per_s": [
+   0.086,
+   0.089,
+   0.095,
+   0.093,
+   0.086,
+   0.158,
+   0.192,
+   0.169,
+   0.163,
+   0.089,
+   0.087,
+   0.087,
+   0.087,
+   0.087,
+   0.092,
+   0.188,
+   0.176,
+   0.131,
+   0.144,
+   0.15,
+   0.082,
+   0.087,
+   0.13,
+   0.139,
+   0.148,
+   0.162,
+   0.162,
+   0.127,
+   0.086,
+   0.086,
+   0.153,
+   0.166,
+   0.156,
+   0.092,
+   0.096,
+   0.143,
+   0.145,
+   0.154,
+   0.154,
+   0.154,
+   0.138,
+   0.132,
+   0.116,
+   0.085,
+   0.085,
+   0.079,
+   0.067,
+   0.074,
+   0.079,
+   0.079,
+   0.079
+  ],
+  "saturation_per_s": [
+   0.085,
+   0.089,
+   0.096,
+   0.082,
+   0.075,
+   0.019,
+   0.006,
+   0.006,
+   0.018,
+   0.075,
+   0.075,
+   0.082,
+   0.081,
+   0.075,
+   0.072,
+   0.009,
+   0.011,
+   0.021,
+   0.019,
+   0.027,
+   0.076,
+   0.075,
+   0.032,
+   0.04,
+   0.049,
+   0.053,
+   0.053,
+   0.064,
+   0.075,
+   0.075,
+   0.026,
+   0.026,
+   0.025,
+   0.068,
+   0.066,
+   0.028,
+   0.031,
+   0.037,
+   0.037,
+   0.037,
+   0.032,
+   0.029,
+   0.043,
+   0.076,
+   0.076,
+   0.033,
+   0.004,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "luma_median": 0.122
+ },
+ "shots": {
+  "shots": 14,
+  "cuts": 13,
+  "cuts_per_min": 15.501,
+  "shot_len_s": {
+   "median": 3.337,
+   "mean": 3.589,
+   "p10": 1.865,
+   "p90": 5.477,
+   "min": 1.618,
+   "max": 6.19
+  },
+  "first_cut_s": 5.255,
+  "cuts_first_5s": 0,
+  "shot_bounds": [
+   [
+    0.0,
+    5.255
+   ],
+   [
+    5.255,
+    8.809
+   ],
+   [
+    8.809,
+    14.998
+   ],
+   [
+    14.998,
+    16.833
+   ],
+   [
+    16.833,
+    21.989
+   ],
+   [
+    21.989,
+    27.561
+   ],
+   [
+    27.561,
+    30.013
+   ],
+   [
+    30.013,
+    33.183
+   ],
+   [
+    33.183,
+    34.801
+   ],
+   [
+    34.801,
+    36.737
+   ],
+   [
+    36.737,
+    40.24
+   ],
+   [
+    40.24,
+    42.643
+   ],
+   [
+    42.643,
+    45.262
+   ],
+   [
+    45.262,
+    50.25
+   ]
+  ]
+ },
+ "audio": {
+  "lufs_integrated": -17.24,
+  "true_peak_dbtp": -0.02,
+  "lra_lu": 5.8,
+  "silent_track": false,
+  "tempo_bpm": 117.454,
+  "beat_count": 86,
+  "beat_regularity_cv": 0.043,
+  "beat_strength": 4.729,
+  "beat_times": [
+   3.994,
+   4.481,
+   4.992,
+   5.48,
+   5.991,
+   6.478,
+   6.989,
+   7.5,
+   8.104,
+   8.638,
+   9.125,
+   9.567,
+   10.031,
+   10.519,
+   11.029,
+   11.54,
+   12.051,
+   12.585,
+   13.166,
+   13.677,
+   14.187,
+   14.675,
+   15.186,
+   15.673,
+   16.184,
+   16.672,
+   17.183,
+   17.67,
+   18.181,
+   18.669,
+   19.18,
+   19.667,
+   20.178,
+   20.666,
+   21.177,
+   21.687,
+   22.175,
+   22.686,
+   23.174,
+   23.661,
+   24.172,
+   24.66,
+   25.17,
+   25.658,
+   26.169,
+   26.657,
+   27.167,
+   27.655,
+   28.166,
+   28.653,
+   29.164,
+   29.652,
+   30.163,
+   30.674,
+   31.161,
+   31.718,
+   32.206,
+   32.717,
+   33.228,
+   33.715,
+   34.226,
+   34.714,
+   35.201,
+   35.712,
+   36.223,
+   36.711,
+   37.222,
+   37.709,
+   38.22,
+   38.731,
+   39.219,
+   39.729,
+   40.217,
+   40.728,
+   41.215,
+   41.726,
+   42.214,
+   42.725,
+   43.212,
+   43.723,
+   44.211,
+   44.722,
+   45.186,
+   45.674,
+   46.184,
+   46.649
+  ],
+  "hit_times": [
+   3.855,
+   4.226,
+   4.481,
+   6.107,
+   6.734,
+   8.104,
+   8.522,
+   8.893,
+   11.54,
+   13.166,
+   13.56,
+   13.677,
+   14.42,
+   14.675,
+   14.93,
+   15.557,
+   15.673,
+   16.672,
+   16.927,
+   17.554,
+   17.67,
+   18.437,
+   18.669,
+   20.666,
+   20.898,
+   21.177,
+   22.686,
+   23.661,
+   24.172,
+   24.66,
+   25.17,
+   25.658,
+   26.169,
+   26.657,
+   27.167,
+   28.166,
+   28.653,
+   29.652,
+   30.163,
+   30.674,
+   31.161,
+   32.461,
+   33.948,
+   40.96,
+   42.098,
+   44.954,
+   46.045,
+   46.649
+  ],
+  "onsets_per_min": 273.065,
+  "tags_top": [
+   {
+    "label": "Music",
+    "p": 0.69
+   },
+   {
+    "label": "Speech",
+    "p": 0.553
+   },
+   {
+    "label": "Electronic music",
+    "p": 0.121
+   },
+   {
+    "label": "House music",
+    "p": 0.054
+   },
+   {
+    "label": "Electronic dance music",
+    "p": 0.047
+   },
+   {
+    "label": "Inside, small room",
+    "p": 0.046
+   },
+   {
+    "label": "Drum machine",
+    "p": 0.041
+   },
+   {
+    "label": "Pop music",
+    "p": 0.035
+   },
+   {
+    "label": "Dubstep",
+    "p": 0.03
+   },
+   {
+    "label": "Drum and bass",
+    "p": 0.029
+   },
+   {
+    "label": "Disco",
+    "p": 0.029
+   },
+   {
+    "label": "Electronica",
+    "p": 0.026
+   },
+   {
+    "label": "Dance music",
+    "p": 0.025
+   },
+   {
+    "label": "Child speech, kid speaking",
+    "p": 0.024
+   },
+   {
+    "label": "Singing",
+    "p": 0.022
+   }
+  ],
+  "genre_top": [
+   {
+    "label": "Electronic music",
+    "p": 0.121
+   },
+   {
+    "label": "House music",
+    "p": 0.054
+   },
+   {
+    "label": "Electronic dance music",
+    "p": 0.047
+   },
+   {
+    "label": "Drum machine",
+    "p": 0.041
+   },
+   {
+    "label": "Pop music",
+    "p": 0.035
+   },
+   {
+    "label": "Dubstep",
+    "p": 0.03
+   }
+  ],
+  "music_share": 0.863,
+  "speech_share": 0.039,
+  "timeline_1s": [
+   {
+    "t": 0,
+    "music": 0.444,
+    "speech": 0.036
+   },
+   {
+    "t": 1,
+    "music": 0.476,
+    "speech": 0.022
+   },
+   {
+    "t": 2,
+    "music": 0.476,
+    "speech": 0.026
+   },
+   {
+    "t": 3,
+    "music": 0.513,
+    "speech": 0.026
+   },
+   {
+    "t": 4,
+    "music": 0.578,
+    "speech": 0.019
+   },
+   {
+    "t": 5,
+    "music": 0.557,
+    "speech": 0.018
+   },
+   {
+    "t": 6,
+    "music": 0.491,
+    "speech": 0.011
+   },
+   {
+    "t": 7,
+    "music": 0.647,
+    "speech": 0.014
+   },
+   {
+    "t": 8,
+    "music": 0.666,
+    "speech": 0.008
+   },
+   {
+    "t": 9,
+    "music": 0.074,
+    "speech": 0.015
+   },
+   {
+    "t": 10,
+    "music": 0.039,
+    "speech": 0.187
+   },
+   {
+    "t": 11,
+    "music": 0.026,
+    "speech": 0.491
+   },
+   {
+    "t": 12,
+    "music": 0.145,
+    "speech": 0.522
+   },
+   {
+    "t": 13,
+    "music": 0.519,
+    "speech": 0.026
+   },
+   {
+    "t": 14,
+    "music": 0.537,
+    "speech": 0.008
+   },
+   {
+    "t": 15,
+    "music": 0.493,
+    "speech": 0.009
+   },
+   {
+    "t": 16,
+    "music": 0.523,
+    "speech": 0.006
+   },
+   {
+    "t": 17,
+    "music": 0.53,
+    "speech": 0.007
+   },
+   {
+    "t": 18,
+    "music": 0.624,
+    "speech": 0.01
+   },
+   {
+    "t": 19,
+    "music": 0.624,
+    "speech": 0.012
+   },
+   {
+    "t": 20,
+    "music": 0.52,
+    "speech": 0.013
+   },
+   {
+    "t": 21,
+    "music": 0.482,
+    "speech": 0.01
+   },
+   {
+    "t": 22,
+    "music": 0.543,
+    "speech": 0.007
+   },
+   {
+    "t": 23,
+    "music": 0.566,
+    "speech": 0.007
+   },
+   {
+    "t": 24,
+    "music": 0.55,
+    "speech": 0.002
+   },
+   {
+    "t": 25,
+    "music": 0.511,
+    "speech": 0.003
+   },
+   {
+    "t": 26,
+    "music": 0.532,
+    "speech": 0.003
+   },
+   {
+    "t": 27,
+    "music": 0.53,
+    "speech": 0.003
+   },
+   {
+    "t": 28,
+    "music": 0.517,
+    "speech": 0.003
+   },
+   {
+    "t": 29,
+    "music": 0.516,
+    "speech": 0.003
+   },
+   {
+    "t": 30,
+    "music": 0.531,
+    "speech": 0.006
+   },
+   {
+    "t": 31,
+    "music": 0.558,
+    "speech": 0.006
+   },
+   {
+    "t": 32,
+    "music": 0.575,
+    "speech": 0.006
+   },
+   {
+    "t": 33,
+    "music": 0.5,
+    "speech": 0.006
+   },
+   {
+    "t": 34,
+    "music": 0.5,
+    "speech": 0.006
+   },
+   {
+    "t": 35,
+    "music": 0.454,
+    "speech": 0.006
+   },
+   {
+    "t": 36,
+    "music": 0.455,
+    "speech": 0.005
+   },
+   {
+    "t": 37,
+    "music": 0.608,
+    "speech": 0.005
+   },
+   {
+    "t": 38,
+    "music": 0.659,
+    "speech": 0.007
+   },
+   {
+    "t": 39,
+    "music": 0.619,
+    "speech": 0.007
+   },
+   {
+    "t": 40,
+    "music": 0.499,
+    "speech": 0.005
+   },
+   {
+    "t": 41,
+    "music": 0.318,
+    "speech": 0.006
+   },
+   {
+    "t": 42,
+    "music": 0.287,
+    "speech": 0.006
+   },
+   {
+    "t": 43,
+    "music": 0.294,
+    "speech": 0.006
+   },
+   {
+    "t": 44,
+    "music": 0.497,
+    "speech": 0.012
+   },
+   {
+    "t": 45,
+    "music": 0.497,
+    "speech": 0.104
+   },
+   {
+    "t": 46,
+    "music": 0.504,
+    "speech": 0.128
+   },
+   {
+    "t": 47,
+    "music": 0.553,
+    "speech": 0.04
+   },
+   {
+    "t": 48,
+    "music": 0.536,
+    "speech": 0.001
+   },
+   {
+    "t": 49,
+    "music": 0.357,
+    "speech": 0.001
+   },
+   {
+    "t": 50,
+    "music": 0.098,
+    "speech": 0.001
+   }
+  ],
+  "sfx_events": []
+ },
+ "sync": {
+  "cuts_vs_beats_100ms": {
+   "n": 13,
+   "tol_ms": 100,
+   "on_grid_pct": 53.846,
+   "chance_pct": 40.0,
+   "lift": 1.346
+  },
+  "cuts_vs_beats_50ms": {
+   "n": 13,
+   "tol_ms": 50,
+   "on_grid_pct": 23.077,
+   "chance_pct": 20.096,
+   "lift": 1.148
+  },
+  "cut_beat_phase": {
+   "n": 13,
+   "R": 0.102,
+   "rayleigh_p": 0.88,
+   "mean_offset_ms": -58
+  },
+  "visual_events_vs_beats_100ms": {
+   "n": 16,
+   "tol_ms": 100,
+   "on_grid_pct": 43.75,
+   "chance_pct": 39.875,
+   "lift": 1.097
+  },
+  "visual_event_beat_phase": {
+   "n": 16,
+   "R": 0.076,
+   "rayleigh_p": 0.91,
+   "mean_offset_ms": 232
+  },
+  "hits_vs_visual_events_100ms": {
+   "n": 43,
+   "tol_ms": 100,
+   "on_grid_pct": 11.628,
+   "chance_pct": 7.651,
+   "lift": 1.52
+  },
+  "edits_vs_beats_100ms": {
+   "n": 19,
+   "tol_ms": 100,
+   "on_grid_pct": 47.368,
+   "chance_pct": 40.118,
+   "lift": 1.181
+  },
+  "edit_beat_phase": {
+   "n": 19,
+   "R": 0.061,
+   "rayleigh_p": 0.93,
+   "mean_offset_ms": -166
+  }
+ },
+ "speech": {
+  "captions": "video.en.vtt",
+  "words": 29,
+  "wpm_over_video": 34.58,
+  "first_word_s": 1.48,
+  "music_markers": 1
+ },
+ "frames": {
+  "hook_strip": [
+   "D:\\MotionSaaS\\research\\videos\\github-copilot-coding-agent-2025\\frames\\hook_01.jpg"
+  ],
+  "shot_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\github-copilot-coding-agent-2025\\frames\\shots_01.jpg"
+  ],
+  "timeline_sheets": [
+   "D:\\MotionSaaS\\research\\videos\\github-copilot-coding-agent-2025\\frames\\timeline_01.jpg",
+   "D:\\MotionSaaS\\research\\videos\\github-copilot-coding-agent-2025\\frames\\timeline_02.jpg"
+  ],
+  "ending_strip": [
+   "D:\\MotionSaaS\\research\\videos\\github-copilot-coding-agent-2025\\frames\\ending_01.jpg"
+  ]
+ },
+ "elapsed_s": 41.3,
+ "edits": {
+  "method": "adaptive cuts + instant swaps (isolated pixel-change spikes); dissolves not included",
+  "events": 19,
+  "per_min": 22.656,
+  "swap_only": 7,
+  "segment_len_s": {
+   "median": 1.994,
+   "p10": 0.606,
+   "p90": 5.287
+  },
+  "first_edit_s": 5.255,
+  "edits_first_5s": 0,
+  "times": [
+   5.255,
+   7.307,
+   8.308,
+   8.809,
+   14.998,
+   16.833,
+   17.451,
+   18.218,
+   21.989,
+   27.561,
+   30.013,
+   33.183,
+   34.801,
+   36.737,
+   37.204,
+   40.24,
+   41.475,
+   42.643,
+   45.262
+  ],
+  "swap_only_times": [
+   7.307,
+   8.308,
+   17.451,
+   18.218,
+   18.318,
+   37.204,
+   41.475
+  ]
+ }
+}

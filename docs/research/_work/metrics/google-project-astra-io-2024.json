@@ -1,0 +1,39 @@
+{
+ "id": "google-project-astra-io-2024",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=nXVvvRhiGjI",
+  "video_id": "nXVvvRhiGjI",
+  "title": "Project Astra: Our vision for the future of AI assistants",
+  "channel": "Google",
+  "channel_id": "UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_url": "https://www.youtube.com/channel/UCK8sQmJBp8GCxrOtXWBpyEA",
+  "channel_followers": 14800000,
+  "upload_date": "20240514",
+  "duration": 137,
+  "views": 1301277,
+  "likes": 15805,
+  "comments": 1200,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 301,
+   "channel_uploads_listed": 2036,
+   "neighbours": 30,
+   "median_views": 80500,
+   "p25_views": 49750,
+   "p75_views": 151000
+  }
+ },
+ "derived": {
+  "days_since_publish": 940,
+  "views_per_day": 1384.3,
+  "like_rate": 0.01215,
+  "comment_rate": 0.000922,
+  "outperformance": 16.16,
+  "views_per_follower_today": 0.088
+ }
+}

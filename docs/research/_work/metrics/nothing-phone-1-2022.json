@@ -1,0 +1,39 @@
+{
+ "id": "nothing-phone-1-2022",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=YWV2XjoRKhk",
+  "video_id": "YWV2XjoRKhk",
+  "title": "Nothing Phone (1)",
+  "channel": "Nothing",
+  "channel_id": "UCuVQmkiETvqmLviDcBtQw4A",
+  "channel_url": "https://www.youtube.com/channel/UCuVQmkiETvqmLviDcBtQw4A",
+  "channel_followers": 1400000,
+  "upload_date": "20220712",
+  "duration": 23,
+  "views": 1128203,
+  "likes": 22516,
+  "comments": 1600,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 173,
+   "channel_uploads_listed": 188,
+   "neighbours": 27,
+   "median_views": 162000,
+   "p25_views": 101000,
+   "p75_views": 404000
+  }
+ },
+ "derived": {
+  "days_since_publish": 1612,
+  "views_per_day": 699.9,
+  "like_rate": 0.01996,
+  "comment_rate": 0.001418,
+  "outperformance": 6.96,
+  "views_per_follower_today": 0.806
+ }
+}

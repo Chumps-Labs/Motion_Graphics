@@ -1,0 +1,39 @@
+{
+ "id": "superlist-1-0",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=37qvcjmE51w",
+  "video_id": "37qvcjmE51w",
+  "title": "Superlist 1.0 – the new home to all your lists.",
+  "channel": "Superlist",
+  "channel_id": "UCRCV8UxVU5WEa7qbTgMw_8Q",
+  "channel_url": "https://www.youtube.com/channel/UCRCV8UxVU5WEa7qbTgMw_8Q",
+  "channel_followers": 2440,
+  "upload_date": "20240213",
+  "duration": 34,
+  "views": 12746,
+  "likes": 119,
+  "comments": 16,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 9,
+   "channel_uploads_listed": 21,
+   "neighbours": 20,
+   "median_views": 2500,
+   "p25_views": 1925,
+   "p75_views": 4650
+  }
+ },
+ "derived": {
+  "days_since_publish": 1031,
+  "views_per_day": 12.4,
+  "like_rate": 0.00934,
+  "comment_rate": 0.001255,
+  "outperformance": 5.1,
+  "views_per_follower_today": 5.224
+ }
+}

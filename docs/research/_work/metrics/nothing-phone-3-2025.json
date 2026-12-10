@@ -1,0 +1,39 @@
+{
+ "id": "nothing-phone-3-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=MHGQRnvE9GQ",
+  "video_id": "MHGQRnvE9GQ",
+  "title": "Phone (3): Come to Play",
+  "channel": "Nothing",
+  "channel_id": "UCuVQmkiETvqmLviDcBtQw4A",
+  "channel_url": "https://www.youtube.com/channel/UCuVQmkiETvqmLviDcBtQw4A",
+  "channel_followers": 1400000,
+  "upload_date": "20250705",
+  "duration": 30,
+  "views": 177491,
+  "likes": 3889,
+  "comments": 1100,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 70,
+   "channel_uploads_listed": 188,
+   "neighbours": 22,
+   "median_views": 219500,
+   "p25_views": 65500,
+   "p75_views": 382500
+  }
+ },
+ "derived": {
+  "days_since_publish": 523,
+  "views_per_day": 339.4,
+  "like_rate": 0.02191,
+  "comment_rate": 0.006197,
+  "outperformance": 0.81,
+  "views_per_follower_today": 0.127
+ }
+}

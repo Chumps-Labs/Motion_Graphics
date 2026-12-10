@@ -1,0 +1,40 @@
+{
+ "id": "replit-replit-agent-3-2025",
+ "retrieved": "2026-12-10",
+ "errors": [],
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=nr6qrQTv7QI",
+  "video_id": "nr6qrQTv7QI",
+  "title": "Now Available: Replit Agent 3",
+  "channel": "Replit",
+  "channel_id": "UCgoJjdR6-7AMu9fDitb6nVw",
+  "channel_url": "https://www.youtube.com/channel/UCgoJjdR6-7AMu9fDitb6nVw",
+  "channel_followers": 129000,
+  "upload_date": "20250910",
+  "duration": 139,
+  "views": 16115291,
+  "likes": 2073,
+  "comments": 320,
+  "live_status": "not_live",
+  "was_live": false,
+  "baseline": {
+   "found": true,
+   "tab": "videos",
+   "position": 120,
+   "channel_uploads_listed": 180,
+   "neighbours": 17,
+   "median_views": 14000,
+   "p25_views": 4000,
+   "p75_views": 1700000
+  }
+ },
+ "derived": {
+  "days_since_publish": 456,
+  "views_per_day": 35340.6,
+  "like_rate": 0.00013,
+  "comment_rate": 2e-05,
+  "outperformance": 1151.09,
+  "views_per_follower_today": 124.925,
+  "paid_views_suspected": "like rate below 0.25% on 500k+ views (heuristic)"
+ }
+}
