@@ -1,0 +1,803 @@
+{
+  "bucket": "hardware-dtc",
+  "generated": "2026-12-10",
+  "agent": "haiku subagent",
+  "candidates": [
+    {
+      "id": "apple-wwdc-2023-vision-pro",
+      "title": "WWDC 2023 — June 5 | Apple",
+      "company": "Apple",
+      "product": "Apple Vision Pro reveal (WWDC 2023 keynote)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2023-06-05",
+      "date_source": "https://www.youtube.com/watch?v=GYkq9Rgoj8E",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=GYkq9Rgoj8E",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "4848-7570",
+      "why_notable": "Vision Pro reveal inside the WWDC keynote; Apple's chapter 'Apple Vision Pro' runs from 4848s to the end; mixed live-action and product-demo style, the most-watched Apple keynote segment in this set.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 20484093,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=GYkq9Rgoj8E",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full keynote video (not the segment alone)"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "apple-event-2022-apple-watch-ultra",
+      "title": "Apple Event — September 7, 2022",
+      "company": "Apple",
+      "product": "Apple Watch Ultra (Apple Event Sept 2022)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2022-09-07",
+      "date_source": "https://www.youtube.com/watch?v=ux6zXguiqxM",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=ux6zXguiqxM",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "1381-2418",
+      "why_notable": "Watch Ultra reveal segment in Apple's September event; polished CG/live-action product film style. Chapter timing from YouTube chapters.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 34754609,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=ux6zXguiqxM",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full event video"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "apple-event-2020-m1-macs-one-more-thing",
+      "title": "Apple Event — November 10, 2020",
+      "company": "Apple",
+      "product": "Apple Silicon / M1 Macs ('One More Thing' event)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2020-11-10",
+      "date_source": "https://www.youtube.com/watch?v=5AwdkGKmZ0I",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=5AwdkGKmZ0I",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "279-840",
+      "why_notable": "Apple Silicon reveal in the 'One More Thing' Mac event; keynote-style live presentation with product film inserts, widely covered as the M1 transition moment.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 13590879,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=5AwdkGKmZ0I",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full event video"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "apple-event-2020-iphone-12-hello",
+      "title": "Apple Event — October 13, 2020",
+      "company": "Apple",
+      "product": "iPhone 12 / iPhone 12 Pro (Apple Event Oct 2020)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2020-10-13",
+      "date_source": "https://www.youtube.com/watch?v=KR0g-1hnQPA",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=KR0g-1hnQPA",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "780-2724",
+      "why_notable": "iPhone 12 launch segment in the 'Hello' event; the most-viewed Apple event video in this set, paired with the 'Hello' tagline campaign.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 62186635,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=KR0g-1hnQPA",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full event video"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "apple-event-2024-ipad-pro-crush-backlash",
+      "title": "Apple Event — May 7, 2024",
+      "company": "Apple",
+      "product": "iPad Pro (M4) launch, incl. 'Crush!' film backlash",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2024-05-07",
+      "date_source": "https://www.youtube.com/watch?v=f1J38FlDKxo",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=f1J38FlDKxo",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "627-2312",
+      "why_notable": "BACKLASH CASE: the 'Crush!' iPad Pro film (hydraulic press crushing instruments and art tools) was posted by Tim Cook on X on 2024-05-07, drew wide criticism and was apologised for on 2024-05-09 ('we missed the mark'); the standalone Crush film was not located as a confirmed official upload, so the section is the iPad Pro chapter of the event, not the film itself.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 8417462,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=f1J38FlDKxo",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full event video, not of the Crush film"
+        },
+        {
+          "metric": "press_mentions",
+          "value": 14,
+          "platform": "web",
+          "source": "https://www.macrumors.com/2024/05/10/apple-crush-ad-apology/",
+          "retrieved": "2026-12-10",
+          "method": "estimate",
+          "note": "distinct outlets in one WebSearch result list (MacRumors, Fortune, Rolling Stone, CBS, Yahoo, PC Gamer, Cult of Mac, Adweek, The Drum, Marketing Dive, TechRadar, MacStories, DesignRush, Design News); lower bound, not exhaustive. Example URLs: https://fortune.com/2024/05/10/apple-apology-ipad-crush-advert/ and https://www.rollingstone.com/culture/culture-news/apple-apologizes-crush-ipad-ad-1235018260/"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "low"
+    },
+    {
+      "id": "tesla-cybertruck-unveil-2019",
+      "title": "Tesla Cybertruck Unveil",
+      "company": "Tesla",
+      "product": "Cybertruck reveal (Tesla Design Studio event, Nov 2019)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2019-11-21",
+      "date_source": "https://www.bloomberg.com/news/articles/2019-11-24/musk-touts-146-000-cybertruck-orders-two-days-after-reveal",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=NcROXiN_cdE",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "303-851",
+      "why_notable": "Live reveal event with the glass-shatter demo that became a backlash moment; style is live-stage keynote with the reveal chapter 'Cybertruck Reveal'. The Bloomberg source states the reveal was two days before 2019-11-23 (the 2019-11-21 date is the widely reported reveal date, not stated in that article). The YouTube page shows upload_date 2026-11-06, which looks like a later re-upload; the original event date is used.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 437626,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=NcROXiN_cdE",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full event video"
+        },
+        {
+          "metric": "preorders",
+          "value": 146000,
+          "platform": "x",
+          "source": "https://www.bloomberg.com/news/articles/2019-11-24/musk-touts-146-000-cybertruck-orders-two-days-after-reveal",
+          "retrieved": "2026-12-10",
+          "method": "reported",
+          "note": "Musk's tweet on 2019-11-23 claiming 146,000 orders (reported as orders, some outlets say reservations); later claimed 200,000 that evening"
+        },
+        {
+          "metric": "press_mentions",
+          "value": 12,
+          "platform": "web",
+          "source": "https://www.electrek.co/2019/11/23/tesla-cybertruck-pre-orders/",
+          "retrieved": "2026-12-10",
+          "method": "estimate",
+          "note": "distinct outlets in one WebSearch result list (Electrek, TechCrunch, Bloomberg, CBS SF, NZ Herald, Fox10, KTVU, Inquirer, Digital Trends, SlashGear, GMA, Observador); lower bound"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "tesla-cybertruck-delivery-event-2023",
+      "title": "Cybertruck Delivery Event",
+      "company": "Tesla",
+      "product": "Cybertruck first deliveries (Tesla Delivery Event)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2023-12-01",
+      "date_source": "https://www.youtube.com/watch?v=FU6r3BmlgBM",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=FU6r3BmlgBM",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "887-1187",
+      "why_notable": "Long live-stage delivery show whose 'Toughness' chapter (887-1187s) is a staged product demo; a late-stage follow-up to the 2019 reveal, useful as a live-event comparison. Upload date 2023-12-01 (event held 2023-11-30 per press, not separately sourced here).",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 250688,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=FU6r3BmlgBM",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full event video"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "tesla-we-robot-cybercab-2024",
+      "title": "We, Robot | Tesla Cybercab Unveil",
+      "company": "Tesla",
+      "product": "Cybercab / Robotaxi unveil (We, Robot event)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2024-10-11",
+      "date_source": "https://www.youtube.com/watch?v=6v6dbxPlsXs",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=6v6dbxPlsXs",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "60-1067",
+      "why_notable": "Cybercab and Robotaxi unveil at the We, Robot event, the most-hyped Tesla reveal in this set; live-stage keynote with CG and live demos. Event was held 2024-10-10 per press; YouTube upload date shown is 2024-10-11.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 2291637,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=6v6dbxPlsXs",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full event video"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "tesla-cybercab-the-future-is-autonomous-2024",
+      "title": "Cybercab | The Future is Autonomous",
+      "company": "Tesla",
+      "product": "Cybercab teaser (post-event)",
+      "category": "hardware",
+      "format": "teaser",
+      "release_date": "2024-10-29",
+      "date_source": "https://www.youtube.com/watch?v=Qfj4urMF8CU",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=Qfj4urMF8CU",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "51-second CG/live-action Cybercab teaser from Tesla's channel after the We, Robot event; short brand-film style used to keep the reveal in feeds.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 1740089,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=Qfj4urMF8CU",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "tesla-optimus-gen-2-2023",
+      "title": "Optimus - Gen 2 | Tesla",
+      "company": "Tesla",
+      "product": "Optimus Gen 2 humanoid robot",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2023-12-13",
+      "date_source": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "Optimus Gen 2 demo film from Tesla's own channel (103 seconds, walking, hand and dance demos); a hyped robotics reveal from the company channel with heavy coverage of the Gen 2 claims.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 10906704,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "nothing-phone-1-2022",
+      "title": "Nothing Phone (1)",
+      "company": "Nothing",
+      "product": "Nothing Phone (1)",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2022-07-12",
+      "date_source": "https://www.youtube.com/watch?v=YWV2XjoRKhk",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=YWV2XjoRKhk",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "23-second glyph-interface reveal film on Nothing's channel; minimal motion-graphics style with the transparent-back product as the hero.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 1128203,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=YWV2XjoRKhk",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "nothing-ear-1-2021",
+      "title": "Nothing ear (1)",
+      "company": "Nothing",
+      "product": "Nothing ear (1)",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2021-07-27",
+      "date_source": "https://www.youtube.com/watch?v=W0jOMHaEfzM",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=W0jOMHaEfzM",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "29-second transparent-design launch film for Nothing's first earbuds; the same minimal motion-graphics language that became the brand's launch style.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 311363,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=W0jOMHaEfzM",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": true,
+      "confidence": "high"
+    },
+    {
+      "id": "nothing-ear-note-2026",
+      "title": "Introducing Ear (note)",
+      "company": "Nothing",
+      "product": "Nothing Ear (note)",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2026-11-25",
+      "date_source": "https://www.youtube.com/watch?v=lpEWy4Ipy44",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=lpEWy4Ipy44",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "25-second product intro from Nothing's channel, released weeks before this research date; recent launch shown to test whether the brand's short-film format still outperforms on YouTube.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 1910837,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=lpEWy4Ipy44",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "teenage-engineering-op-1-field-2022",
+      "title": "introducing OP–1 field",
+      "company": "Teenage Engineering",
+      "product": "OP-1 field",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2022-05-12",
+      "date_source": "https://www.youtube.com/watch?v=Fab7sp30pg0",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=Fab7sp30pg0",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "28-second intro film from Teenage Engineering's own channel; a cult-hardware launch with a strong maker following.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 138570,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=Fab7sp30pg0",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "rabbit-r1-introducing-2024",
+      "title": "Introducing r1",
+      "company": "Rabbit",
+      "product": "Rabbit r1",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2024-01-09",
+      "date_source": "https://www.youtube.com/watch?v=22wlLy7hKP4",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=22wlLy7hKP4",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "376-508",
+      "why_notable": "Presenter-led launch video (chapter 'Introducing Rabbit R1' 376-508s inside a 25-minute talk) that sold out 10,000 units on day one, then drew heavy reviewer backlash (MKBHD 'Barely Reviewable').",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 5435645,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=22wlLy7hKP4",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full 25-minute video"
+        },
+        {
+          "metric": "preorders",
+          "value": 10000,
+          "platform": "web",
+          "source": "https://www.techspot.com/news/101489-sold-out-rabbit-sells-10000-pocket-ai-companions.html",
+          "retrieved": "2026-12-10",
+          "method": "reported",
+          "note": "units sold on launch day per TechSpot, TweakTown and Shacknews (Rabbit's own statement, relayed); not 100k as sometimes claimed"
+        },
+        {
+          "metric": "press_mentions",
+          "value": 7,
+          "platform": "web",
+          "source": "https://www.tweaktown.com/news/95657/rabbit-sells-more-than-10-000-units-of-its-extremely-interesting-pocket-ai-companion/",
+          "retrieved": "2026-12-10",
+          "method": "estimate",
+          "note": "distinct outlets in one WebSearch result list (TweakTown, TechSpot, Shacknews, BGR, Freethink, MobileSyrup, Business Today); lower bound"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "playdate-say-hello-2021",
+      "title": "Say Hello to Playdate!!",
+      "company": "Panic",
+      "product": "Playdate handheld",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2021-06-09",
+      "date_source": "https://www.youtube.com/watch?v=HdF3CnFvxg4",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=HdF3CnFvxg4",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "2-minute intro film with the crank as hero, a playful motion-graphics and live-action mix; the first batch of 20,000 units sold out in under 20 minutes after pre-orders opened, the sort of DTC hype run this bucket is meant to capture.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 474688,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=HdF3CnFvxg4",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        },
+        {
+          "metric": "preorders",
+          "value": 20000,
+          "platform": "web",
+          "source": "https://techcrunch.com/2021/07/29/panic-sells-20000-playdate-handhelds-in-under-20-minutes/amp/",
+          "retrieved": "2026-12-10",
+          "method": "reported",
+          "note": "first batch sold after pre-orders opened 2021-07-29, reported as under 20 minutes by TechCrunch; other outlets say 17 to 30 minutes"
+        },
+        {
+          "metric": "preorders",
+          "value": 50000,
+          "platform": "web",
+          "source": "https://videogameschronicle.com/news/playdate-has-sold-over-50000-units-more-than-double-panics-forecast",
+          "retrieved": "2026-12-10",
+          "method": "reported",
+          "note": "'over 50,000 units sold' per VGC; a later figure of 53,142 was reported elsewhere without a source I could open"
+        },
+        {
+          "metric": "press_mentions",
+          "value": 15,
+          "platform": "web",
+          "source": "https://www.gamespot.com/articles/playdate-the-handheld-with-a-crank-more-than-doubles-sales-expectations/1100-6513335/",
+          "retrieved": "2026-12-10",
+          "method": "estimate",
+          "note": "distinct outlets in one WebSearch result list (TechCrunch, GameDeveloper, NME, Inverse, PocketGamer.biz, ComicBook, VideoGamer, Shacknews, TechSpot, GameRant, VGC, GameSpot, GamingBolt, GameWorldObserver); lower bound"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "friend-pendant-reveal-2024",
+      "title": "Friend Reveal Trailer",
+      "company": "Friend",
+      "product": "Friend AI pendant",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2024-07-30",
+      "date_source": "https://www.youtube.com/watch?v=O_Q1hoEhfk4",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=O_Q1hoEhfk4",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "BACKLASH CASE: 104-second cinematic reveal trailer (arrival, scenery, a personal conversation) that became the film behind the NYC subway-ad campaign; the subway posters were widely defaced and the campaign became a symbol of AI-product backlash.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 703929,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=O_Q1hoEhfk4",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        },
+        {
+          "metric": "press_mentions",
+          "value": 8,
+          "platform": "web",
+          "source": "https://www.fastcompany.com/91413814/friend-ai-ad-campaign-founder-qa",
+          "retrieved": "2026-12-10",
+          "method": "estimate",
+          "note": "distinct outlets in one WebSearch result list (Fast Company, Fortune, Futurism, Daily Dot, CNN/KVIA, The Star, AOL, Position is Everything); lower bound"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "meta-ray-ban-collection-2023",
+      "title": "Introducing the Ray-Ban Meta Smart Glasses Collection",
+      "company": "Meta",
+      "product": "Ray-Ban Meta smart glasses",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2023-10-13",
+      "date_source": "https://www.youtube.com/watch?v=E1LW_MteTho",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=E1LW_MteTho",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "30-second live-action POV launch film from Meta's channel; the first-person capture style (music, livestream, calls) is the main hook; one of the most-viewed hardware launch films in this set.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 30860544,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=E1LW_MteTho",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "meta-connect-2024-orion-reveal",
+      "title": "Connect Keynote 2024",
+      "company": "Meta",
+      "product": "Orion AR glasses prototype (Meta Connect 2024 keynote)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2024-09-27",
+      "date_source": "https://www.youtube.com/watch?v=I7JyydkqDeI",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=I7JyydkqDeI",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "2049-2565",
+      "why_notable": "Orion AR glasses prototype reveal inside Meta's Connect keynote (chapter 'Orion AR Glasses Prototype'); a holographic-demo, live-stage reveal of a not-for-sale prototype. Channel is 'Meta Developers' (official Meta). Connect was held 2024-09-25 per press; YouTube upload date is 2024-09-27.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 117392,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=I7JyydkqDeI",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count of full keynote (52 min); lower than the Meta-channel films because it is a developer-channel upload"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "framework-laptop-13-pro-2026",
+      "title": "We heard you: the new Framework Laptop 13 Pro.",
+      "company": "Framework",
+      "product": "Framework Laptop 13 Pro",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2026-04-21",
+      "date_source": "https://www.youtube.com/watch?v=GnOpIQJnYWU",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=GnOpIQJnYWU",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "13.5-minute chaptered explainer from the company's own channel (design, battery, Linux, 'vision and future outlook'); repairability-led talking-head and UI-explainer style, a modest-hype DTC control case.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 1744481,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=GnOpIQJnYWU",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": true,
+      "confidence": "high"
+    },
+    {
+      "id": "framework-next-level-event-2023",
+      "title": "Framework Next Level Event | 2023 Launch Event",
+      "company": "Framework",
+      "product": "Framework Laptop 16 and 2023 lineup (Next Level event)",
+      "category": "hardware",
+      "format": "keynote-segment",
+      "release_date": "2023-03-23",
+      "date_source": "https://www.youtube.com/watch?v=ccpsyRipHlk",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=ccpsyRipHlk",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": "724-937",
+      "why_notable": "Live launch event (21 min) with the Framework Laptop 16 segment ('Framework laptop 16', 724-937s); a modest-views control: a company-produced event with much smaller audience than the Apple/Tesla events.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 96824,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=ccpsyRipHlk",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": true,
+      "confidence": "high"
+    },
+    {
+      "id": "dji-osmo-pocket-3-2023",
+      "title": "Introducing DJI Osmo Pocket 3",
+      "company": "DJI",
+      "product": "DJI Osmo Pocket 3",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2023-10-25",
+      "date_source": "https://www.youtube.com/watch?v=_Bpwo7JlmII",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=_Bpwo7JlmII",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "why_notable": "144-second official launch film with chaptered segments (design, audio, stabilisation); a fast-cut live-action creator-style film that sits beside the DJI vlogger ecosystem.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 3668812,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=_Bpwo7JlmII",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "view_count"
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    }
+  ]
+}

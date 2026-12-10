@@ -1,0 +1,2029 @@
+[
+ {
+  "name": "css-ease",
+  "kind": "cubic-bezier",
+  "value": [
+   0.25,
+   0.1,
+   0.25,
+   1
+  ],
+  "use": "CSS named easing keyword; generic fallback only, weak for premium motion",
+  "source": "https://www.w3.org/TR/css-easing-1/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "css-ease-in",
+  "kind": "cubic-bezier",
+  "value": [
+   0.42,
+   0,
+   1,
+   1
+  ],
+  "use": "CSS named easing keyword; generic fallback only, weak for premium motion",
+  "source": "https://www.w3.org/TR/css-easing-1/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "css-ease-out",
+  "kind": "cubic-bezier",
+  "value": [
+   0,
+   0,
+   0.58,
+   1
+  ],
+  "use": "CSS named easing keyword; generic fallback only, weak for premium motion",
+  "source": "https://www.w3.org/TR/css-easing-1/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "css-ease-in-out",
+  "kind": "cubic-bezier",
+  "value": [
+   0.42,
+   0,
+   0.58,
+   1
+  ],
+  "use": "CSS named easing keyword; generic fallback only, weak for premium motion",
+  "source": "https://www.w3.org/TR/css-easing-1/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "css-linear",
+  "kind": "cubic-bezier",
+  "value": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "use": "Constant speed: rotations, progress sweeps, looping spins (Fluent also limits linear to constant-rate uses). CSS defines linear as identity; [0,0,1,1] is the equivalent bezier.",
+  "source": "https://www.w3.org/TR/css-easing-1/ (read 2026-12-10); https://fluent2.microsoft.design/motion (read 2026-12-10)",
+  "derived": true,
+  "tier": "official",
+  "notes": "Bezier form of identity is derived."
+ },
+ {
+  "name": "m3-standard",
+  "kind": "cubic-bezier",
+  "value": [
+   0.2,
+   0,
+   0,
+   1
+  ],
+  "use": "Small/utility transitions, default UI move",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-standard-decelerate",
+  "kind": "cubic-bezier",
+  "value": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "use": "Elements entering the screen (standard set)",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-standard-accelerate",
+  "kind": "cubic-bezier",
+  "value": [
+   0.3,
+   0,
+   1,
+   1
+  ],
+  "use": "Elements leaving the screen (standard set)",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-emphasized-decelerate",
+  "kind": "cubic-bezier",
+  "value": [
+   0.05,
+   0.7,
+   0.1,
+   1.0
+  ],
+  "use": "Expressive entrances, large elements arriving (strong ease-out)",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-emphasized-accelerate",
+  "kind": "cubic-bezier",
+  "value": [
+   0.3,
+   0,
+   0.8,
+   0.15
+  ],
+  "use": "Expressive exits (strong ease-in)",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-emphasized-android-path",
+  "kind": "cubic-bezier",
+  "value": [
+   0.05,
+   0,
+   0.133333,
+   0.06,
+   0.166666,
+   0.4,
+   0.208333,
+   0.82,
+   0.25,
+   1,
+   1,
+   1
+  ],
+  "use": "M3 'emphasized' is a two-segment path, not one bezier: M0,0 C0.05,0,0.133333,0.06,0.166666,0.4 C0.208333,0.82,0.25,1,1,1. Stored here as the 12 control numbers of the two cubic segments; CSS has no single-bezier form (M3 says use standard as fallback).",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "value is NOT a 4-number bezier; engine must implement as a 2-segment path."
+ },
+ {
+  "name": "m3-expressive-fast-spatial",
+  "kind": "cubic-bezier",
+  "value": [
+   0.42,
+   1.67,
+   0.21,
+   0.9
+  ],
+  "durationMs": 350,
+  "use": "Small spatial moves with a visible bounce (chips, switches)",
+  "source": "https://m3.material.io/styles/motion/overview/specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-expressive-default-spatial",
+  "kind": "cubic-bezier",
+  "value": [
+   0.38,
+   1.21,
+   0.22,
+   1.0
+  ],
+  "durationMs": 500,
+  "use": "Default expressive spatial move/scale/position; ~1.4% overshoot",
+  "source": "https://m3.material.io/styles/motion/overview/specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-expressive-slow-spatial",
+  "kind": "cubic-bezier",
+  "value": [
+   0.39,
+   1.29,
+   0.35,
+   0.98
+  ],
+  "durationMs": 650,
+  "use": "Large spatial moves, full-screen expressive",
+  "source": "https://m3.material.io/styles/motion/overview/specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-expressive-fast-effects",
+  "kind": "cubic-bezier",
+  "value": [
+   0.31,
+   0.94,
+   0.34,
+   1.0
+  ],
+  "durationMs": 150,
+  "use": "Opacity/colour fast, no overshoot",
+  "source": "https://m3.material.io/styles/motion/overview/specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-expressive-default-effects",
+  "kind": "cubic-bezier",
+  "value": [
+   0.34,
+   0.8,
+   0.34,
+   1.0
+  ],
+  "durationMs": 200,
+  "use": "Opacity/colour default",
+  "source": "https://m3.material.io/styles/motion/overview/specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-expressive-slow-effects",
+  "kind": "cubic-bezier",
+  "value": [
+   0.34,
+   0.88,
+   0.34,
+   1.0
+  ],
+  "durationMs": 300,
+  "use": "Opacity/colour slow",
+  "source": "https://m3.material.io/styles/motion/overview/specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-standard-spatial",
+  "kind": "cubic-bezier",
+  "value": [
+   0.27,
+   1.06,
+   0.18,
+   1.0
+  ],
+  "durationMs": [
+   350,
+   750
+  ],
+  "use": "Standard (non-expressive) spatial: fast 350 / default 500 / slow 750 ms; ~0.1% overshoot",
+  "source": "https://m3.material.io/styles/motion/overview/specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-productive-standard",
+  "kind": "cubic-bezier",
+  "value": [
+   0.2,
+   0,
+   0.38,
+   0.9
+  ],
+  "use": "Productive: efficient, in-place changes",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-productive-entrance",
+  "kind": "cubic-bezier",
+  "value": [
+   0,
+   0,
+   0.38,
+   0.9
+  ],
+  "use": "Productive: element entering",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-productive-exit",
+  "kind": "cubic-bezier",
+  "value": [
+   0.2,
+   0,
+   1,
+   0.9
+  ],
+  "use": "Productive: element leaving",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-expressive-standard",
+  "kind": "cubic-bezier",
+  "value": [
+   0.4,
+   0.14,
+   0.3,
+   1
+  ],
+  "use": "Expressive: significant, brand moments",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-expressive-entrance",
+  "kind": "cubic-bezier",
+  "value": [
+   0,
+   0,
+   0.3,
+   1
+  ],
+  "use": "Expressive: element entering",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-expressive-exit",
+  "kind": "cubic-bezier",
+  "value": [
+   0.4,
+   0.14,
+   1,
+   1
+  ],
+  "use": "Expressive: element leaving",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-duration-fast-01",
+  "kind": "duration",
+  "value": 70,
+  "durationMs": 70,
+  "use": "Buttons, toggles",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-duration-fast-02",
+  "kind": "duration",
+  "value": 110,
+  "durationMs": 110,
+  "use": "Fades",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-duration-moderate-01",
+  "kind": "duration",
+  "value": 150,
+  "durationMs": 150,
+  "use": "Small expansions, short moves",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-duration-moderate-02",
+  "kind": "duration",
+  "value": 240,
+  "durationMs": 240,
+  "use": "Expansions, toasts",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-duration-slow-01",
+  "kind": "duration",
+  "value": 400,
+  "durationMs": 400,
+  "use": "Large expansions, important notifications",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "carbon-duration-slow-02",
+  "kind": "duration",
+  "value": 700,
+  "durationMs": 700,
+  "use": "Background dimming",
+  "source": "https://carbondesignsystem.com/elements/motion/overview/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-accelerate-min",
+  "kind": "cubic-bezier",
+  "value": [
+   0.8,
+   0,
+   0.78,
+   1
+  ],
+  "use": "Exit, gentle",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/curves.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-accelerate-mid",
+  "kind": "cubic-bezier",
+  "value": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "use": "Exit, default",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/curves.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-accelerate-max",
+  "kind": "cubic-bezier",
+  "value": [
+   0.9,
+   0.1,
+   1,
+   0.2
+  ],
+  "use": "Exit, aggressive",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/curves.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-decelerate-min",
+  "kind": "cubic-bezier",
+  "value": [
+   0.33,
+   0,
+   0.1,
+   1
+  ],
+  "use": "Entrance, gentle",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/curves.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-decelerate-mid",
+  "kind": "cubic-bezier",
+  "value": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "use": "Entrance, default (same as M3 standard-decelerate)",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/curves.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-decelerate-max",
+  "kind": "cubic-bezier",
+  "value": [
+   0.1,
+   0.9,
+   0.2,
+   1
+  ],
+  "use": "Entrance, aggressive",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/curves.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-easy-ease",
+  "kind": "cubic-bezier",
+  "value": [
+   0.33,
+   0,
+   0.67,
+   1
+  ],
+  "use": "Move within screen, symmetric",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/curves.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-easy-ease-max",
+  "kind": "cubic-bezier",
+  "value": [
+   0.8,
+   0,
+   0.2,
+   1
+  ],
+  "use": "Move within screen, strong symmetric",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/curves.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-duration-ultra-fast",
+  "kind": "duration",
+  "value": 50,
+  "durationMs": 50,
+  "use": "Fluent 2 duration token",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/durations.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-duration-faster",
+  "kind": "duration",
+  "value": 100,
+  "durationMs": 100,
+  "use": "Fluent 2 duration token",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/durations.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-duration-fast",
+  "kind": "duration",
+  "value": 150,
+  "durationMs": 150,
+  "use": "Fluent 2 duration token",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/durations.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-duration-normal",
+  "kind": "duration",
+  "value": 200,
+  "durationMs": 200,
+  "use": "Fluent 2 duration token",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/durations.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-duration-gentle",
+  "kind": "duration",
+  "value": 250,
+  "durationMs": 250,
+  "use": "Fluent 2 duration token",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/durations.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-duration-slow",
+  "kind": "duration",
+  "value": 300,
+  "durationMs": 300,
+  "use": "Fluent 2 duration token",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/durations.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-duration-slower",
+  "kind": "duration",
+  "value": 400,
+  "durationMs": 400,
+  "use": "Fluent 2 duration token",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/durations.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "fluent-duration-ultra-slow",
+  "kind": "duration",
+  "value": 500,
+  "durationMs": 500,
+  "use": "Fluent 2 duration token",
+  "source": "https://raw.githubusercontent.com/microsoft/fluentui/master/packages/tokens/src/global/durations.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeOutSine",
+  "kind": "cubic-bezier",
+  "value": [
+   0.61,
+   1,
+   0.88,
+   1
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInOutSine",
+  "kind": "cubic-bezier",
+  "value": [
+   0.37,
+   0,
+   0.63,
+   1
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeOutQuad",
+  "kind": "cubic-bezier",
+  "value": [
+   0.5,
+   1,
+   0.89,
+   1
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInOutQuad",
+  "kind": "cubic-bezier",
+  "value": [
+   0.45,
+   0,
+   0.55,
+   1
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeOutCubic",
+  "kind": "cubic-bezier",
+  "value": [
+   0.33,
+   1,
+   0.68,
+   1
+  ],
+  "use": "Gentle general ease-out",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInCubic",
+  "kind": "cubic-bezier",
+  "value": [
+   0.32,
+   0,
+   0.67,
+   0
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInOutCubic",
+  "kind": "cubic-bezier",
+  "value": [
+   0.65,
+   0,
+   0.35,
+   1
+  ],
+  "use": "Stroke draws, morphs",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeOutQuart",
+  "kind": "cubic-bezier",
+  "value": [
+   0.25,
+   1,
+   0.5,
+   1
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInQuart",
+  "kind": "cubic-bezier",
+  "value": [
+   0.5,
+   0,
+   0.75,
+   0
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInOutQuart",
+  "kind": "cubic-bezier",
+  "value": [
+   0.76,
+   0,
+   0.24,
+   1
+  ],
+  "use": "Camera/stage moves (slow start that commits)",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeOutQuint",
+  "kind": "cubic-bezier",
+  "value": [
+   0.22,
+   1,
+   0.36,
+   1
+  ],
+  "use": "Fast, decisive arrival for words/cards",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInQuint",
+  "kind": "cubic-bezier",
+  "value": [
+   0.64,
+   0,
+   0.78,
+   0
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInOutQuint",
+  "kind": "cubic-bezier",
+  "value": [
+   0.83,
+   0,
+   0.17,
+   1
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeOutExpo",
+  "kind": "cubic-bezier",
+  "value": [
+   0.16,
+   1,
+   0.3,
+   1
+  ],
+  "use": "Hero entrances: very fast start, long soft landing",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInExpo",
+  "kind": "cubic-bezier",
+  "value": [
+   0.7,
+   0,
+   0.84,
+   0
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInOutExpo",
+  "kind": "cubic-bezier",
+  "value": [
+   0.87,
+   0,
+   0.13,
+   1
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeOutCirc",
+  "kind": "cubic-bezier",
+  "value": [
+   0,
+   0.55,
+   0.45,
+   1
+  ],
+  "use": "Penner-family curve from easings.net",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeInBack",
+  "kind": "cubic-bezier",
+  "value": [
+   0.36,
+   0,
+   0.66,
+   -0.56
+  ],
+  "use": "Anticipation wind-up before a launch",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "easings-easeOutBack",
+  "kind": "cubic-bezier",
+  "value": [
+   0.34,
+   1.56,
+   0.64,
+   1
+  ],
+  "use": "Pop-in with ~9.8% overshoot (CSS approximation; analytic function overshoots 10.0%)",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "overshoot measured on the bezier: 9.78% (derived)"
+ },
+ {
+  "name": "easings-easeInOutBack",
+  "kind": "cubic-bezier",
+  "value": [
+   0.68,
+   -0.6,
+   0.32,
+   1.6
+  ],
+  "use": "Anticipation + overshoot (about 10% each end)",
+  "source": "https://raw.githubusercontent.com/ai/easings.net/master/src/easings.yml (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "apple-smooth",
+  "kind": "spring",
+  "value": {
+   "duration": 0.5,
+   "bounce": 0.0,
+   "stiffness": 157.9,
+   "damping": 25.13,
+   "mass": 1
+  },
+  "durationMs": 500,
+  "use": "SwiftUI .smooth: no bounce. Duration is the 'perceptual' duration ~ settling time.",
+  "source": "https://developer.apple.com/documentation/swiftui/animation/smooth(duration:extrabounce:) via developer.apple.com/tutorials/data JSON (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "duration/bounce are official defaults (bounce base 0). stiffness=(2pi/duration)^2, damping=4pi(1-bounce)/duration with mass 1 is a derived standard second-order mapping (zeta = 1-bounce); not stated on the Apple page."
+ },
+ {
+  "name": "apple-snappy",
+  "kind": "spring",
+  "value": {
+   "duration": 0.5,
+   "bounce": 0.15,
+   "stiffness": 157.9,
+   "damping": 21.36,
+   "mass": 1
+  },
+  "durationMs": 500,
+  "use": "SwiftUI .snappy: small bounce (base 0.15, ~0.6% overshoot).",
+  "source": "https://developer.apple.com/documentation/swiftui/animation/snappy(duration:extrabounce:) via developer.apple.com/tutorials/data JSON (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "base bounce 0.15 official; stiffness/damping derived as for apple-smooth."
+ },
+ {
+  "name": "apple-bouncy",
+  "kind": "spring",
+  "value": {
+   "duration": 0.5,
+   "bounce": 0.3,
+   "stiffness": 157.9,
+   "damping": 17.59,
+   "mass": 1
+  },
+  "durationMs": 500,
+  "use": "SwiftUI .bouncy: higher bounce (base 0.3, ~4.6% overshoot).",
+  "source": "https://developer.apple.com/documentation/swiftui/animation/bouncy(duration:extrabounce:) via developer.apple.com/tutorials/data JSON (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "base bounce 0.3 official; stiffness/damping derived as for apple-smooth."
+ },
+ {
+  "name": "apple-spring-response-dampingfraction",
+  "kind": "spring",
+  "value": {
+   "response": 0.5,
+   "dampingFraction": 0.825,
+   "blendDuration": 0,
+   "stiffness": 157.9,
+   "damping": 20.73,
+   "mass": 1
+  },
+  "durationMs": 500,
+  "use": "SwiftUI spring(response:dampingFraction:) defaults; ~1% overshoot.",
+  "source": "https://developer.apple.com/documentation/swiftui/animation/spring(response:dampingfraction:blendduration:) via developer.apple.com/tutorials/data JSON (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "response/dampingFraction official defaults; stiffness=(2pi/response)^2 and damping=2*dampingFraction*sqrt(k) derived."
+ },
+ {
+  "name": "apple-spring-duration-bounce",
+  "kind": "spring",
+  "value": {
+   "duration": 0.5,
+   "bounce": 0.0,
+   "blendDuration": 0
+  },
+  "durationMs": 500,
+  "use": "SwiftUI spring(duration:bounce:) defaults. bounce range -1..1 (0 critically damped).",
+  "source": "https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:) via developer.apple.com/tutorials/data JSON (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "apple-animation-default-ios17",
+  "kind": "spring",
+  "value": {
+   "response": 0.55,
+   "dampingFraction": 1.0,
+   "blendDuration": 0
+  },
+  "durationMs": 550,
+  "use": "SwiftUI Animation.default since iOS 17 (easeInOut before).",
+  "source": "https://developer.apple.com/documentation/swiftui/animation/default via developer.apple.com/tutorials/data JSON (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Values as returned by Apple's documentation JSON through a summariser; verify before relying."
+ },
+ {
+  "name": "remotion-default",
+  "kind": "spring",
+  "value": {
+   "stiffness": 100,
+   "damping": 10,
+   "mass": 1,
+   "overshootClamping": false
+  },
+  "durationMs": [
+   800,
+   1000
+  ],
+  "use": "Remotion spring() default. Bouncy: zeta 0.5, ~16% overshoot, settles (2% envelope) ~0.8 s.",
+  "source": "https://www.remotion.dev/docs/spring (read 2026-12-10); https://raw.githubusercontent.com/remotion-dev/remotion/main/packages/core/src/spring/spring-utils.ts (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Config official. Overshoot/settle derived from second-order spring math. durationRestThreshold has no documented default."
+ },
+ {
+  "name": "remotion-smooth-no-bounce",
+  "kind": "spring",
+  "value": {
+   "damping": 200
+  },
+  "use": "Smooth reveal without bounce (other fields default).",
+  "source": "Remotion best-practices timing rule, read via mirror https://docs.creem.io/.cursor/skills/remotion-best-practices/rules/timing.md (search snippet only, not opened) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference",
+  "notes": "Secondary mirror of Remotion's own best-practices rule. Overdamped (zeta 10); actual length must be read with measureSpring()/durationInFrames."
+ },
+ {
+  "name": "remotion-snappy",
+  "kind": "spring",
+  "value": {
+   "damping": 20,
+   "stiffness": 200
+  },
+  "durationMs": 400,
+  "use": "UI elements, minimal bounce (zeta 0.71, ~4.3% overshoot at mass 1; ~0.4 s).",
+  "source": "Remotion best-practices timing rule, read via mirror https://docs.creem.io/.cursor/skills/remotion-best-practices/rules/timing.md (search snippet only, not opened) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference",
+  "notes": "A different third-party skill file uses mass 0.5 for snappy; mass 1 assumed here."
+ },
+ {
+  "name": "remotion-bouncy",
+  "kind": "spring",
+  "value": {
+   "damping": 8
+  },
+  "use": "Playful bouncy entrance (stiffness 100, zeta 0.4, ~25% overshoot).",
+  "source": "Remotion best-practices timing rule, read via mirror https://docs.creem.io/.cursor/skills/remotion-best-practices/rules/timing.md (search snippet only, not opened) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference"
+ },
+ {
+  "name": "remotion-heavy",
+  "kind": "spring",
+  "value": {
+   "damping": 15,
+   "stiffness": 80,
+   "mass": 2
+  },
+  "durationMs": 1100,
+  "use": "Heavy, slow, small bounce (zeta 0.59, ~10% overshoot, ~1.1 s).",
+  "source": "Remotion best-practices timing rule, read via mirror https://docs.creem.io/.cursor/skills/remotion-best-practices/rules/timing.md (search snippet only, not opened) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference"
+ },
+ {
+  "name": "motion-default-spring-duration-bounce",
+  "kind": "spring",
+  "value": {
+   "duration": 0.3,
+   "bounce": 0.25
+  },
+  "durationMs": 300,
+  "use": "Motion (motion.dev) default spring: duration-based; 0.8 s default when several keyframes. Overridden if stiffness/damping/mass set.",
+  "source": "https://motion.dev/docs/spring (read 2026-12-10); https://motion.dev/docs/react-transitions (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "If Motion maps zeta = 1-bounce as Apple does (unverified), overshoot ~2.8%."
+ },
+ {
+  "name": "motion-physics-defaults",
+  "kind": "spring",
+  "value": {
+   "stiffness": 1,
+   "damping": 10,
+   "mass": 1
+  },
+  "use": "Motion spring() generator documented physics defaults. Note stiffness 1 / damping 10 is strongly overdamped; set all three explicitly.",
+  "source": "https://motion.dev/docs/spring (read 2026-12-10); https://motion.dev/docs/react-transitions (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Documented values, flagged as odd. Treat as doubtful; do not rely on defaults."
+ },
+ {
+  "name": "react-spring-default",
+  "kind": "spring",
+  "value": {
+   "stiffness": 170,
+   "damping": 26,
+   "mass": 1
+  },
+  "use": "react-spring config.default (tension=stiffness, friction=damping). critically damped, 0% overshoot.",
+  "source": "https://www.react-spring.dev/docs/advanced/config (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Mass 1 is the documented default; overshoot figures derived."
+ },
+ {
+  "name": "react-spring-gentle",
+  "kind": "spring",
+  "value": {
+   "stiffness": 120,
+   "damping": 14,
+   "mass": 1
+  },
+  "use": "react-spring config.gentle (tension=stiffness, friction=damping). zeta 0.64, ~7% overshoot.",
+  "source": "https://www.react-spring.dev/docs/advanced/config (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Mass 1 is the documented default; overshoot figures derived."
+ },
+ {
+  "name": "react-spring-wobbly",
+  "kind": "spring",
+  "value": {
+   "stiffness": 180,
+   "damping": 12,
+   "mass": 1
+  },
+  "use": "react-spring config.wobbly (tension=stiffness, friction=damping). zeta 0.45, ~21% overshoot.",
+  "source": "https://www.react-spring.dev/docs/advanced/config (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Mass 1 is the documented default; overshoot figures derived."
+ },
+ {
+  "name": "react-spring-stiff",
+  "kind": "spring",
+  "value": {
+   "stiffness": 210,
+   "damping": 20,
+   "mass": 1
+  },
+  "use": "react-spring config.stiff (tension=stiffness, friction=damping). zeta 0.69, ~5% overshoot.",
+  "source": "https://www.react-spring.dev/docs/advanced/config (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Mass 1 is the documented default; overshoot figures derived."
+ },
+ {
+  "name": "react-spring-slow",
+  "kind": "spring",
+  "value": {
+   "stiffness": 280,
+   "damping": 60,
+   "mass": 1
+  },
+  "use": "react-spring config.slow (tension=stiffness, friction=damping). overdamped.",
+  "source": "https://www.react-spring.dev/docs/advanced/config (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Mass 1 is the documented default; overshoot figures derived."
+ },
+ {
+  "name": "react-spring-molasses",
+  "kind": "spring",
+  "value": {
+   "stiffness": 280,
+   "damping": 120,
+   "mass": 1
+  },
+  "use": "react-spring config.molasses (tension=stiffness, friction=damping). strongly overdamped.",
+  "source": "https://www.react-spring.dev/docs/advanced/config (read 2026-12-10)",
+  "derived": false,
+  "tier": "official",
+  "notes": "Mass 1 is the documented default; overshoot figures derived."
+ },
+ {
+  "name": "m3-expressive-spatial-default",
+  "kind": "spring",
+  "value": {
+   "stiffness": 380,
+   "dampingRatio": 0.8
+  },
+  "use": "M3 Expressive spatial default (stiffness 380, damping ratio 0.8; ~1.5% overshoot)",
+  "source": "https://pub.dev/documentation/m3e_slider/0.0.2/common_m3e_common/M3EMotion-class.html (third-party Flutter package, search snippet only) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference",
+  "notes": "Secondary source (third-party Flutter package); another package lists spatial-default damping 0.73. Official equivalents are the web curve table in m3-expressive-* cubic-bezier presets."
+ },
+ {
+  "name": "m3-expressive-spatial-fast",
+  "kind": "spring",
+  "value": {
+   "stiffness": 800,
+   "dampingRatio": 0.6
+  },
+  "use": "M3 Expressive spatial fast (~9.5% overshoot)",
+  "source": "https://pub.dev/documentation/m3e_slider/0.0.2/common_m3e_common/M3EMotion-class.html (third-party Flutter package, search snippet only) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference",
+  "notes": "Secondary source (third-party Flutter package); another package lists spatial-default damping 0.73. Official equivalents are the web curve table in m3-expressive-* cubic-bezier presets."
+ },
+ {
+  "name": "m3-expressive-spatial-slow",
+  "kind": "spring",
+  "value": {
+   "stiffness": 200,
+   "dampingRatio": 0.8
+  },
+  "use": "M3 Expressive spatial slow",
+  "source": "https://pub.dev/documentation/m3e_slider/0.0.2/common_m3e_common/M3EMotion-class.html (third-party Flutter package, search snippet only) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference",
+  "notes": "Secondary source (third-party Flutter package); another package lists spatial-default damping 0.73. Official equivalents are the web curve table in m3-expressive-* cubic-bezier presets."
+ },
+ {
+  "name": "m3-expressive-effects-default",
+  "kind": "spring",
+  "value": {
+   "stiffness": 1600,
+   "dampingRatio": 1.0
+  },
+  "use": "M3 Expressive effects default (no overshoot)",
+  "source": "https://pub.dev/documentation/m3e_slider/0.0.2/common_m3e_common/M3EMotion-class.html (third-party Flutter package, search snippet only) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference",
+  "notes": "Secondary source (third-party Flutter package); another package lists spatial-default damping 0.73. Official equivalents are the web curve table in m3-expressive-* cubic-bezier presets."
+ },
+ {
+  "name": "m3-expressive-effects-fast",
+  "kind": "spring",
+  "value": {
+   "stiffness": 3800,
+   "dampingRatio": 1.0
+  },
+  "use": "M3 Expressive effects fast",
+  "source": "https://pub.dev/documentation/m3e_slider/0.0.2/common_m3e_common/M3EMotion-class.html (third-party Flutter package, search snippet only) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference",
+  "notes": "Secondary source (third-party Flutter package); another package lists spatial-default damping 0.73. Official equivalents are the web curve table in m3-expressive-* cubic-bezier presets."
+ },
+ {
+  "name": "m3-expressive-effects-slow",
+  "kind": "spring",
+  "value": {
+   "stiffness": 800,
+   "dampingRatio": 1.0
+  },
+  "use": "M3 Expressive effects slow",
+  "source": "https://pub.dev/documentation/m3e_slider/0.0.2/common_m3e_common/M3EMotion-class.html (third-party Flutter package, search snippet only) (read 2026-12-10)",
+  "derived": false,
+  "tier": "reference",
+  "notes": "Secondary source (third-party Flutter package); another package lists spatial-default damping 0.73. Official equivalents are the web curve table in m3-expressive-* cubic-bezier presets."
+ },
+ {
+  "name": "ae-easy-ease-33",
+  "kind": "cubic-bezier",
+  "value": [
+   0.3333,
+   0,
+   0.6667,
+   1
+  ],
+  "use": "After Effects F9 Easy Ease (speed 0, influence 33.33% both sides)",
+  "source": "derived from Adobe influence definition; Adobe forum notes AE Easy Ease = speed 0 / influence 33.33%: https://community.adobe.com/t5/after-effects-discussions/ease-vs-eased-keyframes/td-p/7493370 (search snippet only) (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "Method: for a 2-keyframe segment with speed 0, the value-graph handles sit at x=influence from each end and are horizontal, so bezier = (i_out,0,1-i_in,1). One Adobe thread reports AE's own curve is not bit-identical to (0.33,0,0.66,1); verify by rendering."
+ },
+ {
+  "name": "ae-influence-50-50",
+  "kind": "cubic-bezier",
+  "value": [
+   0.5,
+   0,
+   0.5,
+   1
+  ],
+  "use": "Symmetric speed-graph ease, 50% influence",
+  "source": "derived from Adobe influence definition; Adobe forum notes AE Easy Ease = speed 0 / influence 33.33%: https://community.adobe.com/t5/after-effects-discussions/ease-vs-eased-keyframes/td-p/7493370 (search snippet only) (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "Method: for a 2-keyframe segment with speed 0, the value-graph handles sit at x=influence from each end and are horizontal, so bezier = (i_out,0,1-i_in,1). One Adobe thread reports AE's own curve is not bit-identical to (0.33,0,0.66,1); verify by rendering."
+ },
+ {
+  "name": "ae-influence-70-70",
+  "kind": "cubic-bezier",
+  "value": [
+   0.7,
+   0,
+   0.3,
+   1
+  ],
+  "use": "Strong symmetric ease, 70% influence",
+  "source": "derived from Adobe influence definition; Adobe forum notes AE Easy Ease = speed 0 / influence 33.33%: https://community.adobe.com/t5/after-effects-discussions/ease-vs-eased-keyframes/td-p/7493370 (search snippet only) (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "Method: for a 2-keyframe segment with speed 0, the value-graph handles sit at x=influence from each end and are horizontal, so bezier = (i_out,0,1-i_in,1). One Adobe thread reports AE's own curve is not bit-identical to (0.33,0,0.66,1); verify by rendering."
+ },
+ {
+  "name": "ae-influence-80-80",
+  "kind": "cubic-bezier",
+  "value": [
+   0.8,
+   0,
+   0.2,
+   1
+  ],
+  "use": "Designer 'strong ease', 80% influence (equals Fluent curveEasyEaseMax)",
+  "source": "derived from Adobe influence definition; Adobe forum notes AE Easy Ease = speed 0 / influence 33.33%: https://community.adobe.com/t5/after-effects-discussions/ease-vs-eased-keyframes/td-p/7493370 (search snippet only) (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "Method: for a 2-keyframe segment with speed 0, the value-graph handles sit at x=influence from each end and are horizontal, so bezier = (i_out,0,1-i_in,1). One Adobe thread reports AE's own curve is not bit-identical to (0.33,0,0.66,1); verify by rendering."
+ },
+ {
+  "name": "ae-influence-90-90",
+  "kind": "cubic-bezier",
+  "value": [
+   0.9,
+   0,
+   0.1,
+   1
+  ],
+  "use": "Very strong symmetric ease, 90% influence",
+  "source": "derived from Adobe influence definition; Adobe forum notes AE Easy Ease = speed 0 / influence 33.33%: https://community.adobe.com/t5/after-effects-discussions/ease-vs-eased-keyframes/td-p/7493370 (search snippet only) (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "Method: for a 2-keyframe segment with speed 0, the value-graph handles sit at x=influence from each end and are horizontal, so bezier = (i_out,0,1-i_in,1). One Adobe thread reports AE's own curve is not bit-identical to (0.33,0,0.66,1); verify by rendering."
+ },
+ {
+  "name": "ae-out33-in80",
+  "kind": "cubic-bezier",
+  "value": [
+   0.3333,
+   0,
+   0.2,
+   1
+  ],
+  "use": "Fast-out/slow-in: out 33.33%, in 80% (decelerating arrival)",
+  "source": "derived from Adobe influence definition; Adobe forum notes AE Easy Ease = speed 0 / influence 33.33%: https://community.adobe.com/t5/after-effects-discussions/ease-vs-eased-keyframes/td-p/7493370 (search snippet only) (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "Method: for a 2-keyframe segment with speed 0, the value-graph handles sit at x=influence from each end and are horizontal, so bezier = (i_out,0,1-i_in,1). One Adobe thread reports AE's own curve is not bit-identical to (0.33,0,0.66,1); verify by rendering."
+ },
+ {
+  "name": "ae-out33-in90",
+  "kind": "cubic-bezier",
+  "value": [
+   0.3333,
+   0,
+   0.1,
+   1
+  ],
+  "use": "Fast-out/slow-in: out 33.33%, in 90% (matches Fluent curveDecelerateMin 0.33,0,0.1,1)",
+  "source": "derived from Adobe influence definition; Adobe forum notes AE Easy Ease = speed 0 / influence 33.33%: https://community.adobe.com/t5/after-effects-discussions/ease-vs-eased-keyframes/td-p/7493370 (search snippet only) (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "Method: for a 2-keyframe segment with speed 0, the value-graph handles sit at x=influence from each end and are horizontal, so bezier = (i_out,0,1-i_in,1). One Adobe thread reports AE's own curve is not bit-identical to (0.33,0,0.66,1); verify by rendering."
+ },
+ {
+  "name": "m3-duration-short",
+  "kind": "duration",
+  "value": [
+   50,
+   200
+  ],
+  "durationMs": [
+   50,
+   200
+  ],
+  "use": "M3 short1-4 (50/100/150/200): selection controls etc.",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-duration-medium",
+  "kind": "duration",
+  "value": [
+   250,
+   400
+  ],
+  "durationMs": [
+   250,
+   400
+  ],
+  "use": "M3 medium1-4 (250/300/350/400): medium traversals",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-duration-long",
+  "kind": "duration",
+  "value": [
+   450,
+   600
+  ],
+  "durationMs": [
+   450,
+   600
+  ],
+  "use": "M3 long1-4 (450/500/550/600): large expressive transitions (emphasized easing)",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "m3-duration-extra-long",
+  "kind": "duration",
+  "value": [
+   700,
+   1000
+  ],
+  "durationMs": [
+   700,
+   1000
+  ],
+  "use": "M3 extra-long1-4 (700/800/900/1000): ambient transitions without user input",
+  "source": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "nng-simple-feedback",
+  "kind": "duration",
+  "value": 100,
+  "durationMs": 100,
+  "use": "Checkbox/toggle feedback",
+  "source": "https://www.nngroup.com/articles/animation-duration/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "nng-ui-transition",
+  "kind": "duration",
+  "value": [
+   200,
+   300
+  ],
+  "durationMs": [
+   200,
+   300
+  ],
+  "use": "Modal/panel entering",
+  "source": "https://www.nngroup.com/articles/animation-duration/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "nng-large-move",
+  "kind": "duration",
+  "value": 400,
+  "durationMs": 400,
+  "use": "Upper end for big movement on large screens; 500 ms 'starts to drag'",
+  "source": "https://www.nngroup.com/articles/animation-duration/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "exit-shorter-than-enter",
+  "kind": "duration",
+  "value": [
+   200,
+   250
+  ],
+  "durationMs": [
+   200,
+   250
+  ],
+  "use": "Exit paired with a 300 ms entrance (exit about 67-83% of entrance)",
+  "source": "https://www.nngroup.com/articles/animation-duration/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "entrance-motion-graphics",
+  "kind": "duration",
+  "value": [
+   300,
+   600
+  ],
+  "durationMs": [
+   300,
+   600
+  ],
+  "use": "General element entrance in video (0.15-0.3 s urgent, 0.5-0.8 luxury, 0.8-2 s cinematic)",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "word-in-craftingui",
+  "kind": "duration",
+  "value": 267,
+  "durationMs": 267,
+  "use": "A word landing on the voice: 8 frames at 30 fps, out-quint",
+  "source": "https://craftingui.com/motion/primitives (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "pop-in-craftingui",
+  "kind": "duration",
+  "value": 467,
+  "durationMs": 467,
+  "use": "Scale pop with small overshoot (out-back 7%): 14 frames at 30 fps",
+  "source": "https://craftingui.com/motion/primitives (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "arrive-craftingui",
+  "kind": "duration",
+  "value": 600,
+  "durationMs": 600,
+  "use": "Object travelling to place, out-expo: 18 frames at 30 fps",
+  "source": "https://craftingui.com/motion/primitives (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "leave-craftingui",
+  "kind": "duration",
+  "value": 333,
+  "durationMs": 333,
+  "use": "Exit, in-cubic: 10 frames at 30 fps (shorter than arrival)",
+  "source": "https://craftingui.com/motion/primitives (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "push-stage-craftingui",
+  "kind": "duration",
+  "value": 333,
+  "durationMs": 333,
+  "use": "Move to next shot: 10 frames at 30 fps",
+  "source": "https://craftingui.com/motion/primitives (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "camera-move-craftingui",
+  "kind": "duration",
+  "value": 1200,
+  "durationMs": 1200,
+  "use": "Pan or zoom of the whole stage: 36 frames at 30 fps, in-out-quart",
+  "source": "https://craftingui.com/motion/primitives (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "logo-pop-confident",
+  "kind": "duration",
+  "value": [
+   467,
+   600
+  ],
+  "durationMs": [
+   467,
+   600
+  ],
+  "use": "Logo scale 88%->100%, 14-18 frames at 30 fps (agency/SaaS feel)",
+  "source": "https://www.samedaysforever.com/logo-animation-basics-in-after-effects-how-to-animate-a-wordmark-in-6-steps/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "logo-pop-subtle",
+  "kind": "duration",
+  "value": [
+   333,
+   467
+  ],
+  "durationMs": [
+   333,
+   467
+  ],
+  "use": "Logo scale 95%->100%, 10-14 frames at 30 fps",
+  "source": "https://www.samedaysforever.com/logo-animation-basics-in-after-effects-how-to-animate-a-wordmark-in-6-steps/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "logo-pop-overshoot",
+  "kind": "duration",
+  "value": [
+   667,
+   800
+  ],
+  "durationMs": [
+   667,
+   800
+  ],
+  "use": "Logo scale 80%->104%->100%, 20-24 frames at 30 fps",
+  "source": "https://www.samedaysforever.com/logo-animation-basics-in-after-effects-how-to-animate-a-wordmark-in-6-steps/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "logo-sting-web-header",
+  "kind": "duration",
+  "value": [
+   1500,
+   2000
+  ],
+  "durationMs": [
+   1500,
+   2000
+  ],
+  "use": "Logo animation length for website headers",
+  "source": "https://www.samedaysforever.com/logo-animation-basics-in-after-effects-how-to-animate-a-wordmark-in-6-steps/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "logo-sting-video-intro",
+  "kind": "duration",
+  "value": [
+   1200,
+   4000
+  ],
+  "durationMs": [
+   1200,
+   4000
+  ],
+  "use": "Splash/brand intro 1.2-2.0 s (pixel2motion); video intros up to 4 s (samedaysforever)",
+  "source": "https://github.com/nolangz/pixel2motion/blob/main/references/twelve-principles-for-logos.md (read 2026-12-10); https://www.samedaysforever.com/logo-animation-basics-in-after-effects-how-to-animate-a-wordmark-in-6-steps/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "logo-reveal-envelope",
+  "kind": "duration",
+  "value": [
+   800,
+   2500
+  ],
+  "durationMs": [
+   800,
+   2500
+  ],
+  "use": "Full logo reveal envelope; simple icons 0.8-1.4 s, wordmarks 2.0-2.5 s",
+  "source": "https://github.com/iart-ai/motion-design-skills/blob/main/skills/logo-animation/references/logo-patterns.md (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "logo-final-settle",
+  "kind": "duration",
+  "value": [
+   120,
+   200
+  ],
+  "durationMs": [
+   120,
+   200
+  ],
+  "use": "Final overshoot settle 1.04->1.00, power2.out",
+  "source": "https://github.com/iart-ai/motion-design-skills/blob/main/skills/logo-animation/references/logo-patterns.md (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "logo-hold-min",
+  "kind": "duration",
+  "value": [
+   400,
+   500
+  ],
+  "durationMs": [
+   400,
+   500
+  ],
+  "use": "Minimum hold of the settled logo before sign-off cut (0.4 s iart, 0.5 s samedaysforever)",
+  "source": "https://github.com/iart-ai/motion-design-skills/blob/main/skills/logo-animation/references/logo-patterns.md (read 2026-12-10); https://www.samedaysforever.com/logo-animation-basics-in-after-effects-how-to-animate-a-wordmark-in-6-steps/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "mask-wipe-reveal",
+  "kind": "duration",
+  "value": [
+   500,
+   900
+  ],
+  "durationMs": [
+   500,
+   900
+  ],
+  "use": "Mask wipe reveal, easeOutQuint (0.22,1,0.36,1)",
+  "source": "https://github.com/iart-ai/motion-design-skills/blob/main/skills/logo-animation/references/logo-patterns.md (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "scene-layout-move",
+  "kind": "duration",
+  "value": [
+   500,
+   800
+  ],
+  "durationMs": [
+   500,
+   800
+  ],
+  "use": "Scene or layout move",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "zoom-to-ui-1.5x",
+  "kind": "duration",
+  "value": 823,
+  "durationMs": 823,
+  "use": "Zoom to UI target at 1.5x: 0.6 s + 0.55 s * ln(1.5)",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived"
+ },
+ {
+  "name": "zoom-to-ui-2x",
+  "kind": "duration",
+  "value": 981,
+  "durationMs": 981,
+  "use": "Zoom to UI target at 2x: 0.6 + 0.55*ln(2)",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived"
+ },
+ {
+  "name": "zoom-to-ui-3x",
+  "kind": "duration",
+  "value": 1204,
+  "durationMs": 1204,
+  "use": "Zoom to UI target at 3x (above the source's ~2.8x max)",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived"
+ },
+ {
+  "name": "punch-in",
+  "kind": "duration",
+  "value": [
+   250,
+   400
+  ],
+  "durationMs": [
+   250,
+   400
+  ],
+  "use": "Emphasis punch-in 1.0->1.15-1.3 with power3.out, hold >= 1 s",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "count-up",
+  "kind": "duration",
+  "value": [
+   1200,
+   2500
+  ],
+  "durationMs": [
+   1200,
+   2500
+  ],
+  "use": "Number count-up; under 0.8 s reads as a flash",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "hold-after-land-shortform",
+  "kind": "duration",
+  "value": 500,
+  "durationMs": 500,
+  "use": "Minimum hold after a move lands (short-form); >= 1000 explainer; 1500-2500 for content to read",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "subtitle-min-duration-netflix",
+  "kind": "duration",
+  "value": 833,
+  "durationMs": 833,
+  "use": "Minimum duration of one timed-text event (5/6 s = 20 frames at 24 fps); 20 frames/0.8 s also stated in the timing guide",
+  "source": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide (read 2026-12-10); https://partnerhelp.netflixstudios.com/hc/en-us/articles/360051554394-Timed-Text-Style-Guide-Subtitle-Timing-Guidelines (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "anticipation-frames",
+  "kind": "duration",
+  "value": [
+   67,
+   133
+  ],
+  "durationMs": [
+   67,
+   133
+  ],
+  "use": "Anticipation 2-4 frames (value in ms at 30 fps); longer reads as a mistake",
+  "source": "https://www.shootfirst.art/motion-graphics (read 2026-12-10)",
+  "derived": true,
+  "tier": "practitioner"
+ },
+ {
+  "name": "exit-ratio-of-entrance",
+  "kind": "duration",
+  "value": {
+   "percentOfEntrance": [
+    60,
+    80
+   ]
+  },
+  "use": "Exit duration as a percent of entrance duration (percent, not ms)",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "stagger-letters-ms",
+  "kind": "stagger",
+  "value": {
+   "eachMs": [
+    15,
+    25
+   ],
+   "capTotalMs": [
+    400,
+    500
+   ],
+   "unit": "per letter"
+  },
+  "durationMs": [
+   15,
+   25
+  ],
+  "use": "Per-letter stagger, only for 1-3 word hero titles",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "stagger-words-ms",
+  "kind": "stagger",
+  "value": {
+   "eachMs": [
+    30,
+    60
+   ],
+   "capTotalMs": [
+    400,
+    500
+   ],
+   "unit": "per word"
+  },
+  "durationMs": [
+   30,
+   60
+  ],
+  "use": "Per-word stagger",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "stagger-items-ms",
+  "kind": "stagger",
+  "value": {
+   "eachMs": [
+    60,
+    100
+   ],
+   "capTotalMs": [
+    400,
+    500
+   ],
+   "unit": "per list item/card"
+  },
+  "durationMs": [
+   60,
+   100
+  ],
+  "use": "List items / cards; over ~9 items switch to one wipe",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "stagger-frames-small-group",
+  "kind": "stagger",
+  "value": {
+   "eachFrames": [
+    2,
+    4
+   ],
+   "unit": "per element"
+  },
+  "use": "Workhorse stagger for small groups; left-to-right = sequence, centre-out = event",
+  "source": "https://www.shootfirst.art/motion-graphics (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "stagger-craftingui",
+  "kind": "stagger",
+  "value": {
+   "eachFrames": 4,
+   "fps": 30,
+   "unit": "per sibling"
+  },
+  "durationMs": 133,
+  "use": "Gap between siblings = 4 frames (0.13 s)",
+  "source": "https://craftingui.com/motion/primitives (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "stagger-logo-letters",
+  "kind": "stagger",
+  "value": {
+   "eachMs": [
+    30,
+    60
+   ],
+   "basis": "10-20% of one letter's duration",
+   "capTotalMs": [
+    500,
+    700
+   ]
+  },
+  "durationMs": [
+   30,
+   60
+  ],
+  "use": "Wordmark letters; shrink per-letter offset rather than stretching total",
+  "source": "https://github.com/nolangz/pixel2motion/blob/main/references/twelve-principles-for-logos.md (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "stagger-logo-wordmark-frames",
+  "kind": "stagger",
+  "value": {
+   "eachFrames": [
+    2,
+    4
+   ],
+   "fps": 30
+  },
+  "use": "2 frames = tight fast cascade, 3-4 frames = relaxed; avoid more than 5 on a long word",
+  "source": "https://www.samedaysforever.com/logo-animation-basics-in-after-effects-how-to-animate-a-wordmark-in-6-steps/ (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "stagger-build-on",
+  "kind": "stagger",
+  "value": {
+   "eachMs": [
+    60,
+    100
+   ]
+  },
+  "durationMs": [
+   60,
+   100
+  ],
+  "use": "Logo build-on pieces (0.4-0.6 s each)",
+  "source": "https://github.com/iart-ai/motion-design-skills/blob/main/skills/logo-animation/references/logo-patterns.md (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "text-hold-bbc-wpm",
+  "kind": "duration",
+  "value": {
+   "secondsPerWord": 0.343,
+   "wpm": 175,
+   "maxWpmGuideline": [
+    160,
+    180
+   ],
+   "difficultWpm": 200
+  },
+  "use": "Text hold derived from BBC R&D study: ~175 wpm rated about right; Ofcom guideline max 160-180 wpm. hold = words * 60/175 s",
+  "source": "https://www.bbc.co.uk/rd/blog/2015-09-how-fast-should-subtitles-be (read 2026-12-10)",
+  "derived": true,
+  "tier": "derived",
+  "notes": "Derivation 60/175 = 0.343 s/word. Subtitles track speech; on-screen graphic text read silently with no audio load may be read faster, but no source found."
+ },
+ {
+  "name": "text-hold-netflix-cps",
+  "kind": "duration",
+  "value": {
+   "maxCharsPerSecondAdult": 20,
+   "maxCharsPerSecondChildren": 17,
+   "maxCharsPerLine": 42,
+   "minEventMs": 833,
+   "maxEventMs": 7000
+  },
+  "use": "Netflix English timed-text limits; hold >= chars/20 s, never below 5/6 s",
+  "source": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide (read 2026-12-10); https://partnerhelp.netflixstudios.com/hc/en-us/articles/360051554394-Timed-Text-Style-Guide-Subtitle-Timing-Guidelines (read 2026-12-10); https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements (read 2026-12-10)",
+  "derived": false,
+  "tier": "official"
+ },
+ {
+  "name": "text-hold-craftingui",
+  "kind": "duration",
+  "value": {
+   "framesPerWord": 9,
+   "baseFrames": 30,
+   "fps": 30
+  },
+  "use": "Reading hold = 9 f per word + 30 f (house default of that source)",
+  "source": "https://craftingui.com/motion/primitives (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ },
+ {
+  "name": "text-hold-showtime",
+  "kind": "duration",
+  "value": {
+   "formula": "max(1.0, 0.5 + characters/13) seconds"
+  },
+  "use": "Reading budget when text is the only carrier (~3 words/s)",
+  "source": "https://faviovazquez.github.io/showtime/docs/motion-craft.html (read 2026-12-10)",
+  "derived": false,
+  "tier": "practitioner"
+ }
+]

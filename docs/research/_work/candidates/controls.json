@@ -1,0 +1,134 @@
+{
+  "bucket": "controls",
+  "generated": "2026-12-10",
+  "agent": "haiku subagent",
+  "candidates": [
+    {
+      "id": "typeface-introducing-anything-imagined-2023",
+      "title": "Introducing Typeface: Anything Imagined",
+      "company": "Typeface",
+      "product": "Typeface generative AI app",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2023-02-27",
+      "date_source": "https://www.youtube.com/watch?v=eB114trabo8 (yt-dlp upload_date 20230227, read 2026-12-10)",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=eB114trabo8", "kind": "video", "official": true },
+        { "platform": "website", "url": "https://leftchannel.com/work/typeface-launch/", "kind": "page", "official": false }
+      ],
+      "section": null,
+      "why_notable": "Craft: Leftchannel case page credits a motion-graphics launch video for Typeface (2023) and quotes the client on waitlist response. Traction: official upload has 7,942 views vs 555 channel subscribers. Weak control: views are well above subscriber count, and the Leftchannel page does not embed or name this YouTube upload, so the match is unconfirmed.",
+      "metrics": [
+        { "metric": "views", "value": 7942, "platform": "youtube", "source": "https://www.youtube.com/watch?v=eB114trabo8", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count, full metadata" },
+        { "metric": "channel_subscribers", "value": 555, "platform": "youtube", "source": "https://www.youtube.com/watch?v=eB114trabo8", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp channel_follower_count for channel 'Typeface'" },
+        { "metric": "likes", "value": 56, "platform": "youtube", "source": "https://www.youtube.com/watch?v=eB114trabo8", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp like_count" }
+      ],
+      "control_candidate": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "phia-product-hunt-2024",
+      "title": "Phia - Beautiful screen recordings made simple",
+      "company": "Phia",
+      "product": "Phia browser screen recorder (Chrome extension)",
+      "category": "dev-tool",
+      "format": "ph-launch",
+      "release_date": "2024-09-16",
+      "date_source": "https://api.hunted.space/product/phia/launches/phia",
+      "urls": [
+        { "platform": "producthunt", "url": "https://api.hunted.space/product/phia/launches/phia", "kind": "page", "official": false }
+      ],
+      "section": null,
+      "why_notable": "Low-rank Product Hunt launch: #11 of the day with 454 upvotes. Craft evidence is weak: no studio or launch-video credit found, and the PH video was not verified as professionally produced. Included as a low-rank control only; the official Product Hunt URL and video were not confirmed.",
+      "metrics": [
+        { "metric": "ph_rank_day", "value": 11, "platform": "producthunt", "source": "https://api.hunted.space/product/phia/launches/phia", "retrieved": "2026-12-10", "method": "page", "note": "Third-party mirror (hunted.space) of PH data" },
+        { "metric": "ph_upvotes", "value": 454, "platform": "producthunt", "source": "https://api.hunted.space/product/phia/launches/phia", "retrieved": "2026-12-10", "method": "page", "note": "Third-party mirror (hunted.space) of PH data" }
+      ],
+      "control_candidate": true,
+      "confidence": "low"
+    },
+    {
+      "id": "driftly-spec-saas-launch-2026",
+      "title": "Driftly: 30-Second SaaS Product Launch Video | Kinetic Typography and UI Motion Design",
+      "company": "Driftly (fictional)",
+      "product": "Driftly concept AI workspace (fictional)",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2026-11-11",
+      "date_source": "https://contra.com/p/cX7QLk6R-driftly-saa-s-launch-video-with-kinetic-typography-and-ui-motion",
+      "urls": [
+        { "platform": "website", "url": "https://contra.com/p/cX7QLk6R-driftly-saa-s-launch-video-with-kinetic-typography-and-ui-motion", "kind": "page", "official": true }
+      ],
+      "section": null,
+      "why_notable": "Spec piece (fictional product, self-initiated by a freelance motion designer, Satyam Patel) with kinetic typography and UI motion. Low traction: 25 views and 0 likes on the Contra page. Craft evidence is only the creator's own description; no studio or award credit.",
+      "metrics": [
+        { "metric": "views", "value": 25, "platform": "website", "source": "https://contra.com/p/cX7QLk6R-driftly-saa-s-launch-video-with-kinetic-typography-and-ui-motion", "retrieved": "2026-12-10", "method": "page", "note": "Contra page view counter, as shown in search snippet; re-check on page" },
+        { "metric": "likes", "value": 0, "platform": "website", "source": "https://contra.com/p/cX7QLk6R-driftly-saa-s-launch-video-with-kinetic-typography-and-ui-motion", "retrieved": "2026-12-10", "method": "page", "note": "Contra page like counter" }
+      ],
+      "control_candidate": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "shelfsy-spec-launch-film-2026",
+      "title": "Shelfsy: stock app and launch film for small shops",
+      "company": "Shelfsy (fictional)",
+      "product": "Shelfsy stock app concept (fictional)",
+      "category": "consumer-app",
+      "format": "launch-film",
+      "release_date": "2026-10-13",
+      "date_source": "https://contra.com/p/kNYO3qNP-shelfsy-stock-app-and-launch-film-for-small-shops (published 2026-10-13 per page metadata)",
+      "urls": [
+        { "platform": "website", "url": "https://contra.com/p/kNYO3qNP-shelfsy-stock-app-and-launch-film-for-small-shops", "kind": "page", "official": true }
+      ],
+      "section": null,
+      "why_notable": "Spec piece (fictional app, creator David Akintade) with a 41-second launch film in 16:9 and 9:16, made with Blender and HyperFrames. Low traction: 11 views and 0 likes on the Contra page. Craft evidence is creator-stated only; no studio or award credit.",
+      "metrics": [
+        { "metric": "views", "value": 11, "platform": "website", "source": "https://contra.com/p/kNYO3qNP-shelfsy-stock-app-and-launch-film-for-small-shops", "retrieved": "2026-12-10", "method": "page", "note": "Contra page view counter, as shown in search snippet" },
+        { "metric": "likes", "value": 0, "platform": "website", "source": "https://contra.com/p/kNYO3qNP-shelfsy-stock-app-and-launch-film-for-small-shops", "retrieved": "2026-12-10", "method": "page", "note": "Contra page like counter" }
+      ],
+      "control_candidate": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "pleat-spec-mail-app-launch-film",
+      "title": "Pleat — 3D launch film for a mail app",
+      "company": "Pleat (fictional)",
+      "product": "Pleat mail app concept (fictional)",
+      "category": "consumer-app",
+      "format": "launch-film",
+      "release_date": null,
+      "date_source": "not found: Contra page shows no publish date in retrieved text",
+      "urls": [
+        { "platform": "website", "url": "https://contra.com/p/v7A6lR3E-pleat-3-d-launch-film-for-a-mail-app", "kind": "page", "official": true },
+        { "platform": "vimeo", "url": "https://vimeo.com/elasthicmotion/pleat", "kind": "video", "official": true }
+      ],
+      "section": null,
+      "why_notable": "Spec piece by freelance 3D/motion designer Alisa Fisenko: 21-second one-take 3D launch film for a fictional mail app. Craft is creator-credited only (Blender, concept, 3D, animation, sound). Traction metrics could not be retrieved, so low traction is not evidenced.",
+      "metrics": [
+        { "metric": "views", "value": null, "platform": "vimeo", "source": "https://vimeo.com/elasthicmotion/pleat", "retrieved": "2026-12-10", "method": "page", "note": "not found: Vimeo returned a bot-verification page and yt-dlp requires login" }
+      ],
+      "control_candidate": true,
+      "confidence": "low"
+    },
+    {
+      "id": "nothing-3a-pro-launch-concept-spec-2025",
+      "title": "Nothing 3A Pro - Launch Concept",
+      "company": "Nothing (fictional concept)",
+      "product": "Nothing Phone 3A Pro (fictional launch concept)",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2025-04-24",
+      "date_source": "https://www.behance.net/gallery/224226667/Nothing-3A-Pro-Launch-Concept (Behance published date, via search snippet)",
+      "urls": [
+        { "platform": "website", "url": "https://www.behance.net/gallery/224226667/Nothing-3A-Pro-Launch-Concept", "kind": "page", "official": true }
+      ],
+      "section": null,
+      "why_notable": "Spec piece (spec: fictional launch concept, self-initiated, not commissioned) by YONICK STUDIO (Nikolay Kirchev, Yordan Stoyanov). Craft credit: Houdini, Blender, Cinema 4D, Redshift and Cycles, with a 3D phone model built from scratch. Traction not verified: Behance page returned HTTP 403, and no view count or video URL was retrieved.",
+      "metrics": [
+        { "metric": "views", "value": null, "platform": "website", "source": "https://www.behance.net/gallery/224226667/Nothing-3A-Pro-Launch-Concept", "retrieved": "2026-12-10", "method": "page", "note": "not found: Behance fetch returned 403" }
+      ],
+      "control_candidate": true,
+      "confidence": "low"
+    }
+  ]
+}

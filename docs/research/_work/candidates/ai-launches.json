@@ -1,0 +1,463 @@
+{
+  "bucket": "ai-launches",
+  "generated": "2026-12-10",
+  "agent": "haiku subagent",
+  "candidates": [
+    {
+      "id": "openai-gpt-4o-2024",
+      "title": "Introducing GPT-4o",
+      "company": "OpenAI",
+      "product": "GPT-4o",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2024-05-13",
+      "date_source": "https://www.youtube.com/watch?v=DQacCB9tDaw",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=DQacCB9tDaw", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official GPT-4o launch film, 1573 s run time per yt-dlp; style not visually verified (metadata-only research).",
+      "metrics": [
+        { "metric": "views", "value": 4927640, "platform": "youtube", "source": "https://www.youtube.com/watch?v=DQacCB9tDaw", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "openai-sora-reveal-2024",
+      "title": "Introducing Sora - OpenAI's text-to-video model",
+      "company": "OpenAI",
+      "product": "Sora",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2024-02-17",
+      "date_source": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=HK6y8DAPN_0", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Sora reveal film of AI-generated video clips, uploaded ~623 s; release_date is the YouTube upload date (launch date not separately verified).",
+      "metrics": [
+        { "metric": "views", "value": 4228727, "platform": "youtube", "source": "https://www.youtube.com/watch?v=HK6y8DAPN_0", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "openai-sora-2-launch-2025",
+      "title": "Introducing Sora 2",
+      "company": "OpenAI",
+      "product": "Sora 2 and Sora app",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2025-09-30",
+      "date_source": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=gzneGhpXwjU", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Sora 2 launch video (~21 min) for the Sora app, announced alongside the consumer video feed; style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 552902, "platform": "youtube", "source": "https://www.youtube.com/watch?v=gzneGhpXwjU", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "openai-this-is-sora-2-2025",
+      "title": "This is Sora 2",
+      "company": "OpenAI",
+      "product": "Sora 2",
+      "category": "ai-product",
+      "format": "teaser",
+      "release_date": "2025-09-30",
+      "date_source": "https://www.youtube.com/watch?v=lEcg6AJ6DVY",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=lEcg6AJ6DVY", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official 57 s short companion to the Sora 2 launch, a fast-cut reveal of generated clips; style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 856026, "platform": "youtube", "source": "https://www.youtube.com/watch?v=lEcg6AJ6DVY", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "openai-gpt-5-launch-2025",
+      "title": "Introducing GPT-5",
+      "company": "OpenAI",
+      "product": "GPT-5",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2025-08-08",
+      "date_source": "https://www.youtube.com/watch?v=boJG84Jcf-4",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=boJG84Jcf-4", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official 89 s GPT-5 launch film; style not visually verified. Separate 4651 s GPT-5 livestream upload also exists (0Uu_VJeVVfo, 3.0M views) and is not used here.",
+      "metrics": [
+        { "metric": "views", "value": 628457, "platform": "youtube", "source": "https://www.youtube.com/watch?v=boJG84Jcf-4", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "openai-io-sam-jony-conversation-2025",
+      "title": "A Conversation with Sam and Jony",
+      "company": "OpenAI",
+      "product": "io (Jony Ive / OpenAI device)",
+      "category": "hardware",
+      "format": "brand-film",
+      "release_date": "2025-10-08",
+      "date_source": "https://www.youtube.com/watch?v=7cKbPLzNYws",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=7cKbPLzNYws", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official OpenAI conversation video between Sam Altman and Jony Ive (talking head, ~29 min); not the io 'Sam & Jony introduce io' film, which was not found on an official channel during this research.",
+      "metrics": [
+        { "metric": "views", "value": 70769, "platform": "youtube", "source": "https://www.youtube.com/watch?v=7cKbPLzNYws", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "figure-01-openai-speech-2024",
+      "title": "Figure Status Update - OpenAI Speech-to-Speech Reasoning",
+      "company": "Figure",
+      "product": "Figure 01 with OpenAI",
+      "category": "hardware",
+      "format": "feature-announcement",
+      "release_date": "2024-03-13",
+      "date_source": "https://www.youtube.com/watch?v=Sq1QZB5baNw",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=Sq1QZB5baNw", "kind": "video", "official": true }
+      ],
+      "why_notable": "Figure's own status-update video showing a robot reasoning via OpenAI speech-to-speech; ~155 s, robot footage with spoken demo; style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 3094245, "platform": "youtube", "source": "https://www.youtube.com/watch?v=Sq1QZB5baNw", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "anthropic-claude-code-launch-2025",
+      "title": "Introducing Claude Code",
+      "company": "Anthropic",
+      "product": "Claude Code",
+      "category": "dev-tool",
+      "format": "feature-announcement",
+      "release_date": "2025-02-24",
+      "date_source": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=AJpK3YTTKZ4", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Claude Code launch video (~234 s); developer-tool walkthrough, style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 985580, "platform": "youtube", "source": "https://www.youtube.com/watch?v=AJpK3YTTKZ4", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "anthropic-keep-thinking-brand-2025",
+      "title": "Keep thinking with Claude",
+      "company": "Anthropic",
+      "product": "Claude (brand campaign)",
+      "category": "ai-product",
+      "format": "brand-film",
+      "release_date": "2025-09-18",
+      "date_source": "https://www.youtube.com/watch?v=FDNkDBNR7AM",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=FDNkDBNR7AM", "kind": "video", "official": true }
+      ],
+      "why_notable": "Anthropic brand campaign film (~90 s) for Claude; style not visually verified. Channel follower count returned by yt-dlp (876) looks anomalous, so the channel identity is only medium-confident.",
+      "metrics": [
+        { "metric": "views", "value": 550319, "platform": "youtube", "source": "https://www.youtube.com/watch?v=FDNkDBNR7AM", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "anthropic-claude-sonnet-5-5-2026",
+      "title": "Introducing Claude Sonnet 5.5",
+      "company": "Anthropic",
+      "product": "Claude Sonnet 5.5",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2026-09-28",
+      "date_source": "https://www.youtube.com/watch?v=s5nkj-L2vAw",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=s5nkj-L2vAw", "kind": "video", "official": true }
+      ],
+      "why_notable": "Short (~13 s) model-launch clip uploaded to the 'Claude' channel; 17.7M views on yt-dlp, one of the highest view counts in this bucket. Upload date and channel identity not checked on the company page.",
+      "metrics": [
+        { "metric": "views", "value": 17733599, "platform": "youtube", "source": "https://www.youtube.com/watch?v=s5nkj-L2vAw", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count; view count is unusually high for a 13 s clip, verify before use" }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "google-gemini-era-io-2024",
+      "title": "Google - Welcome to the Gemini era",
+      "company": "Google",
+      "product": "Gemini (Google I/O 2024)",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2024-05-14",
+      "date_source": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=_fuimO6ErKI", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Google I/O 2024 Gemini film (~60 s). Not the Dec 2023 'Hands-on with Gemini' demo, which was not located on an official channel during this research.",
+      "metrics": [
+        { "metric": "views", "value": 55699144, "platform": "youtube", "source": "https://www.youtube.com/watch?v=_fuimO6ErKI", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "google-project-astra-io-2024",
+      "title": "Project Astra: Our vision for the future of AI assistants",
+      "company": "Google",
+      "product": "Project Astra",
+      "category": "ai-product",
+      "format": "keynote-segment",
+      "release_date": "2024-05-14",
+      "date_source": "https://www.youtube.com/watch?v=nXVvvRhiGjI",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=nXVvvRhiGjI", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Google I/O 2024 Project Astra film (~137 s) of a live camera-based assistant demo; live-action footage per title, not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 1301258, "platform": "youtube", "source": "https://www.youtube.com/watch?v=nXVvvRhiGjI", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "google-veo-3-reveal-2025",
+      "title": "Meet Veo 3, our latest video generation model",
+      "company": "Google",
+      "product": "Veo 3",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2025-05-30",
+      "date_source": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=ODyROOW1dCo", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Veo 3 reveal (~72 s) of generated video with audio; style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 361032, "platform": "youtube", "source": "https://www.youtube.com/watch?v=ODyROOW1dCo", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "google-notebooklm-video-overviews-2025",
+      "title": "Introducing NotebookLM Video Overviews",
+      "company": "Google",
+      "product": "NotebookLM",
+      "category": "ai-product",
+      "format": "feature-announcement",
+      "release_date": "2025-07-29",
+      "date_source": "https://www.youtube.com/watch?v=KA_pExdDSUo",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=KA_pExdDSUo", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official 38 s NotebookLM feature announcement; short UI-led clip, style not visually verified. Not the original NotebookLM launch film.",
+      "metrics": [
+        { "metric": "views", "value": 306560, "platform": "youtube", "source": "https://www.youtube.com/watch?v=KA_pExdDSUo", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "cognition-devin-launch-2024",
+      "title": "Introducing Devin, the first AI software engineer",
+      "company": "Cognition",
+      "product": "Devin",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2024-03-12",
+      "date_source": "https://www.youtube.com/watch?v=fjHtjT7GO1c",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=fjHtjT7GO1c", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Devin launch film (~110 s) showing an agent working in a coding UI; screen-recording style per title, not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 1237358, "platform": "youtube", "source": "https://www.youtube.com/watch?v=fjHtjT7GO1c", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "runway-gen-4-reveal-2025",
+      "title": "Introducing Runway Gen-4 | Runway",
+      "company": "Runway",
+      "product": "Gen-4",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2025-03-31",
+      "date_source": "https://www.youtube.com/watch?v=uRkfzKYFOxc",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=uRkfzKYFOxc", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Gen-4 reveal (~501 s) for AI video generation; style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 324461, "platform": "youtube", "source": "https://www.youtube.com/watch?v=uRkfzKYFOxc", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "pika-1-0-idea-to-video-2023",
+      "title": "Introducing Pika 1.0, An Idea-to-Video Platform",
+      "company": "Pika Labs",
+      "product": "Pika 1.0",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2023-11-28",
+      "date_source": "https://www.youtube.com/watch?v=6b10jGNNbXQ",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=6b10jGNNbXQ", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Pika 1.0 launch film (~54 s) for an idea-to-video platform; style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 200192, "platform": "youtube", "source": "https://www.youtube.com/watch?v=6b10jGNNbXQ", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "luma-dream-machine-launch-2024",
+      "title": "Introducing Luma Dream Machine - Next Generation AI Video",
+      "company": "Luma",
+      "product": "Dream Machine",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2024-06-12",
+      "date_source": "https://www.youtube.com/watch?v=Zb3tffmBPRE",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=Zb3tffmBPRE", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Dream Machine launch film (~34 s) of generated video clips; style not visually verified. A conference talk title (AI Engineer, youtube EY4O9M6AsWI) claims 1M users in 4 days; not verified against a company source.",
+      "metrics": [
+        { "metric": "views", "value": 197541, "platform": "youtube", "source": "https://www.youtube.com/watch?v=Zb3tffmBPRE", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "1x-neo-home-robot-order-2025",
+      "title": "NEO The Home Robot | Order Today",
+      "company": "1X",
+      "product": "NEO",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2025-10-28",
+      "date_source": "https://www.youtube.com/watch?v=LTYMWadOW7c",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=LTYMWadOW7c", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official 1X NEO order-launch film (~593 s); humanoid home-robot footage, style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 1951051, "platform": "youtube", "source": "https://www.youtube.com/watch?v=LTYMWadOW7c", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "perplexity-comet-launch-2025",
+      "title": "Introducing Comet: Browse at the Speed of Thought",
+      "company": "Perplexity",
+      "product": "Comet browser",
+      "category": "consumer-app",
+      "format": "launch-film",
+      "release_date": "2025-07-09",
+      "date_source": "https://www.youtube.com/watch?v=YeldJ4UezDQ",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=YeldJ4UezDQ", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Comet launch video (~72 s) for an AI browser; likely UI-demo style per title, not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 240629, "platform": "youtube", "source": "https://www.youtube.com/watch?v=YeldJ4UezDQ", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "cluely-cheat-on-everything-2025",
+      "title": "Cluely (Cheating Tool for Literally Everything)",
+      "company": "Cluely",
+      "product": "Cluely",
+      "category": "consumer-app",
+      "format": "launch-film",
+      "release_date": "2025-04-20",
+      "date_source": "https://www.youtube.com/watch?v=Rz3LD7u2KX8",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=Rz3LD7u2KX8", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Cluely video (~99 s) from the company's own channel; the viral 'cheat on everything' positioning. Style not visually verified. A later Cluely upload (qHg3_4bU1Dw, 2025-06-29, 122k views) is a separate candidate not included.",
+      "metrics": [
+        { "metric": "views", "value": 199944, "platform": "youtube", "source": "https://www.youtube.com/watch?v=Rz3LD7u2KX8", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "elevenlabs-eleven-v4-2026",
+      "title": "Introducing Eleven v4 and Eleven v4 Turbo",
+      "company": "ElevenLabs",
+      "product": "Eleven v4",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2026-09-28",
+      "date_source": "https://www.youtube.com/watch?v=th_tXR2QQ6U",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=th_tXR2QQ6U", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Eleven v4 launch video (~156 s) for a voice model; style not visually verified. Upload date shares 2026-09-28 with the Claude Sonnet 5.5 upload; both dates taken from yt-dlp metadata.",
+      "metrics": [
+        { "metric": "views", "value": 2207898, "platform": "youtube", "source": "https://www.youtube.com/watch?v=th_tXR2QQ6U", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "suno-v5-launch-2025",
+      "title": "Suno v5 - Introducing The World's Best AI Music Model",
+      "company": "Suno",
+      "product": "Suno v5",
+      "category": "ai-product",
+      "format": "launch-film",
+      "release_date": "2025-09-23",
+      "date_source": "https://www.youtube.com/watch?v=lYaRuzzVRMc",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=lYaRuzzVRMc", "kind": "video", "official": true }
+      ],
+      "why_notable": "Official Suno v5 launch video (~586 s) for an AI music model; style not visually verified.",
+      "metrics": [
+        { "metric": "views", "value": 2264247, "platform": "youtube", "source": "https://www.youtube.com/watch?v=lYaRuzzVRMc", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "omi-pendant-launch-2025",
+      "title": "Omi Launch Video",
+      "company": "Omi",
+      "product": "Omi AI pendant",
+      "category": "hardware",
+      "format": "launch-film",
+      "release_date": "2025-01-08",
+      "date_source": "https://www.youtube.com/watch?v=MZLzvN3vmtI",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=MZLzvN3vmtI", "kind": "video", "official": true }
+      ],
+      "why_notable": "Control candidate: official AI-wearable pendant launch video (~97 s), a similar category to the Limitless/Rewind pendant but with much lower views than the hyped set.",
+      "metrics": [
+        { "metric": "views", "value": 212647, "platform": "youtube", "source": "https://www.youtube.com/watch?v=MZLzvN3vmtI", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": true,
+      "confidence": "high"
+    }
+  ]
+}

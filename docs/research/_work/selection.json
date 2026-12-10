@@ -1,0 +1,2846 @@
+{
+ "version": 1,
+ "built": "2026-12-10",
+ "count": 77,
+ "videos": [
+  {
+   "id": "openai-gpt-4o-2024",
+   "title": "Introducing GPT-4o",
+   "company": "OpenAI",
+   "product": "GPT-4o",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2024-05-13",
+   "date_source": "https://www.youtube.com/watch?v=DQacCB9tDaw",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=DQacCB9tDaw",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official GPT-4o launch film, 1573 s run time per yt-dlp; style not visually verified (metadata-only research).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 4927640,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=DQacCB9tDaw",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "openai-sora-reveal-2024",
+   "title": "Introducing Sora - OpenAI's text-to-video model",
+   "company": "OpenAI",
+   "product": "Sora",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2024-02-17",
+   "date_source": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Sora reveal film of AI-generated video clips, uploaded ~623 s; release_date is the YouTube upload date (launch date not separately verified).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 4228727,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "openai-sora-2-launch-2025",
+   "title": "Introducing Sora 2",
+   "company": "OpenAI",
+   "product": "Sora 2 and Sora app",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2025-09-30",
+   "date_source": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Sora 2 launch video (~21 min) for the Sora app, announced alongside the consumer video feed; style not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 552902,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "openai-gpt-5-launch-2025",
+   "title": "Introducing GPT-5",
+   "company": "OpenAI",
+   "product": "GPT-5",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2025-08-08",
+   "date_source": "https://www.youtube.com/watch?v=boJG84Jcf-4",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=boJG84Jcf-4",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official 89 s GPT-5 launch film; style not visually verified. Separate 4651 s GPT-5 livestream upload also exists (0Uu_VJeVVfo, 3.0M views) and is not used here.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 628457,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=boJG84Jcf-4",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "figure-01-openai-speech-2024",
+   "title": "Figure Status Update - OpenAI Speech-to-Speech Reasoning",
+   "company": "Figure",
+   "product": "Figure 01 with OpenAI",
+   "category": "hardware",
+   "format": "feature-announcement",
+   "release_date": "2024-03-13",
+   "date_source": "https://www.youtube.com/watch?v=Sq1QZB5baNw",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=Sq1QZB5baNw",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Figure's own status-update video showing a robot reasoning via OpenAI speech-to-speech; ~155 s, robot footage with spoken demo; style not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 3094245,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=Sq1QZB5baNw",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "anthropic-claude-code-launch-2025",
+   "title": "Introducing Claude Code",
+   "company": "Anthropic",
+   "product": "Claude Code",
+   "category": "dev-tool",
+   "format": "feature-announcement",
+   "release_date": "2025-02-24",
+   "date_source": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Claude Code launch video (~234 s); developer-tool walkthrough, style not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 985580,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "anthropic-keep-thinking-brand-2025",
+   "title": "Keep thinking with Claude",
+   "company": "Anthropic",
+   "product": "Claude (brand campaign)",
+   "category": "ai-product",
+   "format": "brand-film",
+   "release_date": "2025-09-18",
+   "date_source": "https://www.youtube.com/watch?v=FDNkDBNR7AM",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=FDNkDBNR7AM",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Anthropic brand campaign film (~90 s) for Claude; style not visually verified. Channel follower count returned by yt-dlp (876) looks anomalous, so the channel identity is only medium-confident.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 550319,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=FDNkDBNR7AM",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "medium",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "google-gemini-era-io-2024",
+   "title": "Google - Welcome to the Gemini era",
+   "company": "Google",
+   "product": "Gemini (Google I/O 2024)",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2024-05-14",
+   "date_source": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Google I/O 2024 Gemini film (~60 s). Not the Dec 2023 'Hands-on with Gemini' demo, which was not located on an official channel during this research.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 55699144,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "google-project-astra-io-2024",
+   "title": "Project Astra: Our vision for the future of AI assistants",
+   "company": "Google",
+   "product": "Project Astra",
+   "category": "ai-product",
+   "format": "keynote-segment",
+   "release_date": "2024-05-14",
+   "date_source": "https://www.youtube.com/watch?v=nXVvvRhiGjI",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=nXVvvRhiGjI",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Google I/O 2024 Project Astra film (~137 s) of a live camera-based assistant demo; live-action footage per title, not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1301258,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=nXVvvRhiGjI",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "google-veo-3-reveal-2025",
+   "title": "Meet Veo 3, our latest video generation model",
+   "company": "Google",
+   "product": "Veo 3",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2025-05-30",
+   "date_source": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Veo 3 reveal (~72 s) of generated video with audio; style not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 361032,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "google-notebooklm-video-overviews-2025",
+   "title": "Introducing NotebookLM Video Overviews",
+   "company": "Google",
+   "product": "NotebookLM",
+   "category": "ai-product",
+   "format": "feature-announcement",
+   "release_date": "2025-07-29",
+   "date_source": "https://www.youtube.com/watch?v=KA_pExdDSUo",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=KA_pExdDSUo",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official 38 s NotebookLM feature announcement; short UI-led clip, style not visually verified. Not the original NotebookLM launch film.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 306560,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=KA_pExdDSUo",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "cognition-devin-launch-2024",
+   "title": "Introducing Devin, the first AI software engineer",
+   "company": "Cognition",
+   "product": "Devin",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2024-03-12",
+   "date_source": "https://www.youtube.com/watch?v=fjHtjT7GO1c",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=fjHtjT7GO1c",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Devin launch film (~110 s) showing an agent working in a coding UI; screen-recording style per title, not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1237358,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=fjHtjT7GO1c",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "runway-gen-4-reveal-2025",
+   "title": "Introducing Runway Gen-4 | Runway",
+   "company": "Runway",
+   "product": "Gen-4",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2025-03-31",
+   "date_source": "https://www.youtube.com/watch?v=uRkfzKYFOxc",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=uRkfzKYFOxc",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Gen-4 reveal (~501 s) for AI video generation; style not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 324461,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=uRkfzKYFOxc",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "pika-1-0-idea-to-video-2023",
+   "title": "Introducing Pika 1.0, An Idea-to-Video Platform",
+   "company": "Pika Labs",
+   "product": "Pika 1.0",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2023-11-28",
+   "date_source": "https://www.youtube.com/watch?v=6b10jGNNbXQ",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=6b10jGNNbXQ",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Pika 1.0 launch film (~54 s) for an idea-to-video platform; style not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 200192,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=6b10jGNNbXQ",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "1x-neo-home-robot-order-2025",
+   "title": "NEO The Home Robot | Order Today",
+   "company": "1X",
+   "product": "NEO",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2025-10-28",
+   "date_source": "https://www.youtube.com/watch?v=LTYMWadOW7c",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=LTYMWadOW7c",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official 1X NEO order-launch film (~593 s); humanoid home-robot footage, style not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1951051,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=LTYMWadOW7c",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "perplexity-comet-launch-2025",
+   "title": "Introducing Comet: Browse at the Speed of Thought",
+   "company": "Perplexity",
+   "product": "Comet browser",
+   "category": "consumer-app",
+   "format": "launch-film",
+   "release_date": "2025-07-09",
+   "date_source": "https://www.youtube.com/watch?v=YeldJ4UezDQ",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=YeldJ4UezDQ",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Comet launch video (~72 s) for an AI browser; likely UI-demo style per title, not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 240629,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=YeldJ4UezDQ",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "cluely-cheat-on-everything-2025",
+   "title": "Cluely (Cheating Tool for Literally Everything)",
+   "company": "Cluely",
+   "product": "Cluely",
+   "category": "consumer-app",
+   "format": "launch-film",
+   "release_date": "2025-04-20",
+   "date_source": "https://www.youtube.com/watch?v=Rz3LD7u2KX8",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=Rz3LD7u2KX8",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    },
+    {
+     "platform": "x",
+     "url": "https://x.com/im_roy_lee/status/1914061483149001132"
+    }
+   ],
+   "why_notable": "Official Cluely video (~99 s) from the company's own channel; the viral 'cheat on everything' positioning. Style not visually verified. A later Cluely upload (qHg3_4bU1Dw, 2025-06-29, 122k views) is a separate candidate not included.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 199944,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=Rz3LD7u2KX8",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "elevenlabs-eleven-v4-2026",
+   "title": "Introducing Eleven v4 and Eleven v4 Turbo",
+   "company": "ElevenLabs",
+   "product": "Eleven v4",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2026-09-28",
+   "date_source": "https://www.youtube.com/watch?v=th_tXR2QQ6U",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=th_tXR2QQ6U",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Eleven v4 launch video (~156 s) for a voice model; style not visually verified. Upload date shares 2026-09-28 with the Claude Sonnet 5.5 upload; both dates taken from yt-dlp metadata.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 2207898,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=th_tXR2QQ6U",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "suno-v5-launch-2025",
+   "title": "Suno v5 - Introducing The World's Best AI Music Model",
+   "company": "Suno",
+   "product": "Suno v5",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2025-09-23",
+   "date_source": "https://www.youtube.com/watch?v=lYaRuzzVRMc",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=lYaRuzzVRMc",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Official Suno v5 launch video (~586 s) for an AI music model; style not visually verified.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 2264247,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=lYaRuzzVRMc",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "omi-pendant-launch-2025",
+   "title": "Omi Launch Video",
+   "company": "Omi",
+   "product": "Omi AI pendant",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2025-01-08",
+   "date_source": "https://www.youtube.com/watch?v=MZLzvN3vmtI",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=MZLzvN3vmtI",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Control candidate: official AI-wearable pendant launch video (~97 s), a similar category to the Limitless/Rewind pendant but with much lower views than the hyped set.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 212647,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=MZLzvN3vmtI",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": true,
+   "confidence": "high",
+   "bucket": "ai-launches",
+   "control": true,
+   "control_kind": "cross-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "apple-wwdc-2023-vision-pro",
+   "title": "WWDC 2023 — June 5 | Apple",
+   "company": "Apple",
+   "product": "Apple Vision Pro reveal (WWDC 2023 keynote)",
+   "category": "hardware",
+   "format": "keynote-segment",
+   "release_date": "2023-06-05",
+   "date_source": "https://www.youtube.com/watch?v=GYkq9Rgoj8E",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=GYkq9Rgoj8E",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": "4848-5100",
+   "why_notable": "Vision Pro reveal inside the WWDC keynote; Apple's chapter 'Apple Vision Pro' runs from 4848s to the end; mixed live-action and product-demo style, the most-watched Apple keynote segment in this set.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 20484093,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=GYkq9Rgoj8E",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count of full keynote video (not the segment alone)"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "hype_measurable": false,
+   "control": false
+  },
+  {
+   "id": "apple-event-2020-m1-macs-one-more-thing",
+   "title": "Apple Event — November 10, 2020",
+   "company": "Apple",
+   "product": "Apple Silicon / M1 Macs ('One More Thing' event)",
+   "category": "hardware",
+   "format": "keynote-segment",
+   "release_date": "2020-11-10",
+   "date_source": "https://www.youtube.com/watch?v=5AwdkGKmZ0I",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=5AwdkGKmZ0I",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": "279-560",
+   "why_notable": "Apple Silicon reveal in the 'One More Thing' Mac event; keynote-style live presentation with product film inserts, widely covered as the M1 transition moment.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 13590879,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=5AwdkGKmZ0I",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count of full event video"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "hype_measurable": false,
+   "control": false
+  },
+  {
+   "id": "tesla-cybertruck-unveil-2019",
+   "title": "Tesla Cybertruck Unveil",
+   "company": "Tesla",
+   "product": "Cybertruck reveal (Tesla Design Studio event, Nov 2019)",
+   "category": "hardware",
+   "format": "keynote-segment",
+   "release_date": "2019-11-21",
+   "date_source": "https://www.bloomberg.com/news/articles/2019-11-24/musk-touts-146-000-cybertruck-orders-two-days-after-reveal",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=NcROXiN_cdE",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": "303-600",
+   "why_notable": "Live reveal event with the glass-shatter demo that became a backlash moment; style is live-stage keynote with the reveal chapter 'Cybertruck Reveal'. The Bloomberg source states the reveal was two days before 2019-11-23 (the 2019-11-21 date is the widely reported reveal date, not stated in that article). The YouTube page shows upload_date 2026-11-06, which looks like a later re-upload; the original event date is used.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 437626,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=NcROXiN_cdE",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count of full event video"
+    },
+    {
+     "metric": "preorders",
+     "value": 146000,
+     "platform": "x",
+     "source": "https://www.bloomberg.com/news/articles/2019-11-24/musk-touts-146-000-cybertruck-orders-two-days-after-reveal",
+     "retrieved": "2026-12-10",
+     "method": "reported",
+     "note": "Musk's tweet on 2019-11-23 claiming 146,000 orders (reported as orders, some outlets say reservations); later claimed 200,000 that evening"
+    },
+    {
+     "metric": "press_mentions",
+     "value": 12,
+     "platform": "web",
+     "source": "https://www.electrek.co/2019/11/23/tesla-cybertruck-pre-orders/",
+     "retrieved": "2026-12-10",
+     "method": "estimate",
+     "note": "distinct outlets in one WebSearch result list (Electrek, TechCrunch, Bloomberg, CBS SF, NZ Herald, Fox10, KTVU, Inquirer, Digital Trends, SlashGear, GMA, Observador); lower bound"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "hype_measurable": false,
+   "control": false
+  },
+  {
+   "id": "tesla-cybercab-the-future-is-autonomous-2024",
+   "title": "Cybercab | The Future is Autonomous",
+   "company": "Tesla",
+   "product": "Cybercab teaser (post-event)",
+   "category": "hardware",
+   "format": "teaser",
+   "release_date": "2024-10-29",
+   "date_source": "https://www.youtube.com/watch?v=Qfj4urMF8CU",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=Qfj4urMF8CU",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "51-second CG/live-action Cybercab teaser from Tesla's channel after the We, Robot event; short brand-film style used to keep the reveal in feeds.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1740089,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=Qfj4urMF8CU",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "tesla-optimus-gen-2-2023",
+   "title": "Optimus - Gen 2 | Tesla",
+   "company": "Tesla",
+   "product": "Optimus Gen 2 humanoid robot",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2023-12-13",
+   "date_source": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "Optimus Gen 2 demo film from Tesla's own channel (103 seconds, walking, hand and dance demos); a hyped robotics reveal from the company channel with heavy coverage of the Gen 2 claims.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 10906704,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "nothing-phone-1-2022",
+   "title": "Nothing Phone (1)",
+   "company": "Nothing",
+   "product": "Nothing Phone (1)",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2022-07-12",
+   "date_source": "https://www.youtube.com/watch?v=YWV2XjoRKhk",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=YWV2XjoRKhk",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "23-second glyph-interface reveal film on Nothing's channel; minimal motion-graphics style with the transparent-back product as the hero.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1128203,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=YWV2XjoRKhk",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "teenage-engineering-op-1-field-2022",
+   "title": "introducing OP–1 field",
+   "company": "Teenage Engineering",
+   "product": "OP-1 field",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2022-05-12",
+   "date_source": "https://www.youtube.com/watch?v=Fab7sp30pg0",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=Fab7sp30pg0",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "28-second intro film from Teenage Engineering's own channel; a cult-hardware launch with a strong maker following.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 138570,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=Fab7sp30pg0",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "rabbit-r1-introducing-2024",
+   "title": "Introducing r1",
+   "company": "Rabbit",
+   "product": "Rabbit r1",
+   "category": "hardware",
+   "format": "keynote-segment",
+   "release_date": "2024-01-09",
+   "date_source": "https://www.youtube.com/watch?v=22wlLy7hKP4",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=22wlLy7hKP4",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": "376-508",
+   "why_notable": "Presenter-led launch video (chapter 'Introducing Rabbit R1' 376-508s inside a 25-minute talk) that sold out 10,000 units on day one, then drew heavy reviewer backlash (MKBHD 'Barely Reviewable').",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 5435645,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=22wlLy7hKP4",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count of full 25-minute video"
+    },
+    {
+     "metric": "preorders",
+     "value": 10000,
+     "platform": "web",
+     "source": "https://www.techspot.com/news/101489-sold-out-rabbit-sells-10000-pocket-ai-companions.html",
+     "retrieved": "2026-12-10",
+     "method": "reported",
+     "note": "units sold on launch day per TechSpot, TweakTown and Shacknews (Rabbit's own statement, relayed); not 100k as sometimes claimed"
+    },
+    {
+     "metric": "press_mentions",
+     "value": 7,
+     "platform": "web",
+     "source": "https://www.tweaktown.com/news/95657/rabbit-sells-more-than-10-000-units-of-its-extremely-interesting-pocket-ai-companion/",
+     "retrieved": "2026-12-10",
+     "method": "estimate",
+     "note": "distinct outlets in one WebSearch result list (TweakTown, TechSpot, Shacknews, BGR, Freethink, MobileSyrup, Business Today); lower bound"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "hype_measurable": false,
+   "control": false
+  },
+  {
+   "id": "playdate-say-hello-2021",
+   "title": "Say Hello to Playdate!!",
+   "company": "Panic",
+   "product": "Playdate handheld",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2021-06-09",
+   "date_source": "https://www.youtube.com/watch?v=HdF3CnFvxg4",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=HdF3CnFvxg4",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "2-minute intro film with the crank as hero, a playful motion-graphics and live-action mix; the first batch of 20,000 units sold out in under 20 minutes after pre-orders opened, the sort of DTC hype run this bucket is meant to capture.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 474688,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=HdF3CnFvxg4",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    },
+    {
+     "metric": "preorders",
+     "value": 20000,
+     "platform": "web",
+     "source": "https://techcrunch.com/2021/07/29/panic-sells-20000-playdate-handhelds-in-under-20-minutes/amp/",
+     "retrieved": "2026-12-10",
+     "method": "reported",
+     "note": "first batch sold after pre-orders opened 2021-07-29, reported as under 20 minutes by TechCrunch; other outlets say 17 to 30 minutes"
+    },
+    {
+     "metric": "preorders",
+     "value": 50000,
+     "platform": "web",
+     "source": "https://videogameschronicle.com/news/playdate-has-sold-over-50000-units-more-than-double-panics-forecast",
+     "retrieved": "2026-12-10",
+     "method": "reported",
+     "note": "'over 50,000 units sold' per VGC; a later figure of 53,142 was reported elsewhere without a source I could open"
+    },
+    {
+     "metric": "press_mentions",
+     "value": 15,
+     "platform": "web",
+     "source": "https://www.gamespot.com/articles/playdate-the-handheld-with-a-crank-more-than-doubles-sales-expectations/1100-6513335/",
+     "retrieved": "2026-12-10",
+     "method": "estimate",
+     "note": "distinct outlets in one WebSearch result list (TechCrunch, GameDeveloper, NME, Inverse, PocketGamer.biz, ComicBook, VideoGamer, Shacknews, TechSpot, GameRant, VGC, GameSpot, GamingBolt, GameWorldObserver); lower bound"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "friend-pendant-reveal-2024",
+   "title": "Friend Reveal Trailer",
+   "company": "Friend",
+   "product": "Friend AI pendant",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2024-07-30",
+   "date_source": "https://www.youtube.com/watch?v=O_Q1hoEhfk4",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=O_Q1hoEhfk4",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "BACKLASH CASE: 104-second cinematic reveal trailer (arrival, scenery, a personal conversation) that became the film behind the NYC subway-ad campaign; the subway posters were widely defaced and the campaign became a symbol of AI-product backlash.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 703929,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=O_Q1hoEhfk4",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    },
+    {
+     "metric": "press_mentions",
+     "value": 8,
+     "platform": "web",
+     "source": "https://www.fastcompany.com/91413814/friend-ai-ad-campaign-founder-qa",
+     "retrieved": "2026-12-10",
+     "method": "estimate",
+     "note": "distinct outlets in one WebSearch result list (Fast Company, Fortune, Futurism, Daily Dot, CNN/KVIA, The Star, AOL, Position is Everything); lower bound"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "medium",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "meta-ray-ban-collection-2023",
+   "title": "Introducing the Ray-Ban Meta Smart Glasses Collection",
+   "company": "Meta",
+   "product": "Ray-Ban Meta smart glasses",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2023-10-13",
+   "date_source": "https://www.youtube.com/watch?v=E1LW_MteTho",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=E1LW_MteTho",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "30-second live-action POV launch film from Meta's channel; the first-person capture style (music, livestream, calls) is the main hook; one of the most-viewed hardware launch films in this set.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 30860544,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=E1LW_MteTho",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "framework-laptop-13-pro-2026",
+   "title": "We heard you: the new Framework Laptop 13 Pro.",
+   "company": "Framework",
+   "product": "Framework Laptop 13 Pro",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2026-04-21",
+   "date_source": "https://www.youtube.com/watch?v=GnOpIQJnYWU",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=GnOpIQJnYWU",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "13.5-minute chaptered explainer from the company's own channel (design, battery, Linux, 'vision and future outlook'); repairability-led talking-head and UI-explainer style, a modest-hype DTC control case.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1744481,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=GnOpIQJnYWU",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    }
+   ],
+   "control_candidate": true,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "dji-osmo-pocket-3-2023",
+   "title": "Introducing DJI Osmo Pocket 3",
+   "company": "DJI",
+   "product": "DJI Osmo Pocket 3",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": "2023-10-25",
+   "date_source": "https://www.youtube.com/watch?v=_Bpwo7JlmII",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=_Bpwo7JlmII",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "144-second official launch film with chaptered segments (design, audio, stabilisation); a fast-cut live-action creator-style film that sits beside the DJI vlogger ecosystem.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 3668812,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=_Bpwo7JlmII",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "hardware-dtc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "linear-linear-agent-2026",
+   "title": "Introducing Linear Agent",
+   "company": "Linear",
+   "product": "Linear Agent",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2026-03-24",
+   "date_source": "https://www.youtube.com/watch?v=mRql2VJ99gM",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=mRql2VJ99gM",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "55s official Linear Agent launch film on Linear's own channel; style not verified (metadata-only review, video not watched).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 33275,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=mRql2VJ99gM",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": null,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/linear",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Linear Agent not listed on the Linear PH product page"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "the-browser-company-arc-1-0-2023",
+   "title": "Arc 1.0 | Everything or nothing",
+   "company": "The Browser Company",
+   "product": "Arc 1.0",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2023-07-25",
+   "date_source": "https://www.youtube.com/watch?v=n5Vwrj1gEWs",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=n5Vwrj1gEWs",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "34s official Arc 1.0 film on The Browser Company channel; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 36133,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=n5Vwrj1gEWs",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "the-browser-company-arc-max-2023",
+   "title": "Arc Max | Bringing AI to Arc Browser",
+   "company": "The Browser Company",
+   "product": "Arc Max",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2023-10-05",
+   "date_source": "https://www.youtube.com/watch?v=ttylMKwIe7c",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=ttylMKwIe7c",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "18s official Arc Max announcement film on The Browser Company channel; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 46122,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=ttylMKwIe7c",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "the-browser-company-dia-2025",
+   "title": "Dia Browser | Never Explain Yourself Again",
+   "company": "The Browser Company",
+   "product": "Dia Browser",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2025-06-11",
+   "date_source": "https://www.youtube.com/watch?v=YVOw0TAO9ok",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=YVOw0TAO9ok",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    },
+    {
+     "platform": "x",
+     "url": "https://x.com/joshm/status/1922639507033149597"
+    }
+   ],
+   "why_notable": "78s official Dia launch film on The Browser Company channel; Product Hunt #2 of the day with 625 upvotes; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 293775,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=YVOw0TAO9ok",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": 2,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/dia-browser",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Product of the Day rank for 2025-06-12 per PH award badge (read via WebFetch summary)"
+    },
+    {
+     "metric": "ph_upvotes",
+     "value": 625,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/dia-browser",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "page states 625 upvotes"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "notion-notion-ai-2023",
+   "title": "Notion AI is here, for everyone",
+   "company": "Notion",
+   "product": "Notion AI",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2023-02-22",
+   "date_source": "https://www.youtube.com/watch?v=RDZ3mY10zY8",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=RDZ3mY10zY8",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "45s official Notion AI general-availability film on Notion's channel; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 12344101,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=RDZ3mY10zY8",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "notion-notion-3-0-agents-2025",
+   "title": "Introducing Notion 3.0: Agents",
+   "company": "Notion",
+   "product": "Notion 3.0",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2025-09-18",
+   "date_source": "https://www.youtube.com/watch?v=R1cF4T4lgI4",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=R1cF4T4lgI4",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "90s official Notion 3.0 Agents launch film on Notion's channel; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 15762972,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=R1cF4T4lgI4",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "replit-replit-agent-3-2025",
+   "title": "Now Available: Replit Agent 3",
+   "company": "Replit",
+   "product": "Replit Agent 3",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2025-09-10",
+   "date_source": "https://www.youtube.com/watch?v=nr6qrQTv7QI",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=nr6qrQTv7QI",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "139s official Replit Agent 3 availability film on Replit's channel; PH #3 of the day on 2025-09-12; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 16115291,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=nr6qrQTv7QI",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": 3,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/replit",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "PH launch dated 2025-09-12"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "replit-replit-agent-4-2026",
+   "title": "Replit Agent 4 Launch Announcement",
+   "company": "Replit",
+   "product": "Replit Agent 4",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2026-03-11",
+   "date_source": "https://www.youtube.com/watch?v=-2xHmkpmCBM",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=-2xHmkpmCBM",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "506s official Agent 4 launch announcement on Replit's channel (long-form, not a short film); style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 974412,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=-2xHmkpmCBM",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": null,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/replit",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Agent 4 not listed on the Replit PH product page"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "lovable-lovable-2-0-2025",
+   "title": "Lovable 2.0 is here. Multiplayer vibe coding. Smarter & more secure.",
+   "company": "Lovable",
+   "product": "Lovable 2.0",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2025-04-24",
+   "date_source": "https://www.youtube.com/watch?v=xDwR1_vrIg8",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=xDwR1_vrIg8",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "80s official Lovable 2.0 launch video on Lovable's channel; PH #1 of the day on 2025-04-25; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 10744929,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=xDwR1_vrIg8",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/lovable",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Lovable 2.0 PH launch dated 2025-04-25; #5 of the week same date"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "lovable-growth-tools-2026",
+   "title": "Announcing Lovable Growth Tools!",
+   "company": "Lovable",
+   "product": "Lovable Growth Tools",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2026-10-15",
+   "date_source": "https://www.youtube.com/watch?v=EOxxULOG8SI",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=EOxxULOG8SI",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "51s official Growth Tools announcement on Lovable's channel; PH launch dated 2026-10-16 with no rank shown; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 2249106,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=EOxxULOG8SI",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": null,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/lovable",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "no rank shown for Growth Tools launch"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "framer-framer-3-0-2026",
+   "title": "Framer 3.0 with Agents, Branching, and a new Community",
+   "company": "Framer",
+   "product": "Framer 3.0",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2026-06-16",
+   "date_source": "https://www.youtube.com/watch?v=6aioEoCdBJw",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=6aioEoCdBJw",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "75s official Framer 3.0 launch film on Framer's channel; PH #1 of the day on 2026-06-17 and #4 of the week; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 2129997,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=6aioEoCdBJw",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/framer",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Framer 3.0 PH launch dated 2026-06-17"
+    },
+    {
+     "metric": "ph_rank_week",
+     "value": 4,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/framer",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "same launch"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "figma-config-2024-keynote",
+   "title": "Config 2024: Figma product launch keynote",
+   "company": "Figma",
+   "product": "Config 2024",
+   "category": "saas",
+   "format": "keynote-segment",
+   "release_date": "2024-06-26",
+   "date_source": "https://www.youtube.com/watch?v=n5gJgkO2Dg0",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=n5gJgkO2Dg0",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": "0-240",
+   "why_notable": "Figma's Config 2024 product keynote opener (countdown to 'Introducing UI3' at 374s); live-stage keynote with product demos; section from YouTube chapter markers, not watched.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 339472,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=n5gJgkO2Dg0",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count, full 4054s keynote"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "hype_measurable": false,
+   "control": false
+  },
+  {
+   "id": "granola-recipes-2025",
+   "title": "Say hello to Recipes",
+   "company": "Granola",
+   "product": "Granola Recipes",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2025-09-30",
+   "date_source": "https://www.youtube.com/watch?v=ekSyfD7uoiU",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=ekSyfD7uoiU",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "43s official Recipes announcement on Granola's channel; PH launch dated 2025-10-01 with no rank found; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1929426,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=ekSyfD7uoiU",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": null,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/granola",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Granola Recipes PH launch 2025-10-01; no rank found"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "raycast-raycast-focus-2025",
+   "title": "Raycast Focus: Enter Flow State",
+   "company": "Raycast",
+   "product": "Raycast Focus",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2025-01-16",
+   "date_source": "https://www.youtube.com/watch?v=ykaj0pS4A1A",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=ykaj0pS4A1A",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "51s official Raycast Focus film on Raycast's channel; PH #1 of the day and #2 of the week on 2025-01-17; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 144488,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=ykaj0pS4A1A",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/raycast",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "PH launch dated 2025-01-17"
+    },
+    {
+     "metric": "ph_rank_week",
+     "value": 2,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/raycast",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "same launch"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "attio-ask-attio-2026",
+   "title": "Introducing Ask Attio",
+   "company": "Attio",
+   "product": "Ask Attio",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": "2026-02-04",
+   "date_source": "https://www.youtube.com/watch?v=HSVVMgExV9U",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=HSVVMgExV9U",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "47s official Ask Attio launch film on Attio's channel; Ask Attio not listed on the Attio PH product page; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 17515417,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=HSVVMgExV9U",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count; unusually high for a 47s company video, not verified against a second source"
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": null,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/attio",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Ask Attio not listed"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "stripe-sessions-2025-product-keynote",
+   "title": "Stripe Sessions 2025 | Product keynote",
+   "company": "Stripe",
+   "product": "Stripe Sessions 2025",
+   "category": "saas",
+   "format": "keynote-segment",
+   "release_date": "2025-05-07",
+   "date_source": "https://www.youtube.com/watch?v=AWXAd2GhHrg",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=AWXAd2GhHrg",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": "0-177",
+   "why_notable": "Stripe Sessions 2025 product keynote opener ('Introduction' and 'Building the future of finance', 0-177s) per YouTube chapter markers; live-stage talking-head keynote, not watched.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 38613,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=AWXAd2GhHrg",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count, full 4350s keynote"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "hype_measurable": false,
+   "control": false
+  },
+  {
+   "id": "github-copilot-coding-agent-2025",
+   "title": "Introducing the GitHub Copilot coding agent",
+   "company": "GitHub",
+   "product": "GitHub Copilot coding agent",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2025-05-19",
+   "date_source": "https://www.youtube.com/watch?v=EPyyyB23NUU",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=EPyyyB23NUU",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "50s official GitHub launch film for the Copilot coding agent on GitHub's channel; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 203406,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=EPyyyB23NUU",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "warp-warp-2-0-2025",
+   "title": "Introducing Warp 2.0: The Agentic Development Environment",
+   "company": "Warp",
+   "product": "Warp 2.0",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2025-06-24",
+   "date_source": "https://www.youtube.com/watch?v=k9BRhSbVSpI",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=k9BRhSbVSpI",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "147s official Warp 2.0 launch film on Warp's channel; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1432675,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=k9BRhSbVSpI",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "vercel-v0-generative-ui-2023",
+   "title": "Introducing v0: Generative UI",
+   "company": "Vercel",
+   "product": "v0",
+   "category": "dev-tool",
+   "format": "launch-film",
+   "release_date": "2023-10-11",
+   "date_source": "https://www.youtube.com/watch?v=By9wCB9IZp0",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=By9wCB9IZp0",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "why_notable": "48s official v0 introduction film on Vercel's channel; style not verified (metadata-only review).",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 64373,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=By9wCB9IZp0",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count"
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "saas-devtools",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "screen-studio-4-0-2026",
+   "title": "Introducing Screen Studio 4.0",
+   "company": "Screen Studio",
+   "product": "Screen Studio 4.0",
+   "category": "consumer-app",
+   "format": "feature-announcement",
+   "release_date": "2026-11-01",
+   "date_source": "https://www.youtube.com/watch?v=MxAa8g8qFz4",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=MxAa8g8qFz4",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": null,
+   "why_notable": "Screen-recording app launch video (screen capture with cursor zooms, UI motion and feature callouts), launched as Product Hunt Launch of the Day.",
+   "metrics": [
+    {
+     "metric": "ph_rank_day",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/screen-studio/awards",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launch of the Day, November 1st, 2026 (Screen Studio 4.0). Same page lists Launch of the Week and Month for that date."
+    },
+    {
+     "metric": "ph_rank_week",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/screen-studio/awards",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launch of the Week, November 1st, 2026."
+    },
+    {
+     "metric": "ph_rank_month",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/screen-studio/awards",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launch of the Month, November 1st, 2026."
+    },
+    {
+     "metric": "ph_upvotes",
+     "value": null,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/screen-studio/launches",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launches page shows unlabeled values 111 and 483 for this launch; labels (upvotes vs comments) not confirmed, so not assigned."
+    },
+    {
+     "metric": "views",
+     "value": 77596,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=MxAa8g8qFz4",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp --dump-json view_count."
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "longtail-ph-yc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "screen-studio-3-0-2025",
+   "title": "Introducing Shareable Links in Screen Studio 3.0",
+   "company": "Screen Studio",
+   "product": "Screen Studio 3.0 (shareable links)",
+   "category": "consumer-app",
+   "format": "feature-announcement",
+   "release_date": "2025-02-05",
+   "date_source": "https://www.youtube.com/watch?v=TPUDbN0XYuk",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=TPUDbN0XYuk",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": null,
+   "why_notable": "Official Screen Studio feature video for 3.0 in the same cursor-zoom screen-recording style; the Product Hunt launch for 3.0 hit Launch of the Day.",
+   "metrics": [
+    {
+     "metric": "ph_rank_day",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/screen-studio/awards",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launch of the Day, February 6th, 2025 (Screen Studio 3.0). Page also lists Launch of the Week, Month and Year for that date."
+    },
+    {
+     "metric": "ph_rank_week",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/screen-studio/awards",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launch of the Week, February 6th, 2025."
+    },
+    {
+     "metric": "ph_rank_month",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/screen-studio/awards",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launch of the Month, February 6th, 2025."
+    },
+    {
+     "metric": "ph_upvotes",
+     "value": null,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/screen-studio/launches",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launches page shows unlabeled values 313 and 1,830 for this launch; labels not confirmed, so not assigned."
+    },
+    {
+     "metric": "views",
+     "value": 2339,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=TPUDbN0XYuk",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp --dump-json view_count."
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "high",
+   "bucket": "longtail-ph-yc",
+   "control": true,
+   "control_kind": "within-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "langfuse-1-0-producthunt-2023",
+   "title": "Langfuse in 2 Minutes - 1.0 Launch on ProductHunt",
+   "company": "Langfuse",
+   "product": "Langfuse 1.0",
+   "category": "dev-tool",
+   "format": "ph-launch",
+   "release_date": "2023-08-17",
+   "date_source": "https://www.youtube.com/watch?v=9i4QrHs_dzk",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=9i4QrHs_dzk",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": null,
+   "why_notable": "Two-minute product explainer made for a Product Hunt launch (Y Combinator company per its Product Hunt profile); the PH page lists a Launch of the Day for Langfuse on 2023-08-20.",
+   "metrics": [
+    {
+     "metric": "ph_rank_day",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/langfuse/awards",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launch of the Day, August 20th, 2023. The video was uploaded 2023-08-17 and is titled as the 1.0 PH launch; the awards date and video date differ by 3 days, so the mapping to this exact launch is medium confidence."
+    },
+    {
+     "metric": "views",
+     "value": 13642,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=9i4QrHs_dzk",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp --dump-json view_count."
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "medium",
+   "bucket": "longtail-ph-yc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "resend-launch-week-6-wrap-2026",
+   "title": "Everything we launched last week",
+   "company": "Resend",
+   "product": "Resend Launch Week 6 (incl. CLI 2.0, React Email 6)",
+   "category": "dev-tool",
+   "format": "changelog",
+   "release_date": "2026-04-18",
+   "date_source": "https://www.youtube.com/watch?v=S2iS1xZ12Ns",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=S2iS1xZ12Ns",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": null,
+   "why_notable": "Launch-week wrap-up changelog video from Resend (YC per its Product Hunt profile); the week's Resend CLI 2.0 post hit Product Hunt Launch of the Day.",
+   "metrics": [
+    {
+     "metric": "ph_rank_day",
+     "value": 1,
+     "platform": "producthunt",
+     "source": "https://www.producthunt.com/products/resend/awards",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Launch of the Day, April 16th, 2026, for Resend CLI 2.0. Not the same product as the wrap-up video; the link is the same launch week."
+    },
+    {
+     "metric": "views",
+     "value": 5065,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=S2iS1xZ12Ns",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp --dump-json view_count. Channel 21,400 subscribers at retrieval."
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "medium",
+   "bucket": "longtail-ph-yc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "resend-6-new-features-2024",
+   "title": "6 new features in the last 7 days",
+   "company": "Resend",
+   "product": "Resend weekly changelog",
+   "category": "dev-tool",
+   "format": "changelog",
+   "release_date": "2024-08-26",
+   "date_source": "https://www.youtube.com/watch?v=LOvckd7DGcQ",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=LOvckd7DGcQ",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": null,
+   "why_notable": "Weekly changelog video from a small dev-tool team, screen-recorded feature walkthrough; a low-view control for changelog-style videos.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 387,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=LOvckd7DGcQ",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp --dump-json view_count."
+    }
+   ],
+   "control_candidate": true,
+   "confidence": "medium",
+   "bucket": "longtail-ph-yc",
+   "control": true,
+   "control_kind": "within-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "cardboard-yc-w26-launch-2026",
+   "title": "Cardboard Launch (YC W26)",
+   "company": "Cardboard",
+   "product": "Cardboard (AI video editor)",
+   "category": "ai-product",
+   "format": "feature-announcement",
+   "release_date": "2026-06-27",
+   "date_source": "https://www.youtube.com/watch?v=wUshe13d2aw",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=wUshe13d2aw",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": null,
+   "why_notable": "One-minute voiceover product launch for a YC W26 company (YC cohort is stated in the video title), built on product footage and music; low-view control for YC-cohort launches.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 1140,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=wUshe13d2aw",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp --dump-json view_count."
+    }
+   ],
+   "control_candidate": true,
+   "confidence": "medium",
+   "bucket": "longtail-ph-yc",
+   "control": true,
+   "control_kind": "cross-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "wispr-flow-iphone-2025",
+   "title": "Wispr Flow for iPhone",
+   "company": "Wispr Flow",
+   "product": "Wispr Flow (iPhone app)",
+   "category": "consumer-app",
+   "format": "feature-announcement",
+   "release_date": "2025-06-03",
+   "date_source": "https://www.youtube.com/watch?v=0bB8_-wOmLs",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=0bB8_-wOmLs",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": null,
+   "why_notable": "Official iPhone app launch video from a voice-dictation startup; 14.2M YouTube views makes it one of the most-viewed small-company launch videos in this set.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 14186299,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=0bB8_-wOmLs",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp --dump-json view_count. Channel 11,400 subscribers at retrieval."
+    },
+    {
+     "metric": "ph_rank_day",
+     "value": null,
+     "platform": "producthunt",
+     "source": "not found",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "Product Hunt awards page for Wispr Flow was not retrievable (CRAWL_NOT_FOUND); no PH rank recorded."
+    }
+   ],
+   "control_candidate": false,
+   "confidence": "medium",
+   "bucket": "longtail-ph-yc",
+   "control": false,
+   "hype_measurable": true
+  },
+  {
+   "id": "typeface-introducing-anything-imagined-2023",
+   "title": "Introducing Typeface: Anything Imagined",
+   "company": "Typeface",
+   "product": "Typeface generative AI app",
+   "category": "ai-product",
+   "format": "launch-film",
+   "release_date": "2023-02-27",
+   "date_source": "https://www.youtube.com/watch?v=eB114trabo8 (yt-dlp upload_date 20230227, read 2026-12-10)",
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=eB114trabo8",
+     "kind": "video",
+     "official": true,
+     "primary": true
+    }
+   ],
+   "section": null,
+   "why_notable": "Craft: Leftchannel case page credits a motion-graphics launch video for Typeface (2023) and quotes the client on waitlist response. Traction: official upload has 7,942 views vs 555 channel subscribers. Weak control: views are well above subscriber count, and the Leftchannel page does not embed or name this YouTube upload, so the match is unconfirmed.",
+   "metrics": [
+    {
+     "metric": "views",
+     "value": 7942,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=eB114trabo8",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp view_count, full metadata"
+    },
+    {
+     "metric": "channel_subscribers",
+     "value": 555,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=eB114trabo8",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp channel_follower_count for channel 'Typeface'"
+    },
+    {
+     "metric": "likes",
+     "value": 56,
+     "platform": "youtube",
+     "source": "https://www.youtube.com/watch?v=eB114trabo8",
+     "retrieved": "2026-12-10",
+     "method": "page",
+     "note": "yt-dlp like_count"
+    }
+   ],
+   "control_candidate": true,
+   "confidence": "medium",
+   "bucket": "controls",
+   "control": true,
+   "control_kind": "cross-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "apple-iphone-18-pro-2026",
+   "title": "Introducing the new iPhone 18 Pro",
+   "company": "Apple",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=Q3zwkxqh1t0",
+     "primary": true
+    }
+   ],
+   "why_notable": "Standalone iPhone 18 Pro launch film (178 s); 20x the channel median",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "apple-iphone-duo-2026",
+   "title": "Introducing the new iPhone Duo",
+   "company": "Apple",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=FUfGcZ092b0",
+     "primary": true
+    }
+   ],
+   "why_notable": "Standalone launch film for a new iPhone form factor (187 s)",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "apple-hello-macbook-neo-2026",
+   "title": "Hello, MacBook Neo",
+   "company": "Apple",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=u3SIKAmPXY4",
+     "primary": true
+    }
+   ],
+   "why_notable": "New Mac line launch film (230 s); 30x the channel median",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "apple-ios-26-liquid-glass-2025",
+   "title": "iOS 26: Introducing Liquid Glass",
+   "company": "Apple",
+   "category": "consumer-app",
+   "format": "feature-announcement",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=jGztGfRujSE",
+     "primary": true
+    }
+   ],
+   "why_notable": "Software UI launch film: a new design language in motion",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "apple-airpods-pro-3-2025",
+   "title": "AirPods Pro 3",
+   "company": "Apple",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=EMmKs8vMKhU",
+     "primary": true
+    }
+   ],
+   "why_notable": "48 s product film; 2.8x the channel median",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "apple-iphone-17-pro-2025",
+   "title": "iPhone 17 Pro: The most powerful iPhone ever",
+   "company": "Apple",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=TNhX1uR2vO8",
+     "primary": true
+    }
+   ],
+   "why_notable": "60 s product film at 0.67x the channel median",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "control": true,
+   "control_kind": "within-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "apple-airpods-max-2-2026",
+   "title": "AirPods Max 2: The ultimate over-ear listening experience",
+   "company": "Apple",
+   "category": "hardware",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=RrfJVP-6Quw",
+     "primary": true
+    }
+   ],
+   "why_notable": "39 s product film at 0.63x the channel median",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "control": true,
+   "control_kind": "within-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "oura-ring-4-2024",
+   "title": "Introducing Oura Ring 4",
+   "company": "Oura",
+   "category": "dtc",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=lCE7dmBojyg",
+     "primary": true
+    }
+   ],
+   "why_notable": "DTC wearable launch film (31 s)",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "dyson-zone-2022",
+   "title": "Dyson launches new Dyson Zone noise-cancelling headphones",
+   "company": "Dyson",
+   "category": "dtc",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=KW0nyPCQbjY",
+     "primary": true
+    }
+   ],
+   "why_notable": "Big-budget DTC launch that drew ridicule (backlash case)",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "peak-design-travel-tripod-2019",
+   "title": "Travel Tripod by Peak Design",
+   "company": "Peak Design",
+   "category": "dtc",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=P4h2YDgACqE",
+     "primary": true
+    }
+   ],
+   "why_notable": "Kickstarter campaign film for one of the largest-funded camera products",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "nothing-phone-3-2025",
+   "title": "Phone (3): Come to Play",
+   "company": "Nothing",
+   "category": "hardware",
+   "format": "teaser",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=MHGQRnvE9GQ",
+     "primary": true
+    }
+   ],
+   "why_notable": "Within-brand comparison for Nothing Phone (1)",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "control": true,
+   "control_kind": "within-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "superlist-1-0",
+   "title": "Superlist 1.0 - the new home to all your lists",
+   "company": "Superlist",
+   "category": "consumer-app",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=37qvcjmE51w",
+     "primary": true
+    }
+   ],
+   "why_notable": "Polished consumer-app launch film with modest reach",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "control": true,
+   "control_kind": "cross-brand",
+   "hype_measurable": true
+  },
+  {
+   "id": "linear-releases-2025",
+   "title": "Introducing Linear Releases",
+   "company": "Linear",
+   "category": "saas",
+   "format": "feature-announcement",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg",
+     "primary": true
+    }
+   ],
+   "why_notable": "One-take 3D UI film; within-brand comparison for Linear",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "linear-intro-to-linear",
+   "title": "Intro to Linear",
+   "company": "Linear",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=9Q5BoiIFBiY",
+     "primary": true
+    }
+   ],
+   "why_notable": "Linear's most-viewed product video",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "the-browser-company-arc-act-ii-2024",
+   "title": "Arc Act II launch video",
+   "company": "The Browser Company",
+   "category": "consumer-app",
+   "format": "social-post",
+   "release_date": "2024-02-01",
+   "urls": [
+    {
+     "platform": "x",
+     "url": "https://x.com/joshm/status/1753129075487478157",
+     "primary": true
+    }
+   ],
+   "why_notable": "X-native launch video; 1.9M views on X per fxtwitter (2026-12-10)",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "hype_measurable": true,
+   "control": false
+  },
+  {
+   "id": "spec-linear-launch-film-bhaskar",
+   "title": "Linear - Product Launch Film (spec)",
+   "company": "Bhaskar Visuals (spec)",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=lKwyrKUEPS4",
+     "primary": true
+    }
+   ],
+   "why_notable": "Freelancer spec film for Linear; not an official launch",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "control": true,
+   "control_kind": "spec",
+   "hype_measurable": false
+  },
+  {
+   "id": "spec-linear-concept-kroma",
+   "title": "Linear App - SaaS Product Video Concept (spec)",
+   "company": "Kroma Studio (spec)",
+   "category": "saas",
+   "format": "launch-film",
+   "release_date": null,
+   "urls": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=KpOIJ5rGmmY",
+     "primary": true
+    }
+   ],
+   "why_notable": "Studio spec film for Linear; not an official launch",
+   "bucket": "lead-added",
+   "confidence": "high",
+   "control": true,
+   "control_kind": "spec",
+   "hype_measurable": false
+  }
+ ]
+}

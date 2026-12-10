@@ -1,0 +1,116 @@
+{
+  "bucket": "longtail-social-appstore",
+  "generated": "2026-12-10",
+  "agent": "haiku subagent",
+  "candidates": [
+    {
+      "id": "arc-act-ii-launch-video-2024",
+      "title": "Arc Act II launch video (\"A browser that browses for you\")",
+      "company": "The Browser Company",
+      "product": "Arc browser Act II",
+      "category": "consumer-app",
+      "format": "social-post",
+      "release_date": "2024-02-01",
+      "date_source": "https://twitter.com/joshm/status/1753129075487478157 (tweet created_at 2024-02-01 18:51:57 UTC, read via https://api.fxtwitter.com on 2026-12-10); corroborated by https://offmenu.substack.com/p/three-reasons-arcs-launch-video-went (dated 2024-02-05, says the video was the internet's focus 'last week')",
+      "urls": [
+        { "platform": "x", "url": "https://x.com/joshm/status/1753129075487478157", "kind": "post", "official": true }
+      ],
+      "why_notable": "Founder-led single-take social video, shot in a restaurant with CEO Josh Miller mocking keynote conventions and demoing use cases (search for True Detective, dinner reservations, recipes) rather than features; format: social-post (X native video).",
+      "metrics": [],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "cluely-cheat-on-everything-launch-2025",
+      "title": "Cluely is out. cheat on everything.",
+      "company": "Cluely",
+      "product": "Cluely launch",
+      "category": "ai-product",
+      "format": "social-post",
+      "release_date": "2025-04-20",
+      "date_source": "https://x.com/im_roy_lee/status/1914061483149001132 (tweet created_at 2025-04-20 20:59:53 UTC, read via https://api.fxtwitter.com on 2026-12-10); corroborated by https://twitter.com/im_roy_lee/status/1914061483149001132 cited in https://latintimes.com/columbia-student-unveils-ai-cheating-tool-cheat-everything-after-it-got-him-kicked-out-college-581386",
+      "urls": [
+        { "platform": "x", "url": "https://x.com/im_roy_lee/status/1914061483149001132", "kind": "post", "official": true }
+      ],
+      "why_notable": "Founder-posted native X video: a comedic first-date sketch in which Roy Lee uses the product to bluff, with the tagline 'cheat on everything'; widely covered as the startup's breakout moment; format: social-post.",
+      "metrics": [],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "dia-browser-launch-video-2025",
+      "title": "Dia browser launch (founder update with student alpha demos)",
+      "company": "The Browser Company",
+      "product": "Dia browser",
+      "category": "consumer-app",
+      "format": "social-post",
+      "release_date": "2025-05-14",
+      "date_source": "Post date derived from tweet ID 1922639507033149597 (Snowflake timestamp = 2025-05-14 13:05:54 UTC); the listing https://echai.ventures/videos/the-browser-company-dia-browser-launch names it as an X post by @joshm but shows no date. The live fxtwitter read timed out on 2026-12-10, so created_at is unconfirmed.",
+      "urls": [
+        { "platform": "x", "url": "https://x.com/joshm/status/1922639507033149597", "kind": "post", "official": true }
+      ],
+      "why_notable": "Founder video stitching a raw update with real student alpha-tester demos; format: social-post. Cited by a third-party aggregator, not confirmed against the post itself.",
+      "metrics": [],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "arc-search-iphone-app-2024",
+      "title": "Arc Search - Find it, Faster",
+      "company": "The Browser Company",
+      "product": "Arc Search (iPhone)",
+      "category": "consumer-app",
+      "format": "app-store-preview",
+      "release_date": "2024-01-28",
+      "date_source": "https://techcrunch.com/2024/01/28/arcs-new-iphone-browser-wants-to-be-your-search-companion (launch coverage); https://www.macrumors.com/2024/01/29/arc-search-iphone-app-ai/ (2024-01-29)",
+      "urls": [
+        { "platform": "appstore", "url": "https://apps.apple.com/app/id6472513080", "kind": "page", "official": true }
+      ],
+      "why_notable": "Standalone AI search browser for iPhone whose launch was framed around a single 'Browse for me' feature; the App Store preview video itself was not verified (App Store page does not render preview media in fetch); format: app-store-preview (preview video unconfirmed).",
+      "metrics": [
+        { "metric": "downloads", "value": 401000, "platform": "appstore", "source": "https://appfigures.com/resources/insights/20240301 (figure of ~401K downloads over the first few weeks, seen in search snippet only; page not fetched)", "retrieved": "2026-12-10", "method": "reported", "note": "Third-party Appfigures estimate for the first few weeks; 41K on launch day per same source. Not a company figure." },
+        { "metric": "downloads", "value": 1600000, "platform": "appstore", "source": "https://techcrunch.com/2024/11/14/the-browser-company-makes-arc-search-for-android-generally-available-as-it-thinks-about-other-products (cites Sensor Tower; seen in search snippet only; page not fetched)", "retrieved": "2026-12-10", "method": "reported", "note": "Sensor Tower figure cited by TechCrunch: iOS downloads to date (cumulative, date of figure not stated in snippet)." }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "moonlitt-moon-phase-tracker-adas-2026",
+      "title": "Moonlitt: Moon Phase Tracker (Apple Design Award 2026, Interaction)",
+      "company": "Flipping Hues Srls",
+      "product": "Moonlitt: Moon Phase Tracker",
+      "category": "consumer-app",
+      "format": "app-store-preview",
+      "release_date": "2026-06-02",
+      "date_source": "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/ (article dated June 2, 2026). This is the ADA announcement date, not the app's release date.",
+      "urls": [
+        { "platform": "appstore", "url": "https://apps.apple.com/us/app/id6444718902", "kind": "page", "official": true }
+      ],
+      "why_notable": "Apple Design Award 2026 winner (Interaction) for a moon-phase tracker with Liquid Glass integration; App Store page reads 'Apple Design Award 2026 Winner'; preview video not visible in fetched page; format: app-store-preview (preview video unconfirmed).",
+      "metrics": [
+        { "metric": "app_award", "value": "Apple Design Award 2026 winner - Interaction", "platform": "appstore", "source": "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/", "retrieved": "2026-12-10", "method": "page", "note": "Award announced June 2, 2026." }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "tide-guide-charts-tables-adas-2026",
+      "title": "Tide Guide: Charts & Tables (Apple Design Award 2026, Visuals and Graphics)",
+      "company": "Condor Digital",
+      "product": "Tide Guide: Charts & Tables",
+      "category": "consumer-app",
+      "format": "app-store-preview",
+      "release_date": "2026-06-02",
+      "date_source": "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/ (article dated June 2, 2026). This is the ADA announcement date, not the app's release date.",
+      "urls": [
+        { "platform": "appstore", "url": "https://apps.apple.com/us/app/id1406371071", "kind": "page", "official": true }
+      ],
+      "why_notable": "Apple Design Award 2026 winner (Visuals and Graphics) praised for full-screen charts and Liquid Glass integration; App Store version notes say 'Tide Guide is an Apple Design Award Winner!'; preview video not visible in fetched page; format: app-store-preview (preview video unconfirmed).",
+      "metrics": [
+        { "metric": "app_award", "value": "Apple Design Award 2026 winner - Visuals and Graphics", "platform": "appstore", "source": "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/", "retrieved": "2026-12-10", "method": "page", "note": "Award announced June 2, 2026; App Store page also lists 'Apple Design Award & App Store App of the Year Finalist' without a year." }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    }
+  ]
+}

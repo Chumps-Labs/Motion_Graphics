@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "readDate": "2026-12-10",
+    "units": "px unless stated; rect = [x, y, w, h]; margins = {top,right,bottom,left}",
+    "provenanceKey": {
+      "sourced": "value read from the cited URL",
+      "derived": "computed from sourced values; method given",
+      "heuristic": "engine default with no authoritative source found; tune visually; do not present as a standard"
+    },
+    "source": "see per-block sources; companion doc type-layout-colour.md"
+  },
+  "aspectRatios": {
+    "16:9": {
+      "canvas": [1920, 1080],
+      "safeAction": { "marginPct": 3.5, "margins": { "top": 38, "right": 67, "bottom": 38, "left": 67 }, "rect": [67, 38, 1786, 1004], "status": "sourced % (EBU R 95: action safe 3.5%); px derived = pct x canvas, rounded" },
+      "safeTitle": { "marginPct": 5, "margins": { "top": 54, "right": 96, "bottom": 54, "left": 96 }, "rect": [96, 54, 1728, 972], "status": "sourced % (EBU R 95: graphics safe 5%); px derived" },
+      "grid": { "columns": 12, "margin": 96, "gutter": 24, "columnWidth": 122, "status": "derived: margin = title-safe 5%; column = (1728 - 11*24)/12; column count is heuristic" },
+      "typeScale": [
+        { "role": "caption", "px": 32, "pctOfHeight": 2.96 },
+        { "role": "body", "px": 40, "pctOfHeight": 3.7 },
+        { "role": "subhead", "px": 56, "pctOfHeight": 5.19 },
+        { "role": "headline", "px": 96, "pctOfHeight": 8.89 },
+        { "role": "display", "px": 144, "pctOfHeight": 13.33 }
+      ],
+      "typeScaleStatus": "heuristic; no authoritative source for headline % by ratio",
+      "headlineRangePctOfHeight": [8, 12],
+      "source": "EBU R 95 (https://tech.ebu.ch/docs/r/r095.pdf, read 2026-12-10); SMPTE 93%/90% corroborated via Netflix summary in search result (https://partnerhelp.netflixstudios.com/hc/en-us/articles/4406208331923, 2026-12-10, page body not retrievable)"
+    },
+    "9:16": {
+      "canvas": [1080, 1920],
+      "safeAction": { "marginPct": 3.5, "margins": { "top": 67, "right": 38, "bottom": 67, "left": 38 }, "rect": [38, 67, 1004, 1786], "status": "derived: R 95 percentages applied to a vertical frame (R 95 is defined for 16:9 full screen)" },
+      "safeTitle": { "marginPct": 5, "margins": { "top": 96, "right": 54, "bottom": 96, "left": 54 }, "rect": [54, 96, 972, 1728], "status": "derived, as above" },
+      "grid": { "columns": 4, "margin": 54, "gutter": 24, "columnWidth": 225, "status": "derived: (972 - 3*24)/4; column count heuristic" },
+      "typeScale": [
+        { "role": "minLegible", "px": 48, "pctOfHeight": 2.5 },
+        { "role": "body", "px": 56, "pctOfHeight": 2.92 },
+        { "role": "subhead", "px": 80, "pctOfHeight": 4.17 },
+        { "role": "headline", "px": 144, "pctOfHeight": 7.5 },
+        { "role": "display", "px": 192, "pctOfHeight": 10 }
+      ],
+      "typeScaleStatus": "derived from vendor-blog ranges (min readable 2.5-2.9% of height, practical 7-10%); secondary sources, unverified on device",
+      "headlineRangePctOfHeight": [7, 10],
+      "maxCharsPerLine": [35, 42],
+      "maxCharsPerLineSource": "vendor blog summary, secondary; see type-layout-colour.md",
+      "source": "https://blitzcutai.com/blog/best-caption-size-tiktok-2026 and search summary of kinetic-typography guides (secondary, read 2026-12-10); EBU R 95 percentages"
+    },
+    "1:1": {
+      "canvas": [1080, 1080],
+      "safeAction": { "marginPct": 3.5, "margins": { "top": 38, "right": 38, "bottom": 38, "left": 38 }, "rect": [38, 38, 1004, 1004], "status": "derived from R 95 %" },
+      "safeTitle": { "marginPct": 5, "margins": { "top": 54, "right": 54, "bottom": 54, "left": 54 }, "rect": [54, 54, 972, 972], "status": "derived from R 95 %" },
+      "grid": { "columns": 6, "margin": 54, "gutter": 24, "columnWidth": 142, "status": "derived: (972 - 5*24)/6; column count heuristic" },
+      "typeScale": [
+        { "role": "caption", "px": 36, "pctOfHeight": 3.33 },
+        { "role": "body", "px": 44, "pctOfHeight": 4.07 },
+        { "role": "subhead", "px": 64, "pctOfHeight": 5.93 },
+        { "role": "headline", "px": 104, "pctOfHeight": 9.63 },
+        { "role": "display", "px": 144, "pctOfHeight": 13.33 }
+      ],
+      "typeScaleStatus": "heuristic",
+      "headlineRangePctOfHeight": [8, 12],
+      "source": "EBU R 95 percentages (https://tech.ebu.ch/docs/r/r095.pdf, 2026-12-10); sizes heuristic"
+    },
+    "4:5": {
+      "canvas": [1080, 1350],
+      "safeAction": { "marginPct": 3.5, "margins": { "top": 47, "right": 38, "bottom": 47, "left": 38 }, "rect": [38, 47, 1004, 1256], "status": "derived from R 95 %" },
+      "safeTitle": { "marginPct": 5, "margins": { "top": 68, "right": 54, "bottom": 68, "left": 54 }, "rect": [54, 68, 972, 1214], "status": "derived from R 95 %; 67.5 rounded up" },
+      "grid": { "columns": 6, "margin": 54, "gutter": 24, "columnWidth": 142, "status": "derived; column count heuristic" },
+      "typeScale": [
+        { "role": "caption", "px": 40, "pctOfHeight": 2.96 },
+        { "role": "body", "px": 48, "pctOfHeight": 3.56 },
+        { "role": "subhead", "px": 72, "pctOfHeight": 5.33 },
+        { "role": "headline", "px": 120, "pctOfHeight": 8.89 },
+        { "role": "display", "px": 168, "pctOfHeight": 12.44 }
+      ],
+      "typeScaleStatus": "heuristic",
+      "headlineRangePctOfHeight": [8, 12],
+      "profileGridCrop": { "canvas": [1080, 1440], "note": "Instagram profile grid crops to 3:4; 4:5 feed posts are not cropped in feed. Keep key content inside the central 1080x1350 anyway.", "source": "https://www.hopperhq.com/blog/instagram-reel-size/ (secondary, 2026-12-10)" },
+      "source": "EBU R 95 percentages; sizes heuristic"
+    }
+  },
+  "platforms": {
+    "tiktok": {
+      "canvas": [1080, 1920],
+      "uiSafeZone": {
+        "standardInFeed": { "top": 240, "bottom": 660, "left": 120, "right": 120, "rightButtonColumn": { "width": 180, "heightFromBottom": 1080 } },
+        "worstCaseAnchorAnd4LineCaption": { "top": 252, "bottom": 1014, "left": 120, "right": 120, "rightButtonColumn": { "width": 240, "startsFromTop": 360 } },
+        "bottomByCaptionLines_withAnchor": { "1": 812, "2": 878, "3": 946, "4": 1014 },
+        "status": "secondary: author measured TikTok's downloadable In-Feed template at 720x1280 and scaled x1.5; TikTok does not publish pixel values. Other tools give different numbers (e.g. 538/653 bottom)."
+      },
+      "video": { "minVertical": [540, 960], "minSquare": [640, 640], "container": ["mp4", "mov"], "maxFileMB": 500, "minBitrateKbps_inFeedAuction": 516, "inFeedMaxLengthMin": 10, "topViewLengthSec": [5, 60], "topViewRecommendedSec": [9, 15] },
+      "source": "https://www.manypixels.co/blog/social-media-design/tiktok-ad-specs (read 2026-12-10); alt values via https://www.socialync.io/tools/safe-zones/tiktok in a search summary"
+    },
+    "instagramReels": {
+      "canvas": [1080, 1920],
+      "uiSafeZone": { "topPct": 14, "top": 270, "bottomPct": 35, "bottom": 670, "bottomWithDisclaimerPct": 40, "sidesPct": 6, "sides": 65, "bottomRightPct": 40, "actionRailWidth": 230, "status": "secondary: blog attributing figures to Meta ad guidance; Meta's own help page body could not be read. Other blogs give 250 top / 340 bottom for organic Reels. Pixels derived = pct x 1920 (14% = 268.8, 35% = 672)." },
+      "video": { "uploadMaxFileGB": 4, "lengthNote": "limits vary by account and upload path; see md" },
+      "source": "https://www.hopperhq.com/blog/instagram-reel-size/ (2026-12-10); search summary of lilachbullock.com for 250/340"
+    },
+    "instagramFeed": {
+      "canvas": [1080, 1350],
+      "uiSafeZone": { "status": "not found in an authoritative source; use aspectRatios.4:5 safeTitle and keep captions/CTAs out of the bottom 10% (heuristic)" },
+      "source": "not found"
+    },
+    "youtubeShorts": {
+      "canvas": [1080, 1920],
+      "uiSafeZone": { "status": "not found: no pixel values read from an authoritative source; use the universalVertical block" },
+      "video": { "maxLengthMin": 3, "maxUploadResolution": "1080p", "orientation": "vertical" },
+      "source": "https://support.google.com/youtube/answer/10059070 (read 2026-12-10)"
+    },
+    "linkedin": {
+      "canvas": { "16:9": [1920, 1080], "1:1": [1080, 1080], "4:5": [1080, 1350], "9:16": [1080, 1920] },
+      "uiSafeZone": { "status": "not found; LinkedIn publishes specs, not overlay margins. Use aspect-ratio safeTitle." },
+      "video": {
+        "container": "MP4", "videoCodec": ["H.264", "VP8"], "audio": ["AAC", "MPEG4"], "fpsBelow": 30,
+        "fileSize": "75 KB to 500 MB", "length": "3 s to 30 min (15-30 s recommended; in-stream up to 90 s)",
+        "sizes": {
+          "16:9": { "recommended": ["1920x1080", "1200x675"], "min": [640, 360], "max": [1920, 1080] },
+          "1:1": { "min": [360, 360], "max": [1920, 1920] },
+          "4:5": { "recommended": [720, 900], "min": [360, 450], "max": [1080, 1350] },
+          "9:16": { "recommended": [720, 1280], "min": [360, 640], "max": [1080, 1920] }
+        },
+        "captions": "SRT text only", "thumbnail": "JPG or PNG, max 2 MB, same ratio", "bitrate": "not specified"
+      },
+      "source": "https://www.linkedin.com/help/linkedin/answer/85306 (read 2026-12-10)"
+    },
+    "x": {
+      "canvas": [1080, 1920],
+      "uiSafeZone": { "status": "not found" },
+      "video": { "container": ["MP4", "MOV"], "maxFileSize": "1 GB (under 30 MB recommended)", "codec": "H.264 Baseline/Main/High, 4:2:0", "maxFps": 60, "vertical": { "min": [720, 1280], "max": [1080, 1920] }, "length": "max 2 min 20 s; 15 s or less recommended", "bitrate": "not found" },
+      "status": "secondary: values come from search-result summaries of official X pages; the pages returned 403 to the fetcher, and old/new versions disagree on sizes",
+      "source": "https://business.x.com/en/help/campaign-setup/creative-ad-specifications (search summary, 2026-12-10)"
+    },
+    "youtube": {
+      "canvas": { "16:9": [1920, 1080] },
+      "encoding": { "container": "MP4, no edit lists, moov atom at front", "codec": "H.264 High, progressive, 4:2:0, 2 B-frames, CABAC, closed GOP of half the frame rate", "audio": "AAC-LC 48 kHz; stereo 384 kbps", "colour": "BT.709 primaries, transfer and matrix (H.273 value 1)", "sdrBitrateMbps": { "1080p_24_25_30": 8, "1080p_48_50_60": 12, "1440p_24_25_30": 16, "1440p_48_50_60": 24, "2160p_24_25_30": "35-45", "2160p_48_50_60": "53-68", "720p_24_25_30": 5, "720p_48_50_60": 7.5 } },
+      "source": "https://support.google.com/youtube/answer/1722171 (read 2026-12-10; page says it applies to Content Manager partners, but is the published recommended-settings table)"
+    },
+    "productHunt": {
+      "gallery": { "recommendedSize": [1270, 760], "minImages": 1, "recommendedImages": "3 or more", "video": "added by link; length, size and format limits not stated", "logo": { "size": [240, 240], "formats": ["JPG", "PNG", "GIF"], "maxMB": 2 }, "gallerySizeLimit": "not found" },
+      "source": "http://help.producthunt.com/en/articles/17834537-4-build-your-product-page (read 2026-12-10)"
+    },
+    "appStore": {
+      "previews": { "perDeviceSizeAndLanguage": 3, "lengthSec": [15, 30], "maxFileMB": 500, "posterFrameDefaultSec": 5, "formats": { "h264": [".mov", ".m4v", ".mp4"], "prores422HQ": [".mov"] }, "h264BitrateMbps": [10, 12], "h264Profile": "progressive, up to High Profile Level 4.0", "maxFps": 30, "audio": "stereo AAC 256 kbps 44.1 or 48 kHz (ProRes: PCM or AAC)" },
+      "resolutions": {
+        "iphone_DynamicIsland_FaceID": { "portrait": [886, 1920], "landscape": [1920, 886] },
+        "iphone_5.5in_and_4in": { "portrait": [1080, 1920], "landscape": [1920, 1080] },
+        "iphone_4.7in": { "portrait": [750, 1334], "landscape": [1334, 750] },
+        "ipad_13_11_10.5in_12.9in": { "portrait": [1200, 1600], "landscape": [1600, 1200] },
+        "ipad_9.7in": { "portrait": [900, 1200], "landscape": [1200, 900] },
+        "mac": [1920, 1080], "appleTV": [1920, 1080], "visionPro": [3840, 2160]
+      },
+      "orientationRule": "iOS may be portrait or landscape; macOS, tvOS, visionOS landscape only",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-preview-specifications/ (read 2026-12-10; last 207 chars of page unread)"
+    },
+    "googlePlay": {
+      "preview": { "delivery": "YouTube URL (not playlist/channel), public or unlisted, not age-restricted, embeddable, monetisation off", "maxLength": "not set by the source; only the first 30 s autoplay", "orientation": "landscape or portrait; no black bars on portrait", "contentRules": "show real in-app experience within 10 s; at least 80% representative; no fingers tapping; avoid pricing, ranking claims and CTAs in text" },
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151 (read 2026-12-10)"
+    },
+    "landingHeroLoop": {
+      "attributes": "autoplay muted loop playsinline",
+      "mutedAutoplay": "Chrome always allows muted autoplay; autoplay with sound needs prior interaction or engagement",
+      "container": "MP4 H.264 baseline-compatible fallback; WebM optional",
+      "sizeTargetMB": 5,
+      "loopLengthSec": [10, 15],
+      "bitrateMbps": { "for5MBat10s": 4.0, "for5MBat15s": 2.67, "status": "derived: bitrate = size_MB x 8 / seconds, no audio track" },
+      "lowPowerMode": "iOS reportedly blocks autoplay in Low Power Mode (community sources, unverified); always supply a poster image",
+      "source": "https://developer.chrome.com/blog/autoplay (2026-12-10); size and loop length from vendor blogs in a search summary (secondary: mux.com, wpzoom.com, adventistconnect.org)"
+    },
+    "universalVertical": {
+      "canvas": [1080, 1920],
+      "uiSafeZone": { "top": 270, "bottom": 672, "left": 120, "right": 120, "rightRailAdditional": { "width": 180, "lowerHeight": 1080 }, "strictBottomWithAnchorCaption": 1014 },
+      "status": "derived: per-edge maximum of the TikTok standard in-feed template (240/660/120/120) and Meta-attributed Reels values (270/672/65/65); the 1014 strict bottom is TikTok's worst case. Contentious: not an official cross-platform spec.",
+      "source": "https://www.manypixels.co/blog/social-media-design/tiktok-ad-specs and https://www.hopperhq.com/blog/instagram-reel-size/ (2026-12-10)"
+    }
+  },
+  "contrast": {
+    "wcag": {
+      "normalText": 4.5,
+      "largeText": 3,
+      "largeTextDefinition": "at least 18 pt, or 14 pt bold; 1 pt = 1.333 px so about 24 px and about 18.7 px bold",
+      "nonTextUi": 3,
+      "videoApplication": "derived: WCAG measures static text; over moving video treat the worst-case sampled background luminance under the text box as the background. Use a scrim or backdrop so every sampled frame meets the ratio.",
+      "exceptions": ["logotypes", "pure decoration", "incidental text in pictures", "inactive UI"],
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html and non-text-contrast.html (read 2026-12-10)"
+    },
+    "engineTargets": {
+      "bodyAndCaptionOverVideo": 4.5,
+      "headlineOverVideoMin": 3,
+      "headlineRecommended": 4.5,
+      "status": "derived: headline px in all four canvases (96-192) exceed the 24 px large-text threshold, so 3:1 is the legal floor; 4.5:1 recommended as buffer for compression and phone dimming (heuristic)"
+    },
+    "colourPipeline": {
+      "sdrDelivery": "BT.709 primaries, transfer and matrix; tag the file",
+      "source": "https://support.google.com/youtube/answer/1722171 (2026-12-10)",
+      "banding": "no authoritative source read. Engineering practice: render gradients in at least 10-bit/float, add 1-LSB dither or grain before 8-bit H.264 quantisation (heuristic)"
+    },
+    "colourRatio": {
+      "rule": "60-30-10 neutral/secondary/accent",
+      "status": "heuristic design convention; no authoritative source read"
+    }
+  }
+}

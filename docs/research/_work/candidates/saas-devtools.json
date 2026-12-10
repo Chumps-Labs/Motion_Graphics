@@ -1,0 +1,532 @@
+{
+  "bucket": "saas-devtools",
+  "generated": "2026-12-10",
+  "agent": "haiku subagent",
+  "candidates": [
+    {
+      "id": "linear-linear-agent-2026",
+      "title": "Introducing Linear Agent",
+      "company": "Linear",
+      "product": "Linear Agent",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2026-03-24",
+      "date_source": "https://www.youtube.com/watch?v=mRql2VJ99gM",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=mRql2VJ99gM", "kind": "video", "official": true }
+      ],
+      "why_notable": "55s official Linear Agent launch film on Linear's own channel; style not verified (metadata-only review, video not watched).",
+      "metrics": [
+        { "metric": "views", "value": 33275, "platform": "youtube", "source": "https://www.youtube.com/watch?v=mRql2VJ99gM", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": null, "platform": "producthunt", "source": "https://www.producthunt.com/products/linear", "retrieved": "2026-12-10", "method": "page", "note": "Linear Agent not listed on the Linear PH product page" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "the-browser-company-arc-1-0-2023",
+      "title": "Arc 1.0 | Everything or nothing",
+      "company": "The Browser Company",
+      "product": "Arc 1.0",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2023-07-25",
+      "date_source": "https://www.youtube.com/watch?v=n5Vwrj1gEWs",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=n5Vwrj1gEWs", "kind": "video", "official": true }
+      ],
+      "why_notable": "34s official Arc 1.0 film on The Browser Company channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 36133, "platform": "youtube", "source": "https://www.youtube.com/watch?v=n5Vwrj1gEWs", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "the-browser-company-arc-max-2023",
+      "title": "Arc Max | Bringing AI to Arc Browser",
+      "company": "The Browser Company",
+      "product": "Arc Max",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2023-10-05",
+      "date_source": "https://www.youtube.com/watch?v=ttylMKwIe7c",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=ttylMKwIe7c", "kind": "video", "official": true }
+      ],
+      "why_notable": "18s official Arc Max announcement film on The Browser Company channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 46122, "platform": "youtube", "source": "https://www.youtube.com/watch?v=ttylMKwIe7c", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "the-browser-company-dia-2025",
+      "title": "Dia Browser | Never Explain Yourself Again",
+      "company": "The Browser Company",
+      "product": "Dia Browser",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2025-06-11",
+      "date_source": "https://www.youtube.com/watch?v=YVOw0TAO9ok",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=YVOw0TAO9ok", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/dia-browser", "kind": "page", "official": false }
+      ],
+      "why_notable": "78s official Dia launch film on The Browser Company channel; Product Hunt #2 of the day with 625 upvotes; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 293775, "platform": "youtube", "source": "https://www.youtube.com/watch?v=YVOw0TAO9ok", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": 2, "platform": "producthunt", "source": "https://www.producthunt.com/products/dia-browser", "retrieved": "2026-12-10", "method": "page", "note": "Product of the Day rank for 2025-06-12 per PH award badge (read via WebFetch summary)" },
+        { "metric": "ph_upvotes", "value": 625, "platform": "producthunt", "source": "https://www.producthunt.com/products/dia-browser", "retrieved": "2026-12-10", "method": "page", "note": "page states 625 upvotes" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "notion-notion-ai-2023",
+      "title": "Notion AI is here, for everyone",
+      "company": "Notion",
+      "product": "Notion AI",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2023-02-22",
+      "date_source": "https://www.youtube.com/watch?v=RDZ3mY10zY8",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=RDZ3mY10zY8", "kind": "video", "official": true }
+      ],
+      "why_notable": "45s official Notion AI general-availability film on Notion's channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 12344101, "platform": "youtube", "source": "https://www.youtube.com/watch?v=RDZ3mY10zY8", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "notion-notion-ai-2024",
+      "title": "Introducing the new Notion AI",
+      "company": "Notion",
+      "product": "Notion AI",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2024-09-25",
+      "date_source": "https://www.youtube.com/watch?v=S92KX8-Hmlc",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=S92KX8-Hmlc", "kind": "video", "official": true }
+      ],
+      "why_notable": "57s official relaunch film for the redesigned Notion AI on Notion's channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 8191961, "platform": "youtube", "source": "https://www.youtube.com/watch?v=S92KX8-Hmlc", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "notion-notion-3-0-agents-2025",
+      "title": "Introducing Notion 3.0: Agents",
+      "company": "Notion",
+      "product": "Notion 3.0",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2025-09-18",
+      "date_source": "https://www.youtube.com/watch?v=R1cF4T4lgI4",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=R1cF4T4lgI4", "kind": "video", "official": true }
+      ],
+      "why_notable": "90s official Notion 3.0 Agents launch film on Notion's channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 15762972, "platform": "youtube", "source": "https://www.youtube.com/watch?v=R1cF4T4lgI4", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "notion-custom-agents-2026",
+      "title": "Meet Custom Agents: Your 24/7 AI Team",
+      "company": "Notion",
+      "product": "Notion Custom Agents",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2026-02-24",
+      "date_source": "https://www.youtube.com/watch?v=yrEic418kjg",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=yrEic418kjg", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/notion", "kind": "page", "official": false }
+      ],
+      "why_notable": "71s official Custom Agents film on Notion's channel; Product Hunt #2 of the day on 2026-02-25 per PH page; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 7975250, "platform": "youtube", "source": "https://www.youtube.com/watch?v=yrEic418kjg", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": 2, "platform": "producthunt", "source": "https://www.producthunt.com/products/notion", "retrieved": "2026-12-10", "method": "page", "note": "PH launch 'Notion Custom Agents' dated 2026-02-25 (one day after the YouTube upload)" },
+        { "metric": "ph_upvotes", "value": 404, "platform": "producthunt", "source": "https://www.producthunt.com/products/notion", "retrieved": "2026-12-10", "method": "estimate", "note": "page shows two unlabeled numbers per launch; 404 is the larger one, taken as upvotes by inference" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "notion-notion-mail-2025",
+      "title": "Meet Notion Mail",
+      "company": "Notion",
+      "product": "Notion Mail",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2025-04-15",
+      "date_source": "https://www.youtube.com/watch?v=54l-1NfXnX8",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=54l-1NfXnX8", "kind": "video", "official": true }
+      ],
+      "why_notable": "60s official Notion Mail launch film on Notion's channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 5991903, "platform": "youtube", "source": "https://www.youtube.com/watch?v=54l-1NfXnX8", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "replit-replit-agent-3-2025",
+      "title": "Now Available: Replit Agent 3",
+      "company": "Replit",
+      "product": "Replit Agent 3",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2025-09-10",
+      "date_source": "https://www.youtube.com/watch?v=nr6qrQTv7QI",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=nr6qrQTv7QI", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/replit", "kind": "page", "official": false }
+      ],
+      "why_notable": "139s official Replit Agent 3 availability film on Replit's channel; PH #3 of the day on 2025-09-12; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 16115291, "platform": "youtube", "source": "https://www.youtube.com/watch?v=nr6qrQTv7QI", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": 3, "platform": "producthunt", "source": "https://www.producthunt.com/products/replit", "retrieved": "2026-12-10", "method": "page", "note": "PH launch dated 2025-09-12" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "replit-replit-agent-4-2026",
+      "title": "Replit Agent 4 Launch Announcement",
+      "company": "Replit",
+      "product": "Replit Agent 4",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2026-03-11",
+      "date_source": "https://www.youtube.com/watch?v=-2xHmkpmCBM",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=-2xHmkpmCBM", "kind": "video", "official": true }
+      ],
+      "why_notable": "506s official Agent 4 launch announcement on Replit's channel (long-form, not a short film); style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 974412, "platform": "youtube", "source": "https://www.youtube.com/watch?v=-2xHmkpmCBM", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": null, "platform": "producthunt", "source": "https://www.producthunt.com/products/replit", "retrieved": "2026-12-10", "method": "page", "note": "Agent 4 not listed on the Replit PH product page" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "lovable-lovable-2-0-2025",
+      "title": "Lovable 2.0 is here. Multiplayer vibe coding. Smarter & more secure.",
+      "company": "Lovable",
+      "product": "Lovable 2.0",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2025-04-24",
+      "date_source": "https://www.youtube.com/watch?v=xDwR1_vrIg8",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=xDwR1_vrIg8", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/lovable", "kind": "page", "official": false }
+      ],
+      "why_notable": "80s official Lovable 2.0 launch video on Lovable's channel; PH #1 of the day on 2025-04-25; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 10744929, "platform": "youtube", "source": "https://www.youtube.com/watch?v=xDwR1_vrIg8", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": 1, "platform": "producthunt", "source": "https://www.producthunt.com/products/lovable", "retrieved": "2026-12-10", "method": "page", "note": "Lovable 2.0 PH launch dated 2025-04-25; #5 of the week same date" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "lovable-growth-tools-2026",
+      "title": "Announcing Lovable Growth Tools!",
+      "company": "Lovable",
+      "product": "Lovable Growth Tools",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2026-10-15",
+      "date_source": "https://www.youtube.com/watch?v=EOxxULOG8SI",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=EOxxULOG8SI", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/lovable", "kind": "page", "official": false }
+      ],
+      "why_notable": "51s official Growth Tools announcement on Lovable's channel; PH launch dated 2026-10-16 with no rank shown; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 2249106, "platform": "youtube", "source": "https://www.youtube.com/watch?v=EOxxULOG8SI", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": null, "platform": "producthunt", "source": "https://www.producthunt.com/products/lovable", "retrieved": "2026-12-10", "method": "page", "note": "no rank shown for Growth Tools launch" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "lovable-ai-full-stack-engineer-2024",
+      "title": "Lovable — An AI Full-Stack Engineer",
+      "company": "Lovable",
+      "product": "Lovable",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2024-11-21",
+      "date_source": "https://www.youtube.com/watch?v=xhW9up0Gi2E",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=xhW9up0Gi2E", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/lovable", "kind": "page", "official": false }
+      ],
+      "why_notable": "88s official Lovable product film on Lovable's channel; PH #4 of the week for 2024-11-21 per PH page; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 4339603, "platform": "youtube", "source": "https://www.youtube.com/watch?v=xhW9up0Gi2E", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_week", "value": 4, "platform": "producthunt", "source": "https://www.producthunt.com/products/lovable", "retrieved": "2026-12-10", "method": "page", "note": "PH week rank for 2024-11-21 launch" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "framer-framer-3-0-2026",
+      "title": "Framer 3.0 with Agents, Branching, and a new Community",
+      "company": "Framer",
+      "product": "Framer 3.0",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2026-06-16",
+      "date_source": "https://www.youtube.com/watch?v=6aioEoCdBJw",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=6aioEoCdBJw", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/framer", "kind": "page", "official": false }
+      ],
+      "why_notable": "75s official Framer 3.0 launch film on Framer's channel; PH #1 of the day on 2026-06-17 and #4 of the week; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 2129997, "platform": "youtube", "source": "https://www.youtube.com/watch?v=6aioEoCdBJw", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": 1, "platform": "producthunt", "source": "https://www.producthunt.com/products/framer", "retrieved": "2026-12-10", "method": "page", "note": "Framer 3.0 PH launch dated 2026-06-17" },
+        { "metric": "ph_rank_week", "value": 4, "platform": "producthunt", "source": "https://www.producthunt.com/products/framer", "retrieved": "2026-12-10", "method": "page", "note": "same launch" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "figma-config-2024-keynote",
+      "title": "Config 2024: Figma product launch keynote",
+      "company": "Figma",
+      "product": "Config 2024",
+      "category": "saas",
+      "format": "keynote-segment",
+      "release_date": "2024-06-26",
+      "date_source": "https://www.youtube.com/watch?v=n5gJgkO2Dg0",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=n5gJgkO2Dg0", "kind": "video", "official": true }
+      ],
+      "section": "0-374",
+      "why_notable": "Figma's Config 2024 product keynote opener (countdown to 'Introducing UI3' at 374s); live-stage keynote with product demos; section from YouTube chapter markers, not watched.",
+      "metrics": [
+        { "metric": "views", "value": 339472, "platform": "youtube", "source": "https://www.youtube.com/watch?v=n5gJgkO2Dg0", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count, full 4054s keynote" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "figma-config-2025-keynote",
+      "title": "Config 2025: Figma product launch keynote (Dylan Field, CEO & Co-founder, Figma) LIVE at Moscone",
+      "company": "Figma",
+      "product": "Config 2025",
+      "category": "saas",
+      "format": "keynote-segment",
+      "release_date": "2025-05-08",
+      "date_source": "https://www.youtube.com/watch?v=5q8YAUTYAyk",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=5q8YAUTYAyk", "kind": "video", "official": true }
+      ],
+      "section": "0-330",
+      "why_notable": "Figma's Config 2025 product keynote opener through 'Intro to four new Figma products' (330s); live-stage keynote; section from YouTube chapter markers, not watched.",
+      "metrics": [
+        { "metric": "views", "value": 266210, "platform": "youtube", "source": "https://www.youtube.com/watch?v=5q8YAUTYAyk", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count, full 4961s keynote" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "granola-recipes-2025",
+      "title": "Say hello to Recipes",
+      "company": "Granola",
+      "product": "Granola Recipes",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2025-09-30",
+      "date_source": "https://www.youtube.com/watch?v=ekSyfD7uoiU",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=ekSyfD7uoiU", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/granola", "kind": "page", "official": false }
+      ],
+      "why_notable": "43s official Recipes announcement on Granola's channel; PH launch dated 2025-10-01 with no rank found; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 1929426, "platform": "youtube", "source": "https://www.youtube.com/watch?v=ekSyfD7uoiU", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": null, "platform": "producthunt", "source": "https://www.producthunt.com/products/granola", "retrieved": "2026-12-10", "method": "page", "note": "Granola Recipes PH launch 2025-10-01; no rank found" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "raycast-raycast-focus-2025",
+      "title": "Raycast Focus: Enter Flow State",
+      "company": "Raycast",
+      "product": "Raycast Focus",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2025-01-16",
+      "date_source": "https://www.youtube.com/watch?v=ykaj0pS4A1A",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=ykaj0pS4A1A", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/raycast", "kind": "page", "official": false }
+      ],
+      "why_notable": "51s official Raycast Focus film on Raycast's channel; PH #1 of the day and #2 of the week on 2025-01-17; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 144488, "platform": "youtube", "source": "https://www.youtube.com/watch?v=ykaj0pS4A1A", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" },
+        { "metric": "ph_rank_day", "value": 1, "platform": "producthunt", "source": "https://www.producthunt.com/products/raycast", "retrieved": "2026-12-10", "method": "page", "note": "PH launch dated 2025-01-17" },
+        { "metric": "ph_rank_week", "value": 2, "platform": "producthunt", "source": "https://www.producthunt.com/products/raycast", "retrieved": "2026-12-10", "method": "page", "note": "same launch" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "attio-ask-attio-2026",
+      "title": "Introducing Ask Attio",
+      "company": "Attio",
+      "product": "Ask Attio",
+      "category": "saas",
+      "format": "launch-film",
+      "release_date": "2026-02-04",
+      "date_source": "https://www.youtube.com/watch?v=HSVVMgExV9U",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=HSVVMgExV9U", "kind": "video", "official": true },
+        { "platform": "producthunt", "url": "https://www.producthunt.com/products/attio", "kind": "page", "official": false }
+      ],
+      "why_notable": "47s official Ask Attio launch film on Attio's channel; Ask Attio not listed on the Attio PH product page; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 17515417, "platform": "youtube", "source": "https://www.youtube.com/watch?v=HSVVMgExV9U", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count; unusually high for a 47s company video, not verified against a second source" },
+        { "metric": "ph_rank_day", "value": null, "platform": "producthunt", "source": "https://www.producthunt.com/products/attio", "retrieved": "2026-12-10", "method": "page", "note": "Ask Attio not listed" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "stripe-sessions-2025-product-keynote",
+      "title": "Stripe Sessions 2025 | Product keynote",
+      "company": "Stripe",
+      "product": "Stripe Sessions 2025",
+      "category": "saas",
+      "format": "keynote-segment",
+      "release_date": "2025-05-07",
+      "date_source": "https://www.youtube.com/watch?v=AWXAd2GhHrg",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=AWXAd2GhHrg", "kind": "video", "official": true }
+      ],
+      "section": "0-177",
+      "why_notable": "Stripe Sessions 2025 product keynote opener ('Introduction' and 'Building the future of finance', 0-177s) per YouTube chapter markers; live-stage talking-head keynote, not watched.",
+      "metrics": [
+        { "metric": "views", "value": 38613, "platform": "youtube", "source": "https://www.youtube.com/watch?v=AWXAd2GhHrg", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count, full 4350s keynote" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "stripe-sessions-2026-product-keynote",
+      "title": "Stripe Sessions 2026 | Opening keynote",
+      "company": "Stripe",
+      "product": "Stripe Sessions 2026",
+      "category": "saas",
+      "format": "keynote-segment",
+      "release_date": "2026-04-30",
+      "date_source": "https://www.youtube.com/watch?v=Nadf3MdJS-8",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=Nadf3MdJS-8", "kind": "video", "official": true }
+      ],
+      "section": "0-674",
+      "why_notable": "Stripe Sessions 2026 product keynote opener ('The age of AI and agents' through 'Rise of the agentic era', 0-674s) per YouTube chapter markers; live-stage keynote, not watched.",
+      "metrics": [
+        { "metric": "views", "value": 91314, "platform": "youtube", "source": "https://www.youtube.com/watch?v=Nadf3MdJS-8", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count, full 5459s keynote" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "vercel-ship-2026",
+      "title": "Vercel Ship 2026",
+      "company": "Vercel",
+      "product": "Vercel Ship 2026",
+      "category": "dev-tool",
+      "format": "keynote-segment",
+      "release_date": "2026-10-16",
+      "date_source": "https://www.youtube.com/watch?v=Fr5vzNknYJE",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=Fr5vzNknYJE", "kind": "video", "official": true }
+      ],
+      "section": "0-549",
+      "why_notable": "Vercel Ship SF opening block (welcome and Guillermo Rauch 'Agentic Infrastructure' keynote, 0-549s) per YouTube chapter markers; full event is 23482s, not watched.",
+      "metrics": [
+        { "metric": "views", "value": 24068, "platform": "youtube", "source": "https://www.youtube.com/watch?v=Fr5vzNknYJE", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count, full event" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "github-copilot-coding-agent-2025",
+      "title": "Introducing the GitHub Copilot coding agent",
+      "company": "GitHub",
+      "product": "GitHub Copilot coding agent",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2025-05-19",
+      "date_source": "https://www.youtube.com/watch?v=EPyyyB23NUU",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=EPyyyB23NUU", "kind": "video", "official": true }
+      ],
+      "why_notable": "50s official GitHub launch film for the Copilot coding agent on GitHub's channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 203406, "platform": "youtube", "source": "https://www.youtube.com/watch?v=EPyyyB23NUU", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "warp-warp-2-0-2025",
+      "title": "Introducing Warp 2.0: The Agentic Development Environment",
+      "company": "Warp",
+      "product": "Warp 2.0",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2025-06-24",
+      "date_source": "https://www.youtube.com/watch?v=k9BRhSbVSpI",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=k9BRhSbVSpI", "kind": "video", "official": true }
+      ],
+      "why_notable": "147s official Warp 2.0 launch film on Warp's channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 1432675, "platform": "youtube", "source": "https://www.youtube.com/watch?v=k9BRhSbVSpI", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "vercel-v0-generative-ui-2023",
+      "title": "Introducing v0: Generative UI",
+      "company": "Vercel",
+      "product": "v0",
+      "category": "dev-tool",
+      "format": "launch-film",
+      "release_date": "2023-10-11",
+      "date_source": "https://www.youtube.com/watch?v=By9wCB9IZp0",
+      "urls": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=By9wCB9IZp0", "kind": "video", "official": true }
+      ],
+      "why_notable": "48s official v0 introduction film on Vercel's channel; style not verified (metadata-only review).",
+      "metrics": [
+        { "metric": "views", "value": 64373, "platform": "youtube", "source": "https://www.youtube.com/watch?v=By9wCB9IZp0", "retrieved": "2026-12-10", "method": "page", "note": "yt-dlp view_count" }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    }
+  ]
+}

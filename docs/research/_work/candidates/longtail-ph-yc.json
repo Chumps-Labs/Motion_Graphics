@@ -1,0 +1,442 @@
+{
+  "bucket": "longtail-ph-yc",
+  "generated": "2026-12-10",
+  "agent": "haiku subagent",
+  "candidates": [
+    {
+      "id": "screen-studio-4-0-2026",
+      "title": "Introducing Screen Studio 4.0",
+      "company": "Screen Studio",
+      "product": "Screen Studio 4.0",
+      "category": "consumer-app",
+      "format": "feature-announcement",
+      "release_date": "2026-11-01",
+      "date_source": "https://www.youtube.com/watch?v=MxAa8g8qFz4",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=MxAa8g8qFz4",
+          "kind": "video",
+          "official": true
+        },
+        {
+          "platform": "producthunt",
+          "url": "https://www.producthunt.com/products/screen-studio/launches",
+          "kind": "page",
+          "official": false
+        }
+      ],
+      "section": null,
+      "why_notable": "Screen-recording app launch video (screen capture with cursor zooms, UI motion and feature callouts), launched as Product Hunt Launch of the Day.",
+      "metrics": [
+        {
+          "metric": "ph_rank_day",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/screen-studio/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Day, November 1st, 2026 (Screen Studio 4.0). Same page lists Launch of the Week and Month for that date."
+        },
+        {
+          "metric": "ph_rank_week",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/screen-studio/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Week, November 1st, 2026."
+        },
+        {
+          "metric": "ph_rank_month",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/screen-studio/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Month, November 1st, 2026."
+        },
+        {
+          "metric": "ph_upvotes",
+          "value": null,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/screen-studio/launches",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launches page shows unlabeled values 111 and 483 for this launch; labels (upvotes vs comments) not confirmed, so not assigned."
+        },
+        {
+          "metric": "views",
+          "value": 77596,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=MxAa8g8qFz4",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count."
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "screen-studio-3-0-2025",
+      "title": "Introducing Shareable Links in Screen Studio 3.0",
+      "company": "Screen Studio",
+      "product": "Screen Studio 3.0 (shareable links)",
+      "category": "consumer-app",
+      "format": "feature-announcement",
+      "release_date": "2025-02-05",
+      "date_source": "https://www.youtube.com/watch?v=TPUDbN0XYuk",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=TPUDbN0XYuk",
+          "kind": "video",
+          "official": true
+        },
+        {
+          "platform": "producthunt",
+          "url": "https://www.producthunt.com/posts/screen-studio-3-0",
+          "kind": "page",
+          "official": false
+        }
+      ],
+      "section": null,
+      "why_notable": "Official Screen Studio feature video for 3.0 in the same cursor-zoom screen-recording style; the Product Hunt launch for 3.0 hit Launch of the Day.",
+      "metrics": [
+        {
+          "metric": "ph_rank_day",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/screen-studio/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Day, February 6th, 2025 (Screen Studio 3.0). Page also lists Launch of the Week, Month and Year for that date."
+        },
+        {
+          "metric": "ph_rank_week",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/screen-studio/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Week, February 6th, 2025."
+        },
+        {
+          "metric": "ph_rank_month",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/screen-studio/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Month, February 6th, 2025."
+        },
+        {
+          "metric": "ph_upvotes",
+          "value": null,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/screen-studio/launches",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launches page shows unlabeled values 313 and 1,830 for this launch; labels not confirmed, so not assigned."
+        },
+        {
+          "metric": "views",
+          "value": 2339,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=TPUDbN0XYuk",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count."
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "high"
+    },
+    {
+      "id": "langfuse-1-0-producthunt-2023",
+      "title": "Langfuse in 2 Minutes - 1.0 Launch on ProductHunt",
+      "company": "Langfuse",
+      "product": "Langfuse 1.0",
+      "category": "dev-tool",
+      "format": "ph-launch",
+      "release_date": "2023-08-17",
+      "date_source": "https://www.youtube.com/watch?v=9i4QrHs_dzk",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=9i4QrHs_dzk",
+          "kind": "video",
+          "official": true
+        },
+        {
+          "platform": "producthunt",
+          "url": "https://www.producthunt.com/products/langfuse/awards",
+          "kind": "page",
+          "official": false
+        }
+      ],
+      "section": null,
+      "why_notable": "Two-minute product explainer made for a Product Hunt launch (Y Combinator company per its Product Hunt profile); the PH page lists a Launch of the Day for Langfuse on 2023-08-20.",
+      "metrics": [
+        {
+          "metric": "ph_rank_day",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/langfuse/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Day, August 20th, 2023. The video was uploaded 2023-08-17 and is titled as the 1.0 PH launch; the awards date and video date differ by 3 days, so the mapping to this exact launch is medium confidence."
+        },
+        {
+          "metric": "views",
+          "value": 13642,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=9i4QrHs_dzk",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count."
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "resend-launch-week-6-wrap-2026",
+      "title": "Everything we launched last week",
+      "company": "Resend",
+      "product": "Resend Launch Week 6 (incl. CLI 2.0, React Email 6)",
+      "category": "dev-tool",
+      "format": "changelog",
+      "release_date": "2026-04-18",
+      "date_source": "https://www.youtube.com/watch?v=S2iS1xZ12Ns",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=S2iS1xZ12Ns",
+          "kind": "video",
+          "official": true
+        },
+        {
+          "platform": "producthunt",
+          "url": "https://www.producthunt.com/products/resend/awards",
+          "kind": "page",
+          "official": false
+        }
+      ],
+      "section": null,
+      "why_notable": "Launch-week wrap-up changelog video from Resend (YC per its Product Hunt profile); the week's Resend CLI 2.0 post hit Product Hunt Launch of the Day.",
+      "metrics": [
+        {
+          "metric": "ph_rank_day",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/resend/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Day, April 16th, 2026, for Resend CLI 2.0. Not the same product as the wrap-up video; the link is the same launch week."
+        },
+        {
+          "metric": "views",
+          "value": 5065,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=S2iS1xZ12Ns",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count. Channel 21,400 subscribers at retrieval."
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "resend-6-new-features-2024",
+      "title": "6 new features in the last 7 days",
+      "company": "Resend",
+      "product": "Resend weekly changelog",
+      "category": "dev-tool",
+      "format": "changelog",
+      "release_date": "2024-08-26",
+      "date_source": "https://www.youtube.com/watch?v=LOvckd7DGcQ",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=LOvckd7DGcQ",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": null,
+      "why_notable": "Weekly changelog video from a small dev-tool team, screen-recorded feature walkthrough; a low-view control for changelog-style videos.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 387,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=LOvckd7DGcQ",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count."
+        }
+      ],
+      "control_candidate": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "cardboard-yc-w26-launch-2026",
+      "title": "Cardboard Launch (YC W26)",
+      "company": "Cardboard",
+      "product": "Cardboard (AI video editor)",
+      "category": "ai-product",
+      "format": "feature-announcement",
+      "release_date": "2026-06-27",
+      "date_source": "https://www.youtube.com/watch?v=wUshe13d2aw",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=wUshe13d2aw",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": null,
+      "why_notable": "One-minute voiceover product launch for a YC W26 company (YC cohort is stated in the video title), built on product footage and music; low-view control for YC-cohort launches.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 1140,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=wUshe13d2aw",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count."
+        }
+      ],
+      "control_candidate": true,
+      "confidence": "medium"
+    },
+    {
+      "id": "cardboard-video-editing-solved-2026",
+      "title": "Video Editing is SOLVED, once and for all! And, it's FREE!",
+      "company": "Cardboard",
+      "product": "Cardboard (AI video editor)",
+      "category": "ai-product",
+      "format": "feature-announcement",
+      "release_date": "2026-09-29",
+      "date_source": "https://www.youtube.com/watch?v=Phi3OAO54OU",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=Phi3OAO54OU",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": null,
+      "why_notable": "Follow-up Cardboard announcement video (about 81s) with a free-tier pitch; same company as the YC W26 launch, useful for comparing follow-ups.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 3959,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=Phi3OAO54OU",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count."
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "wispr-flow-iphone-2025",
+      "title": "Wispr Flow for iPhone",
+      "company": "Wispr Flow",
+      "product": "Wispr Flow (iPhone app)",
+      "category": "consumer-app",
+      "format": "feature-announcement",
+      "release_date": "2025-06-03",
+      "date_source": "https://www.youtube.com/watch?v=0bB8_-wOmLs",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=0bB8_-wOmLs",
+          "kind": "video",
+          "official": true
+        }
+      ],
+      "section": null,
+      "why_notable": "Official iPhone app launch video from a voice-dictation startup; 14.2M YouTube views makes it one of the most-viewed small-company launch videos in this set.",
+      "metrics": [
+        {
+          "metric": "views",
+          "value": 14186299,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=0bB8_-wOmLs",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count. Channel 11,400 subscribers at retrieval."
+        },
+        {
+          "metric": "ph_rank_day",
+          "value": null,
+          "platform": "producthunt",
+          "source": "not found",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Product Hunt awards page for Wispr Flow was not retrievable (CRAWL_NOT_FOUND); no PH rank recorded."
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "medium"
+    },
+    {
+      "id": "potion-producthunt-launch-2021",
+      "title": "How Potion got #1 of the day on Product Hunt!",
+      "company": "Potion",
+      "product": "Potion (Notion-based website builder)",
+      "category": "saas",
+      "format": "ph-launch",
+      "release_date": "2021-05-24",
+      "date_source": "https://www.producthunt.com/products/potion-2/awards",
+      "urls": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=pZ9_8ULwogY",
+          "kind": "video",
+          "official": false
+        },
+        {
+          "platform": "producthunt",
+          "url": "https://www.producthunt.com/products/potion-2/awards",
+          "kind": "page",
+          "official": false
+        }
+      ],
+      "section": null,
+      "why_notable": "Founder retrospective on the Potion Product Hunt launch (1,188 seconds), not the launch video itself; the upload is from the founder's personal channel, so official is false. Useful as a PH #1 reference.",
+      "metrics": [
+        {
+          "metric": "ph_rank_day",
+          "value": 1,
+          "platform": "producthunt",
+          "source": "https://www.producthunt.com/products/potion-2/awards",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "Launch of the Day, May 24th, 2021 (Potion). Same page lists Launch of the Week and Month for that date, and Potion 2.0 Launch of the Day on November 15th, 2022."
+        },
+        {
+          "metric": "views",
+          "value": 2964,
+          "platform": "youtube",
+          "source": "https://www.youtube.com/watch?v=pZ9_8ULwogY",
+          "retrieved": "2026-12-10",
+          "method": "page",
+          "note": "yt-dlp --dump-json view_count."
+        }
+      ],
+      "control_candidate": false,
+      "confidence": "low"
+    }
+  ]
+}
