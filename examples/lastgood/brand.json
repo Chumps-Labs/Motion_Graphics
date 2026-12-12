@@ -1,0 +1,6 @@
+{
+  "name": "Lastgood",
+  "logo": "logo.svg",
+  "colours": { "primary": "#12B76A", "accent": "#FF4D2E", "ink": "#0C1512", "paper": "#EEF3F0" },
+  "fonts": { "display": "Instrument Sans", "body": "Inter" }
+}

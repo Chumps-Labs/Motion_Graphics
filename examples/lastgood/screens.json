@@ -1,0 +1,5 @@
+{
+  "alert": { "html": "ui/incident.html", "state": "alert" },
+  "found": { "html": "ui/incident.html", "state": "found" },
+  "fixed": { "html": "ui/incident.html", "state": "fixed" }
+}

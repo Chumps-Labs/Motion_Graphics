@@ -3,7 +3,26 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
-## 2026-12-13 — M2 rework: custom shots, and a second round (in progress)
+## 2026-12-13 — M2: learning from HyperFrames (waiting for the owner's choice)
+
+- **The owner's call:** HyperFrames' result is still better; take as much from them as the licence allows, and beat it. This
+  replaces the second blind round: both films were described while they were being made, so the pick can't be blind any more.
+- **Why theirs was better** (how the films are built, not a score): the product works on screen, close up, for a quarter of the
+  film; every object turns into the next; titles arrive and stand still; the pointer is large; sounds are recordings. Ours had
+  creeping titles, a small product, a small pointer that faded in, and computer tones.
+- **Taken from HyperFrames** (Apache-2.0, credited in [`legal/licences.md`](legal/licences.md)):
+  - measured moves, rewritten as pure functions of time: springs, matched cuts, five title entrances, the large pointer
+    (`packages/motion/src/moves.ts`). Their GSAP code isn't used.
+  - their review rules as automatic checks: creeping titles, standstills, an empty first frame. `mgs sheet --cuts` shows every cut.
+  - their craft rules, in [`scenes.md`](scenes.md).
+  - eight of their sound files, in the film only. Their licence (Pixabay) doesn't allow sharing the files, so they aren't in git.
+- **New:** a project can bring recordings, with a source and licence for each.
+- **The film** ([`examples/lastgood`](../examples/lastgood/story.md)) is rebuilt: 33.5 s. Two ideas come from the rival film for the
+  same brief: the clock that ticks over at the start, and the two durations drawn to scale.
+- **Nobody has listened to either film yet.** The sound is only measured.
+- **Files:** `D:\MotionSaaS\m2b` (`ours`, `hf`, and `compare`, a page with both).
+
+## 2026-12-13 — M2 rework: custom shots
 
 - **The owner said: rework, one more blind round.** If we lose again, we stop building our own engine, and either build on
   HyperFrames or end the project.
@@ -17,8 +36,8 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
 - **Also new:** `mgs sheet` (a whole film in one picture), a transition per shot, silences and a planned home chord in the music,
   two sounds (`alert`, `drop`).
 - **Fixed:** peaks could pass the -1 dB limit once the sound was encoded. The mixer now measures the encoded sound.
-- **Second round:** a new made-up product and brief; the rival gets the same instructions, HyperFrames version and materials as
-  in round one. Our film stays out of this repo until the owner has chosen.
+- **Second round:** a new made-up product and brief; the rival got the same instructions, HyperFrames version and materials as in
+  round one.
 - **Checks:** type check clean, 31 of 31 tests pass.
 
 ## 2026-12-13 — M2 result: we lost. M3 is on hold

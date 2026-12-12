@@ -93,10 +93,17 @@ async function watch(tl: Timeline, stage: Stage): Promise<{ watched: Watched; fi
 	for (const s of tl.shots) {
 		if (s.type !== 'custom') continue;
 		const lines: Line[] = [];
-		const open = new Map<string, { line: Line; rect: SeenText['rect']; calm: number[] }>();
+		const open = new Map<string, { line: Line; rect: SeenText['rect']; calm: number[]; creep: number }>();
+		let [stood, since] = ['', s.start];
 		const times = Array.from({ length: Math.ceil((s.end - s.start) * 10) }, (_, i) => Math.round((s.start + i / 10) * tl.fps) / tl.fps);
 		for (const t of times) {
 			await stage.seek(t);
+			// Rules from HyperFrames' review guide (Apache-2.0): a still stretch over 3 s loses the viewer, and a title that keeps
+			// creeping after it has landed looks generated.
+			const stands = (await stage.page.evaluate(`mgsStand('${s.id}')`)) as string;
+			if (stands !== stood) [stood, since] = [stands, t];
+			const final = s === tl.shots.at(-1);
+			if (t - since > (final ? 4 : 3) && !findings.some((f) => f.rule === 'still-stretch' && f.shot === s.id)) findings.push({ level: 'warning', rule: 'still-stretch', format, shot: s.id, at: since, problem: `nothing changes for ${final ? 4 : 3} seconds`, fix: 'shorten the shot, or let something happen: the product works, a result arrives, the camera goes somewhere' });
 			const now = ((await stage.page.evaluate('mgsTexts()')) as SeenText[]).filter((x) => x.shot === s.id && x.opacity > 0.6 && x.rect.x < w * 0.98 && x.rect.y < h * 0.98 && x.rect.x + x.rect.w > w * 0.02 && x.rect.y + x.rect.h > h * 0.02);
 			const here = new Set(now.map((x) => x.text));
 			for (const k of open.keys()) if (!here.has(k)) open.delete(k);
@@ -110,7 +117,11 @@ async function watch(tl: Timeline, stage: Stage): Promise<{ watched: Watched; fi
 				const calm = [...(was?.calm ?? []), ...(moved < 4 ? [t] : [])];
 				line.to = t + 0.1;
 				line.rest = calm[Math.floor(calm.length / 2)];
-				open.set(x.text, { line, rect: x.rect, calm });
+				// Slow enough to be no move, but never still: up to 4 px in a tenth of a second.
+				const slow = was ? Math.max(Math.abs(x.rect.x - was.rect.x), Math.abs(x.rect.y - was.rect.y), Math.abs(x.rect.w - was.rect.w)) : 0;
+				const creep = slow > 0.2 && slow < 4 ? (was?.creep ?? 0) + 1 : 0;
+				if (creep === 9 && x.size > 60) findings.push({ level: 'warning', rule: 'title-creeps', format, shot: s.id, at: t - 0.9, problem: `"${x.text}" keeps creeping after it has arrived`, fix: 'let it stand still until it leaves; move something else instead' });
+				open.set(x.text, { line, rect: x.rect, calm, creep });
 			}
 		}
 		watched[s.id] = lines.sort((a, b) => a.from - b.from);
@@ -141,6 +152,11 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 		}
 		if (s.type === 'metric') times.add(s.end - 0.1);
 	}
+	// The first frame is the thumbnail.
+	await stage.seek(0);
+	const first = await ffmpeg(['-f', 'image2pipe', '-c:v', 'png', '-i', '-', '-vf', 'scale=64:36', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], [await stage.shoot('png')]);
+	const mean = first.reduce((a, b) => a + b, 0) / first.length;
+	if (Math.sqrt(first.reduce((a, b) => a + (b - mean) ** 2, 0) / first.length) < 3) out.set('first', { level: 'warning', rule: 'first-frame', format, shot: tl.shots[0].id, at: 0, problem: 'the first frame is empty, and players show it as the thumbnail', fix: 'start with the picture already there' });
 	for (const t of [...times].sort((a, b) => a - b)) {
 		const shot = tl.shots.findLast((s) => t >= s.start)!;
 		const say = (f: Pick<Finding, 'level' | 'rule' | 'problem' | 'fix'>, text: string) => {
@@ -189,6 +205,7 @@ export async function check(p: Project, formats: Format[] = p.video.formats, gl:
 			return [...checkTimeline(tl, watched), ...findings, ...(await checkFrames(tl, s, watched))];
 		});
 	}));
+	if (p.missingSounds.length) all.push([{ level: 'warning', rule: 'sound-missing', format: formats[0], problem: `not in the sounds folder: ${p.missingSounds.join(', ')}. Our own effects play instead`, fix: 'get the files from the sources in sounds/manifest.json, or remove them from it' }]);
 	// The same timing problem in every format is one problem.
 	const seen = new Set<string>();
 	return all.flat().filter((f) => { const k = `${f.rule}|${f.shot}|${f.problem}`; return !seen.has(k) && seen.add(k); }).sort((a, b) => Number(b.level === 'error') - Number(a.level === 'error') || (a.at ?? 0) - (b.at ?? 0));

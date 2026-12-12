@@ -34,6 +34,25 @@ export default scene({
    becomes the next background.
 4. **Write it down first:** one row per shot, with what the viewer sees and what it turns into.
 
+## Craft rules
+
+Most of these come from [HyperFrames](https://github.com/heygen-com/hyperframes)' guides (Apache-2.0), which measured them on
+finished films. Break one on purpose, not by accident.
+
+- **A title arrives, then stands still** until it leaves. No slow zoom or drift. The motion moves on to something else.
+- **Vary the entrance** (`enter`: rise, blur, ink, waterfall, slam). The same one everywhere looks generated.
+- **The cut lands in mid-motion.** What leaves and what arrives move the same way at the same speed: `leave` before the cut,
+  `arrive` after it. Growing is answered by growing, shrinking by shrinking.
+- **Every object becomes the next thing.** A button grows into a background; a number on the page becomes the giant number.
+- **The product works on screen,** close up: at least 1.6 times its real size, text 26 px or more. A camera moving over a still
+  screenshot isn't the product doing something.
+- **The pointer is big** (`Hand`), comes in from outside the frame, and its click causes the next thing on the same frame.
+- **A short gap before the payoff,** 0.3 to 0.75 s, in picture and music. Then the biggest moment of the film, once, 60 to 80%
+  of the way in.
+- **Titles:** at most 6 words a line, one line at a time, no full stop. Time to read: 0.3 s a word plus 0.5 s.
+- **Sounds have a cause on screen.** Few and exact. Recordings beat computer tones.
+- **Nothing on screen for over 3 s without a change.** If a shot has time left, it needs more story, not a floating loop.
+
 ## The rules
 
 - **`draw` depends only on the time it's given.** Frames are drawn in any order, by several browsers at once. Clocks, random
@@ -56,20 +75,34 @@ export default scene({
 
 - **Time:** `prog(t, at, seconds, ease.move)` from 0 to 1, `keys(t, [[0, 10], [1, 50]])`, `pop('saas')`, `lerp`, `clamp`. Easings:
   `enter`, `expo`, `exit`, `move`, `camera`, `pop`, `linear`.
-- **Type:** `Title` fits its box and arrives by word or letter; `each` gives it another entrance. `Text` is one plain line.
+- **Moves:** `spring(seconds, damping)`, `nudge` (slow, fast, slow), `land` (glides its last pixels), `leave` and `arrive` (left,
+  right, up, down, push, pull, whip), `press(t, at)`.
+- **Type:** `Title` fits its box and arrives by word or letter in one of five ways. `Text` is one plain line.
 - **Product:** `Product` is the whole window, and can swap to another screen region by region. `Piece` is one region on its own.
-  `regionRect` says where a region is, `Cursor` is the pointer, `tap` its press.
+  `regionRect` says where a region is. `Hand` is a large pointer with a path and clicks. `screen.texts` says where every text on
+  the page is, so a live copy can take over from the picture.
 - **Frame:** `Fill`, `Camera`, `Logo`, `tint`, `contrast`.
 - **Sounds:** `whoosh`, `swish`, `click`, `pop`, `tick`, `riser`, `impact`, `chime`, `confirm`, `bloom`, `note` (climbs with `step`),
   `alert`, `drop` (falls with `step`). `at` is when the sound is loudest.
 - **Music:** `energy` (0 sparse to 4 full, over time), `hush` (silences), `home` (the home chord lands here; use a downbeat) and
   `final` (the last chord, at the end of the video).
 
+## Recorded sounds
+
+`sounds/manifest.json` replaces our effects with recordings, kind by kind. Each entry names its source and licence. The engine trims
+them, matches their loudness and puts their hit on the cue. If a file is missing, our own effect plays and the checker says so, so
+a recording that may not be shared can stay out of git.
+
+```json
+[{ "kind": "pop", "file": "pop.wav", "gain": 1.2, "length": 0.5, "source": "where it's from", "licence": "CC0" }]
+```
+
 ## Look at it
 
 ```bash
 pnpm mgs sheet my-project -o sheet.jpg                              # the whole film
 pnpm mgs sheet my-project --from 4 --to 5 --every 0.07 -o fast.jpg  # one fast moment
+pnpm mgs sheet my-project --cuts -o cuts.jpg                        # every cut, 0.2 s either side
 pnpm mgs check my-project                                           # reading time, safe area, size, overlap, contrast
 ```
 

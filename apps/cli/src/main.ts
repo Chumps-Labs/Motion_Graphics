@@ -11,7 +11,7 @@ const HELP = `mgs: launch videos from a JSON file
   mgs check <project>                     find problems before rendering
   mgs render <project>                    check, then render every format
   mgs still <project> --at 4.5 -o a.jpg   one frame as a picture
-  mgs sheet <project> -o a.jpg            many moments in one picture (--from 2 --to 4 --every 0.1)
+  mgs sheet <project> -o a.jpg            many moments in one picture (--from 2 --to 4 --every 0.1, or --cuts)
   mgs inspect <project>                   shots, screens and the region names a spec can use
   mgs schema [video|brand]                the JSON Schema of video.json or brand.json
 
@@ -34,7 +34,7 @@ const { values: o, positionals } = (() => {
 		return parseArgs({
 			allowPositionals: true,
 			options: {
-				format: { type: 'string' }, draft: { type: 'boolean' }, out: { type: 'string', short: 'o' }, at: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, every: { type: 'string' }, columns: { type: 'string' }, software: { type: 'boolean' },
+				format: { type: 'string' }, draft: { type: 'boolean' }, out: { type: 'string', short: 'o' }, at: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, every: { type: 'string' }, columns: { type: 'string' }, software: { type: 'boolean' }, cuts: { type: 'boolean' },
 				workers: { type: 'string' }, 'no-cache': { type: 'boolean' }, force: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
 			},
 		});
@@ -91,7 +91,7 @@ async function main(): Promise<number> {
 		}
 		case 'sheet': {
 			if (!o.out) throw new Usage('Where to? Add -o sheet.jpg');
-			const r = await sheet(project(), { from: number('from'), to: number('to'), every: number('every'), columns: number('columns'), format: formats?.[0], out: resolve(o.out), gl });
+			const r = await sheet(project(), { from: number('from'), to: number('to'), every: number('every'), cuts: o.cuts, columns: number('columns'), format: formats?.[0], out: resolve(o.out), gl });
 			print(r, [r.out, ...r.rows.map((x, i) => `  row ${i + 1}  ${x.at.map((t) => t.toFixed(2)).join('  ')}  ${x.shot}`)].join('\n'));
 			return 0;
 		}

@@ -6,6 +6,7 @@ import { compile, type CueKind } from '@mgs/spec';
 import { compose, effect, mix, random, SR } from './audio.ts';
 import { brandIn, video } from './helpers.ts';
 import { AAC, ffmpeg, loudness, tempDir } from '../src/index.ts';
+import { envelope, loadRecording } from '../src/sound/recordings.ts';
 
 const timeline = () => {
 	const tmp = tempDir();
@@ -45,6 +46,23 @@ test('the mix is -14 LUFS with peaks under -1 dBTP', async () => {
 	const m = await mix(tl, v.music);
 	assert.ok(Math.abs(m.lufs + 14) <= 0.6, `${m.lufs} LUFS`);
 	assert.ok(m.peakDb <= -1, `${m.peakDb} dBTP`);
+});
+
+test('a recording is trimmed, as loud as the effect it replaces, and its hit is found', async () => {
+	const tmp = tempDir();
+	try {
+		// Half a second of silence, then a very quiet click.
+		const path = join(tmp.dir, 'click.wav');
+		await ffmpeg(['-f', 'lavfi', '-i', "aevalsrc='if(gt(t,0.5),0.01*exp(-(t-0.5)*40)*sin(2*PI*900*t),0)':d=1:s=48000", path]);
+		const own = [await loadRecording({ kind: 'pop', path })];
+		const mine = effect('pop', 0, 50, random(3), 0, own);
+		const ours = effect('pop', 0, 50, random(3));
+		assert.ok(mine.peak < 0.03, `the hit is ${mine.peak} s in`);
+		const loud = (s: typeof mine) => Math.max(...envelope(s.x));
+		assert.ok(Math.abs(loud(mine) / loud(ours) - 1) < 0.1);
+	} finally {
+		tmp.clean();
+	}
 });
 
 test('a scene can stop the music for a moment, and sharp peaks stay under the limit once encoded', async () => {

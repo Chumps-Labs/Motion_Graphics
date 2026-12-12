@@ -7,8 +7,9 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
 
 - **Done:** Phases 1–3, and milestone M1: spec, engine, six shot types, sound, checks, CLI, one example project.
 - **M2, first round:** the owner picked the HyperFrames film. They then chose to rework our tool for one more blind round.
-- **M2, second round:** custom shots are built ([`scenes.md`](scenes.md)). **Don't start M3** before the owner has judged the
-  second pair. If we lose again, we stop building our own engine.
+- **M2, now:** the owner asked us to take what HyperFrames does better and beat it. Custom shots, its measured moves and its
+  review rules are in ([`scenes.md`](scenes.md)), and the second film is rebuilt. **Don't start M3** before the owner prefers our
+  film.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
 - **Not done:** URL capture, the other shot types, automatic repair, the mobile and dev-tool demos, MCP, REST, web app, pricing.
 

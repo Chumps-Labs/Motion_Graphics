@@ -1,11 +1,12 @@
-// A project is a folder: video.json, brand.json, screens.json, the files they name, and scenes/*.tsx for custom shots.
+// A project is a folder: video.json, brand.json, screens.json, the files they name, scenes/*.tsx for custom shots, and
+// sounds/manifest.json for recordings.
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
-import { buildScenes, fileHash, prepareClip, withStage, type Assets } from '@mgs/engine';
-import { Brand, checkReferences, clipFrames, compile, parseWith, Screens, SpecError, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
+import { buildScenes, fileHash, prepareClip, withStage, type Assets, type SoundFile } from '@mgs/engine';
+import { Brand, checkReferences, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 
-export interface Project { dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; assets: Assets }
+export interface Project { dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; sounds: SoundFile[]; /** recordings the manifest names that aren't there */ missingSounds: string[]; assets: Assets }
 
 function json(dir: string, name: string, fallback?: unknown): unknown {
 	const path = join(dir, name);
@@ -50,9 +51,13 @@ export async function openProject(path: string): Promise<Project> {
 		clips[s.id] = r.clip;
 		assets[r.clip.key] = r.dir;
 	}
+	// A recording that's missing isn't an error: its licence may keep it out of a shared folder, and our own effect steps in.
+	const listed = inFile('sounds/manifest.json', () => parseWith(Sounds, json(dir, 'sounds/manifest.json', []))).map((s) => ({ ...s, path: join(dir, 'sounds', s.file) }));
+	const sounds = listed.filter((s) => existsSync(s.path)).map(({ kind, path, gain, length }) => ({ kind, path, gain, length }));
+	const missingSounds = listed.filter((s) => !existsSync(s.path)).map((s) => s.file);
 	const used = [...new Set(video.shots.flatMap((s) => (s.type === 'custom' ? [s.scene] : [])))];
 	const custom = used.length ? await buildScenes(dir, used) : undefined;
-	return { dir, video, brand: { ...brand, logo: key }, screens, clips, scenes: custom?.scenes, assets: { ...assets, ...custom?.assets, [key]: logo } };
+	return { dir, video, brand: { ...brand, logo: key }, screens, clips, sounds, missingSounds, scenes: custom?.scenes, assets: { ...assets, ...custom?.assets, [key]: logo } };
 }
 
 /** The exact times of everything. Custom scenes know their own sounds, so a browser asks them first. */

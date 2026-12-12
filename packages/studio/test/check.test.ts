@@ -8,13 +8,14 @@ import { checkProject, openProject, timelineOf } from '../src/index.ts';
 
 const EXAMPLE = join(import.meta.dirname, '../../../examples/tallyport');
 
-async function rules(shots: object[], scenes: Record<string, string> = {}): Promise<string[]> {
+async function rules(shots: object[], scenes: Record<string, string> = {}, sounds?: object[]): Promise<string[]> {
 	const tmp = tempDir();
 	try {
 		const dir = join(tmp.dir, 'p');
 		mkdirSync(dir);
 		for (const f of ['brand.json', 'logo.svg', 'screens.json', 'ui']) cpSync(join(EXAMPLE, f), join(dir, f), { recursive: true });
 		mkdirSync(join(dir, 'scenes'));
+		if (sounds) { mkdirSync(join(dir, 'sounds')); writeFileSync(join(dir, 'sounds', 'manifest.json'), JSON.stringify(sounds)); }
 		for (const [name, code] of Object.entries(scenes)) writeFileSync(join(dir, 'scenes', `${name}.tsx`), code);
 		writeFileSync(join(dir, 'video.json'), JSON.stringify({ spec: 1, title: 'T', shots }));
 		return (await checkProject(dir)).map((f) => `${f.level}:${f.rule}:${f.shot ?? ''}`);
@@ -76,4 +77,14 @@ test('text in a custom scene is measured as a viewer sees it', async () => {
 		memory: draw(`<div>{(drawn++, '')}</div><div style={{ width: drawn }} />`, 'let drawn = 0;'),
 	});
 	assert.deepEqual(got.filter((r) => r.startsWith('error')).sort(), ['error:reading-time:rushed', 'error:repeatable:memory', 'error:text-size:small']);
+});
+
+test('a creeping title, a long standstill, an empty first frame and a missing recording get warnings', async () => {
+	const scene = (body: string) => `import { Fill, scene, Title } from 'mgs';\nexport default scene({ draw: ({ t, c }) => <Fill color={c.ink}>${body}</Fill> });\n`;
+	const title = (extra = '') => `<div style={{ position: 'absolute', inset: 0, ${extra} }}><Title lines="Short title" x={200} y={300} w={1200} h={300} size={150} t={t} at={0.2} color="#fff" /></div>`;
+	const got = await rules([{ id: 'creeps', type: 'custom', beats: 6, scene: 'creeps', shows: 'x' }, { id: 'stands', type: 'custom', beats: 10, scene: 'stands', shows: 'x' }, end], {
+		creeps: scene(title('transform: `scale(${1 + t * 0.02})`')),
+		stands: scene(title()),
+	}, [{ kind: 'pop', file: 'gone.wav', source: 'somewhere', licence: 'CC0' }]);
+	assert.deepEqual(got.filter((r) => /title-creeps|still-stretch|first-frame|sound-missing/.test(r)).sort(), ['warning:first-frame:creeps', 'warning:sound-missing:', 'warning:still-stretch:stands', 'warning:title-creeps:creeps']);
 });

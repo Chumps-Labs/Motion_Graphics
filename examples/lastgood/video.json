@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "title": "Lastgood launch",
+  "style": { "transition": "cut" },
+  "music": { "bpm": 120, "mood": "driving", "seed": 4 },
+  "shots": [
+    { "id": "night", "type": "custom", "beats": 5, "scene": "night", "shows": "3:12 am, a calm line. It jumps, red floods the frame, and a phone alert says checkout is failing." },
+    { "id": "commits", "type": "custom", "beats": 7, "scene": "commits", "shows": "The alert shrinks into the newest commit. The line runs back through 146 of them to the last good one. One broke it." },
+    { "id": "ask", "type": "custom", "beats": 9, "scene": "ask", "shows": "The real incident page. A click on Find the cause, the product reads the list, and the camera dives into its number." },
+    { "id": "halves", "type": "custom", "beats": 14, "scene": "halves", "shows": "Eight checks on eight beats halve the commits until one is left." },
+    { "id": "fix", "type": "custom", "beats": 12, "scene": "fix", "shows": "Three zeros fall off a timeout. One click on Revert and they fly back. The code line shrinks into the product, where everything turns green." },
+    { "id": "scale", "type": "custom", "beats": 7, "scene": "scale", "shows": "40 seconds and 3 hours as lines, to scale. The camera has to fly along the second one." },
+    { "id": "morning", "type": "custom", "beats": 5, "scene": "morning", "shows": "The clock turns to 3:13. Back to bed." },
+    { "id": "logo", "type": "custom", "beats": 8, "scene": "logo", "shows": "The line closes into the logo, and a click on the one next step." }
+  ]
+}

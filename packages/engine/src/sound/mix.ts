@@ -5,6 +5,7 @@ import type { Cue, CueKind, Timeline, Video } from '@mgs/spec';
 import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
 import { add, filter, hit, limit, midi, noise, random, readWav, reverb, shape, silence, SR, writeWav, type Stereo } from './dsp.ts';
 import { bell, compose } from './music.ts';
+import { envelope, loadRecording, pitched, type Recording, type SoundFile } from './recordings.ts';
 
 const DIR = join(import.meta.dirname, '../../assets/sfx');
 const SAMPLES = (JSON.parse(readFileSync(join(DIR, 'manifest.json'), 'utf8')) as { file: string; kind: CueKind }[]);
@@ -32,8 +33,18 @@ function wet(x: Stereo, tail: number, amount: number): Stereo {
 	return long;
 }
 
-/** One effect, in the key of the chord that is sounding. */
-export function effect(kind: CueKind, n: number, root: number, rnd: () => number, step = 0): Sound {
+/** One effect, in the key of the chord that is sounding. `own` are the project's recordings. */
+export function effect(kind: CueKind, n: number, root: number, rnd: () => number, step = 0, own: Recording[] = []): Sound {
+	const takes = own.filter((r) => r.kind === kind);
+	if (takes.length) {
+		// As loud as the effect it replaces, and never exactly the same twice.
+		const r = takes[n % takes.length];
+		const by = kind === 'drop' ? 2 ** (-(step * 3) / 12) : 1 + (rnd() - 0.5) * 0.05;
+		const gain = (Math.max(...envelope(effect(kind, n, root, random(1), step).x)) / r.level) * r.gain;
+		const x = pitched(r.x, by);
+		for (const c of [x.l, x.r]) for (let i = 0; i < c.length; i++) c[i] *= gain;
+		return { x, peak: r.hit / by };
+	}
 	const files = SAMPLES.filter((s) => s.kind === kind);
 	if (files.length) {
 		const x = readWav(join(DIR, files[n % files.length].file));
@@ -129,14 +140,15 @@ export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 export interface MixResult { path: string; lufs: number; peakDb: number }
 
 /** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7). Cached by content. */
-export async function mix(tl: Timeline, music: Video['music']): Promise<MixResult> {
-	const code = ['dsp', 'music', 'mix'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
-	const id = sha(...code, JSON.stringify([tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
+export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = []): Promise<MixResult> {
+	const code = ['dsp', 'music', 'mix', 'recordings'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
+	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), JSON.stringify([sounds.map(({ path: _, ...s }) => s), tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {
 		mkdirSync(dir, { recursive: true });
 		const total = tl.frames / tl.fps;
+		const own = await Promise.all(sounds.map(loadRecording));
 		const score = compose(tl, music);
 		const out = silence(total);
 		add(out, score.music, 0, 0.8);
@@ -145,7 +157,7 @@ export async function mix(tl: Timeline, music: Video['music']): Promise<MixResul
 		for (const c of tl.cues as Cue[]) {
 			const n = (count[c.kind] = (count[c.kind] ?? -1) + 1);
 			// A riser leads into the next chord; everything else belongs to the chord that is sounding.
-			const s = effect(c.kind, n, c.kind === 'note' ? score.key : score.rootAt(c.t), rnd, c.step);
+			const s = effect(c.kind, n, c.kind === 'note' ? score.key : score.rootAt(c.t), rnd, c.step, own);
 			add(out, s.x, c.t - s.peak, LEVEL[c.kind] * c.gain, c.pan);
 		}
 		limit(out, 0.89);

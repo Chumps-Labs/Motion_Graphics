@@ -6,10 +6,12 @@ import { runs } from '@mgs/spec';
 import { assetUrl, Pic } from './assets.tsx';
 import { contrast, tint } from './backdrop.tsx';
 import { Base, Cursor as Pointer, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
+import { press, travel, type Entrance, type Stop } from './moves.ts';
 import { clamp, ease, lerp, type Ease } from './time.ts';
 import { fit, Kinetic, type Fitted, type KineticProps } from './type.tsx';
 
 export { bezier, clamp, ease, lerp, pop, prog, type Ease } from './time.ts';
+export * from './moves.ts';
 export { contrast, fit, tap, tint };
 export type { Brand, Frame, LayerLook, Screen };
 
@@ -80,17 +82,19 @@ export interface TitleProps {
 	weight?: number;
 	font?: string;
 	leading?: number;
+	/** how it arrives: rise (from a mask), blur, ink, waterfall or slam. Vary it within a film */
+	enter?: Entrance;
 	/** replaces the rise from a mask: the style of unit i (letter or word), given how far in it is (0..1) and how far gone (0..1) */
 	each?: KineticProps['each'];
 }
 /** Big type that fits its box and arrives letter by letter or word by word. */
-export function Title({ lines, x, y, w, h, size, t, at = -1, out, by = 'word', align = 'left', valign = 'top', color, em = color, weight = 650, font = 'Instrument Sans', leading = 1.04, each }: TitleProps) {
+export function Title({ lines, x, y, w, h, size, t, at = -1, out, by = 'word', align = 'left', valign = 'top', color, em = color, weight = 650, font = 'Instrument Sans', leading = 1.04, enter, each }: TitleProps) {
 	const ls = [lines].flat();
 	const ats = Array.isArray(at) ? at : ls.map(() => at);
 	const fitted: Fitted = fit(ls.map((l) => runs(l)), { w, h }, size, font, weight, leading, 0.6);
 	return (
 		<div style={{ position: 'absolute', left: x, top: y, width: w, height: h, display: 'flex', flexDirection: 'column', justifyContent: { top: 'flex-start', middle: 'center', bottom: 'flex-end' }[valign] }}>
-			<Kinetic fitted={fitted} font={font} weight={weight} t={t} at={ats} out={out} by={by} color={color} em={em} align={align} each={each} />
+			<Kinetic fitted={fitted} font={font} weight={weight} t={t} at={ats} out={out} by={by} color={color} em={em} align={align} enter={enter} each={each} />
 		</div>
 	);
 }
@@ -145,6 +149,20 @@ export function Product({ screen, w, brand, look = () => ({}), before, swap, fra
 export const Cursor = ({ x, y, size = 1, press = 0, brand, style }: { x: number; y: number; size?: number; press?: number; brand: Brand; style?: CSSProperties }) => (
 	<div style={{ position: 'absolute', left: x, top: y, transform: `scale(${size})`, transformOrigin: '0 0', ...style }}><Pointer brand={brand} press={press} /></div>
 );
+
+/**
+ * A large pointer that leads the eye: in from outside the frame, to each stop, a click, and out again. Its tip is at the point.
+ * It's big on purpose; a pointer of normal size disappears in a video.
+ */
+export function Hand({ t, from, stops, clicks = [], exit, size = 134, dark = true }: { t: number; from: { x: number; y: number }; stops: Stop[]; clicks?: number[]; exit?: Stop; size?: number; dark?: boolean }) {
+	const at = travel(t, from, stops, exit);
+	const down = clicks.reduce((v, c) => Math.max(v, press(t, c)), 0);
+	return (
+		<svg width={size} height={size} viewBox="0 0 24 24" style={{ position: 'absolute', left: at.x - (size * 5) / 24, top: at.y - (size * 3) / 24, overflow: 'visible', transform: `scale(${1 - 0.16 * down})`, transformOrigin: '21% 14%', filter: `drop-shadow(0 ${size * 0.045}px ${size * 0.06}px rgb(0 0 0 / .3))` }}>
+			<path d="M5 3L5 19L9 15L12 22L15 20.5L11.5 14L18 14Z" fill={dark ? '#141414' : '#fff'} stroke={dark ? '#fff' : '#141414'} strokeWidth={1.4} strokeLinejoin="round" strokeLinecap="round" />
+		</svg>
+	);
+}
 
 // ---------------------------------------------------------------- frames and paint
 /** A full-frame layer. */

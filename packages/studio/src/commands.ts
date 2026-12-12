@@ -21,7 +21,7 @@ export async function render(path: string, o: RenderOpts = {}): Promise<RenderRe
 	const videos: RenderReport['videos'] = [];
 	for (const format of formats) {
 		const tl = await timelineOf(p, format);
-		const audio = await mix(tl, p.video.music);
+		const audio = await mix(tl, p.video.music, p.sounds);
 		const out = join(dir, `${slug(p.video.title)}-${format.replace(':', 'x')}${o.quality === 'draft' ? '-draft' : ''}.mp4`);
 		const r = await renderVideo({ timeline: tl, assets: p.assets, out, audio: audio.path, quality: o.quality, gl: o.gl, workers: o.workers, cache: o.cache, onProgress: (d, t) => o.onProgress?.(format, d, t) });
 		findings.push(...(await verifyFile(out, tl)));
@@ -46,14 +46,15 @@ export async function still(path: string, at: number, o: { format?: Format; out:
 }
 
 /** Many moments in one picture, left to right and top to bottom: the quickest way to look at motion. */
-export async function sheet(path: string, o: { from?: number; to?: number; every?: number; columns?: number; format?: Format; out: string; gl?: Gl }): Promise<{ out: string; columns: number; rows: { at: number[]; shot: string }[] }> {
+export async function sheet(path: string, o: { from?: number; to?: number; every?: number; /** one row per cut, from 0.2 s before it to 0.2 s after */ cuts?: boolean; columns?: number; format?: Format; out: string; gl?: Gl }): Promise<{ out: string; columns: number; rows: { at: number[]; shot: string }[] }> {
 	const p = await openProject(path);
 	const tl = await timelineOf(p, o.format ?? p.video.formats[0]);
 	const total = tl.frames / tl.fps;
 	const [from, to] = [Math.max(0, o.from ?? 0), Math.min(total, o.to ?? total)];
 	const every = Math.max(1 / tl.fps, o.every ?? Math.max(0.1, (to - from) / 40));
-	const times = Array.from({ length: Math.min(120, Math.max(1, Math.ceil((to - from) / every - 1e-6))) }, (_, i) => Math.round((from + i * every) * tl.fps) / tl.fps);
-	const columns = o.columns ?? (tl.frame.w > tl.frame.h ? 5 : 8);
+	const step = (t: number) => Math.round(t * tl.fps) / tl.fps;
+	const times = o.cuts ? tl.shots.slice(1).flatMap((s) => Array.from({ length: 7 }, (_, i) => step(s.start + (i - 3.5) / 15))) : Array.from({ length: Math.min(120, Math.max(1, Math.ceil((to - from) / every - 1e-6))) }, (_, i) => Math.round((from + i * every) * tl.fps) / tl.fps);
+	const columns = o.cuts ? 7 : o.columns ?? (tl.frame.w > tl.frame.h ? 5 : 8);
 	const width = Math.round(2000 / columns / 2) * 2;
 	mkdirSync(dirname(o.out), { recursive: true });
 	await withStage(tl, p.assets, o.gl ?? 'gpu', async (s) => {

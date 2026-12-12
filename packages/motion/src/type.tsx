@@ -1,6 +1,7 @@
 // Big type: fitting, wrapping and the mask reveal. Sizes are measured with the real font, so text always fits its box.
 import type { CSSProperties } from 'react';
 import type { Run } from '@mgs/spec';
+import { ENTRANCES, type Entrance } from './moves.ts';
 import { clamp, ease, prog } from './time.ts';
 
 const TRACK = -0.035; // em
@@ -88,17 +89,20 @@ export interface KineticProps {
 	color: string;
 	em: string;
 	align?: 'left' | 'center';
+	/** how the letters or words arrive; the default rises from a mask */
+	enter?: Entrance;
 	/** how unit i of n looks when it is p of the way in and `gone` of the way out, in place of rising from a mask */
 	each?: (p: number, i: number, n: number, gone: number) => CSSProperties;
 	style?: CSSProperties;
 }
 
 /** Type that rises out of a mask, letter by letter or word by word (craft T-6), and can leave the same way. */
-export function Kinetic({ fitted, font, weight, t, at, out, by, color, em, align = 'left', each, style }: KineticProps) {
+export function Kinetic({ fitted, font, weight, t, at, out, by, color, em, align = 'left', enter = 'rise', each, style }: KineticProps) {
 	const { size, lines, from, leading } = fitted;
 	const count = lines.reduce((s, l) => s + l.reduce((n, w) => n + (by === 'letter' ? w.text.length : 1), 0), 0);
 	const step = Math.min(by === 'letter' ? 0.02 : 0.05, 0.5 / Math.max(1, count)); // the whole group arrives within 0.5 s
-	const gone = out === undefined ? 0 : prog(t, out, 0.28, ease.exit);
+	const pace = enter === 'rise' ? undefined : ENTRANCES[enter];
+	const gone = out === undefined ? 0 : prog(t, out, pace ? 0.18 : 0.28, pace ? ease.linear : ease.exit);
 	const started: Record<number, number> = {};
 	if (t < Math.min(...at) || gone >= 1) return null;
 	return (
@@ -109,6 +113,8 @@ export function Kinetic({ fitted, font, weight, t, at, out, by, color, em, align
 					<div key={li} style={{ display: 'flex', justifyContent: align === 'center' ? 'center' : 'flex-start', gap: `${(width(' ', font, weight) / 100) * size}px` }}>
 						{line.map((w, wi) => {
 							const unit = (k: number): CSSProperties => {
+								// A title that came into focus leaves the same way: a quick blur, with no travel.
+								if (pace) return { display: 'inline-block', ...pace.style(clamp((t - at[src] - pace.when(k, count)) / pace.dur)), ...(gone > 0 && { opacity: 1 - gone, filter: `blur(${gone * 8}px)` }) };
 								const p = prog(t, at[src] + k * step, 0.6, ease.expo);
 								if (each) return { display: 'inline-block', ...each(p, k, count, gone) };
 								return { transform: `translateY(${((1 - p) * 110 - gone * 110).toFixed(3)}%) rotate(${((1 - p) * 5).toFixed(3)}deg)`, transformOrigin: '0 100%', display: 'inline-block' };
@@ -117,7 +123,7 @@ export function Kinetic({ fitted, font, weight, t, at, out, by, color, em, align
 							started[src] = first + (by === 'letter' ? w.text.length : 1);
 							return (
 								// The mask has room for descenders and for the slant of the first letter.
-								<span key={wi} style={{ display: 'inline-block', overflow: each ? undefined : 'hidden', padding: `0.08em 0.06em 0.2em`, margin: `-0.08em -0.06em -0.2em`, color: w.em ? em : undefined }}>
+								<span key={wi} style={{ display: 'inline-block', overflow: each || pace ? undefined : 'hidden', padding: `0.08em 0.06em 0.2em`, margin: `-0.08em -0.06em -0.2em`, color: w.em ? em : undefined }}>
 									{by === 'word' ? <span data-m="" style={unit(first)}>{w.text}</span> : [...w.text].map((ch, i, all) => {
 										const prev = all[i - 1];
 										const kern = prev ? (width(prev + ch, font, weight) - width(prev, font, weight) - width(ch, font, weight)) / 100 : 0;

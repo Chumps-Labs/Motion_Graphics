@@ -16,7 +16,7 @@ Studio (9 Dec 2026, read-only).
 | FFmpeg | LGPL or **GPL**, depending on the build | LGPL build only | this PC's build is GPL: fine for our own renders and servers, not for an installer. Use the sibling project's encoder ladder, which needs no GPL encoder |
 | H.264 | patents (Via LA) | check before volume sales | hardware and operating-system encoders are covered by their vendors |
 | Remotion 4.x | source-available; free up to 3 people ([FAQ](https://www.remotion.dev/docs/license/faq), read 2026-12-12) | **not in the product** | development and test fallback. Above 3 people: $0.01 per render, $100/month minimum. Never pass a licence key in tests: that turns telemetry on |
-| HyperFrames 0.10 | Apache-2.0 | **not in the product** | used for comparison. Anything copied from it needs its notice and a line in `provenance.md`. Telemetry is on by default: set `HYPERFRAMES_NO_TELEMETRY=1` |
+| HyperFrames 0.10 | Apache-2.0 ([copy](third-party/hyperframes-LICENSE.txt)) | its measured values and craft rules, yes; its code, no | `packages/motion/src/moves.ts` is our own code built on its numbers, and says so in the file. Anything else taken needs its notice and a line in `provenance.md`. Telemetry is on by default: set `HYPERFRAMES_NO_TELEMETRY=1` |
 | **GSAP** | Webflow's [Standard licence](https://gsap.com/community/standard-license/) (read 2026-12-12) | **no** | it bars use in tools that let people build animations without code in competition with Webflow. Most HyperFrames blocks load it |
 | Kokoro text-to-speech | Apache-2.0, but its phonemizer and espeak-ng are **GPL** | **no** | revisit with a permissive phonemizer |
 | Qwen4 local model | the user's own server | never bundled | development only |
@@ -28,6 +28,7 @@ Studio (9 Dec 2026, read-only).
 | Inter, Geist, Manrope, Space Grotesk, IBM Plex, Instrument Serif, JetBrains Mono | OFL 1.1 | yes | include the licence text when the font files ship; never sell the font by itself |
 | A customer's brand font | theirs | only if they confirm they hold a licence | otherwise use the closest OFL font |
 | Sound effects (owner's 206 files) | CC0 or our own, per `catalog.json` | yes | keep source, author, URL and licence per file |
+| HyperFrames' bundled sounds | [Pixabay Content License](https://pixabay.com/service/license-summary/) (terms checked 2026-12-13) | yes, mixed into a film | the files may not be shared on their own, so they never go into git or the product. `examples/lastgood` lists them in `sounds/manifest.json`; without them our own effects play |
 | Our generated music | ours | yes | record the generator version and seed |
 | Free music from others | **CC0 only** for now | yes, per track | a record per track: source, licence, URL, date, and a copy of the licence text. CC-BY would force a credit into every customer's video. "Free" libraries (Pixabay, Mixkit, YouTube Audio Library) don't grant a platform the right to pass tracks on |
 | Paid music catalogue | by quote | owner's decision | Epidemic Sound or Soundstripe have platform terms; contacting them needs the owner's OK |

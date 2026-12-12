@@ -4,7 +4,8 @@
 //                 as it was, for the sub-frames of motion blur
 //   mgsTell()     what the custom scenes say about themselves: their sounds and what they ask of the music
 //   mgsMeasure(t) shows time t and returns the fastest visible movement around it, in pixels per frame (for motion blur)
-// and for the checker: mgsTexts() lists the text on screen, mgsLooks(id) describes a shot, mgsInk(false) hides the letters but keeps what's behind them.
+// and for the checker: mgsTexts() lists the text on screen, mgsLooks(id) and
+// mgsStand(id) describe a shot, mgsInk(false) hides the letters but keeps what's behind them.
 import * as jsx from 'react/jsx-runtime';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
@@ -121,6 +122,14 @@ function covered(el: Element, r: { x0: number; y0: number; x1: number; y1: numbe
 /** What a shot looks like, as text. The order in which styles were set doesn't matter. */
 const looks = (shot: string) => document.querySelector(`[data-shot="${shot}"]`)!.innerHTML.replace(/style="([^"]*)"/g, (_, s: string) => s.split(/; ?/).filter(Boolean).sort().join(';'));
 
+/** Where everything in a shot stands, to 2 px. Two moments with the same answer look the same to a viewer. */
+const stand = (shot: string) => [...document.querySelectorAll<HTMLElement>(`[data-shot="${shot}"] *`)].map((el) => {
+	const r = el.getBoundingClientRect();
+	if (r.right < 0 || r.bottom < 0 || r.left > w || r.top > h) return '';
+	const s = getComputedStyle(el);
+	return [...[r.x, r.y, r.width, r.height].map((v) => Math.round(v / 2)), Math.round(Number(s.opacity) * 10), s.backgroundColor, s.color, s.stroke, s.filter, el.childElementCount ? '' : el.textContent].join();
+}).join('|');
+
 /** Scenes may draw text without the toolkit's components. Every element with letters of its own counts as one text. */
 const loose = () => [...document.querySelectorAll<HTMLElement>('[data-free] *')].filter((el) => !el.closest('[data-text],[data-scenery]') && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()));
 
@@ -166,6 +175,7 @@ noInk.textContent = '[data-text],[data-text] *{color:transparent!important}[data
 Object.assign(window, {
 	mgsTexts: texts,
 	mgsLooks: looks,
+	mgsStand: stand,
 	mgsInk: (on: boolean) => { if (on) noInk.remove(); else document.head.append(noInk); },
 	mgsReady: load(),
 	mgsTell: () => Object.fromEntries(tl.shots.flatMap((s) => (s.type === 'custom' ? [[s.id, toolkit.tell(sceneOf(s), setting(s))]] : []))),

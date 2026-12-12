@@ -133,5 +133,19 @@ export const Screens = z.record(z.string(), z.strictObject({
 }));
 export type Screens = z.infer<typeof Screens>;
 
+export const CueKind = z.enum(['whoosh', 'swish', 'click', 'pop', 'tick', 'riser', 'impact', 'chime', 'confirm', 'bloom', 'note', 'alert', 'drop']);
+export type CueKind = z.infer<typeof CueKind>;
+
+/** sounds/manifest.json: recordings that replace our own effects, each with a record of where it's from. */
+export const Sounds = z.array(z.strictObject({
+	kind: CueKind.describe('the effect it replaces; several recordings of one kind take turns'),
+	file: name('audio file in the sounds folder'),
+	gain: z.number().min(0).max(4).optional().describe('louder or softer than our own effect'),
+	length: z.number().min(0.05).max(10).optional().describe('cut after this many seconds'),
+	source: name('where it comes from'),
+	licence: name('its licence'),
+}));
+export type Sounds = z.infer<typeof Sounds>;
+
 export const videoJsonSchema = () => z.toJSONSchema(Video, { io: 'input' });
 export const brandJsonSchema = () => z.toJSONSchema(Brand, { io: 'input' });

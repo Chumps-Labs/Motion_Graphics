@@ -1,7 +1,7 @@
 // compile(): spec + brand + screens + format -> timeline. The timeline has exact times (seconds, snapped to frames),
 // camera moves and sound cues. The renderer, the sound mixer and the checker all read this one object.
 import { frameFor, frameRegion, HOME, moveSeconds, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
-import type { Brand, Format, Shot, Video } from './schema.ts';
+import type { Brand, CueKind, Format, Shot, Video } from './schema.ts';
 
 // ---------------------------------------------------------------- captured screens
 export interface Region { name: string; /** regions that belong together, like the rows of a list; usable as a target */ group?: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
@@ -20,7 +20,7 @@ function pieces(rs: Region[]): Region[] {
 export interface ClipInfo { key: string; width: number; height: number; frames: number }
 
 // ---------------------------------------------------------------- timeline
-export type CueKind = 'whoosh' | 'swish' | 'click' | 'pop' | 'tick' | 'riser' | 'impact' | 'chime' | 'confirm' | 'bloom' | 'note' | 'alert' | 'drop';
+export type { CueKind } from './schema.ts';
 /** `t` is where the sound's peak lands, in seconds. */
 export interface Cue { t: number; kind: CueKind; gain: number; pan: number; /** for notes: how far up the scale; for drops: how far down */ step?: number }
 export interface Run { text: string; em: boolean }
