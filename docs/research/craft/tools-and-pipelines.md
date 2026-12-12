@@ -164,7 +164,7 @@ Remotion facts used below: every frame must be a pure function of `useCurrentFra
 
 ## 5. Prior work by the owner (read-only)
 
-Files read: `C:\Users\Parth\Desktop\vid_editor_claude\docs\blueprint\01-style-study.md`, `...\docs\style\catalogue\README.md`, `...\docs\launch\launch-video.md`.
+Files read: `C:\Users\<you>\Desktop\vid_editor_claude\docs\blueprint\01-style-study.md`, `...\docs\style\catalogue\README.md`, `...\docs\launch\launch-video.md`.
 
 | Reusable item | Where | Use here |
 |---|---|---|

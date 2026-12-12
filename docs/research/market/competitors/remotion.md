@@ -107,4 +107,4 @@ Remotion's showcase page is a JS gallery and I could not extract entries ("not f
 - https://www.remotion.dev/docs/resources
 - https://www.remotion.pro/editor-starter
 - GitHub API: remotion-dev/remotion, remotion-dev/skills; npm registry (remotion latest)
-- Owner notes: C:\Users\Parth\Desktop\vid_editor_claude\docs\legal\licensing.md (read-only)
+- Owner notes: C:\Users\<you>\Desktop\vid_editor_claude\docs\legal\licensing.md (read-only)

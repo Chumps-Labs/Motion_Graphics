@@ -37,7 +37,7 @@ Source key (full URLs; every one read 2026-12-10):
 - PX https://github.com/nolangz/pixel2motion/blob/main/references/twelve-principles-for-logos.md
 - IART https://github.com/iart-ai/motion-design-skills/blob/main/skills/logo-animation/references/logo-patterns.md
 - IBM https://www.ibm.com/design/language/animation/classic-principles
-- Local code (read-only): `C:\Users\Parth\Desktop\vid_editor_claude\engine\src\seq\keyframes.ts`, `...\engine\src\element\presets.ts`
+- Local code (read-only): `C:\Users\<you>\Desktop\vid_editor_claude\engine\src\seq\keyframes.ts`, `...\engine\src\element\presets.ts`
 
 ---
 

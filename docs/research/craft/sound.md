@@ -173,7 +173,7 @@ Consumer licences are written for the person who downloads, not for a platform t
 - Only vendors that sell an explicit API/enterprise licence (Soundraw, Mubert, Stability Enterprise, ElevenLabs Enterprise) can be used for a SaaS, and only after getting the contract to name "in-app distribution to end users."
 
 ### 5.4 Reuse from the owner's prior notes (read-only)
-Source: `C:\Users\Parth\Desktop\vid_editor_claude\docs\legal\licensing.md` (read 2026-12-10).
+Source: `C:\Users\<you>\Desktop\vid_editor_claude\docs\legal\licensing.md` (read 2026-12-10).
 - Owner's app ships 206 sound effects in 9 packs, "All CC0 or our own generated CC0 foley"; "Nothing" needs to happen, credits are a courtesy.
 - 31 reaction stickers are CC-BY-4.0 with per-item credits in `library/memes/CREDITS.md`; videos using them need credits in the description or end card. The same logic applies to any CC-BY audio.
 - Brand logos (Simple Icons) are CC0 data but trademarks.

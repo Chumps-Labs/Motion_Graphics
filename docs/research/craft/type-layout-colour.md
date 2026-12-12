@@ -6,7 +6,7 @@ Read date for every URL below: **2026-12-10**. Tags: **[S]** sourced from a page
 
 ### Techniques (engine vocabulary)
 All of these are **[H]**: I found no authoritative source that prescribes timings, so they are engine vocabulary, not standards. Values are for the tuning pass.
-- Word-by-word: one word per beat, synced to narration; reveal each word 0 to 0.5 s before it is spoken (the sibling project's compiler uses a 0.5 s lead; see `C:\Users\Parth\Desktop\vid_editor_claude\docs\style\design.md`, `leadSec`).
+- Word-by-word: one word per beat, synced to narration; reveal each word 0 to 0.5 s before it is spoken (the sibling project's compiler uses a 0.5 s lead; see `C:\Users\<you>\Desktop\vid_editor_claude\docs\style\design.md`, `leadSec`).
 - Mask reveal: text slides up from a clip rectangle that equals the line box.
 - Letter stagger: per-character offset, keep total stagger under about 0.4 s per line.
 - Scale punch: overshoot then settle (for example 0.9 to 1.06 to 1.0).
@@ -46,7 +46,7 @@ OFL 1.1 licence confirmed from each project's licence file (copyright line shown
 | Instrument Serif | OFL 1.1, 2022 | https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt | condensed display serif accent |
 | JetBrains Mono | OFL 1.1, 2020 | https://raw.githubusercontent.com/JetBrains/JetBrainsMono/master/OFL.txt | code and data labels |
 
-Notes: the Google Fonts licence pages are script-rendered and returned no licence text to my fetcher, so the upstream files above are the evidence. Reserved Font Name clauses (IBM Plex) mean a modified copy must be renamed. Also check `C:\Users\Parth\Desktop\vid_editor_claude\docs\legal\licensing.md` (fonts section), which I did not open.
+Notes: the Google Fonts licence pages are script-rendered and returned no licence text to my fetcher, so the upstream files above are the evidence. Reserved Font Name clauses (IBM Plex) mean a modified copy must be renamed. Also check `C:\Users\<you>\Desktop\vid_editor_claude\docs\legal\licensing.md` (fonts section), which I did not open.
 
 ## 2. Layout
 

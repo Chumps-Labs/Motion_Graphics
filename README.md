@@ -28,6 +28,6 @@ Two front doors:
 
 - No spending, accounts, API keys, public publishing or deploys, or emails without the owner's explicit OK.
 - Research footage stays research: never redistributed, and never used in the product, templates or demos.
-- `C:\Users\Parth\Desktop\vid_editor_claude` is read-only: copy ideas from it, never write to it.
+- `C:\Users\<you>\Desktop\vid_editor_claude` is read-only: copy ideas from it, never write to it.
 - Dev servers use ports 5100–5199. Never touch 8080, 4173–4176 or 4190. Never read or print `.env` files.
 - Renders and tests run with TEMP/TMP pointed at `D:\MotionSaaS\tmp` and clean up after themselves.

@@ -70,6 +70,9 @@ Write `docs/plan.md` (KICKOFF Phase 3):
   Tella (agent editing), Hera, Motion/Mosaic. Gap: real UI, designed motion, brand repeatability, agent access and
   a transparent price, together.
 
+Paths written as `C:\Users\<you>\...` mean the owner's Windows user folder. The repo is public, so the
+username was replaced. `KICKOFF.md` keeps the original paths because it is the owner's brief.
+
 ## Tools and data (all research, not product code)
 
 - Python for research: `D:\MotionSaaS\cache\venv-research\Scripts\python.exe`. Set `PYTHONIOENCODING=utf-8`,
@@ -86,7 +89,7 @@ Write `docs/plan.md` (KICKOFF Phase 3):
 - No spending, accounts, API keys, public publishing, deploys or emails without explicit owner OK.
 - Ports 5100–5199 for dev servers. Never 8080, 4173–4176 or 4190.
 - Never read or print any `.env` file.
-- `C:\Users\Parth\Desktop\vid_editor_claude` (Chumps Lab Studio) is read-only. Copy ideas, never write to it.
+- `C:\Users\<you>\Desktop\vid_editor_claude` (Chumps Lab Studio) is read-only. Copy ideas, never write to it.
 - Heavy files go to `D:\MotionSaaS\` (research, renders, cache, tmp), not git. Keep TEMP/TMP on D:, and clean up
   renders after each run.
 - Research footage is never redistributed, and never used in the product, templates or demos.

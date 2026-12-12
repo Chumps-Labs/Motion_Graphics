@@ -13,7 +13,7 @@ Evidence tags used on every claim:
 - **not found** means I searched and found nothing credible. Nothing here is invented.
 - "Opened" means I read the page itself. "Search summary" means I only saw it via a search result and did not open the page; treat those as lower confidence.
 
-The earlier notes in `C:\Users\Parth\Desktop\vid_editor_claude\docs\business\` (read-only) contain only placeholder prices (for example "$1,500 USD / month — CONFIRM" in `offer\offer-page.md`) and no market evidence. I did not reuse any of it.
+The earlier notes in `C:\Users\<you>\Desktop\vid_editor_claude\docs\business\` (read-only) contain only placeholder prices (for example "$1,500 USD / month — CONFIRM" in `offer\offer-page.md`) and no market evidence. I did not reuse any of it.
 
 ---
 

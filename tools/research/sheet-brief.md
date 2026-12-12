@@ -13,16 +13,16 @@ craft patterns matter, so precision and consistency count more than prose.
 Usage is limited, so keep round trips few: put independent tool calls in the same message.
 
 1. Run the digest (everything measured, plus frame paths; replace `<id>`):
-   `"D:\MotionSaaS\cache\venv-research\Scripts\python.exe" "C:\Users\Parth\Desktop\motion_saas\tools\research\analyze.py" digest --id <id>`
+   `"D:\MotionSaaS\cache\venv-research\Scripts\python.exe" "C:\Users\<you>\Desktop\motion_saas\tools\research\analyze.py" digest --id <id>`
 2. In **one message**, Read the template
-   `C:\Users\Parth\Desktop\motion_saas\docs\research\sheets\_TEMPLATE.md` (follow it exactly), the tags
-   `C:\Users\Parth\Desktop\motion_saas\docs\research\patterns.md`, and **every image** the digest lists:
+   `C:\Users\<you>\Desktop\motion_saas\docs\research\sheets\_TEMPLATE.md` (follow it exactly), the tags
+   `C:\Users\<you>\Desktop\motion_saas\docs\research\patterns.md`, and **every image** the digest lists:
    hook strip (0–3 s at 4 fps), shot sheets, timeline sheets, ending strip.
 3. Skim the transcript if one is listed (first 150 lines is enough for long ones).
 4. If useful, same `analyze.py`: `strip --id <id> --start S --end E` (every frame in ≤1.5 s plus a per-frame
    speed graph; use on 1–2 signature moves to judge easing: early peak with long tail = ease-out, centred =
    ease-in-out, flat = linear), `frame --id <id> --t T` (full-res still, for type), `palette --id <id>`.
-5. Write `C:\Users\Parth\Desktop\motion_saas\docs\research\sheets\<id>.md`.
+5. Write `C:\Users\<you>\Desktop\motion_saas\docs\research\sheets\<id>.md`.
 
 ## Reading the digest
 
