@@ -1,0 +1,19 @@
+{
+  "name": "motion-saas",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "mgs": "node apps/cli/src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --test-timeout=600000 \"packages/*/test/*.test.ts\"",
+    "check": "pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

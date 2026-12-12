@@ -1,0 +1,8 @@
+{
+  "name": "@mgs/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@fontsource-variable/inter": "5.2.8", "@mgs/engine": "workspace:*", "@mgs/spec": "workspace:*" }
+}

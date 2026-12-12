@@ -1,0 +1,179 @@
+// Finds what a viewer would notice: text that can't be read in time, is too small, runs out of the safe area, sits on
+// clutter or lacks contrast. Most rules read the timeline; the rest look at real frames. Every finding says how to fix it.
+import { ffmpeg, loudness, probe, withStage, type Gl, type Stage } from '@mgs/engine';
+import { frameRegion, plain, toStage, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
+import { timelineOf, type Project } from './project.ts';
+
+export interface Finding {
+	level: 'error' | 'warning';
+	rule: string;
+	format: Format;
+	shot?: string;
+	/** seconds into the video */
+	at?: number;
+	problem: string;
+	fix: string;
+}
+
+interface Line { runs: Run[]; from: number; to: number; what: string }
+
+/** Every piece of copy in a shot, and when it's on screen (video time). */
+function copyOf(s: TShot): Line[] {
+	const at = (t: number) => s.start + t;
+	switch (s.type) {
+		case 'statement': case 'ui-layers': return [{ runs: s.lines.flatMap((l, i) => [...(i ? [{ text: ' ', em: false }] : []), ...l.runs]), from: at(s.lines[0].at), to: s.end, what: 'text' }];
+		case 'ui': case 'clip': return s.captions.map((c, i) => ({ runs: c.runs, from: at(c.at), to: s.captions[i + 1] ? at(s.captions[i + 1].at - 0.2) : s.end, what: 'caption' }));
+		case 'metric': return [{ runs: s.label, from: at(s.countAt + 0.15), to: s.end, what: 'label' }];
+		case 'end-card': return [{ runs: s.tagline, from: at(s.nameAt + 0.35), to: s.end, what: 'tagline' }, { runs: s.cta, from: at(s.ctaAt), to: s.end, what: 'cta' }].filter((l) => l.runs.length);
+	}
+}
+
+/** Seconds needed to read text (craft T-5), after a short entrance. */
+export const readingTime = (text: string) => Math.max(0.83, text.trim().split(/\s+/).length * 0.343, text.length / 20) + 0.2;
+
+/** Checks that need no browser. */
+export function checkTimeline(tl: Timeline): Finding[] {
+	const out: Finding[] = [];
+	const { format } = tl.frame;
+	const beat = 60 / tl.bpm;
+	const say = (f: Omit<Finding, 'format'>) => out.push({ ...f, format });
+
+	for (const s of tl.shots) {
+		// Lines that share the screen are read one after another.
+		let busy = 0;
+		for (const l of copyOf(s)) {
+			const text = plain(l.runs);
+			const start = Math.max(busy, l.from);
+			busy = start + readingTime(text);
+			const short = busy - l.to;
+			if (short > 0.05) say({ level: short > 0.6 ? 'error' : 'warning', rule: 'reading-time', shot: s.id, at: l.from, problem: `${l.what} "${text}" needs ${(busy - start).toFixed(1)} s to read but gets ${(l.to - start).toFixed(1)} s`, fix: `add ${Math.ceil(short / beat)} beats to the shot, or use fewer words` });
+		}
+		if (['ui', 'metric', 'end-card'].includes(s.type) && s.start > 0 && Math.abs(s.start / beat / 4 - Math.round(s.start / beat / 4)) > 0.02) {
+			say({ level: 'warning', rule: 'downbeat', shot: s.id, at: s.start, problem: 'this reveal starts off the downbeat', fix: 'make the beats of the shots before it add up to a multiple of 4' });
+		}
+		if (s.type === 'ui') {
+			for (const m of s.moves) {
+				if (!m.spot) continue;
+				const name = s.screens.findLast((x) => x.at <= m.at + m.dur)!.name;
+				const screen = tl.screens[name];
+				const r = screen.regions.find((x) => x.name === m.spot)!.rect;
+				const inside = screen.texts.filter((t) => t.rect.x >= r.x - 1 && t.rect.y >= r.y - 1 && t.rect.x + t.rect.w <= r.x + r.w + 1 && t.rect.y + t.rect.h <= r.y + r.h + 1);
+				const scale = (s.window.w / screen.width) * m.to.z;
+				const sizes = inside.map((t) => t.px * scale).sort((a, b) => a - b);
+				const typical = sizes[Math.floor(sizes.length / 2)];
+				const least = 22 * tl.frame.u;
+				if (typical < least) say({ level: 'warning', rule: 'ui-text-size', shot: s.id, at: s.start + m.at + m.dur, problem: `text in "${m.spot}" is about ${Math.round(typical)} px tall when zoomed in; under ${Math.round(least)} px is hard to read`, fix: 'zoom into a smaller region' });
+				const sharp = frameRegion(tl.frame, toStage(s.window, screen.width, r), Infinity).z;
+				if (sharp > m.to.z * 1.25) say({ level: 'warning', rule: 'capture-resolution', shot: s.id, at: s.start + m.at, problem: `"${m.spot}" can't fill the frame without blurring`, fix: 'zoom into a larger region' });
+			}
+		}
+	}
+	const last = tl.shots[tl.shots.length - 1];
+	if (last.type !== 'end-card') say({ level: 'warning', rule: 'ending', shot: last.id, at: last.start, problem: 'the video has no ending', fix: 'finish with an end-card shot that names one next step' });
+	if (!tl.shots.some((s) => ['ui', 'ui-layers', 'clip'].includes(s.type))) say({ level: 'warning', rule: 'product-shown', problem: 'the product is never shown', fix: 'add a ui or clip shot' });
+	return out;
+}
+
+const channel = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const luminance = (r: number, g: number, b: number) => 0.2126 * channel(r / 255) + 0.7152 * channel(g / 255) + 0.0722 * channel(b / 255);
+const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+interface SeenText { shot: string; text: string; size: number; colours: string[]; rect: { x: number; y: number; w: number; h: number } }
+
+/** Looks at real frames: once each piece of copy has arrived, and again just before it leaves. */
+async function checkFrames(tl: Timeline, stage: Stage): Promise<Finding[]> {
+	const { w, h, safe, minText, format } = tl.frame;
+	const out = new Map<string, Finding>();
+	const times = new Set<number>();
+	for (const s of tl.shots) {
+		for (const l of copyOf(s)) {
+			const settled = l.from + 1.15;
+			if (settled < l.to) times.add(Math.round(settled * tl.fps) / tl.fps);
+			times.add(Math.round((l.to - 0.1) * tl.fps) / tl.fps);
+		}
+		if (s.type === 'metric') times.add(s.end - 0.1);
+	}
+	for (const t of [...times].sort((a, b) => a - b)) {
+		const shot = tl.shots.findLast((s) => t >= s.start)!;
+		const say = (f: Pick<Finding, 'level' | 'rule' | 'problem' | 'fix'>, text: string) => {
+			const key = `${shot.id}|${f.rule}|${text}`;
+			if (!out.has(key)) out.set(key, { ...f, format, shot: shot.id, at: Math.round(t * 100) / 100 });
+		};
+		await stage.seek(t);
+		const seen = ((await stage.page.evaluate('mgsTexts()')) as SeenText[]).filter((x) => x.shot === shot.id);
+		await stage.page.evaluate('mgsInk(false)');
+		const behind = await ffmpeg(['-f', 'image2pipe', '-c:v', 'png', '-i', '-', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], [await stage.shoot('png')]);
+		await stage.page.evaluate('mgsInk(true)');
+		for (const x of seen) {
+			const r = x.rect;
+			const quote = `"${x.text}"`;
+			const over = Math.max(safe.x - r.x, safe.y - r.y, r.x + r.w - safe.x - safe.w, r.y + r.h - safe.y - safe.h);
+			if (over > 8) say({ level: 'error', rule: 'safe-area', problem: `${quote} runs ${Math.round(over)} px outside the safe area`, fix: 'use fewer words' }, x.text);
+			if (x.size < minText - 0.5) say({ level: 'error', rule: 'text-size', problem: `${quote} is ${Math.round(x.size)} px; the minimum for ${format} is ${minText} px`, fix: 'use fewer words, so the type can be larger' }, x.text);
+			for (const o of seen) {
+				if (o === x || o.text < x.text) continue;
+				const ix = Math.min(r.x + r.w, o.rect.x + o.rect.w) - Math.max(r.x, o.rect.x);
+				const iy = Math.min(r.y + r.h, o.rect.y + o.rect.h) - Math.max(r.y, o.rect.y);
+				if (ix > 4 && iy > Math.min(x.size, o.size) * 0.3) say({ level: 'error', rule: 'overlap', problem: `${quote} overlaps "${o.text}"`, fix: 'use fewer words in one of them' }, x.text);
+			}
+			// The pixels behind the letters, trimmed to the band the letters actually cover.
+			const [x0, x1] = [Math.max(0, Math.floor(r.x)), Math.min(w, Math.ceil(r.x + r.w))];
+			const [y0, y1] = [Math.max(0, Math.floor(r.y + x.size * 0.12)), Math.min(h, Math.ceil(r.y + r.h - x.size * 0.12))];
+			const lum: number[] = [];
+			for (let y = y0; y < y1; y += 3) for (let px = x0; px < x1; px += 3) { const i = (y * w + px) * 3; lum.push(luminance(behind[i], behind[i + 1], behind[i + 2])); }
+			if (!lum.length) continue;
+			lum.sort((a, b) => a - b);
+			const [dark, light] = [lum[Math.floor(lum.length * 0.02)], lum[Math.floor(lum.length * 0.98)]];
+			const worst = Math.min(...x.colours.map((c) => { const [cr, cg, cb] = c.match(/[\d.]+/g)!.map(Number); const l = luminance(cr, cg, cb); return Math.min(ratio(l, dark), ratio(l, light)); }));
+			const need = x.size >= 48 * tl.frame.u ? 3 : 4.5;
+			if (worst < need) say({ level: 'error', rule: 'contrast', problem: `${quote} has a contrast of ${worst.toFixed(1)}:1 against its background; it needs ${need}:1`, fix: 'change the shot\'s backdrop, or pick a brand colour that stands out more' }, x.text);
+			else if (ratio(dark, light) > 1.9) say({ level: 'warning', rule: 'clutter', problem: `${quote} sits on top of other content`, fix: 'use fewer words, or give the shot another layout' }, x.text);
+		}
+	}
+	return [...out.values()];
+}
+
+export async function check(p: Project, formats: Format[] = p.video.formats, gl: Gl = 'gpu'): Promise<Finding[]> {
+	const all = await Promise.all(formats.map(async (f) => {
+		const tl = timelineOf(p, f);
+		return [...checkTimeline(tl), ...(await withStage(tl, p.assets, gl, (s) => checkFrames(tl, s)))];
+	}));
+	// The same timing problem in every format is one problem.
+	const seen = new Set<string>();
+	return all.flat().filter((f) => { const k = `${f.rule}|${f.shot}|${f.problem}`; return !seen.has(k) && seen.add(k); }).sort((a, b) => Number(b.level === 'error') - Number(a.level === 'error') || (a.at ?? 0) - (b.at ?? 0));
+}
+
+/** Checks a finished file: format, length, colour tags, loudness, and flashing. */
+export async function verifyFile(path: string, tl: Timeline): Promise<Finding[]> {
+	const { format, w, h } = tl.frame;
+	const out: Finding[] = [];
+	const bad = (rule: string, problem: string) => out.push({ level: 'error', rule, format, problem, fix: 'this is an engine fault; please report it' });
+	const { streams } = probe(path);
+	const v = streams.find((s) => s.codec_type === 'video');
+	if (!v || v.codec_name !== 'h264' || Number(v.width) !== w || Number(v.height) !== h) bad('file', `expected ${w}x${h} H.264, got ${v?.width}x${v?.height} ${v?.codec_name}`);
+	else {
+		if (v.color_space !== 'bt709' || v.color_range !== 'tv') bad('colour', `tagged ${v.color_space}/${v.color_range}, not bt709/tv`);
+		if (Number(v.nb_frames) !== tl.frames) bad('file', `has ${v.nb_frames} frames instead of ${tl.frames}`);
+	}
+	if (!streams.some((s) => s.codec_type === 'audio')) bad('audio', 'has no sound');
+	else {
+		const { lufs, peakDb } = loudness(path);
+		if (Math.abs(lufs + 14) > 1) bad('loudness', `is ${lufs} LUFS instead of -14`);
+		if (peakDb > -0.9) bad('loudness', `peaks at ${peakDb} dBTP; the limit is -1`);
+	}
+	// WCAG 2.3.1: no more than three flashes in any second. A flash is a pair of opposite brightness jumps over 10%.
+	const raw = await ffmpeg(['-i', path, '-vf', 'scale=32:18', '-f', 'rawvideo', '-pix_fmt', 'gray', '-']);
+	const light = Array.from({ length: raw.length / 576 }, (_, i) => raw.subarray(i * 576, i * 576 + 576).reduce((a, b) => a + b, 0) / 576 / 255);
+	const jumps: { at: number; up: boolean }[] = [];
+	let from = light[0];
+	for (let i = 1; i < light.length; i++) {
+		const up = light[i] > light[i - 1];
+		const prev = i > 1 ? light[i - 1] > light[i - 2] : up;
+		if (up !== prev) from = light[i - 1];
+		if (Math.abs(light[i] - from) > 0.1 && jumps.at(-1)?.up !== up) jumps.push({ at: i, up });
+	}
+	for (let i = 0; i + 6 < jumps.length; i++) {
+		if (jumps[i + 6].at - jumps[i].at <= tl.fps) { out.push({ level: 'error', rule: 'flashing', format, at: jumps[i].at / tl.fps, problem: 'the picture flashes more than three times in a second, which can trigger seizures', fix: 'use longer shots here, or the same backdrop for neighbouring shots' }); break; }
+	}
+	return out;
+}

@@ -46,3 +46,6 @@ tmp/
 *.mp3
 *.aac
 *.flac
+
+# CC0 sound effects that ship with the engine (see packages/engine/assets/sfx/manifest.json)
+!packages/engine/assets/sfx/*.wav

@@ -1,0 +1,6 @@
+{
+  "name": "Tallyport",
+  "logo": "logo.svg",
+  "colours": { "primary": "#1B34E8", "accent": "#FFC62E", "ink": "#0D1330", "paper": "#F2F4FB" },
+  "fonts": { "display": "Instrument Sans", "body": "Inter" }
+}

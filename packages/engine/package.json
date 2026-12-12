@@ -1,0 +1,8 @@
+{
+  "name": "@mgs/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@fontsource-variable/instrument-sans": "5.3.1", "@fontsource-variable/inter": "5.2.8", "@fontsource/jetbrains-mono": "5.3.1", "@mgs/motion": "workspace:*", "@mgs/spec": "workspace:*", "@puppeteer/browsers": "3.3.2", "esbuild": "0.28.2", "puppeteer-core": "26.1.0" }
+}

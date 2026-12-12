@@ -1,0 +1,139 @@
+// Cues -> effects, effects + music -> one mastered WAV. Each effect's loudest moment lands on its cue (craft B-5).
+import { existsSync, mkdirSync, readFileSync, renameSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Cue, CueKind, Timeline, Video } from '@mgs/spec';
+import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
+import { add, filter, hit, limit, midi, noise, random, readWav, reverb, shape, silence, SR, writeWav, type Stereo } from './dsp.ts';
+import { bell, compose } from './music.ts';
+
+const DIR = join(import.meta.dirname, '../../assets/sfx');
+const SAMPLES = (JSON.parse(readFileSync(join(DIR, 'manifest.json'), 'utf8')) as { file: string; kind: CueKind }[]);
+
+interface Sound { x: Stereo; /** seconds from the start to the moment that must land on the cue */ peak: number }
+
+/** Level of each kind against the music, before the cue's own gain. */
+const LEVEL: Record<CueKind, number> = { whoosh: 0.34, swish: 0.2, click: 0.6, pop: 0.42, tick: 0.28, riser: 0.3, impact: 0.5, chime: 0.3, confirm: 0.32, bloom: 0.26 };
+
+const mono = (x: Float32Array): Stereo => ({ l: x, r: x });
+
+/** Air moving past: noise through a band that sweeps up and down, loudest at `peak`. */
+function air(seconds: number, peak: number, top: number, rnd: () => number): Stereo {
+	const side = () => {
+		const env = (t: number) => (t < peak ? (t / peak) ** 2.2 : Math.max(0, 1 - (t - peak) / (seconds - peak)) ** 1.8);
+		return shape(filter(filter(noise(seconds, rnd), 'band', (t) => 350 + top * env(t) ** 0.7, 0.75), 'high', 260), env);
+	};
+	return { l: side(), r: side() };
+}
+
+function wet(x: Stereo, tail: number, amount: number): Stereo {
+	const long = silence(x.l.length / SR + tail);
+	add(long, x, 0);
+	add(long, reverb(long, tail), 0, amount);
+	return long;
+}
+
+/** One effect, in the key of the chord that is sounding. */
+export function effect(kind: CueKind, n: number, root: number, rnd: () => number): Sound {
+	const files = SAMPLES.filter((s) => s.kind === kind);
+	if (files.length) {
+		const x = readWav(join(DIR, files[n % files.length].file));
+		let at = 0;
+		for (let i = 0; i < x.l.length; i++) if (Math.abs(x.l[i]) > Math.abs(x.l[at])) at = i;
+		return { x, peak: at / SR };
+	}
+	switch (kind) {
+		case 'whoosh': return { x: air(0.75, 0.3, 3600, rnd), peak: 0.3 };
+		case 'swish': return { x: air(0.32, 0.13, 5200, rnd), peak: 0.13 };
+		case 'riser': {
+			const len = 1.9;
+			const env = (t: number) => (t / len) ** 2.4;
+			const hiss = () => shape(filter(noise(len, rnd), 'band', (t) => 500 + 7000 * (t / len) ** 2, 1.1), env);
+			const x: Stereo = { l: hiss(), r: hiss() };
+			// A tone climbing one octave into the next chord.
+			let ph = 0;
+			for (let i = 0; i < x.l.length; i++) {
+				const t = i / SR;
+				ph += midi(root + 12 + 12 * (t / len) ** 2) / SR;
+				const s = Math.sin(2 * Math.PI * ph) * 0.16 * env(t);
+				x.l[i] += s;
+				x.r[i] += s;
+			}
+			return { x, peak: len }; // stops dead on the reveal
+		}
+		case 'impact': {
+			const low = new Float32Array(0.9 * SR);
+			const base = midi(root - 12) < 45 ? midi(root) : midi(root - 12);
+			let ph = 0;
+			for (let i = 0; i < low.length; i++) {
+				const t = i / SR;
+				ph += (base + 70 * Math.exp(-t / 0.03)) / SR;
+				low[i] = Math.tanh(1.8 * Math.sin(2 * Math.PI * ph)) * Math.min(1, t / 0.002) * Math.exp(-t / 0.24);
+			}
+			const crack = shape(filter(noise(0.4, rnd), 'low', (t) => 400 + 5200 * Math.exp(-t / 0.03)), hit(0.001, 0.045));
+			const x = silence(0.9);
+			add(x, low, 0, 0.9);
+			add(x, crack, 0, 0.5);
+			return { x: wet(x, 1.1, 0.16), peak: 0.006 };
+		}
+		case 'chime': {
+			const x = silence(2.2);
+			[0, 7, 12, 16].forEach((k, i) => add(x, bell(midi(root + 24 + k), 0.42), i * 0.055, 0.42 - i * 0.05, i % 2 ? 0.4 : -0.4));
+			return { x: wet(x, 1.4, 0.35), peak: 0.06 };
+		}
+		case 'confirm': {
+			const x = silence(0.9);
+			add(x, bell(midi(root + 24 + 7), 0.13), 0, 0.5, -0.15);
+			add(x, bell(midi(root + 24 + 12), 0.2), 0.085, 0.6, 0.15);
+			return { x: wet(x, 0.8, 0.22), peak: 0.088 };
+		}
+		default: { // bloom: a soft chord that opens
+			const x = silence(1.3);
+			[0, 7, 12].forEach((k, i) => add(x, shape(filter(mono(bell(midi(root + 12 + k), 0.5)).l, 'low', 1800), (t) => Math.min(1, t / 0.09)), 0, 0.5, (i - 1) * 0.5));
+			return { x: wet(x, 1.2, 0.4), peak: 0.1 };
+		}
+	}
+}
+
+export interface MixResult { path: string; lufs: number; peakDb: number }
+
+/** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7). Cached by content. */
+export async function mix(tl: Timeline, music: Video['music']): Promise<MixResult> {
+	const code = ['dsp', 'music', 'mix'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
+	const id = sha(...code, JSON.stringify([tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start])]));
+	const dir = join(CACHE, 'audio');
+	const path = join(dir, `${id}.wav`);
+	if (!existsSync(path)) {
+		mkdirSync(dir, { recursive: true });
+		const total = tl.frames / tl.fps;
+		const score = compose(tl, music);
+		const out = silence(total);
+		add(out, score.music, 0, 0.8);
+		const rnd = random(music.seed + 101);
+		const count: Partial<Record<CueKind, number>> = {};
+		for (const c of tl.cues as Cue[]) {
+			const n = (count[c.kind] = (count[c.kind] ?? -1) + 1);
+			// A riser leads into the next chord; everything else belongs to the chord that is sounding.
+			const s = effect(c.kind, n, score.rootAt(c.t), rnd);
+			add(out, s.x, c.t - s.peak, LEVEL[c.kind] * c.gain, c.pan);
+		}
+		limit(out, 0.89);
+		const raw = join(dir, `${id}.raw.wav`);
+		writeWav(raw, out);
+		// Two passes: measure, then one constant gain (linear), so nothing pumps.
+		const m = loudness(raw);
+		const part = join(dir, `${id}.part.wav`);
+		const gain = -14 - m.lufs;
+		const room = -1.5 - m.peakDb;
+		await ffmpeg(['-i', raw, '-af', gain <= room ? `volume=${gain}dB` : `volume=${gain}dB,alimiter=limit=${10 ** (-1.6 / 20)}:attack=3:release=60:level=disabled`, '-ar', String(SR), '-c:a', 'pcm_s24le', part]);
+		renameSync(part, path);
+	}
+	const { lufs, peakDb } = loudness(path);
+	return { path, lufs, peakDb };
+}
+
+/** Integrated loudness (LUFS) and true peak (dBTP) of any audio or video file. */
+export function loudness(path: string): { lufs: number; peakDb: number } {
+	const log = ffmpegLog(['-i', path, '-map', '0:a:0', '-af', 'ebur128=peak=true', '-f', 'null', '-']);
+	const sum = log.slice(log.lastIndexOf('Summary:'));
+	return { lufs: Number(/I:\s+(-?[\d.]+)/.exec(sum)?.[1]), peakDb: Number(/Peak:\s+(-?[\d.]+)/.exec(sum)?.[1]) };
+}

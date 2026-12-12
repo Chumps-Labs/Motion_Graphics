@@ -1,0 +1,56 @@
+// A project is a folder: video.json, brand.json, screens.json, and the files they name.
+import { existsSync, readFileSync } from 'node:fs';
+import { extname, join, resolve } from 'node:path';
+import { fileHash, prepareClip, type Assets } from '@mgs/engine';
+import { Brand, checkReferences, clipFrames, compile, parseWith, Screens, SpecError, Video, type ClipInfo, type Format, type ScreenMap, type Timeline } from '@mgs/spec';
+import { captureScreens } from './capture.ts';
+
+export interface Project { dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; assets: Assets }
+
+function json(dir: string, name: string, fallback?: unknown): unknown {
+	const path = join(dir, name);
+	if (!existsSync(path)) {
+		if (fallback !== undefined) return fallback;
+		throw new SpecError([{ path: name, problem: `not found in ${dir}`, fix: 'a project folder needs video.json and brand.json' }]);
+	}
+	try {
+		return JSON.parse(readFileSync(path, 'utf8'));
+	} catch (e) {
+		throw new SpecError([{ path: name, problem: `not valid JSON: ${(e as Error).message}` }]);
+	}
+}
+
+const inFile = <T>(name: string, f: () => T): T => {
+	try {
+		return f();
+	} catch (e) {
+		if (e instanceof SpecError) throw new SpecError(e.problems.map((p) => ({ ...p, path: `${name}: ${p.path}` })));
+		throw e;
+	}
+};
+
+/** Reads and validates everything, captures the screens and prepares the recordings. Results are cached by content. */
+export async function openProject(path: string): Promise<Project> {
+	const dir = resolve(path);
+	const video = inFile('video.json', () => parseWith(Video, json(dir, 'video.json')));
+	const brand = inFile('brand.json', () => parseWith(Brand, json(dir, 'brand.json')));
+	const wanted = inFile('screens.json', () => parseWith(Screens, json(dir, 'screens.json', {})));
+
+	const logo = join(dir, brand.logo);
+	if (!existsSync(logo)) throw new SpecError([{ path: 'brand.json: logo', problem: `${brand.logo} not found in ${dir}` }]);
+	const key = `logo-${await fileHash(logo)}${extname(logo)}`;
+	const { screens, assets } = await captureScreens(dir, wanted);
+	const problems = checkReferences(video, screens);
+	if (problems.length) throw new SpecError(problems.map((p) => ({ ...p, path: `video.json: ${p.path}` })));
+
+	const clips: Project['clips'] = {};
+	for (const s of video.shots) {
+		if (s.type !== 'clip') continue;
+		const r = await prepareClip(join(dir, s.src), s.from, clipFrames(video, s), video.fps);
+		clips[s.id] = r.clip;
+		assets[r.clip.key] = r.dir;
+	}
+	return { dir, video, brand: { ...brand, logo: key }, screens, clips, assets: { ...assets, [key]: logo } };
+}
+
+export const timelineOf = (p: Project, format: Format): Timeline => compile(p.video, format, { brand: p.brand, screens: p.screens, clips: p.clips });

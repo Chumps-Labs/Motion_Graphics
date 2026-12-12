@@ -1,0 +1,207 @@
+// compile(): spec + brand + screens + format -> timeline. The timeline has exact times (seconds, snapped to frames),
+// camera moves and sound cues. The renderer, the sound mixer and the checker all read this one object.
+import { frameFor, frameRegion, HOME, moveSeconds, through, toStage, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
+import type { Brand, Format, Shot, Video } from './schema.ts';
+
+// ---------------------------------------------------------------- captured screens
+export interface Region { name: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
+export interface ScreenText { text: string; px: number; rect: Rect }
+export interface Screen { name: string; width: number; height: number; /** captured pixels per CSS px */ scale: number; base: string; regions: Region[]; texts: ScreenText[] }
+export type ScreenMap = Record<string, Screen>;
+export interface ClipInfo { key: string; width: number; height: number; frames: number }
+
+// ---------------------------------------------------------------- timeline
+export type CueKind = 'whoosh' | 'swish' | 'click' | 'pop' | 'tick' | 'riser' | 'impact' | 'chime' | 'confirm' | 'bloom';
+/** `t` is where the sound's peak lands, in seconds. */
+export interface Cue { t: number; kind: CueKind; gain: number; pan: number }
+export interface Run { text: string; em: boolean }
+export interface Caption { at: number; runs: Run[] }
+export interface CameraMove { at: number; dur: number; from: Camera; to: Camera; /** region that stays lit while the rest dims */ spot?: string }
+export interface Press { at: number; land: number; x: number; y: number; region: string }
+
+interface Base {
+	id: string;
+	start: number;
+	end: number;
+	/** The shot stays on screen until here, under the next one's transition. */
+	until: number;
+	backdrop: 'brand' | 'paper' | 'ink';
+	transition: { kind: 'push' | 'wipe' | 'cut'; dur: number };
+}
+// Times inside a shot are relative to its start.
+export type TStatement = Base & { type: 'statement'; lines: { at: number; runs: Run[] }[] };
+export type TUi = Base & {
+	type: 'ui'; enter: 'tilt' | 'rise'; window: Rect; settle: number; regionsAt: number;
+	screens: { at: number; name: string }[]; captions: Caption[]; moves: CameraMove[]; presses: Press[];
+};
+export type TLayers = Base & { type: 'ui-layers'; screen: string; explode: number; lines: { at: number; runs: Run[] }[] };
+export type TMetric = Base & { type: 'metric'; value: number; from: number; decimals: number; prefix: string; suffix: string; label: Run[]; countAt: number; countDur: number };
+export type TClip = Base & { type: 'clip'; window: Rect; clip: ClipInfo; captions: Caption[] };
+export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; nameAt: number; ctaAt: number };
+export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TEnd;
+
+export interface Timeline {
+	frame: Frame;
+	fps: number;
+	frames: number;
+	bpm: number;
+	tone: 'corporate' | 'saas' | 'playful';
+	brand: Brand;
+	screens: ScreenMap;
+	shots: TShot[];
+	cues: Cue[];
+}
+
+export interface Sources { brand: Brand; screens: ScreenMap; /** by shot id */ clips?: Record<string, ClipInfo> }
+
+/** "Close *faster*" -> runs. */
+export function runs(text: string): Run[] {
+	return text.split(/(\*[^*]+\*)/).filter(Boolean).map((s) => (/^\*[^*]+\*$/.test(s) ? { text: s.slice(1, -1), em: true } : { text: s, em: false }));
+}
+export const plain = (r: Run[]) => r.map((x) => x.text).join('');
+
+const BACKDROP: Record<Shot['type'], Base['backdrop']> = { statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', 'end-card': 'brand' };
+
+/** Seconds for one clip frame range: how many composition frames a clip shot needs. */
+export const clipFrames = (video: Video, shot: Shot) => Math.ceil(((shot.beats * 60) / video.music.bpm + 1) * video.fps);
+
+export function compile(video: Video, format: Format, src: Sources): Timeline {
+	const f = frameFor(format);
+	const { fps } = video;
+	const beat = 60 / video.music.bpm;
+	const snap = (t: number) => Math.round(t * fps) / fps;
+	const cues: Cue[] = [];
+	const shots: TShot[] = [];
+	let beatAt = 0;
+
+	video.shots.forEach((shot, i) => {
+		const start = snap(beatAt * beat);
+		beatAt += shot.beats;
+		const end = snap(beatAt * beat);
+		const len = end - start;
+		const kind = i === 0 ? 'cut' : video.style.transition;
+		const transition = { kind, dur: kind === 'cut' ? 0 : snap(0.75) } as const;
+		const base: Base = { id: shot.id, start, end, until: end, backdrop: shot.backdrop ?? BACKDROP[shot.type], transition };
+		const prev = shots[i - 1];
+		if (prev) prev.until = Math.min(prev.end + transition.dur, end);
+		const cue = (t: number, k: CueKind, gain = 1, x = f.w / 2) => cues.push({ t: start + t, kind: k, gain, pan: Math.round(((x / f.w) * 2 - 1) * 40) / 100 });
+		if (kind !== 'cut') cue(0.2, 'whoosh', shot.type === 'statement' ? 0.7 : 0.85);
+		const b = (n: number) => snap(start + n * beat) - start; // beat n of this shot
+		// Let a transition open the frame first. The very first shot is already moving at frame 0: it's also the thumbnail.
+		const intro = i === 0 ? -0.3 : kind === 'cut' ? 0 : 0.22;
+
+		switch (shot.type) {
+			case 'statement': {
+				const gap = shot.beats >= shot.lines.length * 2 + 2 ? 1 : 0.5;
+				const lines = shot.lines.map((l, n) => ({ at: snap(intro + n * gap * beat), runs: runs(l) }));
+				lines.forEach((l) => cue(l.at + 0.12, l.runs.some((r) => r.em) ? 'bloom' : 'swish', 0.55));
+				shots.push({ ...base, type: 'statement', lines });
+				break;
+			}
+			case 'ui': {
+				// The first look at the product gets a rise into it.
+				if (i && !shots.some((s) => s.type === 'ui' || s.type === 'clip')) cues.push({ t: start, kind: 'riser', gain: 0.6, pan: 0 });
+				const ui = compileUi(shot, base, f, src.screens, { beat, b, snap, intro, cue, len });
+				shots.push(ui);
+				break;
+			}
+			case 'ui-layers': {
+				const explode = b(shot.beats >= 8 ? 2 : 1);
+				cue(explode + 0.35, 'whoosh', 0.9);
+				cue(explode + 0.75, 'bloom', 0.8);
+				const lines = shot.lines.map((l, n) => ({ at: snap(explode + 0.3 + n * beat), runs: runs(l) }));
+				shots.push({ ...base, type: 'ui-layers', screen: shot.screen, explode, lines });
+				break;
+			}
+			case 'metric': {
+				const countAt = snap(intro + 0.1);
+				const land = b(Math.min(3, shot.beats - 1));
+				const countDur = land - countAt;
+				// Ticks slow down with the count (it eases out), then the number lands with a soft hit.
+				for (let n = 1; n <= 9; n++) cue(countAt + countDur * (1 - (1 - n / 10) ** 0.45), 'tick', 0.35 + n * 0.03);
+				cue(land, 'impact', 0.6);
+				shots.push({ ...base, type: 'metric', value: shot.value, from: shot.from, decimals: shot.decimals, prefix: shot.prefix, suffix: shot.suffix, label: runs(shot.label), countAt, countDur });
+				break;
+			}
+			case 'clip': {
+				const clip = src.clips?.[shot.id];
+				if (!clip) throw new Error(`shot "${shot.id}": the recording was not prepared`);
+				const window = windowRect(f, clip.width, clip.height, !!shot.caption);
+				shots.push({ ...base, type: 'clip', window, clip, captions: shot.caption ? [{ at: snap(intro + 0.1), runs: runs(shot.caption) }] : [] });
+				break;
+			}
+			case 'end-card': {
+				const ctaAt = b(Math.min(2, shot.beats - 1));
+				cue(0.1, 'impact', 1);
+				cue(0.35, 'chime', 0.7);
+				cue(ctaAt + 0.08, 'pop', 0.8);
+				if (i) cues.push({ t: start, kind: 'riser', gain: 0.7, pan: 0 });
+				shots.push({ ...base, type: 'end-card', cta: runs(shot.cta), tagline: runs(shot.tagline ?? ''), nameAt: snap(intro + 0.1), ctaAt });
+				break;
+			}
+		}
+	});
+	const frames = Math.round(beatAt * beat * fps);
+	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t) };
+}
+
+interface UiTools { beat: number; len: number; intro: number; b: (n: number) => number; snap: (t: number) => number; cue: (t: number, k: CueKind, gain?: number, x?: number) => void }
+
+function compileUi(shot: Extract<Shot, { type: 'ui' }>, base: Base, f: Frame, screens: ScreenMap, { b, snap, intro, cue }: UiTools): TUi {
+	let screen = screens[shot.screen];
+	const captioned = !!shot.caption || shot.actions.some((a) => a.caption);
+	const window = windowRect(f, screen.width, screen.height, captioned);
+	const captions: Caption[] = shot.caption ? [{ at: snap(intro + 0.15), runs: runs(shot.caption) }] : [];
+	const seen = [{ at: 0, name: shot.screen }];
+	const moves: CameraMove[] = [];
+	const presses: Press[] = [];
+
+	// The window arrives and settles first; the remaining beats are shared between the actions.
+	const n = shot.actions.length;
+	const fixed = shot.actions.reduce((s, a) => s + (a.beats ?? 0), 0);
+	const open = shot.actions.filter((a) => !a.beats).length;
+	const lead = !n ? shot.beats : open ? Math.max(2, Math.min(4, shot.beats - fixed - open * 3)) : Math.max(2, shot.beats - fixed);
+	const share = open ? Math.max(2, Math.floor((shot.beats - lead - fixed) / open)) : 0;
+	const settle = snap(intro + 0.95);
+	const regionsAt = snap(intro * 0.5); // the window arrives with its content
+	for (let i = 0; i < Math.min(3, screen.regions.length); i++) cue(regionsAt + 0.1 + i * 0.09, 'tick', 0.4);
+
+	let cam = HOME(f);
+	let at = lead;
+	const rectOf = (name: string) => toStage(window, screen.width, screen.regions.find((r) => r.name === name)!.rect);
+	const maxZoom = (screen.scale * screen.width) / window.w; // one captured pixel per output pixel
+	const go = (t: number, to: Camera, spot?: string) => {
+		const dur = snap(moveSeconds(f, cam, to));
+		moves.push({ at: t, dur, from: cam, to, spot });
+		cue(t + dur * 0.5, 'whoosh', 0.5);
+		cam = to;
+	};
+	for (const a of shot.actions) {
+		const t = b(at);
+		const beats = a.beats ?? share;
+		if (a.caption) captions.push({ at: snap(t + 0.1), runs: runs(a.caption) });
+		if ('click' in a) {
+			const r = rectOf(a.click);
+			const view = through(f, cam, r);
+			const inside = view.x >= f.safe.x && view.x + view.w <= f.safe.x + f.safe.w && view.y >= f.caption.y + f.caption.h && view.y + view.h <= f.h * 0.94;
+			if (!inside) {
+				// Show the button with its surroundings, not alone: at least half the window's width, kept inside the window.
+				const w = Math.min(window.w, Math.max(r.w, window.w * 0.5));
+				const h = Math.max(r.h, w * 0.5);
+				const x = Math.min(Math.max(window.x, r.x + r.w / 2 - w / 2), window.x + window.w - w);
+				go(t, frameRegion(f, { x, y: Math.max(window.y, r.y + r.h / 2 - h / 2), w, h }, maxZoom));
+			}
+			const press = b(at + (beats >= 4 ? 2 : 1));
+			presses.push({ at: t, land: snap(press - 0.1), x: r.x + r.w * 0.62, y: r.y + r.h * 0.6, region: a.click });
+			cue(press, 'click', 1, through(f, cam, r).x);
+			if (a.to) {
+				screen = screens[a.to];
+				seen.push({ at: snap(press + 0.1), name: a.to });
+				cue(press + 0.35, 'confirm', 0.8);
+			}
+		} else if (a.zoom === 'out') go(t, HOME(f));
+		else go(t, frameRegion(f, rectOf(a.zoom), maxZoom), a.zoom);
+		at += beats;
+	}
+	return { ...base, type: 'ui', enter: shot.enter, window, settle, regionsAt, screens: seen, captions, moves, presses };
+}

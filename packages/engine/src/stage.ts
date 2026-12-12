@@ -1,0 +1,145 @@
+// The stage: one browser page that shows a timeline and can be moved to any time. Rendering, stills and checks use it.
+import { createReadStream, existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createServer, type Server } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import puppeteer, { type Browser, type CDPSession, type Page } from 'puppeteer-core';
+import type { Timeline } from '@mgs/spec';
+import { chromePath, sha } from './env.ts';
+
+const require = createRequire(import.meta.url);
+const MIME: Record<string, string> = { '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+
+// OFL fonts from npm. Every font in the spec's FONTS list needs an entry here.
+const FONT_FILES = [
+	{ family: 'Instrument Sans', weight: '400 700', file: '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2' },
+	{ family: 'Inter', weight: '100 900', file: '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2' },
+	{ family: 'JetBrains Mono', weight: '400', file: '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2' },
+].map((f, i) => ({ ...f, key: `font-${i}.woff2`, path: require.resolve(f.file) }));
+
+let bundled: Promise<{ code: string; hash: string }> | undefined;
+/** The browser code (React and the shot types) as one script. Its hash is part of every cache key. */
+export const bundle = () => (bundled ??= (async () => {
+	const entry = fileURLToPath(import.meta.resolve('@mgs/motion/page'));
+	const r = await build({ entryPoints: [entry], bundle: true, minify: true, write: false, format: 'iife', jsx: 'automatic', target: 'chrome140', define: { 'process.env.NODE_ENV': '"production"' } });
+	const code = r.outputFiles[0].text;
+	return { code, hash: sha(code) };
+})());
+
+/** Asset key -> file path, or folder path for a recording's frames. */
+export type Assets = Record<string, string>;
+
+/** A private web server for one job. The project's dev servers use ports 5100-5119; jobs take 5120-5199. */
+export async function serve(timeline: Timeline, assets: Assets): Promise<{ url: string; close: () => void }> {
+	const { code } = await bundle();
+	const fonts = FONT_FILES.map(({ family, weight, key }) => ({ family, weight, key }));
+	const data = JSON.stringify({ timeline, fonts }).replace(/</g, '\\u003c');
+	const html = `<!doctype html><meta charset="utf-8"><body><div id="stage"></div><script id="data" type="application/json">${data}</script><script src="/page.js"></script>`;
+	const files: Assets = { ...assets, ...Object.fromEntries(FONT_FILES.map((f) => [f.key, f.path])) };
+	const memory = new Map<string, Promise<Buffer>>(); // every worker loads the same pictures for every chunk
+	const server = createServer((req, res) => {
+		const path = decodeURIComponent(new URL(req.url!, 'http://x').pathname);
+		if (path === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end(html);
+		if (path === '/page.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(code);
+		const [, kind, key, sub] = /^\/(asset)\/([\w.-]+)(?:\/([\w-]+\.jpg))?$/.exec(path) ?? [];
+		const file = kind && files[key] ? (sub ? join(files[key], sub) : files[key]) : undefined;
+		if (!file || !existsSync(file)) return res.writeHead(404).end();
+		res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream', 'cache-control': 'max-age=3600' });
+		if (sub) return void createReadStream(file).pipe(res);
+		if (!memory.has(file)) memory.set(file, readFile(file));
+		memory.get(file)!.then((b) => res.end(b), () => res.destroy());
+	});
+	const port = await listen(server);
+	return { url: `http://127.0.0.1:${port}/`, close: () => { server.closeAllConnections(); server.close(); } };
+}
+
+async function listen(server: Server): Promise<number> {
+	const offset = Math.floor(Math.random() * 80);
+	for (let i = 0; i < 80; i++) {
+		const port = 5120 + ((i + offset) % 80);
+		const ok = await new Promise<boolean>((res, rej) => {
+			const fail = (e: NodeJS.ErrnoException) => (e.code === 'EADDRINUSE' || e.code === 'EACCES' ? res(false) : rej(e));
+			server.once('error', fail);
+			server.listen(port, '127.0.0.1', () => { server.off('error', fail); res(true); });
+		});
+		if (ok) return port;
+	}
+	throw new Error('No free port between 5120 and 5199');
+}
+
+export type Gl = 'gpu' | 'software';
+
+export async function launch(gl: Gl, profile: string): Promise<Browser> {
+	return puppeteer.launch({
+		executablePath: await chromePath(),
+		headless: 'shell',
+		userDataDir: profile,
+		args: [
+			...(gl === 'gpu' ? ['--use-angle=d3d11', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
+			// Without these two, every screenshot waits about five refreshes of a 60 Hz display that doesn't exist.
+			'--disable-gpu-vsync', '--disable-frame-rate-limit',
+			// Nothing from a job is reused, and every file written gets scanned by Windows Defender.
+			'--disable-gpu-shader-disk-cache', '--disk-cache-size=1', '--media-cache-size=1',
+			'--disable-partial-raster', '--hide-scrollbars', '--force-color-profile=srgb', '--disable-lcd-text', '--font-render-hinting=none', '--mute-audio',
+		],
+	});
+}
+
+export class Stage {
+	page: Page;
+	private cdp: CDPSession;
+	private url: string;
+	errors: string[] = [];
+	private constructor(page: Page, cdp: CDPSession, url: string) {
+		this.page = page;
+		this.cdp = cdp;
+		this.url = url;
+		page.on('pageerror', (e) => this.errors.push(e instanceof Error ? e.message : String(e)));
+		page.on('requestfailed', (r) => this.errors.push(`could not load ${r.url()}`));
+		page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) this.errors.push(`${r.status()} for ${r.url()}`); });
+	}
+
+	static async open(browser: Browser, url: string, w: number, h: number): Promise<Stage> {
+		const page = await browser.newPage();
+		await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
+		const stage = new Stage(page, await page.createCDPSession(), url);
+		await stage.reset();
+		return stage;
+	}
+
+	/** Loads the page afresh, so what was drawn before can't affect the next frame. */
+	async reset(): Promise<void> {
+		await this.page.goto(this.url, { waitUntil: 'load' });
+		await this.page.evaluate('window.mgsReady');
+		this.check();
+	}
+
+	/** Shows time t. Resolves once every picture that frame needs is decoded. `hold` keeps the background as it was. */
+	async seek(t: number, hold = false): Promise<void> {
+		await this.call(`mgsSeek(${t},${hold})`, t);
+	}
+
+	/** Shows time t, and returns the fastest visible movement around it in pixels per frame. */
+	async measure(t: number): Promise<number> {
+		return (await this.call(`mgsMeasure(${t})`, t)) as number;
+	}
+
+	private async call(expression: string, t: number): Promise<unknown> {
+		const r = await this.cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+		if (r.exceptionDetails) throw new Error(`Drawing ${t.toFixed(3)} s failed: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`);
+		this.check();
+		return r.result.value;
+	}
+
+	async shoot(type: 'jpeg' | 'png' = 'jpeg'): Promise<Buffer> {
+		const { data } = await this.cdp.send('Page.captureScreenshot', { format: type, ...(type === 'jpeg' ? { quality: 96 } : {}), optimizeForSpeed: true });
+		return Buffer.from(data, 'base64');
+	}
+
+	private check() {
+		if (this.errors.length) throw new Error(`The page reported: ${[...new Set(this.errors)].slice(0, 5).join('; ')}`);
+	}
+}

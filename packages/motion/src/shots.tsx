@@ -1,0 +1,294 @@
+// The shot types. Each is a pure function of the timeline and the time since the shot began.
+import type { CSSProperties, ReactNode } from 'react';
+import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TEnd, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
+import { assetUrl, Pic } from './assets.tsx';
+import { inks, tint } from './backdrop.tsx';
+import { clamp, ease, lerp, pop, prog } from './time.ts';
+import { Captions, fit, Kinetic } from './type.tsx';
+
+const fill: CSSProperties = { position: 'absolute', inset: 0 };
+const box = (r: Rect): CSSProperties => ({ position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h });
+
+interface Props<T extends TShot> { tl: Timeline; shot: T; t: number }
+export function Shot({ tl, shot, t }: Props<TShot>): ReactNode {
+	switch (shot.type) {
+		case 'statement': return <Statement tl={tl} shot={shot} t={t} />;
+		case 'ui': return <Ui tl={tl} shot={shot} t={t} />;
+		case 'ui-layers': return <Layers tl={tl} shot={shot} t={t} />;
+		case 'metric': return <Metric tl={tl} shot={shot} t={t} />;
+		case 'clip': return <Clip tl={tl} shot={shot} t={t} />;
+		case 'end-card': return <EndCard tl={tl} shot={shot} t={t} />;
+	}
+}
+
+// ---------------------------------------------------------------- statement
+function Statement({ tl: { frame: f, brand }, shot, t }: Props<TStatement>) {
+	const { text, em } = inks(brand, shot.backdrop);
+	const area = f.format === '16:9' ? { x: 150, y: 140, w: 1620, h: 800 } : f.portrait ? { x: 84, y: 330, w: 850, h: 850 } : { x: 80, y: 120 * f.u, w: 920, h: f.h - 240 };
+	const grow = 1.05; // slow push-in; the type is fitted at its largest, so it never leaves the safe area
+	const fitted = fit(shot.lines.map((l) => l.runs), { w: area.w / grow, h: area.h / grow }, f.format === '16:9' ? 196 : f.portrait ? 190 : 150, brand.fonts.display, 700, 1.02);
+	return (
+		<div style={{ ...box(area), display: 'flex', flexDirection: 'column', justifyContent: 'center', transform: `scale(${lerp(1, grow, t / (shot.end - shot.start))})`, transformOrigin: '0 50%' }}>
+			<Kinetic fitted={fitted} font={brand.fonts.display} weight={700} t={t} at={shot.lines.map((l) => l.at)} by="letter" color={text} em={em} />
+		</div>
+	);
+}
+
+// ---------------------------------------------------------------- the product window
+interface LayerLook { opacity?: number; transform?: string; clip?: string; shadow?: number; ring?: number }
+
+/** A captured screen's background: the page without its regions. */
+const Base = ({ screen, w, opacity = 1 }: { screen: Screen; w: number; opacity?: number }) => <Pic src={assetUrl(screen.base)} style={{ ...fill, width: w, height: (screen.height * w) / screen.width, opacity }} />;
+
+/** A captured screen's regions, each as its own picture. */
+function Regions({ screen, w, brand, look }: { screen: Screen; w: number; brand: Brand; look: (region: string, i: number) => LayerLook | null }) {
+	const s = w / screen.width;
+	return (
+		<>
+			{screen.regions.map((r, i) => {
+				const l = look(r.name, i);
+				if (!l) return null;
+				return (
+					<div key={r.name} style={{ position: 'absolute', left: r.rect.x * s, top: r.rect.y * s, width: r.rect.w * s, height: r.rect.h * s, opacity: l.opacity, transform: l.transform, clipPath: l.clip, transformStyle: 'preserve-3d' }}>
+						{!!l.shadow && <div style={{ ...fill, borderRadius: 16 * s, boxShadow: `0 ${30 * l.shadow}px ${70 * l.shadow}px ${-12 * l.shadow}px ${tint(brand.colours.ink, brand.colours.primary, 0.3).replace(')', ` / ${0.42 * l.shadow})`)}` }} />}
+						<Pic src={assetUrl(r.layer)} style={{ position: 'absolute', left: (r.pic.x - r.rect.x) * s, top: (r.pic.y - r.rect.y) * s, width: r.pic.w * s, height: r.pic.h * s }} />
+						{!!l.ring && <div style={{ position: 'absolute', inset: -5 * s, borderRadius: 18 * s, border: `${3.5 * s}px solid ${brand.colours.primary}`, opacity: l.ring }} />}
+					</div>
+				);
+			})}
+		</>
+	);
+}
+
+const windowStyle = (brand: Brand): CSSProperties => ({
+	borderRadius: 22, overflow: 'hidden', background: '#fff',
+	boxShadow: `0 0 0 1px ${tint(brand.colours.ink, brand.colours.paper, 0.86)}, 0 50px 120px -30px ${tint(brand.colours.ink, brand.colours.primary, 0.5).replace(')', ' / .38)')}, 0 12px 30px -12px ${tint(brand.colours.ink, brand.colours.primary, 0.4).replace(')', ' / .2)')}`,
+});
+
+function Cursor({ brand, press }: { brand: Brand; press: number }) {
+	return (
+		<svg width={64} height={64} viewBox="0 0 24 24" style={{ position: 'absolute', left: -9, top: -5, overflow: 'visible', transform: `scale(${1 - press * 0.18})`, transformOrigin: '20% 10%', filter: 'drop-shadow(0 7px 9px rgb(10 14 40 / .34))' }}>
+			<path d="M4 2l15 11.2-6.6.9-3.4 6.1z" fill={brand.colours.ink} stroke="#fff" strokeWidth={1.5} strokeLinejoin="round" />
+		</svg>
+	);
+}
+
+function cameraAt(shot: TUi, home: Camera, t: number): { cam: Camera; spots: Map<string, number>; dim: number } {
+	let cam = home;
+	let dim = 0;
+	const spots = new Map<string, number>();
+	for (const m of shot.moves) {
+		if (t < m.at) break;
+		const p = prog(t, m.at, m.dur, ease.camera);
+		cam = mixCamera(m.from, m.to, p);
+		const q = prog(t, m.at + m.dur * 0.35, m.dur * 0.65, ease.move);
+		for (const [k, v] of spots) spots.set(k, v * (1 - q));
+		if (m.spot) spots.set(m.spot, Math.max(spots.get(m.spot) ?? 0, q));
+		dim = lerp(dim, m.spot ? 1 : 0, q);
+	}
+	return { cam, spots, dim };
+}
+
+function Ui({ tl: { frame: f, brand, screens, tone }, shot, t }: Props<TUi>) {
+	const { text, em } = inks(brand, shot.backdrop);
+	const { cam, spots, dim } = cameraAt(shot, HOME(f), t);
+	const p = prog(t, 0.05, 1.05, ease.expo);
+	const tilt = shot.enter === 'tilt' ? 1 - prog(t, 0.1, 1.15, ease.move) : 0;
+	const springy = pop(tone);
+	const s = shot.window.w / screens[shot.screens[0].name].width;
+	const at = shot.screens.findLastIndex((x) => t >= x.at);
+	const now = shot.screens[at];
+	const screen = screens[now.name];
+	const before = at > 0 ? screens[shot.screens[at - 1].name] : undefined;
+	const old = new Map(before?.regions.map((r) => [r.name, r.layer]));
+	const pressOf = (region: string) => shot.presses.reduce((v, c) => (c.region === region ? Math.max(v, tap(t, c.land + 0.1)) : v), 0);
+	const faded = 1 - dim * 0.86;
+
+	// Regions whose picture changed arrive one after another; the rest stay still.
+	const changed = screen.regions.filter((r) => old.get(r.name) !== r.layer).map((r) => r.name);
+	const swapped = (name: string) => now.at + changed.indexOf(name) * 0.07;
+	const look = (name: string, i: number): LayerLook => {
+		const start = at === 0 ? shot.regionsAt + Math.min(i, 6) * 0.08 : swapped(name);
+		const q = at > 0 && !changed.includes(name) ? 1 : prog(t, start, at ? 0.42 : 0.55, at ? springy : ease.enter);
+		const spot = spots.get(name) ?? 0;
+		const press = pressOf(name);
+		return {
+			opacity: clamp(q * (at ? 3 : 1.4)) * lerp(faded, 1, spot),
+			transform: at ? `scale(${lerp(0.94, 1, q) + spot * 0.012 - press * 0.03})` : `translateY(${(1 - q) * 30 * s}px) scale(${1 + spot * 0.012 - press * 0.03})`,
+			shadow: spot * 0.8,
+			ring: press,
+		};
+	};
+	const settled = { opacity: faded };
+	const mask = shot.captions.length ? `linear-gradient(180deg, transparent ${f.caption.y + f.caption.h * 0.86}px, #000 ${f.caption.y + f.caption.h + 26}px)` : undefined;
+	const last = shot.presses.at(-1);
+	const cursorOn = shot.presses.length && last ? clamp((t - shot.presses[0].at) / 0.2) * (1 - clamp((t - last.land - 0.9) / 0.3)) : 0;
+	const cur = cursorAt(shot, t);
+	const drift = lerp(1, 1.025, clamp(t / (shot.end - shot.start)));
+	return (
+		<>
+			<div style={{ ...fill, maskImage: mask }}>
+				<div data-m="" style={{ ...fill, transformOrigin: '0 0', transform: `translate(${f.w / 2 - cam.cx * cam.z}px, ${f.h / 2 - cam.cy * cam.z}px) scale(${cam.z})` }}>
+					<div style={{ ...fill, perspective: 2400, perspectiveOrigin: '50% 40%' }}>
+						<div data-m="" style={{ ...box(shot.window), transformOrigin: '50% 30%', transform: `translateY(${(1 - p) * f.h * 0.62}px) rotateX(${tilt * 26}deg) rotateY(${tilt * -16}deg) rotateZ(${tilt * 2}deg) scale(${lerp(0.9, 1, p) * drift})` }}>
+							<div data-window="" style={{ ...fill, ...windowStyle(brand) }}>
+								{before && <Base screen={before} w={shot.window.w} opacity={faded} />}
+								<Base screen={screen} w={shot.window.w} opacity={faded * (before ? prog(t, now.at, 0.25, ease.linear) : 1)} />
+								{/* The old picture of a changed region stays until its replacement has landed on it. */}
+								{before && <Regions screen={before} w={shot.window.w} brand={brand} look={(n) => (changed.includes(n) && t < swapped(n) + 0.3 ? settled : null)} />}
+								<Regions screen={screen} w={shot.window.w} brand={brand} look={look} />
+							</div>
+							{cursorOn > 0 && (
+								<div data-m="" style={{ position: 'absolute', left: cur.x - shot.window.x, top: cur.y - shot.window.y, opacity: cursorOn, transform: `scale(${1 / cam.z})`, transformOrigin: '0 0' }}>
+									{shot.presses.map((c, i) => {
+										const r = prog(t, c.land + 0.1, 0.5, ease.enter);
+										return r > 0 && r < 1 && <div key={i} style={{ position: 'absolute', left: -60 * r, top: -60 * r, width: 120 * r, height: 120 * r, borderRadius: '50%', border: `4px solid ${brand.colours.primary}`, opacity: 1 - r }} />;
+									})}
+									<Cursor brand={brand} press={shot.presses.reduce((v, c) => Math.max(v, tap(t, c.land + 0.1)), 0)} />
+								</div>
+							)}
+						</div>
+					</div>
+				</div>
+			</div>
+			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={f.format === '16:9' ? 'center' : 'left'} />
+		</>
+	);
+}
+
+/** Down in 80 ms, up in 220 ms, around the moment of the click. */
+const tap = (t: number, at: number) => prog(t, at - 0.06, 0.08, ease.linear) - prog(t, at + 0.04, 0.22, ease.enter);
+
+function cursorAt(shot: TUi, t: number): { x: number; y: number } {
+	const w = shot.window;
+	let from = { x: w.x + w.w * 0.9, y: w.y + w.h * 0.98 };
+	for (const c of shot.presses) {
+		if (t < c.land) {
+			const p = prog(t, c.at, c.land - c.at, ease.move);
+			const bend = Math.sin(p * Math.PI) * Math.hypot(c.x - from.x, c.y - from.y) * 0.12; // hands move in arcs
+			return { x: lerp(from.x, c.x, p) - bend * 0.5, y: lerp(from.y, c.y, p) - bend };
+		}
+		from = c;
+	}
+	return from;
+}
+
+// ---------------------------------------------------------------- exploded layers
+function Layers({ tl: { frame: f, brand, screens }, shot, t }: Props<TLayers>) {
+	const { text, em } = inks(brand, shot.backdrop);
+	const screen = screens[shot.screen];
+	const wide = f.format === '16:9';
+	const p = prog(t, shot.explode, 1.15, ease.camera);
+	const turn = clamp((t - shot.explode) / (shot.end - shot.start - shot.explode));
+	const arrive = prog(t, 0.1, 0.9, ease.expo);
+	const w = wide ? 1080 : f.portrait ? 900 : 820;
+	const h = (w / screen.width) * screen.height;
+	const home = { x: wide ? f.w / 2 : f.w / 2, y: wide ? f.h / 2 : f.portrait ? 900 : f.h * 0.6 };
+	const away = { x: wide ? 1310 : f.w / 2 + 10, y: wide ? 640 : f.portrait ? 1010 : f.h * 0.7 };
+	const area = wide ? { x: 110, y: 270, w: 640, h: 540 } : { x: f.caption.x, y: f.caption.y, w: f.caption.w, h: f.caption.h + (f.portrait ? 40 : 60) };
+	const fitted = fit(shot.lines.map((l) => l.runs), area, wide ? 112 : f.caption.size, brand.fonts.display, 700, 1.04);
+	// Regions further from the viewer rise higher, so a lifted layer never hides the one behind it.
+	const depth = (r: Rect) => (r.y + r.h / 2) * 0.87 - (r.x + r.w / 2) * 0.5;
+	const order = [...screen.regions].sort((a, b) => depth(b.rect) - depth(a.rect)).map((r) => r.name);
+	const s = w / screen.width;
+	return (
+		<>
+			<div style={{ ...fill, perspective: 2600 }}>
+				<div data-m="" style={{ position: 'absolute', left: lerp(home.x, away.x, p) - w / 2, top: lerp(home.y, away.y, p) - h / 2 + (1 - arrive) * f.h * 0.5, width: w, height: h, transformStyle: 'preserve-3d', transform: `rotateX(${p * 52}deg) rotateZ(${p * -30 - turn * 7}deg) scale(${lerp(1, wide ? 0.92 : 0.86, p)})` }}>
+					<div data-window="" style={{ ...fill, ...windowStyle(brand) }}>
+						<Base screen={screen} w={w} />
+						{screen.regions.map((r) => <div key={r.name} style={{ position: 'absolute', left: r.rect.x * s, top: r.rect.y * s, width: r.rect.w * s, height: r.rect.h * s, borderRadius: 10, background: tint(brand.colours.paper, brand.colours.primary, 0.08), opacity: p }} />)}
+					</div>
+					<div style={{ ...fill, transformStyle: 'preserve-3d' }}>
+						<Regions screen={screen} w={w} brand={brand} look={(name) => {
+							const k = order.indexOf(name) / Math.max(1, order.length - 1);
+							const q = prog(t, shot.explode + (1 - k) * 0.22, 1.05, ease.camera);
+							return { transform: `translateZ(${1 + q * w * lerp(0.07, 0.25, k)}px)`, shadow: q * 0.75 };
+						}} />
+					</div>
+				</div>
+			</div>
+			<div style={{ ...box(area), display: 'flex', flexDirection: 'column', justifyContent: wide ? 'center' : 'flex-start' }}>
+				<Kinetic fitted={fitted} font={brand.fonts.display} weight={700} t={t} at={shot.lines.map((l) => l.at)} by="letter" color={text} em={em} />
+			</div>
+		</>
+	);
+}
+
+// ---------------------------------------------------------------- metric
+function Metric({ tl: { frame: f, brand, tone, fps }, shot, t }: Props<TMetric>) {
+	const { text, em } = inks(brand, shot.backdrop);
+	const wide = f.format === '16:9';
+	const p = prog(t, shot.countAt, shot.countDur, ease.move);
+	// Digits change, they don't move: one value per frame, or motion blur would smear two numbers into each other.
+	const v = lerp(shot.from, shot.value, prog(Math.round(t * fps) / fps, shot.countAt, shot.countDur, ease.move));
+	const show = (n: number) => `${shot.prefix}${n.toLocaleString('en-US', { minimumFractionDigits: shot.decimals, maximumFractionDigits: shot.decimals })}${shot.suffix}`;
+	// Size for the widest number on the way, so the count never changes the layout.
+	const widest = show(Math.abs(shot.from) > Math.abs(shot.value) ? shot.from : shot.value);
+	const W = wide ? 1500 : f.safe.w - 48;
+	const x = wide ? (f.w - W) / 2 : f.safe.x + 24;
+	const size = 0.91 * fit([[{ text: widest.replace(/ /g, '\u00a0'), em: false }]], { w: W, h: f.h }, wide ? 400 : f.portrait ? 330 : 300, brand.fonts.display, 700).size;
+	const label = fit([shot.label], { w: W / 1.04, h: wide ? 160 : 260 }, wide ? 76 : 84, brand.fonts.display, 560, 1.12);
+	const land = shot.countAt + shot.countDur;
+	const hit = prog(t, land - 0.06, 0.1, ease.linear) - prog(t, land + 0.04, 0.5, pop(tone));
+	const inP = prog(t, 0.1, 0.6, ease.expo);
+	const max = Math.max(Math.abs(shot.from), Math.abs(shot.value)) || 1;
+	const mid = f.portrait ? 760 : f.h / 2;
+	return (
+		<div style={{ position: 'absolute', left: x, width: W, top: mid, transform: `translateY(-50%) scale(${lerp(1, 1.04, t / (shot.end - shot.start))})`, transformOrigin: wide ? '50% 50%' : '0 50%', textAlign: wide ? 'center' : 'left' }}>
+			<div style={{ overflow: 'hidden', margin: `0 0 ${size * 0.04}px` }}>
+				<div data-m="" data-text={show(shot.value)} data-size={size} style={{ fontFamily: `"${brand.fonts.display}"`, fontWeight: 700, fontSize: size, lineHeight: 1.04, letterSpacing: '-0.045em', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', color: p >= 1 ? em : text, transform: `translateY(${(1 - inP) * 105}%) scale(${1 + hit * 0.045})`, transformOrigin: wide ? '50% 60%' : '0 60%' }}>{show(v)}</div>
+			</div>
+			<div style={{ height: 14, borderRadius: 9, background: tint(text, brand.colours[shot.backdrop === 'brand' ? 'primary' : shot.backdrop], 0.82), margin: `${size * 0.06}px 0 ${size * 0.15}px`, overflow: 'hidden', opacity: inP }}>
+				<div data-m="" style={{ height: '100%', width: `${(Math.abs(v) / max) * 100}%`, borderRadius: 9, background: em }} />
+			</div>
+			<Kinetic fitted={label} font={brand.fonts.display} weight={560} t={t} at={[shot.countAt + 0.15]} by="word" color={text} em={em} align={wide ? 'center' : 'left'} />
+		</div>
+	);
+}
+
+// ---------------------------------------------------------------- recording
+function Clip({ tl: { frame: f, brand, fps }, shot, t }: Props<TClip>) {
+	const { text, em } = inks(brand, shot.backdrop);
+	const p = prog(t, 0.05, 1.0, ease.expo);
+	const n = Math.min(shot.clip.frames - 1, Math.max(0, Math.round(t * fps)));
+	return (
+		<>
+			<div data-m="" data-window="" style={{ ...box(shot.window), ...windowStyle(brand), transform: `translateY(${(1 - p) * f.h * 0.5}px) scale(${lerp(0.94, 1, p)})` }}>
+				<Pic src={assetUrl(`${shot.clip.key}/${n}.jpg`)} style={{ width: '100%', height: '100%' }} />
+			</div>
+			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={f.format === '16:9' ? 'center' : 'left'} />
+		</>
+	);
+}
+
+// ---------------------------------------------------------------- ending
+function EndCard({ tl: { frame: f, brand, tone }, shot, t }: Props<TEnd>) {
+	const { text } = inks(brand, shot.backdrop);
+	const wide = f.format === '16:9';
+	const font = brand.fonts.display;
+	const springy = pop(tone);
+	const icon = wide ? 190 : 210;
+	const name = fit([[{ text: brand.name, em: false }]], { w: wide ? 1200 : 860, h: 400 }, wide ? 210 : 176, font, 700);
+	const tag = shot.tagline.length ? fit([shot.tagline], { w: wide ? 1300 : 860, h: 180 }, wide ? 56 : 62, font, 520, 1.15) : null;
+	const cta = fit([shot.cta], { w: wide ? 1200 : 780, h: 170 }, wide ? 50 : 56, brand.fonts.body, 600, 1.2);
+	const l = prog(t, 0.08, 0.75, springy);
+	const c = prog(t, shot.ctaAt, 0.6, springy);
+	const button = inks({ ...brand, colours: { ...brand.colours, primary: brand.colours.accent } }, 'brand').text;
+	return (
+		<div style={{ position: 'absolute', left: 0, right: 0, top: f.portrait ? 760 : f.h / 2, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(-50%) scale(${lerp(1, 1.035, clamp(t / (shot.end - shot.start)))})` }}>
+			<div style={{ display: 'flex', flexDirection: wide ? 'row' : 'column', alignItems: 'center', gap: wide ? 46 : 40 }}>
+				<div data-m="" style={{ width: icon, height: icon, borderRadius: icon * 0.235, background: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 34px 70px -22px rgb(0 0 0 / .42)', opacity: clamp(l * 3), transform: `scale(${lerp(0.82, 1, l)}) rotate(${(1 - l) * -8}deg)` }}>
+					<Pic src={assetUrl(brand.logo)} style={{ width: icon * 0.62, height: icon * 0.62, objectFit: 'contain' }} />
+				</div>
+				<Kinetic fitted={name} font={font} weight={700} t={t} at={[shot.nameAt]} by="letter" color={text} em={text} />
+			</div>
+			<div style={{ marginTop: wide ? 34 : 40, minHeight: tag ? tag.lines.length * tag.size * 1.15 : 0 }}>
+				{tag && <Kinetic fitted={tag} font={font} weight={520} t={t} at={[shot.nameAt + 0.35]} by="word" color={text} em={text} align="center" />}
+			</div>
+			<div data-m="" data-text={shot.cta.map((r) => r.text).join('')} data-size={cta.size} style={{ marginTop: wide ? 50 : 60, padding: '0.55em 1.15em', borderRadius: 999, background: brand.colours.accent, color: button, fontFamily: `"${brand.fonts.body}"`, fontWeight: 600, fontSize: cta.size, lineHeight: 1.2, letterSpacing: '-0.02em', textAlign: 'center', whiteSpace: 'pre', opacity: clamp(c * 2.5), transform: `translateY(${(1 - c) * 40}px) scale(${lerp(0.94, 1, c)})` }}>
+				{cta.lines.map((line) => line.map((w) => w.text).join(' ')).join('\n')}
+			</div>
+		</div>
+	);
+}

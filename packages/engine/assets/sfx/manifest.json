@@ -1,0 +1,47 @@
+[
+ {
+  "file": "click_001.wav",
+  "kind": "click",
+  "author": "Kenney",
+  "pack": "Interface Sounds",
+  "url": "https://opengameart.org/content/interface-sounds",
+  "licence": "CC0-1.0",
+  "checked": "2026-12-12"
+ },
+ {
+  "file": "select_001.wav",
+  "kind": "tick",
+  "author": "Kenney",
+  "pack": "Interface Sounds",
+  "url": "https://opengameart.org/content/interface-sounds",
+  "licence": "CC0-1.0",
+  "checked": "2026-12-12"
+ },
+ {
+  "file": "select_002.wav",
+  "kind": "tick",
+  "author": "Kenney",
+  "pack": "Interface Sounds",
+  "url": "https://opengameart.org/content/interface-sounds",
+  "licence": "CC0-1.0",
+  "checked": "2026-12-12"
+ },
+ {
+  "file": "drop_002.wav",
+  "kind": "pop",
+  "author": "Kenney",
+  "pack": "Interface Sounds",
+  "url": "https://opengameart.org/content/interface-sounds",
+  "licence": "CC0-1.0",
+  "checked": "2026-12-12"
+ },
+ {
+  "file": "drop_003.wav",
+  "kind": "pop",
+  "author": "Kenney",
+  "pack": "Interface Sounds",
+  "url": "https://opengameart.org/content/interface-sounds",
+  "licence": "CC0-1.0",
+  "checked": "2026-12-12"
+ }
+]

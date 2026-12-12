@@ -1,0 +1,24 @@
+// Pictures. A frame may only be captured once every picture on it is decoded, so each one registers its decode here and
+// the page's seek waits for them all.
+import { useLayoutEffect, useRef, type CSSProperties } from 'react';
+
+const pending = new Set<Promise<unknown>>();
+export async function settle(): Promise<void> {
+	while (pending.size) await Promise.all(pending);
+}
+const track = (p: Promise<unknown>) => {
+	const q = p.finally(() => pending.delete(q));
+	pending.add(q);
+};
+
+export const assetUrl = (key: string) => `/asset/${key}`;
+
+export function Pic({ src, style }: { src: string; style?: CSSProperties }) {
+	const ref = useRef<HTMLImageElement>(null);
+	useLayoutEffect(() => {
+		const img = ref.current!;
+		img.src = src;
+		track(img.decode().catch(() => { throw new Error(`could not decode ${src}`); }));
+	}, [src]);
+	return <img ref={ref} alt="" draggable={false} style={{ display: 'block', ...style }} />;
+}

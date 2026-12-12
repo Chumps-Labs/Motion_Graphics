@@ -1,0 +1,83 @@
+// Parsing with errors an agent can act on: where, what's wrong, and how to fix it.
+import type { z } from 'zod';
+import { Video, type Shot } from './schema.ts';
+import type { ScreenMap } from './timeline.ts';
+
+export interface Problem {
+	path: string;
+	problem: string;
+	fix?: string;
+}
+
+export class SpecError extends Error {
+	problems: Problem[];
+	constructor(problems: Problem[]) {
+		super(problems.map((p) => `${p.path || 'spec'}: ${p.problem}${p.fix ? ` (${p.fix})` : ''}`).join('\n'));
+		this.name = 'SpecError';
+		this.problems = problems;
+	}
+}
+
+const pathOf = (path: PropertyKey[]) => path.map((p) => (typeof p === 'number' ? `[${p}]` : `.${String(p)}`)).join('').replace(/^\./, '');
+
+export function parseWith<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
+	const r = schema.safeParse(input);
+	if (r.success) return r.data;
+	throw new SpecError(r.error.issues.map((i) => {
+		const fix = i.code === 'unrecognized_keys' ? `remove ${i.keys.map((k) => `"${k}"`).join(', ')}`
+			: i.code === 'invalid_union' && 'options' in i && Array.isArray(i.options) ? `use one of: ${i.options.join(', ')}`
+			: i.code === 'invalid_value' ? `use one of: ${i.values.map(String).join(', ')}` : undefined;
+		return { path: pathOf(i.path), problem: i.message, fix };
+	}));
+}
+
+/** Levenshtein distance, for "did you mean". */
+function distance(a: string, b: string): number {
+	let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+	for (let i = 1; i <= a.length; i++) {
+		const row = [i];
+		for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+		prev = row;
+	}
+	return prev[b.length];
+}
+
+const suggest = (got: string, known: string[]) => {
+	const near = known.map((k) => [distance(got, k), k] as const).sort((a, b) => a[0] - b[0])[0];
+	return near && near[0] <= Math.max(2, got.length / 3) ? `did you mean "${near[1]}"?` : `use one of: ${known.join(', ') || 'none defined'}`;
+};
+
+/** Checks names that the schema can't: screens, regions and shot ids. */
+export function checkReferences(video: Video, screens: ScreenMap): Problem[] {
+	const out: Problem[] = [];
+	const seen = new Set<string>();
+	const screenAt = (path: string, n: string) => {
+		if (screens[n]) return screens[n];
+		out.push({ path, problem: `no screen called "${n}"`, fix: suggest(n, Object.keys(screens)) });
+		return undefined;
+	};
+	video.shots.forEach((shot: Shot, i) => {
+		const at = `shots[${i}]`;
+		if (seen.has(shot.id)) out.push({ path: `${at}.id`, problem: `"${shot.id}" is used twice`, fix: 'give every shot its own id' });
+		seen.add(shot.id);
+		if (shot.type === 'ui-layers') screenAt(`${at}.screen`, shot.screen);
+		if (shot.type !== 'ui') return;
+		let screen = screenAt(`${at}.screen`, shot.screen);
+		shot.actions.forEach((a, j) => {
+			const key = 'click' in a ? 'click' : 'zoom';
+			const region = 'click' in a ? a.click : a.zoom;
+			if (screen && region !== 'out' && !screen.regions.some((r) => r.name === region)) {
+				out.push({ path: `${at}.actions[${j}].${key}`, problem: `screen "${screen.name}" has no region "${region}"`, fix: suggest(region, screen.regions.map((r) => r.name)) });
+			}
+			if ('click' in a && a.to) screen = screenAt(`${at}.actions[${j}].to`, a.to);
+		});
+	});
+	return out;
+}
+
+export function parseVideo(input: unknown, screens?: ScreenMap): Video {
+	const video = parseWith(Video, input);
+	const problems = screens ? checkReferences(video, screens) : [];
+	if (problems.length) throw new SpecError(problems);
+	return video;
+}

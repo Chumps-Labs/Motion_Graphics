@@ -1,0 +1,126 @@
+// The scene spec, version 1: what an agent writes and the web app edits. One JSON file per video.
+// It says what each shot shows and for how many beats. It never holds seconds, pixels, colours, fonts or easing:
+// those come from the brand kit, the style and the shot types.
+import { z } from 'zod';
+
+export const SPEC_VERSION = 1 as const;
+
+export const Format = z.enum(['16:9', '9:16', '1:1', '4:5']);
+export type Format = z.infer<typeof Format>;
+
+const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'use lowercase letters, digits and dashes').describe('unique name of this shot');
+const beats = z.int().min(2).max(48).describe('length in beats of the music; multiples of 4 put the next shot on a downbeat');
+const copy = (max: number, what: string) => z.string().min(1).max(max).describe(`${what}. Put *stars* around words to emphasise them`);
+const name = (what: string) => z.string().min(1).describe(what);
+const backdrop = z.enum(['brand', 'paper', 'ink']).optional().describe('background: brand colour, light paper or dark ink. Each shot type has a default');
+
+export const Action = z.union([
+	z.strictObject({
+		click: name('region to click, by name'),
+		to: name('screen that the click leads to').optional(),
+		caption: copy(60, 'headline shown from this action on').optional(),
+		beats: z.int().min(2).optional(),
+	}).describe('the cursor travels to a region and clicks it; with `to`, the UI changes to another captured screen'),
+	z.strictObject({
+		zoom: name('region to zoom into, by name, or "out" for the whole screen'),
+		caption: copy(60, 'headline shown from this action on').optional(),
+		beats: z.int().min(2).optional(),
+	}).describe('the camera moves to a region and everything else dims'),
+]);
+export type Action = z.infer<typeof Action>;
+
+export const Statement = z.strictObject({
+	id, type: z.literal('statement'), beats, backdrop,
+	lines: z.array(copy(40, 'one line of big type, 1-5 words')).min(1).max(3),
+}).describe('full-screen kinetic type: a hook, a problem or a claim');
+
+export const Ui = z.strictObject({
+	id, type: z.literal('ui'), beats, backdrop,
+	screen: name('captured screen to show first'),
+	caption: copy(60, 'headline above the window').optional(),
+	enter: z.enum(['tilt', 'rise']).default('tilt').describe('how the window arrives'),
+	actions: z.array(Action).max(6).default([]),
+}).describe('the real product UI in a window, with a cursor, clicks and zooms');
+
+export const UiLayers = z.strictObject({
+	id, type: z.literal('ui-layers'), beats, backdrop,
+	screen: name('captured screen to pull apart'),
+	lines: z.array(copy(40, 'one line of type beside the layers')).min(1).max(3),
+}).describe('the screen comes apart into floating layers in 3D, one per region');
+
+export const Metric = z.strictObject({
+	id, type: z.literal('metric'), beats, backdrop,
+	value: z.number(),
+	from: z.number().default(0).describe('number the count starts at'),
+	decimals: z.int().min(0).max(2).default(0),
+	prefix: z.string().max(4).default(''),
+	suffix: z.string().max(8).default(''),
+	label: copy(70, 'what the number means'),
+}).describe('one number counting to its value');
+
+export const Clip = z.strictObject({
+	id, type: z.literal('clip'), beats, backdrop,
+	src: name('video file, relative to the project folder'),
+	from: z.number().min(0).default(0).describe('second of the recording to start at'),
+	caption: copy(60, 'headline above the recording').optional(),
+}).describe('a screen recording in a window');
+
+export const EndCard = z.strictObject({
+	id, type: z.literal('end-card'), beats, backdrop,
+	cta: copy(50, 'the one next step, e.g. "Try it free at acme.com"'),
+	tagline: copy(60, 'short line under the logo').optional(),
+}).describe('logo sting and one clear next step; use it last');
+
+export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, EndCard]);
+export type Shot = z.infer<typeof Shot>;
+export type ShotType = Shot['type'];
+
+export const Video = z.strictObject({
+	spec: z.literal(SPEC_VERSION).describe('spec version'),
+	title: z.string().min(1).max(100),
+	formats: z.array(Format).min(1).default(['16:9']),
+	fps: z.union([z.literal(24), z.literal(30), z.literal(60)]).default(30),
+	style: z.strictObject({
+		tone: z.enum(['corporate', 'saas', 'playful']).default('saas').describe('how much motion overshoots'),
+		transition: z.enum(['push', 'wipe', 'cut']).default('push').describe('how shots hand over'),
+	}).prefault({}),
+	music: z.strictObject({
+		bpm: z.int().min(80).max(140).default(120),
+		mood: z.enum(['bright', 'calm', 'driving']).default('bright'),
+		seed: z.int().default(1).describe('change it for a different arrangement'),
+	}).prefault({}),
+	shots: z.array(Shot).min(1).max(30),
+}).describe('A launch video');
+export type Video = z.infer<typeof Video>;
+
+const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'use a six-digit hex colour such as #1B34E8');
+
+export const FONTS = ['Instrument Sans', 'Inter', 'JetBrains Mono'] as const;
+
+export const Brand = z.strictObject({
+	name: z.string().min(1).max(40),
+	logo: name('SVG or PNG file with the logo mark, relative to the project folder'),
+	colours: z.strictObject({
+		primary: colour.describe('main brand colour; fills brand backdrops'),
+		accent: colour.describe('second colour for emphasis and the button'),
+		ink: colour.describe('near-black for text and dark backdrops'),
+		paper: colour.describe('near-white for light backdrops'),
+	}),
+	fonts: z.strictObject({
+		display: z.enum(FONTS).default('Instrument Sans'),
+		body: z.enum(FONTS).default('Inter'),
+	}).prefault({}),
+});
+export type Brand = z.infer<typeof Brand>;
+
+/** Where each named screen comes from. Captured by the studio package into ScreenMap. */
+export const Screens = z.record(z.string(), z.strictObject({
+	html: name('HTML file to capture, relative to the project folder'),
+	state: z.string().optional().describe('passed to the page as its #hash, so one page can have several states'),
+	width: z.int().min(320).max(2560).default(1440),
+	height: z.int().min(320).max(2560).default(900),
+}));
+export type Screens = z.infer<typeof Screens>;
+
+export const videoJsonSchema = () => z.toJSONSchema(Video, { io: 'input' });
+export const brandJsonSchema = () => z.toJSONSchema(Brand, { io: 'input' });
