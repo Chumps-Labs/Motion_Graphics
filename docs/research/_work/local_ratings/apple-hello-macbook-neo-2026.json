@@ -1,0 +1,52 @@
+{
+ "id": "apple-hello-macbook-neo-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 197.0,
+ "usage": {
+  "completion_tokens": 2708,
+  "prompt_tokens": 7619,
+  "total_tokens": 10327,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 5,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 3,
+  "sound": 4,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 9,
+  "style": "live-action",
+  "best_moment_s": 2.5,
+  "weakest": "Ending fades to black with no CTA or URL",
+  "tags": [
+   "hook:product-hero",
+   "hook:sound-led",
+   "src:live-action",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "cam:macro",
+   "cam:whip",
+   "ui:screen-recording",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "ease:motion-blur",
+   "snd:ui-foley",
+   "vo:pro-narrator",
+   "human:hands-on-product",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 0.5-2.75s hook whips the lid into frame and swaps its color mid-air, selling finish options in one gesture.",
+   "Practical foley (knocks at 11.7s, snaps at 37.4s) is synced to on-screen actions, though cut-to-beat alignment sits below chance.",
+   "The Apple logo at 219.0s is the last image before roughly ten seconds of black, leaving no next step."
+  ]
+ }
+}

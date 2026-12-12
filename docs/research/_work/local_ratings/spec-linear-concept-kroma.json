@@ -1,0 +1,64 @@
+{
+ "id": "spec-linear-concept-kroma",
+ "model": "qwen4-35b-a3b",
+ "seconds": 150.1,
+ "usage": {
+  "completion_tokens": 1135,
+  "prompt_tokens": 7262,
+  "total_tokens": 8397,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 3,
+  "motion": 4,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "motion-graphics",
+  "best_moment_s": 19.8,
+  "weakest": "two-second loading spinner is dead time; cuts never lock to the beat",
+  "tags": [
+   "hook:mystery-tease",
+   "src:motion-design",
+   "arc:feature-montage",
+   "cam:3d-orbit",
+   "cam:parallax-layers",
+   "cam:push-pull-2d",
+   "ui:rebuilt-vector",
+   "ui:device-mockup",
+   "ui:floating-panels",
+   "ui:callouts",
+   "cursor:choreographed",
+   "cursor:click-feedback",
+   "type:scale-punch",
+   "type:full-screen-statement",
+   "type:minimal-copy",
+   "col:dark-premium",
+   "col:brand-gradient",
+   "col:glow-bloom",
+   "tr:crossfade",
+   "tr:mask-wipe",
+   "ease:expo-out",
+   "ease:stagger-cascade",
+   "3d:abstract-shapes",
+   "snd:music-only",
+   "vo:none",
+   "end:url",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The first two seconds sit on a 'Loading...' spinner over black (0.25s–2.0s), a deliberate tease but effectively dead time that risks losing scrollers.",
+   "Kinetic type and glow choreography are strong — 'Build' punches full-screen at 5.5s and the MY-2 task bar at 19.8s shows layered, eased motion carrying meaning.",
+   "Audio is a steady 129 BPM bed but sync lift is ~1.0 and audio hits near visual events score 0.54, so the picture is not cut to the music; the orb-to-linear.app ending (41.6s) is a clean but plain URL sting."
+  ]
+ }
+}

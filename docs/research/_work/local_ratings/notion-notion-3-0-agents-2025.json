@@ -1,0 +1,53 @@
+{
+ "id": "notion-notion-3-0-agents-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 199.1,
+ "usage": {
+  "completion_tokens": 2708,
+  "prompt_tokens": 6991,
+  "total_tokens": 9699,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 23.6,
+  "weakest": "Dead logo open and 2.5s static logo card at the end.",
+  "tags": [
+   "hook:logo-first",
+   "src:motion-design",
+   "arc:prompt-then-result",
+   "pace:long-takes",
+   "ui:screen-recording",
+   "ui:floating-panels",
+   "cursor:choreographed",
+   "type:typewriter",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "snd:ui-foley",
+   "snd:music-only",
+   "vo:none",
+   "human:none",
+   "end:url",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 0-1s open is a static logo card broken only by a cursor click, so the promise lands at 1.2s rather than within 1s.",
+   "The prompt-then-result chain (typed prompt at 23.6s, agent output at 28.6s, follow-up at 46.8s) communicates the product's value without narration.",
+   "The 86s URL is followed by a dead 87-89.5s logo hold, and the steady 123 BPM bed shows no cut-to-beat phase lock (R=0.01)."
+  ]
+ }
+}

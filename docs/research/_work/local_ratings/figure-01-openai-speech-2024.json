@@ -1,0 +1,45 @@
+{
+ "id": "figure-01-openai-speech-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 214.0,
+ "usage": {
+  "completion_tokens": 1873,
+  "prompt_tokens": 7066,
+  "total_tokens": 8939,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 4,
+  "motion": 2,
+  "product_shown": 5,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "live-action",
+  "best_moment_s": 94,
+  "weakest": "22s to first cut; end caption clipped off-screen",
+  "tags": [
+   "hook:text-only",
+   "src:live-action",
+   "arc:demo-walkthrough",
+   "pace:long-takes",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "vo:dialogue",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 0–2s title card staggers text lines in over a blurred robot, but the first hard cut doesn't land until 22.1s, leaving the open static.",
+   "Locked-off studio framing from 21.8s onward lets the 10x real-time manipulation demo carry the video with no camera language or motion design.",
+   "The end caption 'FULLY LEARNED, FAST, DEXTEROUS MANIPULATION' is clipped at the frame edge at 128.1s, and the logo sting at 150.7s offers no next step."
+  ]
+ }
+}

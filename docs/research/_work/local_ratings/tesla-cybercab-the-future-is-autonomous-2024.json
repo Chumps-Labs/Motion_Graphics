@@ -1,0 +1,51 @@
+{
+ "id": "tesla-cybercab-the-future-is-autonomous-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 212.4,
+ "usage": {
+  "completion_tokens": 2392,
+  "prompt_tokens": 7795,
+  "total_tokens": 10187,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 3.1,
+  "weakest": "Slow dark opening and a long static logo card.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:live-action",
+   "src:cg-render",
+   "arc:teaser",
+   "pace:constant-fast",
+   "cam:macro",
+   "ui:screen-recording",
+   "type:minimal-copy",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "3d:hardware-render",
+   "snd:music-only",
+   "vo:none",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The opening macro shots (0.0–2.4s) build mood but hold too long before the light-strip reveal at 2.5s.",
+   "Street and interior cuts (10.4–20.0s) land near the steady 129 BPM pulse, giving the teaser a consistent drive.",
+   "The final Tesla logo card (47.1–50.6s) sits static for over three seconds with no CTA, date, or URL."
+  ]
+ }
+}

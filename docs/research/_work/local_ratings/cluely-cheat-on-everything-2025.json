@@ -1,0 +1,49 @@
+{
+ "id": "cluely-cheat-on-everything-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 229.4,
+ "usage": {
+  "completion_tokens": 2847,
+  "prompt_tokens": 8353,
+  "total_tokens": 11200,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 3,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 4,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 54,
+  "weakest": "Cuts miss the beat; small UI text hard to read.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:live-action",
+   "arc:story",
+   "cam:3d-tilt-ui",
+   "ui:floating-panels",
+   "ui:rebuilt-vector",
+   "type:on-ui-labels",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "3d:ui-in-space",
+   "vo:dialogue",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The dark restaurant open with a glowing blue UI frame (0.0–1.5s) builds mood but keeps the product ambiguous until the wordmark lands at 1.75s.",
+   "Floating suggestion panels (e.g. 20.2s, 34.3s) are cleanly composited into the live-action date, though their small type is frequently illegible.",
+   "The red 'Failed to recover' escalation at 50.9–54.4s is the visual peak, yet cuts sit below chance for beat alignment (lift 0.81)."
+  ]
+ }
+}

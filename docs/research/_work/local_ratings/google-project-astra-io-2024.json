@@ -1,0 +1,45 @@
+{
+ "id": "google-project-astra-io-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 156.3,
+ "usage": {
+  "completion_tokens": 1842,
+  "prompt_tokens": 6524,
+  "total_tokens": 8366,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 1,
+  "clarity": 3,
+  "motion": 2,
+  "product_shown": 5,
+  "typography": 2,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "live-action",
+  "best_moment_s": 74,
+  "weakest": "Seven-second dim black text card delays any product reveal",
+  "tags": [
+   "hook:text-only",
+   "src:live-action",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "tr:hard-cut",
+   "cam:pan",
+   "human:hands-on-product",
+   "vo:dialogue",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The opening 0-7.4s is a near-black card with tiny dim text and no product, a dead scroll-stopper.",
+   "From 10.7s the real-time single-take phone demo is the strength: hands-on, live, and clearly showing the assistant working.",
+   "It closes on a bare Gemini sparkle at 134s with no CTA, URL, or next step."
+  ]
+ }
+}

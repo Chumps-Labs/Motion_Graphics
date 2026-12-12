@@ -54,13 +54,10 @@ def sheet_info(vid: str) -> dict:
     t = p.read_text(encoding="utf-8")
     m = re.search(r"## 8\. Pattern tags(.*?)(?=\n## )", t, re.S)
     tags, proposed = [], []
-    if m:
-        for line in m.group(1).splitlines():
-            found = re.findall(r"`([a-z0-9]+:[a-z0-9-]+)`", line)
-            if line.lower().lstrip().startswith("proposed"):
-                proposed += found
-            else:
-                tags += found
+    if m:  # tags may or may not be in backticks; only vocabulary tags count, others are proposals
+        vocab = set(re.findall(r"`([a-z0-9]+:[a-z0-9-]+)`", (RES / "patterns.md").read_text(encoding="utf-8")))
+        for tag in re.findall(r"(?:new:)?([a-z0-9]+:[a-z0-9-]+)", m.group(1)):
+            (tags if tag in vocab else proposed).append(tag)
     made = re.search(r"^made_by:\s*\"?(.*?)\"?\s*$", t, re.M)
     out = {"patterns": sorted(set(tags)), "proposed_patterns": sorted(set(proposed)),
            "made_by": made.group(1) if made else None, "sheet": f"docs/research/sheets/{vid}.md"}

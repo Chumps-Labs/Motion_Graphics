@@ -1,0 +1,54 @@
+{
+ "id": "apple-ios-26-liquid-glass-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 247.3,
+ "usage": {
+  "completion_tokens": 3470,
+  "prompt_tokens": 8861,
+  "total_tokens": 12331,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 2,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 8,
+  "style": "mixed",
+  "best_moment_s": 128.6,
+  "weakest": "Abstract opening delays product and promise past 50 seconds",
+  "tags": [
+   "hook:mystery-tease",
+   "src:keynote-stage",
+   "src:live-action",
+   "src:cg-render",
+   "arc:feature-montage",
+   "pace:breathing",
+   "cam:pan",
+   "cam:ui-zoom-to-detail",
+   "ui:device-mockup",
+   "ui:morph",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "ease:expo-out",
+   "3d:ui-in-space",
+   "3d:abstract-shapes",
+   "human:hands-on-product",
+   "human:lifestyle-actors",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open holds a slow glass-architecture pan for 3.4 s with no product, text, or promise, deferring the announcement to ~52 s.",
+   "The Liquid Glass UI demos (128.6 s lock-screen clock, 166.9 s glass tray) show refined morphing, refraction, and touch response — the strongest motion work.",
+   "Cuts never lock to the 117 BPM pulse (sync lift 0.92, below chance), so the music bed runs independently of the picture rather than driving it."
+  ]
+ }
+}

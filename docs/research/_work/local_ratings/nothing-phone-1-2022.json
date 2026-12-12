@@ -1,0 +1,51 @@
+{
+ "id": "nothing-phone-1-2022",
+ "model": "qwen4-35b-a3b",
+ "seconds": 201.3,
+ "usage": {
+  "completion_tokens": 3878,
+  "prompt_tokens": 6002,
+  "total_tokens": 9880,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 3,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 4,
+  "pacing": 4,
+  "ending": 4,
+  "overall_craft": 7,
+  "style": "live-action",
+  "best_moment_s": 12.9,
+  "weakest": "Fragmented voiceover; ending lacks any call to action.",
+  "tags": [
+   "hook:product-hero",
+   "src:live-action",
+   "arc:feature-montage",
+   "pace:accelerating",
+   "cam:macro",
+   "cam:push-pull-2d",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "ease:linear-drift",
+   "snd:impact-on-logo",
+   "vo:pro-narrator",
+   "end:logo-sting",
+   "fmt:16x9",
+   "human:none"
+  ],
+  "observations": [
+   "The opening turntable rotation of the transparent phone (0.0-2.2s) puts the product hero on screen instantly with clean motion.",
+   "Macro pushes into the Glyph module, speaker grille and camera (9.3s, 15.2s) carry the design story with almost no text.",
+   "The dip to black at 17.8s and the Glyph sting at 19.0s give the ending a designed beat, but it closes on a logo card with no CTA."
+  ]
+ }
+}

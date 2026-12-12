@@ -1,0 +1,45 @@
+{
+ "id": "google-veo-3-reveal-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 171.1,
+ "usage": {
+  "completion_tokens": 2368,
+  "prompt_tokens": 6696,
+  "total_tokens": 9064,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 2,
+  "motion": 3,
+  "product_shown": 2,
+  "typography": null,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 1,
+  "overall_craft": 5,
+  "style": "generated",
+  "best_moment_s": 1.5,
+  "weakest": "No product, branding, or CTA; first 15 seconds lack context.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:generated-footage",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "cam:macro",
+   "cam:pan",
+   "tr:hard-cut",
+   "vo:dialogue",
+   "human:generated-people",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The feather macro lifting off the post at 0.0–1.75s is a striking generated shot, but it promises nothing about the product.",
+   "First spoken dialogue arrives at 15.7s, so the opening 15 seconds give a stranger no context for what they're watching.",
+   "The film simply ends on the violinist at 70.6s with no logo card, CTA, or product name anywhere in the frames."
+  ]
+ }
+}

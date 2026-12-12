@@ -1,0 +1,56 @@
+{
+ "id": "meta-ray-ban-collection-2023",
+ "model": "qwen4-35b-a3b",
+ "seconds": 197.5,
+ "usage": {
+  "completion_tokens": 2613,
+  "prompt_tokens": 6985,
+  "total_tokens": 9598,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 5,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 4,
+  "overall_craft": 8,
+  "style": "mixed",
+  "best_moment_s": 18.5,
+  "weakest": "Audio hits don't sync to picture; ending is a plain retailer card",
+  "tags": [
+   "hook:product-hero",
+   "hook:bold-claim",
+   "src:live-action",
+   "src:cg-render",
+   "arc:feature-montage",
+   "pace:breathing",
+   "cam:macro",
+   "cam:pan",
+   "cam:whip",
+   "ui:callouts",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "tr:whip",
+   "tr:shape-morph",
+   "3d:hardware-render",
+   "3d:abstract-shapes",
+   "vo:pro-narrator",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The 0.0–1.5s open pairs a worn-glasses close-up with the claim line and a cut at 0.6s, so the product and promise land inside the first second.",
+   "The 15.5–20.6s dark-red CG sequence (ripple rings, hardware render, lens morph) is the only designed motion and it carries the 'capture' feature beat.",
+   "Cut-to-beat alignment is near chance (R=0.018, lift 1.20) and audio hits near visual events score below chance (0.65), so the music bed drives rather than cuts with the picture."
+  ]
+ }
+}

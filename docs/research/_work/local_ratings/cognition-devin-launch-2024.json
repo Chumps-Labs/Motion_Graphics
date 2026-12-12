@@ -1,0 +1,57 @@
+{
+ "id": "cognition-devin-launch-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 155.5,
+ "usage": {
+  "completion_tokens": 1780,
+  "prompt_tokens": 6564,
+  "total_tokens": 8344,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 90,
+  "weakest": "Dead black open and a logo-only ending with no CTA.",
+  "tags": [
+   "hook:product-hero",
+   "src:talking-head",
+   "src:motion-design",
+   "arc:demo-walkthrough",
+   "pace:long-takes",
+   "ui:screen-recording",
+   "ui:floating-panels",
+   "ui:callouts",
+   "ui:data-animating",
+   "type:full-screen-statement",
+   "type:minimal-copy",
+   "type:on-ui-labels",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "snd:music-only",
+   "vo:founder",
+   "vo:burned-captions",
+   "human:founder-on-camera",
+   "proof:metrics",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open burns 2.5s on black and a slow fade-in of a dim IDE before the founder appears at 2.75s, wasting the scroll-stopping window.",
+   "The demo is a single long-take screen recording (median shot 24.9s) with step captions like 'First, Devin reads a repo...' at 25.7s, so clarity comes from narration rather than motion design.",
+   "The SWE-bench bar chart at 90.7s is the strongest visual beat, but the film then trails off into a plain Cognition logo card from 105.5s with no URL or call to action."
+  ]
+ }
+}

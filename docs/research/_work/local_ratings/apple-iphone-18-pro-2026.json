@@ -1,0 +1,55 @@
+{
+ "id": "apple-iphone-18-pro-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 256.7,
+ "usage": {
+  "completion_tokens": 3809,
+  "prompt_tokens": 8804,
+  "total_tokens": 12613,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 4,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 8,
+  "style": "mixed",
+  "best_moment_s": 80.8,
+  "weakest": "Slow moonrise hook; ending fades to black with no call to action.",
+  "tags": [
+   "hook:mystery-tease",
+   "hook:sound-led",
+   "src:live-action",
+   "src:cg-render",
+   "src:motion-design",
+   "arc:feature-montage",
+   "pace:breathing",
+   "cam:macro",
+   "type:minimal-copy",
+   "col:dark-premium",
+   "tr:match-cut",
+   "tr:zoom-through",
+   "3d:hardware-render",
+   "snd:licensed-hit-song",
+   "snd:ui-foley",
+   "vo:pro-narrator",
+   "proof:metrics",
+   "human:lifestyle-actors",
+   "human:hands-on-product",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 9.4s moonrise open (0.0–9.4s) with music hits builds mystery but withholds the product until ~30s.",
+   "Blueprint-to-silicon match cuts (13.1s, 22.9s, 33.9s) give the engineering chain visual continuity and meaning.",
+   "A lone copper product hero at 169.1s fades to black by 174s with no CTA, URL, or logo sting."
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "cardboard-yc-w26-launch-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 173.5,
+ "usage": {
+  "completion_tokens": 1302,
+  "prompt_tokens": 8164,
+  "total_tokens": 9466,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 27,
+  "weakest": "ending drags with dead black frames after the URL",
+  "tags": [
+   "hook:problem",
+   "src:live-action",
+   "arc:problem-solution-cta",
+   "pace:breathing",
+   "cam:macro",
+   "cam:ui-zoom-to-detail",
+   "ui:screen-recording",
+   "ui:data-animating",
+   "type:minimal-copy",
+   "type:on-ui-labels",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "vo:burned-captions",
+   "human:lifestyle-actors",
+   "end:url",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The open is a competent problem setup over live-action with burned captions, but a black first frame and a 1.4s first cut soften the scroll-stop.",
+   "The UI demo from 26s to 41s is the strongest stretch, showing search-by-description and generation with crisp screen recordings and animating waveforms.",
+   "After the logo sting at 48.8s the URL holds, then the last ~8 seconds are dead black frames, killing the ending momentum."
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "pika-1-0-idea-to-video-2023",
+ "model": "qwen4-35b-a3b",
+ "seconds": 257.0,
+ "usage": {
+  "completion_tokens": 4181,
+  "prompt_tokens": 7857,
+  "total_tokens": 12038,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 3,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 4,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 31.5,
+  "weakest": "Arbitrary opening prompt; product UI is just a text box.",
+  "tags": [
+   "hook:ui-in-motion",
+   "src:generated-footage",
+   "src:motion-design",
+   "arc:prompt-then-result",
+   "arc:feature-montage",
+   "pace:constant-fast",
+   "ui:rebuilt-vector",
+   "ui:callouts",
+   "cursor:choreographed",
+   "type:kinetic-word-by-word",
+   "type:typewriter",
+   "type:full-screen-statement",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "tr:flash",
+   "ease:stagger-cascade",
+   "snd:music-only",
+   "vo:none",
+   "human:generated-people",
+   "end:logo-sting",
+   "end:url",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The open types a prompt into a bare input box (0.75–2.5s) before the Generate button lands, so the product promise arrives late.",
+   "Prompt-then-result pairs drive the cut rhythm, e.g. 'a cowboy riding' morphing through live and pixel styles (29.8–33.4s).",
+   "Bold statement cards like 'A NEW KIND OF MOVIE MAGIC' (8.5s) and the closing 'JUST TYPE' (51–52s) carry the message even with sound off."
+  ]
+ }
+}

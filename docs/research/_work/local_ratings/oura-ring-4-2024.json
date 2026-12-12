@@ -1,0 +1,53 @@
+{
+ "id": "oura-ring-4-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 227.7,
+ "usage": {
+  "completion_tokens": 3935,
+  "prompt_tokens": 6662,
+  "total_tokens": 10597,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 4,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 4,
+  "overall_craft": 7,
+  "style": "live-action",
+  "best_moment_s": 18.6,
+  "weakest": "Slow static curtain open delays product reveal.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:live-action",
+   "arc:feature-montage",
+   "pace:breathing",
+   "cam:macro",
+   "ui:screen-recording",
+   "type:minimal-copy",
+   "type:serif-display",
+   "col:light-minimal",
+   "tr:shape-morph",
+   "tr:match-cut",
+   "ease:motion-blur",
+   "snd:music-only",
+   "snd:cut-on-beat",
+   "vo:none",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open lingers on a soft linen curtain with the word 'Meet' until 1.67s, holding the product in reserve.",
+   "Macro craft peaks at 3.5s on the sensor interior, and the green-fabric swirl at 18.6s is a memorable transition.",
+   "Cuts track the steady 107 BPM pulse (lift 1.5), but the app UI at 23s is the only data beat in an otherwise lifestyle-led cut."
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "framer-framer-3-0-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 263.6,
+ "usage": {
+  "completion_tokens": 3865,
+  "prompt_tokens": 7457,
+  "total_tokens": 11322,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 4,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 63.3,
+  "weakest": "Cuts never hit the beat; bare logo fade, no CTA.",
+  "tags": [
+   "hook:pattern-interrupt",
+   "src:motion-design",
+   "arc:feature-montage",
+   "pace:breathing",
+   "ui:screen-recording",
+   "type:minimal-copy",
+   "col:dark-premium",
+   "col:glow-bloom",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "3d:particles",
+   "3d:abstract-shapes",
+   "snd:music-only",
+   "vo:none",
+   "human:none",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "A glowing blue line draws the Framer UI out of pure black from 0.00s to 2.25s, a distinctive signature reveal that sets the dark-premium tone.",
+   "The feature montage from 15.6s to 32.3s shows agents, branching, and code components in crisp screen captures with staggered UI assembly.",
+   "The film ends with just the Framer mark fading to black by 73.2s, offering no URL, CTA, or next step."
+  ]
+ }
+}

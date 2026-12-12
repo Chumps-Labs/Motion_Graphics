@@ -1,0 +1,53 @@
+{
+ "id": "anthropic-keep-thinking-brand-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 176.8,
+ "usage": {
+  "completion_tokens": 1355,
+  "prompt_tokens": 8255,
+  "total_tokens": 9610,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 2,
+  "motion": 3,
+  "product_shown": 2,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 8,
+  "style": "mixed",
+  "best_moment_s": 18.2,
+  "weakest": "product invisible until 32s; manifesto buries the offer",
+  "tags": [
+   "hook:text-only",
+   "hook:bold-claim",
+   "src:live-action",
+   "src:motion-design",
+   "arc:manifesto",
+   "pace:constant-fast",
+   "tr:hard-cut",
+   "tr:element-carryover",
+   "type:full-screen-statement",
+   "type:kinetic-word-by-word",
+   "type:minimal-copy",
+   "col:mono-plus-accent",
+   "snd:music-only",
+   "vo:pro-narrator",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The opening builds a green terminal 'PROBLEMS' card (0.25-0.75s) then flashes to black at 1.0s before live-action, a strong pattern-interrupt open with 6 cuts in the first 5s.",
+   "The word 'problem' is carried across wildly different media — typewriter, coffee pot, maze, magnifying glass, Earth grid (2.3-18.2s) — a disciplined element-carryover montage that gives the 64 cuts/min rhythm a thesis.",
+   "Product appears only as a laptop UI at 32.5s and the Claude logo card from 86s, so the 90s of abstract manifesto leaves the offer thin; cuts show no beat lock (sync lift 0.96), so the edit rides the music rather than driving it."
+  ]
+ }
+}

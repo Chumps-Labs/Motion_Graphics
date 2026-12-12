@@ -1,0 +1,50 @@
+{
+ "id": "elevenlabs-eleven-v4-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 201.3,
+ "usage": {
+  "completion_tokens": 2934,
+  "prompt_tokens": 7349,
+  "total_tokens": 10283,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 2,
+  "product_shown": 2,
+  "typography": 3,
+  "sound": 5,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "motion-graphics",
+  "best_moment_s": 95.2,
+  "weakest": "Sparse white visuals and tiny text underweight the audio",
+  "tags": [
+   "hook:sound-led",
+   "hook:text-only",
+   "src:motion-design",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "type:kinetic-word-by-word",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "3d:particles",
+   "3d:abstract-shapes",
+   "snd:cut-on-beat",
+   "vo:none",
+   "human:none",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open is sound-led: a single tiny line of text on white at 0.5s while generated voices deliver the promise, with strong audio hits from 0.6s.",
+   "Particle-blob waveforms at 17.1s and the glowing gradient orb at 69.9s are the only real motion design across 156s of mostly static white.",
+   "The blurry green '4' scale punch at 148.7s and the clean logo hold from 152.2s give a simple but tidy ending."
+  ]
+ }
+}

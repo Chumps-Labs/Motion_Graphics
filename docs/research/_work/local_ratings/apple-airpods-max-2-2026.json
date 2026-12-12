@@ -1,0 +1,51 @@
+{
+ "id": "apple-airpods-max-2-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 121.3,
+ "usage": {
+  "completion_tokens": 776,
+  "prompt_tokens": 6338,
+  "total_tokens": 7114,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 4,
+  "pacing": 2,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "cg-render",
+  "best_moment_s": 24.7,
+  "weakest": "static text opening and a six-second dead black tail",
+  "tags": [
+   "hook:text-only",
+   "src:cg-render",
+   "src:motion-design",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "cam:macro",
+   "cam:3d-orbit",
+   "ui:rebuilt-vector",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:crossfade",
+   "ease:linear-drift",
+   "snd:music-only",
+   "vo:none",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The first 2.75s is a static 'AirPods Max 2' title card that slowly fades, giving no product or motion in the hook window.",
+   "Product CG is crisp and well-lit, with a nice color-cycling cascade around 24.7s and macro detail shots at 19.9s.",
+   "Pacing drags at 7.8 cuts/min with a 5.9s median shot, and the Apple logo card at 32.5s is followed by ~6s of black dead time."
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "wispr-flow-iphone-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 105.4,
+ "usage": {
+  "completion_tokens": 763,
+  "prompt_tokens": 7895,
+  "total_tokens": 8658,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 3,
+  "sound": 4,
+  "pacing": 3,
+  "ending": 4,
+  "overall_craft": 7,
+  "style": "live-action",
+  "best_moment_s": 0.0,
+  "weakest": "meta sketch buries the actual product pitch",
+  "tags": [
+   "hook:pattern-interrupt",
+   "src:live-action",
+   "arc:story",
+   "pace:long-takes",
+   "ui:floating-panels",
+   "ui:callouts",
+   "type:full-screen-statement",
+   "tr:hard-cut",
+   "snd:music-only",
+   "vo:dialogue",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "end:url",
+   "end:available-now",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "Opening upside-down yoga shot at 0.0s with a dictation bubble typing in is a genuine scroll-stopping pattern interrupt.",
+   "The floating dictation bubbles over live-action (e.g. 24.7s, 35.1s) sell the product feature clearly despite the comedic meta framing.",
+   "The cream logo card at 80.6s with App Store badge and wisprflow.ai gives a clean, legible close, though the sketch's self-referential plot dilutes the value message."
+  ]
+ }
+}

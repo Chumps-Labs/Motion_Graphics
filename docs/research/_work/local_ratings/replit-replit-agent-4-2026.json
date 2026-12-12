@@ -1,0 +1,52 @@
+{
+ "id": "replit-replit-agent-4-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 171.2,
+ "usage": {
+  "completion_tokens": 1190,
+  "prompt_tokens": 9000,
+  "total_tokens": 10190,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 118.5,
+  "weakest": "Static logo-card open; edits never land on beats.",
+  "tags": [
+   "hook:logo-first",
+   "src:live-action",
+   "arc:demo-walkthrough",
+   "cam:pan",
+   "ui:screen-recording",
+   "ui:callouts",
+   "type:on-ui-labels",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "snd:music-only",
+   "vo:founder",
+   "vo:burned-captions",
+   "proof:metrics",
+   "human:founder-on-camera",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The first 1.5s is a dead white logo card with no motion, only a music swell, before the venue reveal at 2.0s.",
+   "Floating stat callouts (10x at 43.3s, +50M at 50.2s) and pillar labels at 34.2s are the only designed motion; the rest is talking-head coverage.",
+   "The end-to-end build demo from 102.7s to 244.9s shows real UI working crisply, but the 8.4-minute runtime with a 2.9s median shot drags."
+  ]
+ }
+}

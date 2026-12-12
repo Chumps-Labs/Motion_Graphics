@@ -1,0 +1,57 @@
+{
+ "id": "screen-studio-4-0-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 223.0,
+ "usage": {
+  "completion_tokens": 1629,
+  "prompt_tokens": 9341,
+  "total_tokens": 10970,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 2,
+  "motion": 4,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 7,
+  "style": "live-action",
+  "best_moment_s": 55.5,
+  "weakest": "Slow, productless open and a dead black tail after the logo.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:live-action",
+   "arc:problem-solution-cta",
+   "pace:constant-fast",
+   "cam:macro",
+   "cam:3d-tilt-ui",
+   "cam:parallax-layers",
+   "ui:floating-panels",
+   "ui:device-mockup",
+   "ui:spotlight",
+   "type:minimal-copy",
+   "type:on-ui-labels",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "tr:match-cut",
+   "ease:linear-drift",
+   "3d:ui-in-space",
+   "snd:music-only",
+   "vo:pro-narrator",
+   "human:hands-on-product",
+   "human:lifestyle-actors",
+   "end:logo-sting"
+  ],
+  "observations": [
+   "The first 5.8s is a single slow macro drift on a hand with a stylus (0.00–2.75s) with no cut or product, so the open reads as mood rather than a promise.",
+   "Craft is strong in the UI work: tilted, floating panels over grass and desk scenes (15.5s, 31.4s, 47.8s) give real depth and a premium feel.",
+   "Pacing snaps to ~42 cuts/min after the slow open but the ending stalls — a plain 'Screen Studio 4.0' card at 79.1s then three seconds of pure black (80.6–82.1s)."
+  ]
+ }
+}

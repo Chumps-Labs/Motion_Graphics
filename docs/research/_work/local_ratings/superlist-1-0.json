@@ -1,0 +1,49 @@
+{
+ "id": "superlist-1-0",
+ "model": "qwen4-35b-a3b",
+ "seconds": 196.1,
+ "usage": {
+  "completion_tokens": 2706,
+  "prompt_tokens": 7037,
+  "total_tokens": 9743,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 2,
+  "motion": 3,
+  "product_shown": 3,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 4,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 17.5,
+  "weakest": "Text-only opening; product withheld until 20s",
+  "tags": [
+   "hook:text-only",
+   "src:live-action",
+   "src:motion-design",
+   "arc:manifesto",
+   "pace:breathing",
+   "type:typewriter",
+   "type:full-screen-statement",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "snd:cut-on-beat",
+   "human:lifestyle-actors",
+   "end:available-now",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "Typewriter text builds 'Great things start with a list' from 0.5s to 5.8s, but the product never appears until ~20s.",
+   "The 17.5-20s montage peaks in activity and locks to the 99 BPM pulse (edit-to-beat lift 2.1), giving the film its energy.",
+   "The 30.9s end card lands 'Home to all your lists' with platform availability, a clean and legible close."
+  ]
+ }
+}

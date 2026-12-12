@@ -1,0 +1,48 @@
+{
+ "id": "tesla-optimus-gen-2-2023",
+ "model": "qwen4-35b-a3b",
+ "seconds": 194.5,
+ "usage": {
+  "completion_tokens": 2136,
+  "prompt_tokens": 7528,
+  "total_tokens": 9664,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 2,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 8,
+  "style": "live-action",
+  "best_moment_s": 100,
+  "weakest": "Ten-second near-black opening buries the product",
+  "tags": [
+   "hook:mystery-tease",
+   "src:live-action",
+   "arc:feature-montage",
+   "pace:accelerating",
+   "cam:macro",
+   "type:minimal-copy",
+   "tr:hard-cut",
+   "snd:music-only",
+   "vo:none",
+   "human:none",
+   "proof:metrics",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The first 10 s are a near-black silhouette with a faint 'Bumblebee' label, so the product identity is withheld until the 'Optimus - Gen 2' card at ~24 s.",
+   "Macro hardware shots at 12-17 s use shallow focus and crisp edge lighting on joints and actuators, giving the reveal real tactile detail.",
+   "The finale at 98-103 s cuts the dance to the steady 117 BPM pulse under shifting colored gels, accelerating the edit rate into the climax."
+  ]
+ }
+}

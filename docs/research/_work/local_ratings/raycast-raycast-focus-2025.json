@@ -1,0 +1,50 @@
+{
+ "id": "raycast-raycast-focus-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 248.5,
+ "usage": {
+  "completion_tokens": 2417,
+  "prompt_tokens": 9042,
+  "total_tokens": 11459,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 2,
+  "motion": 3,
+  "product_shown": 3,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 4,
+  "overall_craft": 8,
+  "style": "live-action",
+  "best_moment_s": 37.3,
+  "weakest": "Slow productless open; UI windows read as blank white.",
+  "tags": [
+   "hook:problem",
+   "src:live-action",
+   "arc:problem-solution-cta",
+   "pace:breathing",
+   "cam:macro",
+   "ui:screen-recording",
+   "type:minimal-copy",
+   "type:serif-display",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "snd:ui-foley",
+   "vo:none",
+   "human:lifestyle-actors",
+   "end:url",
+   "end:logo-sting"
+  ],
+  "observations": [
+   "The 0–3.9s open is a single slow, dark wide shot with no product, text, or cut, delaying any promise.",
+   "The distraction montage (14.7–31s) intercuts a Slack ping, FaceTime call, clock, and coffee close-ups at a fast, rhythmic clip.",
+   "The typewriter reveal at 46.9s with raycast.com/focus is a memorable, well-lit sting before the logo card."
+  ]
+ }
+}

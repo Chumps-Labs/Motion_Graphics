@@ -1,0 +1,58 @@
+{
+ "id": "1x-neo-home-robot-order-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 205.0,
+ "usage": {
+  "completion_tokens": 2160,
+  "prompt_tokens": 7986,
+  "total_tokens": 10146,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 2,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "live-action",
+  "best_moment_s": 119.8,
+  "weakest": "Static opening, ten-minute runtime, minimal motion design.",
+  "tags": [
+   "hook:product-hero",
+   "hook:sound-led",
+   "src:live-action",
+   "src:cg-render",
+   "arc:feature-montage",
+   "pace:breathing",
+   "cam:macro",
+   "ui:callouts",
+   "type:minimal-copy",
+   "type:on-ui-labels",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "3d:hardware-render",
+   "snd:music-only",
+   "vo:pro-narrator",
+   "human:lifestyle-actors",
+   "proof:testimonials",
+   "proof:metrics",
+   "end:price",
+   "end:url",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The first 6.8 s is a locked-off two-shot of a presenter and the robot with zero cuts, relying on audio hits (1.6–2.9 s) rather than visual motion to hold attention.",
+   "Craft is strongest in the live-action domestic sequences and the CG hardware inserts, e.g. the exploded hand render at 119.8 s and the spec card at 194.7 s.",
+   "The ending lands a clear price/URL card at 584.1 s but then holds a plain static '1X.TECH / NEO' card for nearly ten seconds, deflating the close."
+  ]
+ }
+}

@@ -12,7 +12,7 @@ that decision, not a decision.
 
 ## 0. The answer on one page
 
-- **The gap.** Human-made launch videos cost **$500–$25,000 and 1–6 weeks**. Self-serve AI and template tools
+- **The gap.** Human-made launch videos cost **from $30 on freelance marketplaces to about $25,000 at premium studios, and take 1–6 weeks**. Self-serve AI and template tools
   cost **$15–150 a month** and produce generic output: stock montages, avatars, templates, or generative clips
   that can't show a product's real UI or render text reliably. Nobody sells *agency-grade, UI-exact,
   on-brand launch videos in minutes at a transparent per-video price*, and nobody exposes that to AI agents

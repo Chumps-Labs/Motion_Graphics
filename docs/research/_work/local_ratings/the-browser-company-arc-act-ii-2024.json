@@ -1,0 +1,53 @@
+{
+ "id": "the-browser-company-arc-act-ii-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 177.5,
+ "usage": {
+  "completion_tokens": 1317,
+  "prompt_tokens": 8023,
+  "total_tokens": 9340,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 2,
+  "motion": 2,
+  "product_shown": 3,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 820.1,
+  "weakest": "Static talking-head open; product withheld nearly five seconds",
+  "tags": [
+   "hook:face-to-camera",
+   "src:live-action",
+   "src:motion-design",
+   "ui:screen-recording",
+   "ui:rebuilt-vector",
+   "arc:feature-montage",
+   "cam:handheld-sim",
+   "type:full-screen-statement",
+   "type:minimal-copy",
+   "col:saturated-pop",
+   "tr:hard-cut",
+   "snd:music-only",
+   "vo:founder",
+   "human:founder-on-camera",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "end:url",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open is a static founder-on-black talking head from 0.0s to 4.67s with no product, motion, or text promise, which is a weak scroll-stopper for a social cut.",
+   "The film is a well-shot live-action feature montage punctuated by clean full-screen blue statement cards (ARC EXPLORE at 301.8s, BROWSE FOR ME at 551.2s) and rebuilt purple UI demos, but cuts show no beat alignment (sync lift 0.94, below chance).",
+   "Craft is high for a launch film — the 820.1s laptop reveal 'Meet the internet, again.' is a strong sting — yet the 14-minute runtime with a median 2.46s shot and a four-second static arc.net URL card (857.0s onward) drags badly."
+  ]
+ }
+}

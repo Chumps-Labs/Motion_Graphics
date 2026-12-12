@@ -1,0 +1,52 @@
+{
+ "id": "the-browser-company-dia-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 257.3,
+ "usage": {
+  "completion_tokens": 4073,
+  "prompt_tokens": 8155,
+  "total_tokens": 12228,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 8,
+  "style": "live-action",
+  "best_moment_s": 42.6,
+  "weakest": "Hook withholds product; final URL card overholds.",
+  "tags": [
+   "hook:problem",
+   "src:live-action",
+   "arc:story",
+   "pace:breathing",
+   "cam:depth-of-field",
+   "cam:whip",
+   "ui:rebuilt-vector",
+   "type:minimal-copy",
+   "type:full-screen-statement",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "snd:ui-foley",
+   "vo:dialogue",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "end:url",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 0.0–2.75s open is a motion-blurred table-setting scene that sets mood but withholds the product and promise entirely.",
+   "The rebuilt-vector AI chat UI (21–35s) carries the demo with clean typing and tab callouts, and the 42.6s history-tab reveal lands the premise.",
+   "Craft is high (graded live-action, deliberate holds), but the 75.3–77.3s plain URL card runs too long after the logo sting."
+  ]
+ }
+}

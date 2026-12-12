@@ -156,9 +156,9 @@ def download(d: Path, url: str, section, max_height: int, notes: list) -> dict:
     ij = d / "video.info.json"
     if ij.exists():
         full = json.loads(ij.read_text(encoding="utf-8"))
+        # Popularity numbers are left out on purpose: analysts rate videos blind, and metrics.py pulls them.
         keep = ("id", "title", "channel", "channel_id", "channel_url", "uploader", "uploader_id",
-                "channel_follower_count", "upload_date", "timestamp", "duration", "view_count", "like_count",
-                "comment_count", "repost_count", "webpage_url", "extractor", "width", "height", "fps",
+                "upload_date", "timestamp", "duration", "webpage_url", "extractor", "width", "height", "fps",
                 "format_note", "vcodec", "acodec", "description")
         info = {k: full.get(k) for k in keep if full.get(k) is not None}
         if info.get("description"):
@@ -900,8 +900,12 @@ def cmd_digest(a) -> int:
     vi, sh, e = res.get("video", {}), res.get("shots", {}), res.get("edits")
     sc, au, sy, sp = res.get("ffmpeg_scene", {}), res.get("audio") or {}, res.get("sync") or {}, res.get("speech") or {}
     add(f"# Digest: {a.id}")
+    released = v.get("release_date") or ""
+    if not released and (d / "info.json").exists():
+        up = json.loads((d / "info.json").read_text(encoding="utf-8")).get("upload_date") or ""
+        released = f"{up[:4]}-{up[4:6]}-{up[6:]} (upload date)" if len(up) == 8 else ""
     add(f"title: {v.get('title')} | company: {v.get('company')} | product: {v.get('product') or ''} | "
-        f"category: {v.get('category')} | format: {v.get('format')} | release_date: {v.get('release_date') or ''}")
+        f"category: {v.get('category')} | format: {v.get('format')} | release_date: {released}")
     add(f"primary_url: {(v.get('urls') or [{}])[0].get('url', res.get('url'))} | section: {v.get('section') or ''}")
     add(f"video: {vi.get('duration_s')} s, {vi.get('width')}x{vi.get('height')}, {vi.get('fps')} fps, "
         f"container {vi.get('aspect')}, active picture {vi.get('active_aspect')}")
@@ -956,6 +960,68 @@ def cmd_digest(a) -> int:
     for k in ("hook_strip", "shot_sheets", "timeline_sheets", "ending_strip"):
         add(f"{k}: " + ", ".join(frames.get(k) or []))
     print("\n".join(out))
+    return 0
+
+
+PACKET_RULES = """# Sheet packet: {id}
+
+You are a motion-design analyst. Write ONE breakdown sheet of this launch video from this packet and the
+frame images it lists. The lead correlates many sheets to find which craft patterns matter, so judge the
+video, not the brand, and be precise.
+
+## Tool budget (usage is limited: follow exactly)
+1. Your next message Reads every image path listed in the Digest under hook_strip, shot_sheets,
+   timeline_sheets and ending_strip, all in that one message.
+2. Then Write the sheet to `C:\\Users\\Parth\\Desktop\\motion_saas\\docs\\research\\sheets\\{id}.md`.
+3. Then reply in at most 40 words: file written and overall_craft.
+No other tools: no scripts, no extra frames, no web, no other files (some hold popularity numbers you must
+not see).
+
+## Writing rules
+- Follow the template's headings in order. Leave section 2 exactly as it is (filled automatically).
+- 600-900 words; tables where they fit. Cite timestamps. Copy measured values from the Digest.
+- You cannot hear the video: describe sound only from the Digest's numbers, the transcript and visible cues.
+- Never name a typeface, song or artist you are not sure of (give the class). Write "not determinable from
+  these frames" rather than guess, especially about easing.
+- Tags (section 8): only from the Tags list, comma-separated; new ones on a "Proposed tags:" line.
+- Front matter: analyst "sonnet subagent", section "" for a whole video, made_by "unknown" unless the end
+  card credits someone. Quotes of on-screen copy or speech stay under 15 words.
+
+## Scorecard anchors (section 10; 1-5, null only if not applicable)
+hook (first 3 s): 5 impossible to scroll past, motion or a clear promise within 1 s; 3 competent; 1 static,
+logo card or dead time. clarity: 5 a stranger gets what and why within 10 s; 1 unclear. motion: 5 custom
+easing, layered choreography, motion carries meaning; 3 standard fades and slides; 1 static or jerky.
+product_shown: 5 real product crisp and working; 3 shown plainly; 1 barely (null: nothing to show).
+typography: 5 deliberate hierarchy, always legible; 1 unreadable (null: no text). sound: 5 designed to
+picture; 3 a music bed; 1 clashing (null: silent). pacing: 5 rhythm with intent; 3 steady; 1 drags or
+frantic. ending: 5 memorable sting and clear next step; 3 plain logo card; 1 just stops.
+overall_craft 1-10 (10 top-agency showpiece, 6 solid in-house, 3 amateur). style: motion-graphics |
+live-action | cg-render | ui-demo | talking-head | keynote | generated | mixed. best_moment_s: seconds.
+weakest: 12 words at most.
+"""
+
+
+def cmd_packet(a) -> int:
+    """One file with everything an analyst needs, so a sheet costs one read, one image read, one write."""
+    import contextlib
+    import io
+    d = vid_dir(a.id)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        if cmd_digest(a) != 0:
+            return 2
+    digest = buf.getvalue()
+    template = (REPO / "docs" / "research" / "sheets" / "_TEMPLATE.md").read_text(encoding="utf-8")
+    tags = (REPO / "docs" / "research" / "patterns.md").read_text(encoding="utf-8")
+    parts = [PACKET_RULES.format(id=a.id), "\n\n---\n\n## Template\n\n", template,
+             "\n\n---\n\n## Tags\n\n", tags.split("\n", 1)[1], "\n\n---\n\n## Digest\n\n", digest]
+    tr = d / "transcript.txt"
+    if tr.exists():
+        lines = tr.read_text(encoding="utf-8").splitlines()
+        parts += ["\n## Transcript excerpt\n\n", "\n".join(lines[:60]),
+                  f"\n(... {len(lines) - 60} more lines omitted)" if len(lines) > 60 else ""]
+    (d / "packet.md").write_text("".join(parts), encoding="utf-8")
+    print(f"{a.id}: packet {len(''.join(parts)) // 4} tokens approx")
     return 0
 
 
@@ -1021,13 +1087,16 @@ def main() -> int:
     ed.add_argument("--id", required=True)
     dg = sub.add_parser("digest")
     dg.add_argument("--id", required=True)
+    pk = sub.add_parser("packet")
+    pk.add_argument("--id", required=True)
     b = sub.add_parser("batch")
     b.add_argument("--manifest", required=True)
     b.add_argument("--workers", type=int, default=2)
     b.add_argument("--force", action="store_true")
     a = ap.parse_args()
     return {"run": cmd_run, "strip": cmd_strip, "cleanup": cmd_cleanup, "batch": cmd_batch,
-            "palette": cmd_palette, "frame": cmd_frame, "edits": cmd_edits, "digest": cmd_digest}[a.cmd](a)
+            "palette": cmd_palette, "frame": cmd_frame, "edits": cmd_edits, "digest": cmd_digest,
+            "packet": cmd_packet}[a.cmd](a)
 
 
 if __name__ == "__main__":

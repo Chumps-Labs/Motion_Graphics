@@ -1,0 +1,52 @@
+{
+ "id": "dyson-zone-2022",
+ "model": "qwen4-35b-a3b",
+ "seconds": 237.3,
+ "usage": {
+  "completion_tokens": 3155,
+  "prompt_tokens": 8434,
+  "total_tokens": 11589,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 2,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 31.6,
+  "weakest": "Dead six-second Subscribe end card; product withheld past 11s.",
+  "tags": [
+   "hook:face-to-camera",
+   "hook:problem",
+   "src:live-action",
+   "src:talking-head",
+   "src:motion-design",
+   "arc:story",
+   "pace:constant-fast",
+   "cam:macro",
+   "tr:hard-cut",
+   "3d:particles",
+   "3d:abstract-shapes",
+   "vo:pro-narrator",
+   "human:hands-on-product",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9",
+   "type:minimal-copy"
+  ],
+  "observations": [
+   "The 3D room airflow visualization at 1.0–2.75s is the strongest motion moment, turning invisible clean air into legible blue streams.",
+   "Live-action engineering close-ups (compressor at 33.5s, CFD screen at 54.9s) ground the claim with credible, tactile detail.",
+   "The final six seconds (81.7–85.75s) sit on a static 'dyson Subscribe' card, a dead ending after an otherwise polished film."
+  ]
+ }
+}

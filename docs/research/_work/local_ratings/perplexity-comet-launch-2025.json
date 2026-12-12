@@ -1,0 +1,55 @@
+{
+ "id": "perplexity-comet-launch-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 212.6,
+ "usage": {
+  "completion_tokens": 3877,
+  "prompt_tokens": 6555,
+  "total_tokens": 10432,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 3,
+  "motion": 4,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 21.5,
+  "weakest": "Weak static hook and long dead white holds.",
+  "tags": [
+   "hook:logo-first",
+   "src:motion-design",
+   "src:live-action",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "cam:ui-zoom-to-detail",
+   "ui:screen-recording",
+   "ui:callouts",
+   "cursor:choreographed",
+   "type:serif-display",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "ease:stagger-cascade",
+   "3d:abstract-shapes",
+   "vo:dialogue",
+   "human:founder-on-camera",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open is a slow-drawn logo mark on white (0.0–2.8s) with no product or promise until the 4.1s tagline.",
+   "The staggered word cascade (10.3–12.4s) and UI zoom-to-detail with choreographed cursor (17–23.8s) carry real motion meaning.",
+   "Long static white holds and a 0.0 dBTP true peak drag the pace and hint at clipping (first cut 8.2s, tagline 64.5s)."
+  ]
+ }
+}

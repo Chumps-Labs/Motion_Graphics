@@ -1,0 +1,47 @@
+{
+ "id": "suno-v5-launch-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 211.8,
+ "usage": {
+  "completion_tokens": 2366,
+  "prompt_tokens": 9083,
+  "total_tokens": 11449,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 1,
+  "clarity": 3,
+  "motion": 2,
+  "product_shown": 2,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 2,
+  "overall_craft": 5,
+  "style": "talking-head",
+  "best_moment_s": 522,
+  "weakest": "Static logo-card hook; ten-minute talking-head drag; no UI demo.",
+  "tags": [
+   "hook:logo-first",
+   "src:talking-head",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "col:brand-gradient",
+   "tr:hard-cut",
+   "type:minimal-copy",
+   "vo:founder",
+   "human:founder-on-camera",
+   "human:hands-on-product",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The first 2.8s is a completely static SUNO V5 gradient card with zero motion, and the first cut only lands at 2.84s.",
+   "From 2.8s it is a two-camera interview whose median shot runs 4.6s, and cuts align with beats below chance (sync lift 0.55).",
+   "Product UI is nearly absent; only B-roll of a DAW at 503.8s and hands-on-keyboard at 522.2s hint at the product."
+  ]
+ }
+}

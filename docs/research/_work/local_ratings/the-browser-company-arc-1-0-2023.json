@@ -1,0 +1,51 @@
+{
+ "id": "the-browser-company-arc-1-0-2023",
+ "model": "qwen4-35b-a3b",
+ "seconds": 172.8,
+ "usage": {
+  "completion_tokens": 1010,
+  "prompt_tokens": 7856,
+  "total_tokens": 8866,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 2,
+  "motion": 2,
+  "product_shown": 3,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 4,
+  "overall_craft": 8,
+  "style": "mixed",
+  "best_moment_s": 23,
+  "weakest": "no product or promise until 25s; cuts never land on beats",
+  "tags": [
+   "hook:mystery-tease",
+   "hook:pattern-interrupt",
+   "src:stock-footage",
+   "src:motion-design",
+   "arc:manifesto",
+   "pace:accelerating",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "type:serif-display",
+   "type:full-screen-statement",
+   "type:minimal-copy",
+   "col:mono-plus-accent",
+   "snd:music-only",
+   "vo:none",
+   "end:url",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 5.1s opening take of the plane launching off the scaffold (0-5.1s) is a striking pattern-interrupt but withholds any product or promise, with the first text ('everything') not arriving until 8.9s.",
+   "The archival montage (5.5-20.9s) builds energy through accelerating hard cuts and dip-to-black fades, yet measured cut-to-beat alignment is below chance (24% vs 49%), so the drum-and-bass bed drives rather than matches the edit.",
+   "The payoff is efficient: 'v1.0' at 25.2s, the Arc UI at 27.8s, then a confident blue end card with 'download now' and arc.net from 31.9s, giving a clear next step after a deliberately opaque manifesto."
+  ]
+ }
+}

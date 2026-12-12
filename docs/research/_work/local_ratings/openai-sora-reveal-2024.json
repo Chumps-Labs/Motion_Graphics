@@ -1,0 +1,46 @@
+{
+ "id": "openai-sora-reveal-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 178.7,
+ "usage": {
+  "completion_tokens": 1379,
+  "prompt_tokens": 7316,
+  "total_tokens": 8695,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 1,
+  "clarity": 3,
+  "motion": 2,
+  "product_shown": 3,
+  "typography": 2,
+  "sound": null,
+  "pacing": 2,
+  "ending": 2,
+  "overall_craft": 5,
+  "style": "generated",
+  "best_moment_s": 199,
+  "weakest": "Silent static text cards, no UI, no CTA",
+  "tags": [
+   "hook:text-only",
+   "src:generated-footage",
+   "arc:feature-montage",
+   "tr:hard-cut",
+   "type:minimal-copy",
+   "snd:silent",
+   "vo:none",
+   "human:generated-people",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The first 3 seconds are a frozen white text card with dense small paragraph copy and zero motion or sound (hook_01, 0.00-2.75s).",
+   "Capability is carried entirely by generated clips, e.g. the astronaut close-up at 199.5s and the surfing otter at 496.7s, but no product UI or interface is ever shown.",
+   "Pacing is slow and undirected at 8.5 cuts/min with 20s holds, and the film ends on a plain silent OpenAI logo card from 619.3s with no next step."
+  ]
+ }
+}

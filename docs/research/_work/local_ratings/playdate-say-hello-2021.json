@@ -1,0 +1,52 @@
+{
+ "id": "playdate-say-hello-2021",
+ "model": "qwen4-35b-a3b",
+ "seconds": 181.8,
+ "usage": {
+  "completion_tokens": 1261,
+  "prompt_tokens": 8907,
+  "total_tokens": 10168,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 5,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 4,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 8,
+  "style": "mixed",
+  "best_moment_s": 37,
+  "weakest": "Ending is a ten-second static logo hold with no call to action.",
+  "tags": [
+   "hook:text-only",
+   "src:live-action",
+   "src:motion-design",
+   "arc:feature-montage",
+   "pace:constant-fast",
+   "cam:macro",
+   "ui:callouts",
+   "type:full-screen-statement",
+   "type:letter-stagger",
+   "col:saturated-pop",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "snd:music-only",
+   "vo:dialogue",
+   "human:hands-on-product",
+   "human:lifestyle-actors",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 'Hello.' speech bubble at 0.25s is a clean, playful promise, and the yellow hardware lands whole at 1.5s so a stranger knows what this is within seconds.",
+   "The crank reveal at 37s is the film's best beat: a macro shot of the mechanism paired with a hand cranking it, so motion carries the product's one weird idea.",
+   "Pacing is relentless at 43 cuts/min with a 0.83s median shot, but the pixel type cards at 67s and the candlelight gag at 52s show deliberate holds; the final logo card from 119s onward simply stops."
+  ]
+ }
+}

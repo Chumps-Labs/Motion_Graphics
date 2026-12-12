@@ -1,0 +1,58 @@
+{
+ "id": "warp-warp-2-0-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 204.3,
+ "usage": {
+  "completion_tokens": 3970,
+  "prompt_tokens": 8932,
+  "total_tokens": 12902,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 5,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 80.2,
+  "weakest": "Static talking-head takes; music bed not designed to picture.",
+  "tags": [
+   "hook:pattern-interrupt",
+   "hook:face-to-camera",
+   "src:live-action",
+   "src:motion-design",
+   "arc:demo-walkthrough",
+   "pace:breathing",
+   "cam:ui-zoom-to-detail",
+   "ui:floating-panels",
+   "ui:data-animating",
+   "type:full-screen-statement",
+   "type:on-ui-labels",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "tr:flash",
+   "ease:stagger-cascade",
+   "snd:cut-on-beat",
+   "vo:founder",
+   "proof:metrics",
+   "proof:creator",
+   "human:founder-on-camera",
+   "end:url",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The clapperboard clap at 0.75s plus a white flash at 1.0s is a genuine pattern-interrupt hook, though the product itself is withheld until 11.2s.",
+   "Coral-glow floating UI panels beside the founder at 52.7s and 103.1s keep the demo legible, but the camera language stays static on the talking head.",
+   "The 71% SWE Bench card at 80.2s and the tweet montage at 126.5s land the proof, yet the ending is a plain warp.dev card that simply shrinks to a mark."
+  ]
+ }
+}

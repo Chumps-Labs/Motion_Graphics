@@ -1,0 +1,52 @@
+{
+ "id": "linear-linear-agent-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 158.2,
+ "usage": {
+  "completion_tokens": 2056,
+  "prompt_tokens": 6134,
+  "total_tokens": 8190,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 4,
+  "product_shown": 4,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "ui-demo",
+  "best_moment_s": 16,
+  "weakest": "Slow dark pacing; cuts never land on the beat.",
+  "tags": [
+   "hook:product-hero",
+   "src:motion-design",
+   "arc:demo-walkthrough",
+   "pace:long-takes",
+   "cam:3d-tilt-ui",
+   "cam:push-pull-2d",
+   "ui:screen-recording",
+   "ui:data-animating",
+   "type:minimal-copy",
+   "type:full-screen-statement",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "ease:linear-drift",
+   "snd:music-only",
+   "vo:none",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open (0–3 s) is a very dark, slow push-in on the Linear window, so the promise arrives late and dim.",
+   "Around 14–20 s the agent's colored task list animates in, the most legible and alive stretch of the film.",
+   "Hard cuts at 3.05/11.25/17.1 s show no beat alignment (sync lift 0.93 vs chance), leaving motion and the 117 BPM bed unrelated."
+  ]
+ }
+}

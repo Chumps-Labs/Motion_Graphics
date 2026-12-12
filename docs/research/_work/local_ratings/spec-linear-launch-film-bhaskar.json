@@ -1,0 +1,54 @@
+{
+ "id": "spec-linear-launch-film-bhaskar",
+ "model": "qwen4-35b-a3b",
+ "seconds": 127.4,
+ "usage": {
+  "completion_tokens": 1153,
+  "prompt_tokens": 5965,
+  "total_tokens": 7118,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 2,
+  "motion": 4,
+  "product_shown": 1,
+  "typography": 2,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "cg-render",
+  "best_moment_s": 2.7,
+  "weakest": "no product UI; mid-section text illegible",
+  "tags": [
+   "src:cg-render",
+   "src:motion-design",
+   "col:dark-premium",
+   "col:glow-bloom",
+   "3d:abstract-shapes",
+   "ease:expo-out",
+   "ease:motion-blur",
+   "ease:stagger-cascade",
+   "tr:crossfade",
+   "type:minimal-copy",
+   "type:full-screen-statement",
+   "hook:text-only",
+   "arc:manifesto",
+   "pace:long-takes",
+   "snd:music-only",
+   "vo:none",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The 0–2.7s logo reveal is the strongest beat: blurred 'Introducing' resolves into a crisp Linear mark with a satisfying orbital sweep.",
+   "From 8.7s to 15.8s the copy ('Organise what matters', 'Clear Direction') is tiny and low-contrast against grey CG, so the message is lost.",
+   "The 11.95s hold around 12.7s is a blank white frame and the final logo card sits static from 24.5s to 26s with no CTA, so the ending just stops."
+  ]
+ }
+}

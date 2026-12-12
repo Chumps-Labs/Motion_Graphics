@@ -1,0 +1,55 @@
+{
+ "id": "notion-notion-ai-2023",
+ "model": "qwen4-35b-a3b",
+ "seconds": 144.2,
+ "usage": {
+  "completion_tokens": 1608,
+  "prompt_tokens": 6311,
+  "total_tokens": 7919,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 4,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "ui-demo",
+  "best_moment_s": 30,
+  "weakest": "First two seconds are a static logo card with no product.",
+  "tags": [
+   "hook:logo-first",
+   "src:motion-design",
+   "arc:demo-walkthrough",
+   "pace:beat-locked",
+   "pace:long-takes",
+   "cam:ui-zoom-to-detail",
+   "ui:screen-recording",
+   "ui:callouts",
+   "type:full-screen-statement",
+   "type:on-ui-labels",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "snd:cut-on-beat",
+   "snd:ui-foley",
+   "vo:pro-narrator",
+   "human:none",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open (0.0–2.0s) is a plain white logo card; only a cursor click and the purple 'AI' reveal give it any life.",
+   "The core is a convincing end-to-end UI demo (2.2–38s) where AI writes, edits tone to 'confident' at 30s, and the cursor choreography sells the workflow.",
+   "Edits lock to the 129 BPM beat (85.7% within 100ms, lift 2.04) and synced foley (clicks, typing, ding) carry the rhythm, but the closing 'Now with AI' card (41–44s) ends on a logo with no CTA."
+  ]
+ }
+}

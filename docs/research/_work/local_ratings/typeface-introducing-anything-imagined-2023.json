@@ -1,0 +1,50 @@
+{
+ "id": "typeface-introducing-anything-imagined-2023",
+ "model": "qwen4-35b-a3b",
+ "seconds": 279.0,
+ "usage": {
+  "completion_tokens": 4585,
+  "prompt_tokens": 7579,
+  "total_tokens": 12164,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 21,
+  "weakest": "Slow black logo-pulse opening; middle UI demo drags",
+  "tags": [
+   "hook:logo-first",
+   "src:motion-design",
+   "arc:problem-solution-cta",
+   "pace:breathing",
+   "ui:rebuilt-vector",
+   "ui:callouts",
+   "type:typewriter",
+   "type:minimal-copy",
+   "col:mono-plus-accent",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "end:url",
+   "end:logo-sting",
+   "vo:pro-narrator",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The opening logo-pulse on black (0.0-1.5s) is slow and reads as dead time before the first text lands at 2.0s.",
+   "The apple-prompt montage at 18-22s is the showpiece, cascading generated images on 0.2s cuts beneath a persistent prompt bar.",
+   "The middle UI section (32-46s) is a static feature list with little motion, dragging the pace before the finale."
+  ]
+ }
+}

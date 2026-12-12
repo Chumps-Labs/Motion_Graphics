@@ -1,0 +1,57 @@
+{
+ "id": "granola-recipes-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 262.3,
+ "usage": {
+  "completion_tokens": 5304,
+  "prompt_tokens": 6626,
+  "total_tokens": 11930,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 4,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 5,
+  "weakest": "Cuts never sync to the steady music pulse.",
+  "tags": [
+   "hook:ui-in-motion",
+   "hook:product-hero",
+   "src:live-action",
+   "src:motion-design",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "ui:rebuilt-vector",
+   "ui:floating-panels",
+   "type:typewriter",
+   "type:on-ui-labels",
+   "col:brand-gradient",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "3d:ui-in-space",
+   "vo:founder",
+   "vo:burned-captions",
+   "proof:creator",
+   "proof:testimonials",
+   "human:founder-on-camera",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The open types a prompt into a chat bar (1.0–1.75s), a clean product-led hook that promises the feature.",
+   "Floating recipe chips orbit the word 'Recipes' (4.7–6.1s) with a staggered cascade over a soft gradient.",
+   "Talking-head takes (16.9–20.9s) run long and edits never lock to the steady 107 BPM bed, so pacing sags."
+  ]
+ }
+}

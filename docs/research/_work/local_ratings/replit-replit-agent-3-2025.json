@@ -1,0 +1,48 @@
+{
+ "id": "replit-replit-agent-3-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 195.0,
+ "usage": {
+  "completion_tokens": 1999,
+  "prompt_tokens": 8705,
+  "total_tokens": 10704,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 3,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 48.1,
+  "weakest": "Dead five-second chair gag before any product or promise.",
+  "tags": [
+   "hook:face-to-camera",
+   "src:talking-head",
+   "src:motion-design",
+   "src:live-action",
+   "arc:feature-montage",
+   "ui:screen-recording",
+   "type:full-screen-statement",
+   "col:mono-plus-accent",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "proof:metrics",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The first 5.6 seconds are a man walking into frame and sitting on a chair with no product, text, or promise, so the hook does no selling work.",
+   "Product UI first appears at 75.6s, over a minute after the open, while the 43.8s 'Agent 3' card is the first real product naming.",
+   "The orange-gradient interstitials (10x at 48.1s, 3x at 89.8s) share a coherent visual system but rely on standard slide-and-fade choreography, and audio hits land below chance near visual events."
+  ]
+ }
+}

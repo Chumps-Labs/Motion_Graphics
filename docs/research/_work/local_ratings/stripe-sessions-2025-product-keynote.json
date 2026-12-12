@@ -1,0 +1,48 @@
+{
+ "id": "stripe-sessions-2025-product-keynote",
+ "model": "qwen4-35b-a3b",
+ "seconds": 177.7,
+ "usage": {
+  "completion_tokens": 2233,
+  "prompt_tokens": 7754,
+  "total_tokens": 9987,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 1,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 1,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 101,
+  "weakest": "No product shown; ends mid-sentence with no CTA.",
+  "tags": [
+   "hook:logo-first",
+   "src:keynote-stage",
+   "src:talking-head",
+   "src:motion-design",
+   "arc:manifesto",
+   "pace:long-takes",
+   "col:brand-gradient",
+   "tr:hard-cut",
+   "3d:particles",
+   "proof:metrics",
+   "type:minimal-copy",
+   "vo:pro-narrator",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 0-3s hook is an animated magenta-purple gradient wave behind the 'stripe sessions' wordmark: competent brand motion but no product or promise.",
+   "The particle-sphere graphics for AI and stablecoins at 91-113s are the most designed moment, yet they sit inside a static slide with a small talking-head inset.",
+   "The segment ends at 176s on a wide stage shot mid-sentence, with no logo sting, URL, or next step."
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "apple-iphone-17-pro-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 199.4,
+ "usage": {
+  "completion_tokens": 2342,
+  "prompt_tokens": 7882,
+  "total_tokens": 10224,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 4,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 8,
+  "style": "mixed",
+  "best_moment_s": 33,
+  "weakest": "Six seconds of dead black after the logo sting.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:cg-render",
+   "src:live-action",
+   "src:motion-design",
+   "arc:feature-montage",
+   "pace:breathing",
+   "cam:macro",
+   "ui:device-mockup",
+   "type:full-screen-statement",
+   "type:minimal-copy",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "ease:expo-out",
+   "3d:hardware-render",
+   "snd:whoosh-on-transition",
+   "vo:none",
+   "proof:metrics",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The opening macro of the camera plateau ramps from darkness into a glowing orange hero between 0.0s and 2.75s, a restrained but confident reveal that withholds the full device.",
+   "The 13mm-to-200mm zoom on the subject at 31.7s-34.5s uses rapid 0.3s cuts to sell optical zoom as pure motion, the film's most kinetic and meaningful sequence.",
+   "After the Apple logo sting at 53.1s the frame holds pure black for roughly six seconds, an unearned dead tail that blunts an otherwise polished ending."
+  ]
+ }
+}

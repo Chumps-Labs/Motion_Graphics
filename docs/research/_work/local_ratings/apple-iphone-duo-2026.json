@@ -1,0 +1,56 @@
+{
+ "id": "apple-iphone-duo-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 167.0,
+ "usage": {
+  "completion_tokens": 875,
+  "prompt_tokens": 8755,
+  "total_tokens": 9630,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 5,
+  "clarity": 5,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 4,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 9,
+  "style": "mixed",
+  "best_moment_s": 96.9,
+  "weakest": "ending is a plain logo card, no CTA",
+  "tags": [
+   "hook:product-hero",
+   "src:live-action",
+   "src:cg-render",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "cam:macro",
+   "cam:3d-orbit",
+   "ui:device-mockup",
+   "ui:callouts",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "3d:hardware-render",
+   "snd:licensed-hit-song",
+   "snd:music-only",
+   "vo:pro-narrator",
+   "vo:burned-captions",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The hook lands fast: a hand lifts the device into frame by 0.5s against clean white, with the promise line 'the first iPhone to do this' at 8.7s.",
+   "The hinge and layer CG renders around 86-108s are the craft peak, using exploded layers and macro detail to sell the foldable hardware.",
+   "Pacing is deliberately slow (first cut at 44s, median shot 3.8s) and cuts are measurably off-beat (sync lift 0.68), trusting the product rather than edit rhythm."
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "figma-config-2024-keynote",
+ "model": "qwen4-35b-a3b",
+ "seconds": 223.9,
+ "usage": {
+  "completion_tokens": 2786,
+  "prompt_tokens": 8762,
+  "total_tokens": 11548,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 2,
+  "motion": 4,
+  "product_shown": 3,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 32,
+  "weakest": "Dark static stage shots; ending lacks a clear next step.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:keynote-stage",
+   "src:motion-design",
+   "arc:manifesto",
+   "pace:long-takes",
+   "col:saturated-pop",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "vo:founder",
+   "human:founder-on-camera",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 11–68s motion-graphics montage is bold and choreographed, with saturated geometric shapes and staggered cascades cutting against a 112 BPM pulse.",
+   "Long dark stage takes (e.g. 78–93s) drag, with a median shot length of 4.4s and very low frame brightness (0.117).",
+   "The ending (236–240s) closes on a community avatar wall beside the Figma logo but offers no URL, CTA, or clear next step."
+  ]
+ }
+}

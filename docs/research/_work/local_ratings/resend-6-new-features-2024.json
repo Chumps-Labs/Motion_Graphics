@@ -1,0 +1,48 @@
+{
+ "id": "resend-6-new-features-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 223.9,
+ "usage": {
+  "completion_tokens": 2826,
+  "prompt_tokens": 9049,
+  "total_tokens": 11875,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 5,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 386.9,
+  "weakest": "Static talking-head open, no sound design, drags.",
+  "tags": [
+   "hook:face-to-camera",
+   "src:talking-head",
+   "arc:changelog",
+   "pace:long-takes",
+   "ui:screen-recording",
+   "ui:data-animating",
+   "type:on-ui-labels",
+   "type:minimal-copy",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "snd:ui-foley",
+   "proof:metrics",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The first 12.1s is a static talking head with zero cuts or product visuals, burning the scroll-stop window despite a clear spoken promise at 0.2s.",
+   "Feature title cards (13.6s, 404.1s) pair a 'New' badge with stylized 3D objects on near-black, giving the changelog a consistent premium identity.",
+   "Screen demos with picture-in-picture presenter (94.5s, 443.7s) stay legible, but audio hits align with visual events below chance (lift 0.53), so sound is not designed to picture."
+  ]
+ }
+}

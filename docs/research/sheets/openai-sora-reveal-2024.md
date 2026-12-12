@@ -31,7 +31,7 @@ A 10 min 23 s silent compilation: a three-line disclaimer card, then about 33 te
 | channel_followers | 2,140,000 | youtube | yt-dlp metadata | 2026-12-10 |
 | channel_median_views | 107,500 | youtube | yt-dlp metadata | 2026-12-10 |
 
-Derived: views / channel median: **39.34**; likes vs what the channel's reach would earn: **44.04**; likes / views: **0.0136**; hype score (0-100, v1): **84.8**; tier: **S**; confidence: **high**.
+Derived: views / channel median: **39.34**; likes vs what the channel's reach would earn: **44.04**; likes / views: **0.0136**; hype score (0-100, v1): **84.9**; tier: **S**; confidence: **high**.
 <!-- /HYPE:AUTO -->
 
 ## 3. Structure
@@ -85,9 +85,9 @@ Last shot 618.27–623.27 s (5.0 s): static centred OpenAI logo mark plus wordma
 - **Attribution estimate: low.** Craft's share is low; the edit is functional and a template-level card/clip alternation. Almost all of the 39x channel outperformance is attributable to what the footage showed and who published it. The one transferable lesson is the show-the-prompt-then-the-result pairing, which is a content-structure choice, not a motion technique.
 
 ## 8. Pattern tags
-`arc:feature-montage`, `tr:hard-cut`, `type:minimal-copy` (prompt cards are mostly short; the intro and long prompts are not), `col:light-minimal`, `vo:none`, `human:none` (no real people on screen; generated people appear in clips), `fmt:16x9`, `fmt:silent-autoplay-ready` (it works muted, though the long cards are hard to read in time), `cam:handheld-sim` not claimed. Pace tags: none (median 3.6 s is under the `pace:long-takes` 4 s line; footage-only median 8.5 s would qualify, see §9). Sound, ui, cursor, ease, end tags: none apply.
+arc:feature-montage, arc:prompt-then-result, hook:text-only, src:generated-footage, tr:hard-cut, type:minimal-copy, col:light-minimal, vo:none, snd:silent, human:generated-people, fmt:16x9, fmt:silent-autoplay-ready
 
-Proposed tags: `hook:text-only` — opens on a static text card with no product visual. `arc:prompt-then-result` — each output is preceded by the input that produced it. `src:generated-footage` — the main visual content is AI-generated video, not designed motion graphics. `snd:silent` — no audio signal at all (distinct from `snd:silence-drop`). `human:generated-people` — people appear only as AI-generated figures.
+Proposed tags: none.
 
 ## 9. Evidence
 - Local frames: `D:\MotionSaaS\research\videos\openai-sora-reveal-2024\` (hook strip, 3 shot sheets, 2 timeline sheets, ending strip, strips 5.60–6.60 and 10.70–11.50, stills at 3.00 and 128.00). Research only, never redistributed.

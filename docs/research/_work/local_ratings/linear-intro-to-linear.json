@@ -1,0 +1,49 @@
+{
+ "id": "linear-intro-to-linear",
+ "model": "qwen4-35b-a3b",
+ "seconds": 151.4,
+ "usage": {
+  "completion_tokens": 883,
+  "prompt_tokens": 8272,
+  "total_tokens": 9155,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 4,
+  "motion": 2,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 34.6,
+  "weakest": "static talking head, no designed motion",
+  "tags": [
+   "hook:face-to-camera",
+   "src:talking-head",
+   "arc:demo-walkthrough",
+   "pace:long-takes",
+   "ui:screen-recording",
+   "ui:callouts",
+   "cursor:choreographed",
+   "type:on-ui-labels",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:crossfade",
+   "vo:pro-narrator",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open is a static presenter frame from 0.0-1.5s followed by a plain white logo card at 1.75s, giving no motion or promise to stop a scroll.",
+   "The bulk of the runtime is clean screen-recording UI walkthroughs (e.g. 48.9s workspace, 101.5s issue creation) with a choreographed cursor, which carries the product clearly.",
+   "The ending is a dead-static Linear logo card held from 236.7s to 240.2s with no sting, CTA, or next step."
+  ]
+ }
+}

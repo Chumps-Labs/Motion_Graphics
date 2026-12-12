@@ -1,0 +1,49 @@
+{
+ "id": "peak-design-travel-tripod-2019",
+ "model": "qwen4-35b-a3b",
+ "seconds": 290.0,
+ "usage": {
+  "completion_tokens": 5324,
+  "prompt_tokens": 7991,
+  "total_tokens": 13315,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 152,
+  "weakest": "Static mountain-logo open; no closing CTA.",
+  "tags": [
+   "src:live-action",
+   "src:cg-render",
+   "arc:feature-montage",
+   "pace:breathing",
+   "cam:macro",
+   "type:minimal-copy",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "3d:hardware-render",
+   "proof:metrics",
+   "human:hands-on-product",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open holds a static mountain vista for 4.8s before a tiny logo mark appears at 2.5s, giving no product, motion, or promise in the first three seconds.",
+   "Hands-on demos and labeled macro close-ups (bubble level at 103.8s, spike feet at 105.5s, low mode at 108.9s) show the real product working clearly.",
+   "A rapid nine-cut burst at 151-157s lands the '2017, 30% lighter' claim, but the film fades to black at 211.4s with no URL or call to action."
+  ]
+ }
+}

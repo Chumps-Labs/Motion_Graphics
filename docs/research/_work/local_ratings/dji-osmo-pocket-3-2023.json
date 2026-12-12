@@ -1,0 +1,50 @@
+{
+ "id": "dji-osmo-pocket-3-2023",
+ "model": "qwen4-35b-a3b",
+ "seconds": 241.6,
+ "usage": {
+  "completion_tokens": 3168,
+  "prompt_tokens": 8433,
+  "total_tokens": 11601,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 5,
+  "motion": 4,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 4,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 8,
+  "style": "mixed",
+  "best_moment_s": 96.5,
+  "weakest": "Generic YouTube end card; cuts not beat-locked.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:live-action",
+   "src:cg-render",
+   "arc:feature-montage",
+   "cam:macro",
+   "ui:callouts",
+   "type:minimal-copy",
+   "tr:hard-cut",
+   "3d:hardware-render",
+   "vo:pro-narrator",
+   "proof:metrics",
+   "human:lifestyle-actors",
+   "human:hands-on-product",
+   "end:cta-button",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The opening macro of the lens in darkness (0.25–2.0s) is a restrained mystery-tease that pays off with the record-button reveal at 2.08s.",
+   "Feature callouts like '1-INCH CMOS SENSOR' (18.5s) and 'STEREO RECORDING' (36.2s) are cleanly integrated over lifestyle footage without crowding the frame.",
+   "The SpinShot dance sequence (92–104s) is the visual peak, though cuts don't lock to the 117 BPM pulse (sync lift only 1.055)."
+  ]
+ }
+}

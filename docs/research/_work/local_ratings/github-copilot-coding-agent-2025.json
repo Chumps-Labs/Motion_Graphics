@@ -1,0 +1,48 @@
+{
+ "id": "github-copilot-coding-agent-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 178.5,
+ "usage": {
+  "completion_tokens": 1308,
+  "prompt_tokens": 6869,
+  "total_tokens": 8177,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 2.4,
+  "weakest": "Static UI screenshots; hook hides the product.",
+  "tags": [
+   "hook:pattern-interrupt",
+   "src:motion-design",
+   "ui:screen-recording",
+   "arc:feature-montage",
+   "type:minimal-copy",
+   "type:full-screen-statement",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "snd:music-only",
+   "end:url",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The opening mascot (0.25-2.75s) is the only real motion design; it flies off with glow and easing but withholds the product for 5s.",
+   "From 5.5s onward the video leans on static GitHub UI screenshots with white text cards, so the picture barely moves between cuts.",
+   "The ending (47.8-49.8s) holds a plain logo card with the gh.io/copilot URL for over two seconds, giving a clear next step but no sting."
+  ]
+ }
+}

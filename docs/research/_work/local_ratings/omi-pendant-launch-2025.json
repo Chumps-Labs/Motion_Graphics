@@ -1,0 +1,47 @@
+{
+ "id": "omi-pendant-launch-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 172.8,
+ "usage": {
+  "completion_tokens": 1276,
+  "prompt_tokens": 8296,
+  "total_tokens": 9572,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 2,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 4,
+  "overall_craft": 7,
+  "style": "live-action",
+  "best_moment_s": 47,
+  "weakest": "product withheld for first 20s; clarity delayed",
+  "tags": [
+   "src:live-action",
+   "hook:logo-first",
+   "arc:story",
+   "cam:macro",
+   "cam:depth-of-field",
+   "ui:device-mockup",
+   "type:minimal-copy",
+   "end:url",
+   "end:price",
+   "vo:dialogue",
+   "human:lifestyle-actors",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open (0.0-2.75s) is a static classroom lecture with only the 'omi' wordmark overlaid, so the product and promise are absent from the hook.",
+   "The pendant is finally shown crisply in macro at 23.7s and on a lapel at 47.0s, with phone notification UI reinforcing the feature at 65.3s.",
+   "The ending (93.2-96.8s) lands a clear price and URL card ('Pre-order now for $89' then 'omi.me'), giving a definite next step."
+  ]
+ }
+}

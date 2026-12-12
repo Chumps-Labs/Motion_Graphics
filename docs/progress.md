@@ -3,6 +3,26 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-12 — Phase 1 and 2 research drafted
+
+- **Done:** 62 breakdown sheets (61 short videos plus the Sora pilot); local second rating of 74 videos;
+  correlations (`_work/correlations.md`); `hype-corpus.md`, `rubric.md` (v0) and the owner report
+  (`docs/reports/phase-1-2-research.md`). Raw videos deleted after their sheets; frames and JSON kept.
+- **Deferred:** sheets for 12 long-form videos (> 240 s), not used in any correlation.
+- **Dropped:** three keynote sections (downloads failed).
+- **Caveat:** the findings and rubric were written on Haiku, and craft and market on Sonnet. KICKOFF assigns
+  synthesis to Opus; re-check before Phase 3.
+- **Next:** Phase 3 design (`docs/plan.md`) on Opus, after the owner's calls in the report.
+
+## 2026-12-12 — Sheets restarted at a lower cost per video
+
+- The first waves hit the 5-hour usage limit (about 160–185K tokens per sheet, 40+ tool calls each).
+  Now: `analyze.py packet --id <id>` writes `packet.md` with rules, template, tags and measurements; one agent
+  per video, prompt "Read <packet.md> and follow it exactly"; 3 steps (packet, all images, write).
+- `rate_local.py --all` gives a second blind rating of every video with the local Qwen model (free; server
+  on :8081 via `D:\llama\qwen4\scripts\start.ps1`). Output: `research/_work/local_ratings/`.
+- Three keynote sections (Vision Pro, M1, Rabbit) are dropped: section downloads failed; craft-only anyway.
+
 ## 2026-12-11 — Phase 1: breakdown sheets in progress
 
 - 74 of 77 videos analysed (the last three keynote sections were running).

@@ -1,0 +1,49 @@
+{
+ "id": "nothing-phone-3-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 254.7,
+ "usage": {
+  "completion_tokens": 4797,
+  "prompt_tokens": 6866,
+  "total_tokens": 11663,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 4,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": null,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 13.7,
+  "weakest": "No logo, CTA, or next step at the end.",
+  "tags": [
+   "hook:product-hero",
+   "src:live-action",
+   "src:cg-render",
+   "arc:story",
+   "pace:breathing",
+   "cam:macro",
+   "cam:3d-orbit",
+   "3d:hardware-render",
+   "tr:hard-cut",
+   "col:dark-premium",
+   "snd:music-only",
+   "snd:cut-on-beat",
+   "human:lifestyle-actors",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The 0.0-3.5s overhead shot has a hand placing the phone by 0.5s, a clean product-hero open with motion inside the first second.",
+   "Tight 0.6-0.7s cuts between shocked faces and Glyph macros at 12.0-15.4s give the teaser its rhythmic peak, matching the 107 BPM pulse.",
+   "The 25.3-29.9s CG render reveals the hardware crisply but closes on a beauty shot with no logo, URL, or CTA."
+  ]
+ }
+}

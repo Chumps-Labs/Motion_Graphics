@@ -1,0 +1,50 @@
+{
+ "id": "screen-studio-3-0-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 183.1,
+ "usage": {
+  "completion_tokens": 1724,
+  "prompt_tokens": 8037,
+  "total_tokens": 9761,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 4,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 20.4,
+  "weakest": "Ending is a talking head with no logo or URL.",
+  "tags": [
+   "hook:face-to-camera",
+   "src:live-action",
+   "src:talking-head",
+   "arc:feature-montage",
+   "cam:ui-zoom-to-detail",
+   "ui:screen-recording",
+   "cursor:choreographed",
+   "type:full-screen-statement",
+   "type:on-ui-labels",
+   "type:minimal-copy",
+   "col:brand-gradient",
+   "tr:hard-cut",
+   "vo:burned-captions",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The 0-2s open is a moody presenter in a neon-lit set, a competent but familiar talking-head hook that withholds the product until the 2.0s UI cut.",
+   "The demo is crisp and functional, with real screen captures and a choreographed cursor walking through share, dashboard, and customization from 7.2s to 45.8s.",
+   "Pacing is brisk at 36.7 cuts/min with a 1.5s median shot, but the final 3s (46-49s) is just the presenter talking with no logo sting, URL, or visual CTA."
+  ]
+ }
+}

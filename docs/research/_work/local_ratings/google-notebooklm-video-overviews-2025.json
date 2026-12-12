@@ -1,0 +1,55 @@
+{
+ "id": "google-notebooklm-video-overviews-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 221.0,
+ "usage": {
+  "completion_tokens": 3188,
+  "prompt_tokens": 6289,
+  "total_tokens": 9477,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 5,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "ui-demo",
+  "best_moment_s": 19,
+  "weakest": "Static logo hold; TTS-only audio, no music bed.",
+  "tags": [
+   "hook:ui-in-motion",
+   "hook:product-hero",
+   "src:generated-footage",
+   "arc:demo-walkthrough",
+   "pace:long-takes",
+   "cam:push-pull-2d",
+   "cam:ui-zoom-to-detail",
+   "ui:screen-recording",
+   "cursor:choreographed",
+   "type:on-ui-labels",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "ease:expo-out",
+   "vo:tts",
+   "vo:burned-captions",
+   "end:logo-sting",
+   "end:url",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The opening zoom into the Studio panel (0.0-1.25s) establishes the product fast, but the first hard cut doesn't land until 15.9s, so the hook reads as a single static UI move.",
+   "The generated Video Overview is the payoff, with AI imagery revealing at 16.9-20.5s and a timeline animating in at 25-28s.",
+   "The last five seconds (32-37s) hold a plain NotebookLM logo card with the URL, and the audio is TTS narration with no music bed or foley."
+  ]
+ }
+}

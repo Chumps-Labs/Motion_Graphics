@@ -1,0 +1,46 @@
+{
+ "id": "runway-gen-4-reveal-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 220.3,
+ "usage": {
+  "completion_tokens": 2823,
+  "prompt_tokens": 8996,
+  "total_tokens": 11819,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 3,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 164.4,
+  "weakest": "Static talking-head open, no product or motion in first seconds.",
+  "tags": [
+   "hook:face-to-camera",
+   "src:generated-footage",
+   "src:talking-head",
+   "arc:feature-montage",
+   "ui:screen-recording",
+   "type:minimal-copy",
+   "tr:hard-cut",
+   "vo:founder",
+   "human:founder-on-camera",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The open is a static two-shot of founders at a desk (0.00-2.75s) with no cut or product visual until the first edit at 6.38s.",
+   "Generated showcase clips carry the film, e.g. the lonely flame at 103.7s and the skunk fire reveal at 164.4s.",
+   "Audio is narration over a music bed with no beat lock (sync lift ~0.98), and it closes on a plain 'runway' card at 499s."
+  ]
+ }
+}

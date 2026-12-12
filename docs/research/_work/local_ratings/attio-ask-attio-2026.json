@@ -1,0 +1,55 @@
+{
+ "id": "attio-ask-attio-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 237.3,
+ "usage": {
+  "completion_tokens": 4799,
+  "prompt_tokens": 6004,
+  "total_tokens": 10803,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 3,
+  "overall_craft": 6,
+  "style": "motion-graphics",
+  "best_moment_s": 31.5,
+  "weakest": "Slow static opening; cuts ignore the beat.",
+  "tags": [
+   "hook:text-only",
+   "src:motion-design",
+   "arc:manifesto",
+   "pace:long-takes",
+   "ui:rebuilt-vector",
+   "type:typewriter",
+   "type:full-screen-statement",
+   "type:minimal-copy",
+   "col:light-minimal",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "snd:music-only",
+   "snd:ui-foley",
+   "vo:none",
+   "human:none",
+   "end:logo-sting",
+   "end:url",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The open (0.0–2.7s) is a near-white card with a slow typewriter prompt, a low-activity hook that won't stop a scroll.",
+   "The dark 'Universal Context' section (28.5–32.9s) with the waveform terrain is the visual peak and the strongest craft moment.",
+   "With a 13.7s median shot and only 3 cuts, pacing is sparse and the edit points (2.3s, 28.4s, 33.1s) land off the 129 BPM pulse."
+  ]
+ }
+}

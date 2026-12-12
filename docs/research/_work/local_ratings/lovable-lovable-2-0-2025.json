@@ -1,0 +1,63 @@
+{
+ "id": "lovable-lovable-2-0-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 253.1,
+ "usage": {
+  "completion_tokens": 4349,
+  "prompt_tokens": 7370,
+  "total_tokens": 11719,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 3,
+  "motion": 4,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 4,
+  "overall_craft": 7,
+  "style": "mixed",
+  "best_moment_s": 16.3,
+  "weakest": "Hook has no cut or product in first 7 seconds",
+  "tags": [
+   "hook:number",
+   "hook:text-only",
+   "src:motion-design",
+   "arc:problem-solution-cta",
+   "pace:breathing",
+   "cam:parallax-layers",
+   "cam:ui-zoom-to-detail",
+   "ui:device-mockup",
+   "ui:floating-panels",
+   "ui:data-animating",
+   "cursor:choreographed",
+   "cursor:click-feedback",
+   "type:full-screen-statement",
+   "type:minimal-copy",
+   "col:brand-gradient",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "ease:expo-out",
+   "ease:stagger-cascade",
+   "3d:abstract-shapes",
+   "snd:music-only",
+   "vo:none",
+   "proof:metrics",
+   "human:none",
+   "end:logo-sting",
+   "end:url",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The opening stat sequence (0–3 s) builds tension with pulsing gradient dots and a text reveal, but no product appears and the first hard cut doesn't land until 7 s, weakening scroll-stopping power.",
+   "The multiplayer collaboration section (34–40 s) uses choreographed cursor paths and floating avatar panels to demonstrate the new feature clearly, making it the strongest product moment.",
+   "The counter animation at 16.3 s with a gradient line sweeping through the number is visually striking, though audio-visual sync remains weak throughout (edit-to-beat lift 1.13, phase lock R=0.10)."
+  ]
+ }
+}

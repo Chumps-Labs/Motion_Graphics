@@ -1,0 +1,47 @@
+{
+ "id": "tesla-cybertruck-unveil-2019",
+ "model": "qwen4-35b-a3b",
+ "seconds": 221.9,
+ "usage": {
+  "completion_tokens": 2896,
+  "prompt_tokens": 8769,
+  "total_tokens": 11665,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 2,
+  "product_shown": 5,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 5,
+  "style": "keynote",
+  "best_moment_s": 29.6,
+  "weakest": "Raw stage capture, no CTA, minimal post-production.",
+  "tags": [
+   "hook:face-to-camera",
+   "src:live-action",
+   "src:keynote-stage",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "human:founder-on-camera",
+   "human:hands-on-product",
+   "proof:metrics",
+   "col:dark-premium",
+   "tr:hard-cut",
+   "fmt:16x9",
+   "vo:founder"
+  ],
+  "observations": [
+   "The reveal at 29.6s withholds the truck behind smoke and a single headlight, building tension before the full body appears.",
+   "Stage lighting and laser choreography at 42.0s and 51.0s supply energy, but the camera itself stays largely static on wide shots.",
+   "The sledgehammer and door demos around 205s and 228s deliver the proof, yet the edit remains raw and ends on stage with no CTA at 296s."
+  ]
+ }
+}

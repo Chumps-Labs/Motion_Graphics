@@ -1,0 +1,49 @@
+{
+ "id": "openai-gpt-4o-2024",
+ "model": "qwen4-35b-a3b",
+ "seconds": 205.5,
+ "usage": {
+  "completion_tokens": 2155,
+  "prompt_tokens": 9003,
+  "total_tokens": 11158,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 2,
+  "motion": 2,
+  "product_shown": 4,
+  "typography": 3,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 1253.2,
+  "weakest": "Drags: 26-min keynote, weak 12s text-only hook.",
+  "tags": [
+   "hook:text-only",
+   "src:live-action",
+   "src:keynote-stage",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "ui:screen-recording",
+   "type:full-screen-statement",
+   "col:light-minimal",
+   "tr:hard-cut",
+   "ease:stagger-cascade",
+   "proof:metrics",
+   "human:lifestyle-actors",
+   "end:logo-sting",
+   "fmt:16x9"
+  ],
+  "observations": [
+   "The first 12s is an abstract letter-stagger text card ('Spring Update') with no product, so clarity is delayed well past the hook window.",
+   "Live demos at 1253s (animated chart) and 1449s (phone voice demo) show the product working crisply and carry the film.",
+   "Median shot length of 8.9s and only ~5 cuts/min give a steady but dragging keynote pace with no beat-locked rhythm (sync lift ~1.0)."
+  ]
+ }
+}

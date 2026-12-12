@@ -1,0 +1,61 @@
+{
+ "id": "lovable-growth-tools-2026",
+ "model": "qwen4-35b-a3b",
+ "seconds": 174.1,
+ "usage": {
+  "completion_tokens": 2032,
+  "prompt_tokens": 6970,
+  "total_tokens": 9002,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 3,
+  "clarity": 4,
+  "motion": 3,
+  "product_shown": 4,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 3,
+  "ending": 2,
+  "overall_craft": 6,
+  "style": "mixed",
+  "best_moment_s": 42.5,
+  "weakest": "Music never locks to picture; ending is a bare logo card.",
+  "tags": [
+   "hook:bold-claim",
+   "hook:text-only",
+   "src:motion-design",
+   "arc:demo-walkthrough",
+   "cam:ui-zoom-to-detail",
+   "cam:parallax-layers",
+   "ui:device-mockup",
+   "ui:floating-panels",
+   "ui:data-animating",
+   "ui:callouts",
+   "type:full-screen-statement",
+   "type:kinetic-word-by-word",
+   "type:on-ui-labels",
+   "type:minimal-copy",
+   "col:dark-premium",
+   "col:brand-gradient",
+   "tr:hard-cut",
+   "tr:crossfade",
+   "ease:stagger-cascade",
+   "snd:music-only",
+   "vo:none",
+   "proof:metrics",
+   "human:none",
+   "end:logo-sting",
+   "fmt:16x9",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The animated gradient carries the opening but the hook is text-only, with no product visible until the UI appears at 4.4s.",
+   "Cuts land below chance against the steady 136 BPM pulse (sync lift 0.85), so the music reads as a bed rather than being designed to picture.",
+   "The three-phone taco-ad mockup at 42.5s is the visual peak, yet the film closes on a plain logo card with no URL or CTA."
+  ]
+ }
+}

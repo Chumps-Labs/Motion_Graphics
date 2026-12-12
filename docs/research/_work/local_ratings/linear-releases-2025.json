@@ -1,0 +1,56 @@
+{
+ "id": "linear-releases-2025",
+ "model": "qwen4-35b-a3b",
+ "seconds": 117.8,
+ "usage": {
+  "completion_tokens": 2296,
+  "prompt_tokens": 5630,
+  "total_tokens": 7926,
+  "prompt_tokens_details": {
+   "cached_tokens": 29
+  }
+ },
+ "finish_reason": "stop",
+ "rating": {
+  "hook": 2,
+  "clarity": 3,
+  "motion": 4,
+  "product_shown": 3,
+  "typography": 4,
+  "sound": 3,
+  "pacing": 2,
+  "ending": 3,
+  "overall_craft": 7,
+  "style": "motion-graphics",
+  "best_moment_s": 15,
+  "weakest": "Slow abstract opening delays the core message.",
+  "tags": [
+   "hook:mystery-tease",
+   "src:motion-design",
+   "arc:feature-montage",
+   "pace:long-takes",
+   "cam:3d-tilt-ui",
+   "cam:parallax-layers",
+   "ui:floating-panels",
+   "ui:rebuilt-vector",
+   "ui:callouts",
+   "type:typewriter",
+   "type:full-screen-statement",
+   "type:minimal-copy",
+   "col:dark-premium",
+   "ease:linear-drift",
+   "ease:stagger-cascade",
+   "snd:music-only",
+   "vo:none",
+   "human:none",
+   "end:available-now",
+   "end:logo-sting",
+   "fmt:silent-autoplay-ready"
+  ],
+  "observations": [
+   "The first 0–4.7s is a slow dark drift of thin dependency lines with tiny labels, withholding any clear product or promise.",
+   "At 9.5s the full-screen statement 'PLAN AND TRACK RELEASES' finally lands, and 15–21s tilts three release boards into perspective for a strong reveal.",
+   "A typewriter cursor types 'AVAILABLE NOW' across 22–25s over a cluster of audio hits, then holds the Linear logo to 29.6s."
+  ]
+ }
+}
