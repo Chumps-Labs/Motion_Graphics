@@ -80,3 +80,17 @@ Nothing public, paid or account-based has been done.
    the measurable definition of "top-notch" (rubric score ≥ 3.6; render speed; cost per video).
 2. Validate rubric v1 on a holdout, with a pairwise rater and the hook retested.
 3. Phase 4 (build), after the Phase 3 plan and your approvals on items 1–5 above.
+
+## Owner decisions, 2026-12-12
+
+1. **Pricing:** decided later. Nothing is finalised.
+2. **Engines:** both Remotion and HyperFrames may be tested or used.
+3. **Music:** decided later. For now, only free music, with each track's licence checked for commercial
+   video use and recorded in a manifest.
+4. **Public steps:** left to me. No public step is due yet, because there is no product to show. No outreach,
+   listings, emails or posts until a demo exists and you approve each step.
+5. **Repo:** use https://github.com/ParthVarekar/Motion_Graphics. It is currently **public**, with one unrelated
+   "Initial commit" containing only a README. KICKOFF requires a private repo, so nothing has been pushed. Needed
+   from you: make it private (then I push the local `main` without overwriting their commit), or confirm that
+   public is acceptable.
+6. **Long-form gap:** accepted. The 12 videos over 240 s stay without sheets.
