@@ -972,7 +972,7 @@ video, not the brand, and be precise.
 ## Tool budget (usage is limited: follow exactly)
 1. Your next message Reads every image path listed in the Digest under hook_strip, shot_sheets,
    timeline_sheets and ending_strip, all in that one message.
-2. Then Write the sheet to `C:\\Users\\Parth\\Desktop\\motion_saas\\docs\\research\\sheets\\{id}.md`.
+2. Then Write the sheet to `{sheet}`.
 3. Then reply in at most 40 words: file written and overall_craft.
 No other tools: no scripts, no extra frames, no web, no other files (some hold popularity numbers you must
 not see).
@@ -1013,7 +1013,8 @@ def cmd_packet(a) -> int:
     digest = buf.getvalue()
     template = (REPO / "docs" / "research" / "sheets" / "_TEMPLATE.md").read_text(encoding="utf-8")
     tags = (REPO / "docs" / "research" / "patterns.md").read_text(encoding="utf-8")
-    parts = [PACKET_RULES.format(id=a.id), "\n\n---\n\n## Template\n\n", template,
+    sheet_path = str(REPO / "docs" / "research" / "sheets" / f"{a.id}.md")
+    parts = [PACKET_RULES.format(id=a.id, sheet=sheet_path),"\n\n---\n\n## Template\n\n", template,
              "\n\n---\n\n## Tags\n\n", tags.split("\n", 1)[1], "\n\n---\n\n## Digest\n\n", digest]
     tr = d / "transcript.txt"
     if tr.exists():
