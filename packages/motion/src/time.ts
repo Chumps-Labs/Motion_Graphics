@@ -41,6 +41,8 @@ export const ease = {
 	pop: bezier(0.38, 1.21, 0.22, 1),
 	/** one shot pushing the next: a soft start keeps the fastest frame slow enough to blur cleanly */
 	push: bezier(0.42, 0, 0.1, 1),
+	/** many things falling into one point */
+	gather: bezier(0.5, 0, 0.8, 0.62),
 	linear: (p: number) => clamp(p),
 };
 

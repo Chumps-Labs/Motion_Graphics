@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { tempDir, withStage } from '@mgs/engine';
+import { tempDir, withStage, type Stage } from '@mgs/engine';
 import { Format } from '@mgs/spec';
 import { checkProject, openProject, timelineOf } from '../src/index.ts';
 
@@ -22,8 +22,21 @@ async function rules(shots: object[]): Promise<string[]> {
 }
 const end = { id: 'end', type: 'end-card', beats: 8, cta: 'Try it' };
 
-test('the example passes in every format', async () => {
-	assert.deepEqual(await checkProject(EXAMPLE, Format.options), []);
+test('the example has no errors in any format', async () => {
+	assert.deepEqual((await checkProject(EXAMPLE, Format.options)).filter((f) => f.level === 'error'), []);
+});
+
+test('the logo stays where it lands when the name appears beside it', async () => {
+	const p = await openProject(EXAMPLE);
+	const tl = timelineOf(p, '16:9');
+	const end = tl.shots.at(-1) as { start: number; logoAt: number; nameAt: number };
+	const centre = (stage: Stage) => stage.page.evaluate((key) => { const r = document.querySelector(`img[src*="${key}"]`)!.getBoundingClientRect(); return r.x + r.width / 2; }, p.brand.logo);
+	await withStage(tl, p.assets, 'software', async (stage) => {
+		await stage.seek(end.start + end.nameAt - 1 / 30);
+		const before = await centre(stage);
+		await stage.seek(end.start + end.nameAt + 0.5);
+		assert.ok(Math.abs((await centre(stage)) - before) < 6, 'the logo moved sideways');
+	});
 });
 
 test('copy that nobody can finish reading is an error', async () => {

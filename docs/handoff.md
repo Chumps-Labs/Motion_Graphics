@@ -6,8 +6,9 @@ and ground rules.
 ## Status
 
 - **Done:** Phases 1–3, and milestone M1: spec, engine, six shot types, sound, checks, CLI, one example project.
-- **Next:** **M2** in `plan.md` §10: finish the SaaS demo properly, score it blind, make the same brief with HyperFrames, and
-  let three judges compare (local model, Claude, the owner). Stop or go.
+- **Next:** **M2** in `plan.md` §10: finish the SaaS demo properly, have a
+  separate agent make the same brief with HyperFrames, and let the owner compare them without labels. Stop or go.
+- **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
 - **Not done:** URL capture, the other shot types, automatic repair, the mobile and dev-tool demos, MCP, REST, web app, pricing.
 
 ## Read in this order

@@ -14,12 +14,12 @@ IDs (E-1, T-5, …) point to [`craft.md`](research/craft.md).
   test it was faster than Remotion and HyperFrames on a GPU, about equal without one, and it has no per-render fee. The
   same scene code runs unchanged in both, so either one is a fallback. (§3)
 - **Where quality comes from:** shot types with tuned motion, **sound designed from the timeline**, and a checker that
-  measures every video, repairs what fails, and scores the result against real launch videos. (§5–7)
+  measures every video, and repairs what fails. (§5–7)
 - **The market moved.** HyperFrames Studio now does "paste your URL, get a launch video" with brand kits, a storyboard step
   and cut-downs, free or $25 a month. `market.md` called that combination uncovered; it no longer is. Our case is now
   *better and more reliable videos*, and that has to be proven before we build a web app around it. (§2)
-- **So quality comes first.** Milestone 2 is a stop-or-go gate: one finished demo, judged blind against the corpus and
-  against HyperFrames. (§10)
+- **So quality comes first.** Milestone 2 is a stop-or-go gate: one finished demo against a HyperFrames
+  version of the same brief, without labels. **The owner alone judges.** (§10)
 
 ## 2. What we're betting on
 
@@ -32,7 +32,7 @@ is. We bet on the opposite:
 | Motion, timing, layout | the agent's choices, per video | tuned shot types, the same quality every time |
 | A weak or cheap model | produces weak videos | can only choose among good options |
 | Sound | added by the agent | generated from the timeline: each visible event carries its own cue |
-| "Is it good?" | lint and layout checks | checks, automatic repair, and a score against real launch videos |
+| "Is it good?" | lint and layout checks | checks with automatic repair; a person judges the rest |
 | Next release's video | ask the agent again | change the copy and the UI, keep the spec |
 
 **What could prove this wrong:** closed shot types may look samey, or agents plus HyperFrames may already be good enough.
@@ -149,7 +149,7 @@ cheapest way to stand out.
 - **Voiceover:** accepts a recorded file in v1, and ducks the music under it. Built-in text-to-speech waits: the local
   option (Kokoro) depends on GPL code we can't ship.
 
-## 7. Checks, repair and score
+## 7. Checks and repair
 
 `check` runs on the timeline first (no rendering, under 3 s), then on frames.
 
@@ -164,19 +164,19 @@ cheapest way to stand out.
 | Brand colour drift in the encoded file | engine test | block: it's an engine bug |
 | Blank, frozen or flashing frames (over 3 flashes a second) | WCAG 2.3.1 | block |
 | Loudness, peaks, silence, codec, size | B-7, §9 | re-mix or re-encode |
-| Craft score by a vision model | rubric | the lowest item names the shot to change |
 
 Repairs are **typed edits to the spec**, so each one is logged, reversible and visible to the agent. At most three rounds,
 then it reports what's left. The renderer test's own scene is the first test case: it cuts words at a zoom's edge and puts
 a caption over the UI, and the checker must catch both.
 
-**The score, corrected.** The re-check changes the rubric to **equal weights**. The fitted weights of v0 don't hold up on
-software launches (cross-validated ρ 0.32, against 0.50 unfitted), and only sound and product shown have intervals clear of
-zero there. The bar stays at **3.6**: the top quarter of the corpus, and about the top tenth of its software launches.
+**Who judges (owner's decision, 2026-12-12).** **The owner is the only judge of which video is better.** No AI scores or votes
+on quality: not Claude, not the local model. The checker keeps finding faults (text nobody can read, clutter, wrong loudness),
+because those are facts, not taste.
 
-**Keeping ourselves honest:** our videos are rated blind, mixed in with corpus videos, by two raters (the local model and
-Claude). Pairwise questions ("which of these two is better made?") are the main measure, because the 1–5 scale bunches
-around 3.
+**How we keep the comparison fair:** the owner sees unlabelled videos in random order, and the rival version is made by an agent
+that hasn't seen ours. The research rubric stays useful as a checklist while making a video. Its numbers no longer decide
+anything. (For the record: it uses equal weights since the Phase 3 re-check, because v0's fitted weights don't hold for
+software launches.)
 
 ## 8. Inputs and planning
 
@@ -216,7 +216,7 @@ TypeScript monorepo, pnpm, Node 24. Four packages and three apps, no more until 
 | `packages/spec` | Zod schema, JSON Schema, migrations, compile to timeline |
 | `packages/motion` | time functions, primitives, shot types, style tokens (React, no engine imports) |
 | `packages/engine` | Chrome capture, chunk cache, sound mix, FFmpeg encode, export presets |
-| `packages/studio` | command layer: projects, undo history, brand, planner, checks, repair, score |
+| `packages/studio` | command layer: projects, undo history, brand, planner, checks, repair |
 | `apps/cli` | `init brand brief plan storyboard render preview check export guide`; `--json` everywhere, `--dry-run` on edits, documented exit codes |
 | `apps/server` | REST and MCP over the same commands, port 5110 |
 | `apps/web` | projects, brand kit, storyboard editor, preview, renders, history, port 5100 |
@@ -234,18 +234,17 @@ Quality risk first, web app last. Each milestone ends with its test passing.
 | | Builds | Done when |
 |---|---|---|
 | **M1 Engine slice** | spec v1, five shot types, own renderer, automatic sound, static checks, `render` and `check` commands | one JSON file renders a 20 s video in 16:9 and 9:16; a screen recording plays frame-exact inside it; two software renders match at ≥ 60 dB |
-| **M2 Quality gate: stop or go** | the SaaS demo, finished properly; blind scoring; the same brief made with HyperFrames by a strong agent | score ≥ 3.6, beats at least 3 of 4 corpus software launches pairwise, and preferred over the HyperFrames version by at least 2 of 3 judges (local model, Claude, **the owner**) |
-| **M3 Full library** | the other shot types, URL capture, repair loop, the mobile and dev-tool demos | all three demos (20–45 s, 16:9 and 9:16) reach ≥ 3.6 with no item below 3 |
-| **M4 Agents** | full CLI, `guide`, MCP, REST | **a fresh agent with only `guide` makes a valid video scoring at least the corpus median (3.25)**; repeated with the small local model |
+| **M2 Quality gate: stop or go** | the SaaS demo, finished properly; the same brief made with HyperFrames by a separate strong agent | **the owner** watches both without labels, picks the better one, and says go or stop |
+| **M3 Full library** | the other shot types, URL capture, repair loop, the mobile and dev-tool demos | the owner approves all three demos (20–45 s, 16:9 and 9:16) |
+| **M4 Agents** | full CLI, `guide`, MCP, REST | **a fresh agent with only `guide` makes a valid video that the owner would accept**; repeated with the small local model |
 | **M5 Web app** | projects to export in the browser; auth, billing and queue present but off | a non-editor path from brief to download works end to end |
-| **M6 Release check** | one command: types, tests, golden frames, scores, licence audit | it passes on a clean machine |
+| **M6 Release check** | one command: types, tests, golden frames, licence audit | it passes on a clean machine |
 
 ## 11. What "top-notch" means, in numbers
 
 | Measure | Target | Today |
 |---|---|---|
-| Blind craft score (equal weights) | ≥ 3.6; product shown and sound ≥ 4; nothing below 3 | corpus median 3.25; software median 3.21 |
-| Pairwise against corpus software launches | wins ≥ 75% | not measured |
+| The owner's unlabelled pick against HyperFrames | ours | not judged yet |
 | Hard checks | 0 failures in a delivered video | — |
 | Render, 30 s 1080p30, laptop GPU | ≤ 30 s per format | **missed:** about 65–78 s, scaled up from the 22 s demo with motion blur (M1) |
 | Render, no GPU | ≤ 90 s per format | 74 s (test scene) |
@@ -271,14 +270,14 @@ fails the build if a GPL or unknown licence enters the product.
 | HyperFrames is already good enough | M2 finds out with one demo, before the expensive parts |
 | Videos look alike | style tokens, varied compositions per shot type, and a sameness check across our own demos |
 | Generated music sounds cheap | judge it at M2; bring the music decision to the owner with examples |
-| Our raters flatter us | blind mixing, pairwise votes, and the owner as a judge |
+| We flatter ourselves | no AI judges; the owner compares without labels |
 | Screen recordings break our renderer | proven in M1, with Remotion as the fallback |
-| The rubric rewards the wrong things | 56 videos is a small sample; keep it as a floor and let pairwise votes decide |
+| The rubric rewards the wrong things | 56 videos is a small sample; it's a checklist; the owner decides |
 
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **At M2:** watch two or three pairs of videos and pick the better ones, then say go or stop.
+1. **At M2:** watch the unlabelled pair, pick the better one, and say go or stop.
 2. **Music licence:** after hearing the generated beds at M2.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.

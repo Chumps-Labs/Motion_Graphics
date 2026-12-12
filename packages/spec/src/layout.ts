@@ -53,6 +53,11 @@ export const toStage = (win: Rect, sw: number, r: Rect): Rect => {
 	return { x: win.x + r.x * s, y: win.y + r.y * s, w: r.w * s, h: r.h * s };
 };
 
+export const union = (rs: Rect[]): Rect => {
+	const [x, y] = [Math.min(...rs.map((r) => r.x)), Math.min(...rs.map((r) => r.y))];
+	return { x, y, w: Math.max(...rs.map((r) => r.x + r.w)) - x, h: Math.max(...rs.map((r) => r.y + r.h)) - y };
+};
+
 /** Where a stage rect appears on the canvas through a camera. */
 export const through = (f: Frame, c: Camera, r: Rect): Rect => ({
 	x: (r.x - c.cx) * c.z + f.w / 2, y: (r.y - c.cy) * c.z + f.h / 2, w: r.w * c.z, h: r.h * c.z,

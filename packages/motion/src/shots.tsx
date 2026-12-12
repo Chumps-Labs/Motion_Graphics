@@ -4,7 +4,7 @@ import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type 
 import { assetUrl, Pic } from './assets.tsx';
 import { inks, tint } from './backdrop.tsx';
 import { clamp, ease, lerp, pop, prog } from './time.ts';
-import { Captions, fit, Kinetic } from './type.tsx';
+import { Captions, fit, Kinetic, nameWidth } from './type.tsx';
 
 const fill: CSSProperties = { position: 'absolute', inset: 0 };
 const box = (r: Rect): CSSProperties => ({ position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h });
@@ -22,36 +22,84 @@ export function Shot({ tl, shot, t }: Props<TShot>): ReactNode {
 }
 
 // ---------------------------------------------------------------- statement
-function Statement({ tl: { frame: f, brand }, shot, t }: Props<TStatement>) {
+function Statement({ tl: { frame: f, brand, screens }, shot, t }: Props<TStatement>) {
 	const { text, em } = inks(brand, shot.backdrop);
-	const area = f.format === '16:9' ? { x: 150, y: 140, w: 1620, h: 800 } : f.portrait ? { x: 84, y: 330, w: 850, h: 850 } : { x: 80, y: 120 * f.u, w: 920, h: f.h - 240 };
+	const wide = f.format === '16:9';
+	const { cards } = shot;
+	const area = wide ? { x: cards ? 110 : 150, y: 140, w: cards ? 1040 : 1620, h: 800 }
+		: f.portrait ? { x: 84, y: cards ? 310 : 330, w: 850, h: cards ? 620 : 850 }
+		: { x: 80, y: cards ? f.safe.y + 36 : 120 * f.u, w: 920, h: cards ? f.h * 0.48 : f.h - 240 };
 	const grow = 1.05; // slow push-in; the type is fitted at its largest, so it never leaves the safe area
-	const fitted = fit(shot.lines.map((l) => l.runs), { w: area.w / grow, h: area.h / grow }, f.format === '16:9' ? 196 : f.portrait ? 190 : 150, brand.fonts.display, 700, 1.02);
+	const fitted = fit(shot.lines.map((l) => l.runs), { w: area.w / grow, h: area.h / grow }, wide ? (cards ? 168 : 196) : f.portrait ? 190 : 150, brand.fonts.display, 700, 1.02, wide ? 0.7 : 0);
 	return (
-		<div style={{ ...box(area), display: 'flex', flexDirection: 'column', justifyContent: 'center', transform: `scale(${lerp(1, grow, t / (shot.end - shot.start))})`, transformOrigin: '0 50%' }}>
-			<Kinetic fitted={fitted} font={brand.fonts.display} weight={700} t={t} at={shot.lines.map((l) => l.at)} by="letter" color={text} em={em} />
+		<>
+			{cards && <Stream screen={screens[cards.screen]} regions={cards.regions} brand={brand} t={t} area={wide ? { x: 1120, y: -80, w: 800, h: f.h + 160 } : { x: 90, y: f.portrait ? 960 : f.h * 0.56, w: f.w - 180, h: f.h * 0.6 }} />}
+			<div style={{ ...box(area), display: 'flex', flexDirection: 'column', justifyContent: cards && !wide ? 'flex-start' : 'center', transform: `scale(${lerp(1, grow, t / (shot.end - shot.start))})`, transformOrigin: '0 50%' }}>
+				<Kinetic fitted={fitted} font={brand.fonts.display} weight={700} t={t} at={shot.lines.map((l) => l.at)} by="letter" color={text} em={em} />
+			</div>
+		</>
+	);
+}
+
+/** Pieces of the product flowing past in two tilted columns: a sharp one, and a blurred one further back. */
+function Stream({ screen, regions, brand, t, area }: { screen: Screen; regions: string[]; brand: Brand; t: number; area: Rect }) {
+	const parts = regions.map((n) => screen.regions.find((r) => r.name === n)!);
+	const column = (key: string, w: number, x: number, speed: number, start: number, blur: number, opacity: number) => {
+		const k = w / Math.max(...parts.map((r) => r.rect.w));
+		const step = Math.max(...parts.map((r) => r.rect.h)) * k + 26;
+		const total = step * parts.length;
+		// Fast at first, then a steady flow.
+		const y = start + speed * t + 260 * prog(t, -0.35, 1.5, ease.expo);
+		const count = Math.ceil(area.h / step) + 2;
+		return (
+			<div key={key} data-m="" style={{ position: 'absolute', left: x, top: 0, width: w, height: area.h, transform: `translateY(${-(y % total)}px)`, filter: blur ? `blur(${blur}px)` : undefined, opacity }}>
+				{Array.from({ length: count + parts.length }, (_, i) => {
+					const part = parts[i % parts.length];
+					return (
+						<div key={i} style={{ position: 'absolute', left: ((i * 37) % 5) * 9 - 18, top: i * step, width: w, height: part.rect.h * k, borderRadius: 18, background: '#fff', overflow: 'hidden', boxShadow: '0 26px 50px -22px rgb(4 10 60 / .55)' }}>
+							<Pic src={assetUrl(part.layer)} style={{ position: 'absolute', left: (part.pic.x - part.rect.x) * k, top: (part.pic.y - part.rect.y) * k, width: part.pic.w * k, height: part.pic.h * k }} />
+						</div>
+					);
+				})}
+			</div>
+		);
+	};
+	return (
+		// The fade belongs to the frame, not to the tilted area, or it would cut the columns off at the area's sides.
+		<div style={{ ...fill, opacity: clamp((t + 0.35) / 0.4), maskImage: `linear-gradient(180deg, transparent ${area.y + area.h * 0.06}px, #000 ${area.y + area.h * 0.28}px, #000 ${area.y + area.h * 0.74}px, transparent ${area.y + area.h * 0.97}px)` }}>
+			<div style={{ ...box(area), perspective: 1500 }}>
+				<div style={{ ...fill, transform: 'rotateX(16deg) rotateY(-24deg) rotateZ(5deg)', transformStyle: 'flat' }}>
+					{column('far', area.w * 0.62, area.w * 0.56, 70, 90, 5, 0.5)}
+					{column('near', area.w * 0.9, 0, 128, 0, 0, 1)}
+				</div>
+			</div>
 		</div>
 	);
 }
 
 // ---------------------------------------------------------------- the product window
-interface LayerLook { opacity?: number; transform?: string; clip?: string; shadow?: number; ring?: number }
+interface LayerLook { opacity?: number; transform?: string; clip?: string; shadow?: number; ring?: number; /** a wash of the accent colour as something changes */ flash?: number }
 
 /** A captured screen's background: the page without its regions. */
 const Base = ({ screen, w, opacity = 1 }: { screen: Screen; w: number; opacity?: number }) => <Pic src={assetUrl(screen.base)} style={{ ...fill, width: w, height: (screen.height * w) / screen.width, opacity }} />;
 
 /** A captured screen's regions, each as its own picture. */
-function Regions({ screen, w, brand, look }: { screen: Screen; w: number; brand: Brand; look: (region: string, i: number) => LayerLook | null }) {
+function Regions({ screen, w, brand, look, before, old }: { screen: Screen; w: number; brand: Brand; look: (region: string, i: number) => LayerLook | null; /** the previous screen, and how its regions look until they're replaced */ before?: Screen; old?: (region: string) => LayerLook | null }) {
 	const s = w / screen.width;
+	// Old and new pictures of a region share one place in the stack, so a new card never hides rows still waiting their turn.
+	const stack = screen.regions.flatMap((r, i) => {
+		const was = before?.regions.find((x) => x.name === r.name);
+		return [...(was ? [{ r: was, l: old?.(r.name) ?? null, key: `${r.name}-old` }] : []), { r, l: look(r.name, i), key: r.name }];
+	});
 	return (
 		<>
-			{screen.regions.map((r, i) => {
-				const l = look(r.name, i);
+			{stack.map(({ r, l, key }) => {
 				if (!l) return null;
 				return (
-					<div key={r.name} style={{ position: 'absolute', left: r.rect.x * s, top: r.rect.y * s, width: r.rect.w * s, height: r.rect.h * s, opacity: l.opacity, transform: l.transform, clipPath: l.clip, transformStyle: 'preserve-3d' }}>
+					<div key={key} style={{ position: 'absolute', left: r.rect.x * s, top: r.rect.y * s, width: r.rect.w * s, height: r.rect.h * s, opacity: l.opacity, transform: l.transform, clipPath: l.clip, transformStyle: 'preserve-3d' }}>
 						{!!l.shadow && <div style={{ ...fill, borderRadius: 16 * s, boxShadow: `0 ${30 * l.shadow}px ${70 * l.shadow}px ${-12 * l.shadow}px ${tint(brand.colours.ink, brand.colours.primary, 0.3).replace(')', ` / ${0.42 * l.shadow})`)}` }} />}
 						<Pic src={assetUrl(r.layer)} style={{ position: 'absolute', left: (r.pic.x - r.rect.x) * s, top: (r.pic.y - r.rect.y) * s, width: r.pic.w * s, height: r.pic.h * s }} />
+						{!!l.flash && l.flash > 0.01 && <div style={{ ...fill, borderRadius: 10 * s, background: brand.colours.accent, opacity: l.flash * 0.34 }} />}
 						{!!l.ring && <div style={{ position: 'absolute', inset: -5 * s, borderRadius: 18 * s, border: `${3.5 * s}px solid ${brand.colours.primary}`, opacity: l.ring }} />}
 					</div>
 				);
@@ -83,7 +131,7 @@ function cameraAt(shot: TUi, home: Camera, t: number): { cam: Camera; spots: Map
 		cam = mixCamera(m.from, m.to, p);
 		const q = prog(t, m.at + m.dur * 0.35, m.dur * 0.65, ease.move);
 		for (const [k, v] of spots) spots.set(k, v * (1 - q));
-		if (m.spot) spots.set(m.spot, Math.max(spots.get(m.spot) ?? 0, q));
+		for (const n of m.spot ?? []) spots.set(n, Math.max(spots.get(n) ?? 0, q));
 		dim = lerp(dim, m.spot ? 1 : 0, q);
 	}
 	return { cam, spots, dim };
@@ -100,23 +148,28 @@ function Ui({ tl: { frame: f, brand, screens, tone }, shot, t }: Props<TUi>) {
 	const now = shot.screens[at];
 	const screen = screens[now.name];
 	const before = at > 0 ? screens[shot.screens[at - 1].name] : undefined;
-	const old = new Map(before?.regions.map((r) => [r.name, r.layer]));
-	const pressOf = (region: string) => shot.presses.reduce((v, c) => (c.region === region ? Math.max(v, tap(t, c.land + 0.1)) : v), 0);
+	const pressOf = (region: string, group?: string) => shot.presses.reduce((v, c) => (c.region === region || c.region === group ? Math.max(v, tap(t, c.land + 0.1)) : v), 0);
 	const faded = 1 - dim * 0.86;
 
 	// Regions whose picture changed arrive one after another; the rest stay still.
-	const changed = screen.regions.filter((r) => old.get(r.name) !== r.layer).map((r) => r.name);
-	const swapped = (name: string) => now.at + changed.indexOf(name) * 0.07;
+	const changed = now.order;
+	const swapped = (name: string) => now.at + changed.indexOf(name) * now.step;
+	const first = new Map<string, string>(); // the first region of a group is the card that the others lie on
+	for (const r of screen.regions) if (r.group && !first.has(r.group)) first.set(r.group, r.name);
 	const look = (name: string, i: number): LayerLook => {
 		const start = at === 0 ? shot.regionsAt + Math.min(i, 6) * 0.08 : swapped(name);
 		const q = at > 0 && !changed.includes(name) ? 1 : prog(t, start, at ? 0.42 : 0.55, at ? springy : ease.enter);
 		const spot = spots.get(name) ?? 0;
-		const press = pressOf(name);
+		const { group } = screen.regions[i];
+		const press = pressOf(name, group);
+		const isCard = !!group && first.get(group) === name;
+		const lift = group ? 0 : spot * 0.012; // scaling the rows of a list one by one would pull it apart
 		return {
 			opacity: clamp(q * (at ? 3 : 1.4)) * lerp(faded, 1, spot),
-			transform: at ? `scale(${lerp(0.94, 1, q) + spot * 0.012 - press * 0.03})` : `translateY(${(1 - q) * 30 * s}px) scale(${1 + spot * 0.012 - press * 0.03})`,
-			shadow: spot * 0.8,
-			ring: press,
+			transform: at ? `scale(${lerp(changed.includes(name) && !isCard ? 0.94 : 1, 1, q) + lift - press * 0.03})` : `translateY(${(1 - q) * 30 * s}px) scale(${1 + lift - press * 0.03})`,
+			shadow: !group || isCard ? spot * 0.8 : 0,
+			ring: group ? 0 : press,
+			flash: at && changed.includes(name) && !isCard ? prog(t, swapped(name), 0.1, ease.linear) - prog(t, swapped(name) + 0.1, 0.6, ease.enter) : 0,
 		};
 	};
 	const settled = { opacity: faded };
@@ -124,7 +177,7 @@ function Ui({ tl: { frame: f, brand, screens, tone }, shot, t }: Props<TUi>) {
 	const last = shot.presses.at(-1);
 	const cursorOn = shot.presses.length && last ? clamp((t - shot.presses[0].at) / 0.2) * (1 - clamp((t - last.land - 0.9) / 0.3)) : 0;
 	const cur = cursorAt(shot, t);
-	const drift = lerp(1, 1.025, clamp(t / (shot.end - shot.start)));
+	const drift = lerp(1, 1.05, clamp(t / (shot.end - shot.start)));
 	return (
 		<>
 			<div style={{ ...fill, maskImage: mask }}>
@@ -135,8 +188,7 @@ function Ui({ tl: { frame: f, brand, screens, tone }, shot, t }: Props<TUi>) {
 								{before && <Base screen={before} w={shot.window.w} opacity={faded} />}
 								<Base screen={screen} w={shot.window.w} opacity={faded * (before ? prog(t, now.at, 0.25, ease.linear) : 1)} />
 								{/* The old picture of a changed region stays until its replacement has landed on it. */}
-								{before && <Regions screen={before} w={shot.window.w} brand={brand} look={(n) => (changed.includes(n) && t < swapped(n) + 0.3 ? settled : null)} />}
-								<Regions screen={screen} w={shot.window.w} brand={brand} look={look} />
+								<Regions screen={screen} w={shot.window.w} brand={brand} look={look} before={before} old={(n) => (changed.includes(n) && t < swapped(n) + 0.05 ? settled : null)} />
 							</div>
 							{cursorOn > 0 && (
 								<div data-m="" style={{ position: 'absolute', left: cur.x - shot.window.x, top: cur.y - shot.window.y, opacity: cursorOn, transform: `scale(${1 / cam.z})`, transformOrigin: '0 0' }}>
@@ -189,7 +241,8 @@ function Layers({ tl: { frame: f, brand, screens }, shot, t }: Props<TLayers>) {
 	const fitted = fit(shot.lines.map((l) => l.runs), area, wide ? 112 : f.caption.size, brand.fonts.display, 700, 1.04);
 	// Regions further from the viewer rise higher, so a lifted layer never hides the one behind it.
 	const depth = (r: Rect) => (r.y + r.h / 2) * 0.87 - (r.x + r.w / 2) * 0.5;
-	const order = [...screen.regions].sort((a, b) => depth(b.rect) - depth(a.rect)).map((r) => r.name);
+	const card = (r: Screen['regions'][number]) => (r.group ? screen.regions.find((x) => x.group === r.group)! : r); // a group rises as one
+	const order = screen.regions.filter((r) => card(r) === r).sort((a, b) => depth(b.rect) - depth(a.rect)).map((r) => r.name);
 	const s = w / screen.width;
 	return (
 		<>
@@ -197,13 +250,15 @@ function Layers({ tl: { frame: f, brand, screens }, shot, t }: Props<TLayers>) {
 				<div data-m="" style={{ position: 'absolute', left: lerp(home.x, away.x, p) - w / 2, top: lerp(home.y, away.y, p) - h / 2 + (1 - arrive) * f.h * 0.5, width: w, height: h, transformStyle: 'preserve-3d', transform: `rotateX(${p * 52}deg) rotateZ(${p * -30 - turn * 7}deg) scale(${lerp(1, wide ? 0.92 : 0.86, p)})` }}>
 					<div data-window="" style={{ ...fill, ...windowStyle(brand) }}>
 						<Base screen={screen} w={w} />
-						{screen.regions.map((r) => <div key={r.name} style={{ position: 'absolute', left: r.rect.x * s, top: r.rect.y * s, width: r.rect.w * s, height: r.rect.h * s, borderRadius: 10, background: tint(brand.colours.paper, brand.colours.primary, 0.08), opacity: p }} />)}
+						{screen.regions.filter((r) => card(r) === r).map((r) => <div key={r.name} style={{ position: 'absolute', left: r.rect.x * s, top: r.rect.y * s, width: r.rect.w * s, height: r.rect.h * s, borderRadius: 10, background: tint(brand.colours.paper, brand.colours.primary, 0.08), opacity: p }} />)}
 					</div>
 					<div style={{ ...fill, transformStyle: 'preserve-3d' }}>
 						<Regions screen={screen} w={w} brand={brand} look={(name) => {
-							const k = order.indexOf(name) / Math.max(1, order.length - 1);
+							const region = screen.regions.find((r) => r.name === name)!;
+							const on = card(region);
+							const k = order.indexOf(on.name) / Math.max(1, order.length - 1);
 							const q = prog(t, shot.explode + (1 - k) * 0.22, 1.05, ease.camera);
-							return { transform: `translateZ(${1 + q * w * lerp(0.07, 0.25, k)}px)`, shadow: q * 0.75 };
+							return { transform: `translateZ(${1 + q * w * lerp(0.07, 0.25, k) + (on === region ? 0 : 1 + q * 5)}px)`, shadow: on === region ? q * 0.75 : 0 };
 						}} />
 					</div>
 				</div>
@@ -263,7 +318,7 @@ function Clip({ tl: { frame: f, brand, fps }, shot, t }: Props<TClip>) {
 }
 
 // ---------------------------------------------------------------- ending
-function EndCard({ tl: { frame: f, brand, tone }, shot, t }: Props<TEnd>) {
+function EndCard({ tl: { frame: f, brand, tone, screens }, shot, t }: Props<TEnd>) {
 	const { text } = inks(brand, shot.backdrop);
 	const wide = f.format === '16:9';
 	const font = brand.fonts.display;
@@ -272,16 +327,21 @@ function EndCard({ tl: { frame: f, brand, tone }, shot, t }: Props<TEnd>) {
 	const name = fit([[{ text: brand.name, em: false }]], { w: wide ? 1200 : 860, h: 400 }, wide ? 210 : 176, font, 700);
 	const tag = shot.tagline.length ? fit([shot.tagline], { w: wide ? 1300 : 860, h: 180 }, wide ? 56 : 62, font, 520, 1.15) : null;
 	const cta = fit([shot.cta], { w: wide ? 1200 : 780, h: 170 }, wide ? 50 : 56, brand.fonts.body, 600, 1.2);
-	const l = prog(t, 0.08, 0.75, springy);
+	const l = prog(t, shot.gather ? shot.logoAt - 0.12 : 0.08, 0.75, springy); // overlaps the last of the pieces, so the frame is never empty
+	const ring = prog(t, shot.logoAt, 0.9, ease.enter);
 	const c = prog(t, shot.ctaAt, 0.6, springy);
 	const button = inks({ ...brand, colours: { ...brand.colours, primary: brand.colours.accent } }, 'brand').text;
-	return (
+	const body = (
 		<div style={{ position: 'absolute', left: 0, right: 0, top: f.portrait ? 760 : f.h / 2, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(-50%) scale(${lerp(1, 1.035, clamp(t / (shot.end - shot.start)))})` }}>
 			<div style={{ display: 'flex', flexDirection: wide ? 'row' : 'column', alignItems: 'center', gap: wide ? 46 : 40 }}>
-				<div data-m="" style={{ width: icon, height: icon, borderRadius: icon * 0.235, background: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 34px 70px -22px rgb(0 0 0 / .42)', opacity: clamp(l * 3), transform: `scale(${lerp(0.82, 1, l)}) rotate(${(1 - l) * -8}deg)` }}>
+				<div data-m="" style={{ position: 'relative', width: icon, height: icon, borderRadius: icon * 0.235, background: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 34px 70px -22px rgb(0 0 0 / .42)', opacity: clamp(l * (shot.gather ? 9 : 3)), transform: `scale(${lerp(shot.gather ? 0.5 : 0.82, 1, l)}) rotate(${(1 - l) * -8}deg)` }}>
+					{shot.gather && ring > 0 && ring < 1 && <div style={{ position: 'absolute', inset: -icon * 1.5 * ring, borderRadius: icon * (0.235 + 0.7 * ring), border: `${lerp(16, 1, ring)}px solid ${text}`, opacity: (1 - ring) * 0.6 }} />}
 					<Pic src={assetUrl(brand.logo)} style={{ width: icon * 0.62, height: icon * 0.62, objectFit: 'contain' }} />
 				</div>
-				<Kinetic fitted={name} font={font} weight={700} t={t} at={[shot.nameAt]} by="letter" color={text} em={text} />
+				{/* The name's place is kept from the start, or the logo would jump aside when it appears. */}
+				<div style={{ width: nameWidth(name, font), height: name.size * name.leading }}>
+					<Kinetic fitted={name} font={font} weight={700} t={t} at={[shot.nameAt]} by="letter" color={text} em={text} />
+				</div>
 			</div>
 			<div style={{ marginTop: wide ? 34 : 40, minHeight: tag ? tag.lines.length * tag.size * 1.15 : 0 }}>
 				{tag && <Kinetic fitted={tag} font={font} weight={520} t={t} at={[shot.nameAt + 0.35]} by="word" color={text} em={text} align="center" />}
@@ -290,5 +350,40 @@ function EndCard({ tl: { frame: f, brand, tone }, shot, t }: Props<TEnd>) {
 				{cta.lines.map((line) => line.map((w) => w.text).join(' ')).join('\n')}
 			</div>
 		</div>
+	);
+	if (!shot.gather) return body;
+	// Where the logo tile will stand: beside the name when wide, above it otherwise.
+	const tile = wide ? { x: f.w / 2 - (name.lines.length ? nameWidth(name, font) + 46 + icon : icon) / 2 + icon / 2, y: f.h / 2 - 108 } : { x: f.w / 2, y: (f.portrait ? 760 : f.h / 2) - 250 };
+	return (
+		<>
+			<Gather screen={screens[shot.gather]} f={f} t={t} land={shot.logoAt} to={tile} />
+			{body}
+		</>
+	);
+}
+
+/** The product's pieces fly in from all around and shrink into one point, just as the logo lands there. */
+function Gather({ screen, f, t, land, to }: { screen: Screen; f: Timeline['frame']; t: number; land: number; to: { x: number; y: number } }) {
+	if (t > land + 0.02) return null;
+	// Cards and list rows; not bare text, small buttons or the full-height sidebar.
+	const cards = screen.regions.filter((r) => (r.group ? screen.regions.find((x) => x.group === r.group) !== r : r.rect.h >= 90 && r.rect.h < screen.height * 0.8)).slice(0, 14);
+	return (
+		<>
+			{cards.map((r, i) => {
+				const angle = i * 2.399 + 0.5; // the golden angle spreads any number of cards evenly
+				const far = Math.hypot(f.w, f.h) * (0.36 + 0.1 * ((i * 7) % 3));
+				const late = i * 0.018;
+				const arrive = prog(t, 0.02 + late, 0.55, ease.expo);
+				const p = prog(t, land - 0.68 + late * 0.8, 0.7 - late * 0.8, ease.gather);
+				const k = (f.portrait ? 1.0 : 1.05) * Math.min(1, 560 / r.rect.w);
+				const d = lerp(far * lerp(1.5, 1, arrive), 0, p);
+				const spin = angle + p * 1.1;
+				return (
+					<div key={r.name} data-m="" style={{ position: 'absolute', left: to.x + Math.cos(spin) * d * (f.portrait ? 0.62 : 1) - (r.rect.w * k) / 2, top: to.y + Math.sin(spin) * d * (f.portrait ? 1 : 0.62) - (r.rect.h * k) / 2, width: r.rect.w * k, height: r.rect.h * k, borderRadius: 16, overflow: 'hidden', background: '#fff', boxShadow: '0 30px 60px -24px rgb(4 10 60 / .55)', opacity: clamp(arrive * 2) * (p > 0.97 ? 0 : 1), transform: `rotate(${Math.sin(i * 1.7) * 9 * (1 - p) + p * 50}deg) scale(${lerp(1, 0.1, p)})` }}>
+						<Pic src={assetUrl(r.layer)} style={{ position: 'absolute', left: (r.pic.x - r.rect.x) * k, top: (r.pic.y - r.rect.y) * k, width: r.pic.w * k, height: r.pic.h * k }} />
+					</div>
+				);
+			})}
+		</>
 	);
 }

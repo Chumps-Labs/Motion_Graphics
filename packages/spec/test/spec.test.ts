@@ -64,6 +64,17 @@ for (const format of Format.options) {
 	});
 }
 
+test('a group works as a target, and a change ripples out from the click, card before rows', () => {
+	const row = (i: number, v: string) => ({ ...region(`row-${i}`, 300, 400 + i * 60, 600, 60), group: 'rows', layer: `row-${i}-${v}.png` });
+	const list = (v: string) => [region('save-button', 1200, 30, 200, 50), { ...region('list', 300, 340, 600, 400), group: 'rows', layer: `list-${v}.png` }, row(1, v), row(2, v), row(3, v), region('menu', 0, 0, 240, 900)];
+	const both = { home: { ...screen, regions: list('a') }, saved: { ...screen, name: 'saved', regions: list('b') } };
+	const v = parseVideo({ ...raw, shots: [{ id: 'app', type: 'ui', beats: 12, screen: 'home', actions: [{ click: 'save-button', to: 'saved' }, { zoom: 'rows' }] }] }, both);
+	const ui = compile(v, '16:9', { brand, screens: both }).shots[0];
+	if (ui.type !== 'ui') return assert.fail();
+	assert.deepEqual(ui.screens[1].order, ['list', 'row-1', 'row-2', 'row-3'], 'unchanged regions stay out of it');
+	assert.deepEqual(ui.moves.at(-1)!.spot, ['list', 'row-1', 'row-2', 'row-3']);
+});
+
 test('a camera move starts and ends exactly where it should', () => {
 	const [a, b] = [{ cx: 960, cy: 540, z: 1 }, { cx: 400, cy: 800, z: 2.4 }];
 	for (const [p, want] of [[0, a], [1, b]] as const) for (const k of ['cx', 'cy', 'z'] as const) assert.ok(Math.abs(mixCamera(a, b, p)[k] - want[k]) < 1e-6);

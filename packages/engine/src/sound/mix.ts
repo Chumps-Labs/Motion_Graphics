@@ -12,7 +12,7 @@ const SAMPLES = (JSON.parse(readFileSync(join(DIR, 'manifest.json'), 'utf8')) as
 interface Sound { x: Stereo; /** seconds from the start to the moment that must land on the cue */ peak: number }
 
 /** Level of each kind against the music, before the cue's own gain. */
-const LEVEL: Record<CueKind, number> = { whoosh: 0.34, swish: 0.2, click: 0.6, pop: 0.42, tick: 0.28, riser: 0.3, impact: 0.5, chime: 0.3, confirm: 0.32, bloom: 0.26 };
+const LEVEL: Record<CueKind, number> = { whoosh: 0.34, swish: 0.2, click: 0.6, pop: 0.42, tick: 0.28, riser: 0.3, impact: 0.5, chime: 0.3, confirm: 0.32, bloom: 0.26, note: 0.24 };
 
 const mono = (x: Float32Array): Stereo => ({ l: x, r: x });
 
@@ -33,7 +33,7 @@ function wet(x: Stereo, tail: number, amount: number): Stereo {
 }
 
 /** One effect, in the key of the chord that is sounding. */
-export function effect(kind: CueKind, n: number, root: number, rnd: () => number): Sound {
+export function effect(kind: CueKind, n: number, root: number, rnd: () => number, step = 0): Sound {
 	const files = SAMPLES.filter((s) => s.kind === kind);
 	if (files.length) {
 		const x = readWav(join(DIR, files[n % files.length].file));
@@ -86,6 +86,12 @@ export function effect(kind: CueKind, n: number, root: number, rnd: () => number
 			add(x, bell(midi(root + 24 + 12), 0.2), 0.085, 0.6, 0.15);
 			return { x: wet(x, 0.8, 0.22), peak: 0.088 };
 		}
+		case 'note': { // one bell per change, climbing a major pentatonic scale in the music's key
+			const scale = [0, 2, 4, 7, 9];
+			const x = silence(0.8);
+			add(x, bell(midi(root + 12 + scale[step % 5] + 12 * Math.min(2, Math.floor(step / 5))), 0.16), 0, 0.8);
+			return { x: wet(x, 0.7, 0.18), peak: 0.004 };
+		}
 		default: { // bloom: a soft chord that opens
 			const x = silence(1.3);
 			[0, 7, 12].forEach((k, i) => add(x, shape(filter(mono(bell(midi(root + 12 + k), 0.5)).l, 'low', 1800), (t) => Math.min(1, t / 0.09)), 0, 0.5, (i - 1) * 0.5));
@@ -99,7 +105,7 @@ export interface MixResult { path: string; lufs: number; peakDb: number }
 /** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7). Cached by content. */
 export async function mix(tl: Timeline, music: Video['music']): Promise<MixResult> {
 	const code = ['dsp', 'music', 'mix'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
-	const id = sha(...code, JSON.stringify([tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start])]));
+	const id = sha(...code, JSON.stringify([tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {
@@ -113,7 +119,7 @@ export async function mix(tl: Timeline, music: Video['music']): Promise<MixResul
 		for (const c of tl.cues as Cue[]) {
 			const n = (count[c.kind] = (count[c.kind] ?? -1) + 1);
 			// A riser leads into the next chord; everything else belongs to the chord that is sounding.
-			const s = effect(c.kind, n, score.rootAt(c.t), rnd);
+			const s = effect(c.kind, n, c.kind === 'note' ? score.key : score.rootAt(c.t), rnd, c.step);
 			add(out, s.x, c.t - s.peak, LEVEL[c.kind] * c.gain, c.pan);
 		}
 		limit(out, 0.89);

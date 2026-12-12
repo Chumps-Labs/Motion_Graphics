@@ -1,7 +1,7 @@
 // Parsing with errors an agent can act on: where, what's wrong, and how to fix it.
 import type { z } from 'zod';
 import { Video, type Shot } from './schema.ts';
-import type { ScreenMap } from './timeline.ts';
+import { regionsOf, type Screen, type ScreenMap } from './timeline.ts';
 
 export interface Problem {
 	path: string;
@@ -56,19 +56,25 @@ export function checkReferences(video: Video, screens: ScreenMap): Problem[] {
 		out.push({ path, problem: `no screen called "${n}"`, fix: suggest(n, Object.keys(screens)) });
 		return undefined;
 	};
+	const regionAt = (path: string, screen: Screen, target: string) => {
+		const known = [...new Set(screen.regions.flatMap((r) => [r.name, ...(r.group ? [r.group] : [])]))];
+		if (!regionsOf(screen, target).length) out.push({ path, problem: `screen "${screen.name}" has no region "${target}"`, fix: suggest(target, known) });
+	};
 	video.shots.forEach((shot: Shot, i) => {
 		const at = `shots[${i}]`;
 		if (seen.has(shot.id)) out.push({ path: `${at}.id`, problem: `"${shot.id}" is used twice`, fix: 'give every shot its own id' });
 		seen.add(shot.id);
 		if (shot.type === 'ui-layers') screenAt(`${at}.screen`, shot.screen);
+		if (shot.type === 'end-card' && shot.gather) screenAt(`${at}.gather`, shot.gather);
+		if (shot.type === 'statement' && shot.cards) {
+			const s = screenAt(`${at}.cards.screen`, shot.cards.screen);
+			if (s) regionAt(`${at}.cards.group`, s, shot.cards.group);
+		}
 		if (shot.type !== 'ui') return;
 		let screen = screenAt(`${at}.screen`, shot.screen);
 		shot.actions.forEach((a, j) => {
 			const key = 'click' in a ? 'click' : 'zoom';
-			const region = 'click' in a ? a.click : a.zoom;
-			if (screen && region !== 'out' && !screen.regions.some((r) => r.name === region)) {
-				out.push({ path: `${at}.actions[${j}].${key}`, problem: `screen "${screen.name}" has no region "${region}"`, fix: suggest(region, screen.regions.map((r) => r.name)) });
-			}
+			for (const region of 'click' in a ? [a.click] : [a.zoom].flat()) if (screen && region !== 'out') regionAt(`${at}.actions[${j}].${key}`, screen, region);
 			if ('click' in a && a.to) screen = screenAt(`${at}.actions[${j}].to`, a.to);
 		});
 	});

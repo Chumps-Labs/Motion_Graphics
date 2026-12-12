@@ -22,7 +22,7 @@ export const Action = z.union([
 		beats: z.int().min(2).optional(),
 	}).describe('the cursor travels to a region and clicks it; with `to`, the UI changes to another captured screen'),
 	z.strictObject({
-		zoom: name('region to zoom into, by name, or "out" for the whole screen'),
+		zoom: z.union([name('region or group'), z.array(name('region or group')).min(2).max(4)]).describe('region or group to zoom into, several to frame together, or "out" for the whole screen'),
 		caption: copy(60, 'headline shown from this action on').optional(),
 		beats: z.int().min(2).optional(),
 	}).describe('the camera moves to a region and everything else dims'),
@@ -32,7 +32,8 @@ export type Action = z.infer<typeof Action>;
 export const Statement = z.strictObject({
 	id, type: z.literal('statement'), beats, backdrop,
 	lines: z.array(copy(40, 'one line of big type, 1-5 words')).min(1).max(3),
-}).describe('full-screen kinetic type: a hook, a problem or a claim');
+	cards: z.strictObject({ screen: name('captured screen'), group: name('group whose regions stream past, e.g. the rows of a list') }).optional().describe('real pieces of the product streaming past beside the type'),
+}).describe('big kinetic type: a hook, a problem or a claim');
 
 export const Ui = z.strictObject({
 	id, type: z.literal('ui'), beats, backdrop,
@@ -69,6 +70,7 @@ export const EndCard = z.strictObject({
 	id, type: z.literal('end-card'), beats, backdrop,
 	cta: copy(50, 'the one next step, e.g. "Try it free at acme.com"'),
 	tagline: copy(60, 'short line under the logo').optional(),
+	gather: name('captured screen whose regions fly together and become the logo').optional(),
 }).describe('logo sting and one clear next step; use it last');
 
 export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, EndCard]);

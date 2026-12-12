@@ -34,9 +34,14 @@ export function compose(tl: Timeline, opt: Video['music']): Score {
 	const rnd = random(opt.seed * 7919 + 13);
 	const key = KEYS[Math.floor(rnd() * KEYS.length)];
 	const song = SONGS[opt.mood][Math.floor(rnd() * 2)];
-	const end = tl.shots.findLast((s) => s.type === 'end-card')?.start ?? total;
+	const card = tl.shots.findLast((s) => s.type === 'end-card');
+	const end = card ? card.start + card.logoAt : total; // the last chord lands with the logo
 	const chordAt = (t: number) => (t >= end - 1e-6 ? SONGS[opt.mood][0].find((c) => c[0] === 0)! : song[Math.floor(t / bar + 1e-6) % song.length]);
-	const levelAt = (t: number) => ENERGY[(tl.shots.findLast((s) => t >= s.start - 1e-6) ?? tl.shots[0]).type];
+	const levelAt = (t: number) => {
+		const i = Math.max(0, tl.shots.findLastIndex((s) => t >= s.start - 1e-6));
+		const { type } = tl.shots[i];
+		return type === 'statement' && i > 0 ? 2 : ENERGY[type]; // the opening line is the quietest; a second one starts the build
+	};
 	const lift = { bright: 1, calm: 0.7, driving: 1.2 }[opt.mood];
 
 	const n = total + 0.5;

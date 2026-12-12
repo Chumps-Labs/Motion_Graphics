@@ -48,7 +48,7 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 				await page.evaluate('document.fonts.ready.then(() => {})');
 				const found = (await page.evaluate(() => {
 					const rect = (r: DOMRect) => ({ x: r.x, y: r.y, w: r.width, h: r.height });
-					const regions = [...document.querySelectorAll<HTMLElement>('[data-region]')].map((el) => ({ name: el.dataset.region!, rect: rect(el.getBoundingClientRect()), nested: !!el.parentElement?.closest('[data-region]') }));
+					const regions = [...document.querySelectorAll<HTMLElement>('[data-region]')].map((el) => ({ name: el.dataset.region!, group: el.dataset.group, rect: rect(el.getBoundingClientRect()), nested: !!el.parentElement?.closest('[data-region]') }));
 					const texts: { text: string; px: number; rect: { x: number; y: number; w: number; h: number } }[] = [];
 					const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 					while (walk.nextNode()) {
@@ -63,7 +63,7 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 					css.textContent = 'html.mgs-solo,html.mgs-solo body{background:transparent!important}html.mgs-solo *{visibility:hidden!important}html.mgs-solo .mgs-on,html.mgs-solo .mgs-on *{visibility:visible!important}html.mgs-base [data-region]{visibility:hidden!important}html.mgs-base [data-region] *{visibility:hidden!important}';
 					document.head.append(css);
 					return { regions, texts };
-				})) as { regions: { name: string; rect: Screen['regions'][number]['rect']; nested: boolean }[]; texts: Screen['texts'] };
+				})) as { regions: { name: string; group?: string; rect: Screen['regions'][number]['rect']; nested: boolean }[]; texts: Screen['texts'] };
 				const bad = found.regions.find((r) => r.nested) ?? found.regions.find((r, i) => found.regions.findIndex((q) => q.name === r.name) !== i);
 				if (bad) throw new Error(`screen "${name}": region "${bad.name}" is ${bad.nested ? 'inside another region' : 'used twice'}. Regions must be separate and have their own names`);
 
@@ -86,7 +86,7 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 					const x = Math.max(0, Math.floor(r.rect.x - PAD));
 					const y = Math.max(0, Math.floor(r.rect.y - PAD));
 					const pic = { x, y, w: Math.min(s.width, Math.ceil(r.rect.x + r.rect.w + PAD)) - x, h: Math.min(s.height, Math.ceil(r.rect.y + r.rect.h + PAD)) - y };
-					regions.push({ name: r.name, rect: r.rect, pic, layer: await save({ x, y, width: pic.w, height: pic.h }, true) });
+					regions.push({ name: r.name, group: r.group, rect: r.rect, pic, layer: await save({ x, y, width: pic.w, height: pic.h }, true) });
 				}
 				writeFileSync(join(part, 'screen.json'), JSON.stringify({ name, width: s.width, height: s.height, scale: SCALE, base, regions, texts: found.texts } satisfies Screen));
 				renameSync(part, store);

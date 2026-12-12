@@ -4,16 +4,17 @@
   "formats": ["16:9", "9:16"],
   "music": { "bpm": 120, "mood": "bright" },
   "shots": [
-    { "id": "hook", "type": "statement", "beats": 4, "lines": ["Month-end close,", "*done by lunch.*"] },
+    { "id": "problem", "type": "statement", "beats": 6, "lines": ["214 payments.", "*82 mysteries.*"], "cards": { "screen": "open", "group": "invoices" } },
+    { "id": "promise", "type": "statement", "beats": 6, "backdrop": "ink", "lines": ["Month-end close,", "*done by lunch.*"] },
     {
-      "id": "match", "type": "ui", "beats": 16, "screen": "open", "caption": "Your books, waiting on you",
+      "id": "match", "type": "ui", "beats": 20, "screen": "open", "caption": "Your books, waiting on you",
       "actions": [
-        { "click": "match-button", "to": "closed", "caption": "One click *matches everything*", "beats": 6 },
-        { "zoom": "difference", "caption": "Right to *the last cent*", "beats": 5 }
+        { "click": "match-button", "to": "closed", "caption": "One click *matches everything*", "beats": 8 },
+        { "zoom": ["matched", "difference"], "caption": "Right to *the last cent*", "beats": 6 }
       ]
     },
     { "id": "layers", "type": "ui-layers", "beats": 8, "screen": "closed", "lines": ["Bank, bills,", "ledger.", "*One place.*"] },
     { "id": "time", "type": "metric", "beats": 8, "from": 72, "value": 3.5, "decimals": 1, "suffix": " h", "label": "to close a month, down from three days" },
-    { "id": "end", "type": "end-card", "beats": 8, "cta": "Try it at tallyport.example", "tagline": "Month-end, minus the month" }
+    { "id": "end", "type": "end-card", "beats": 10, "gather": "closed", "cta": "Try it at tallyport.example", "tagline": "Month-end, minus the month" }
   ]
 }

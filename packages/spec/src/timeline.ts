@@ -1,22 +1,31 @@
 // compile(): spec + brand + screens + format -> timeline. The timeline has exact times (seconds, snapped to frames),
 // camera moves and sound cues. The renderer, the sound mixer and the checker all read this one object.
-import { frameFor, frameRegion, HOME, moveSeconds, through, toStage, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
+import { frameFor, frameRegion, HOME, moveSeconds, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
 import type { Brand, Format, Shot, Video } from './schema.ts';
 
 // ---------------------------------------------------------------- captured screens
-export interface Region { name: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
+export interface Region { name: string; /** regions that belong together, like the rows of a list; usable as a target */ group?: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
 export interface ScreenText { text: string; px: number; rect: Rect }
 export interface Screen { name: string; width: number; height: number; /** captured pixels per CSS px */ scale: number; base: string; regions: Region[]; texts: ScreenText[] }
 export type ScreenMap = Record<string, Screen>;
+/** The regions a name in a spec stands for: one region, or a whole group. */
+export const regionsOf = (s: Screen, target: string): Region[] => s.regions.filter((r) => r.name === target || r.group === target);
+
+/** Drops the card a group lies on, which is far bigger than its members. */
+function pieces(rs: Region[]): Region[] {
+	const typical = rs.map((r) => r.rect.h).sort((a, b) => a - b)[Math.floor(rs.length / 2)];
+	return rs.filter((r) => r.rect.h <= typical * 2);
+}
+
 export interface ClipInfo { key: string; width: number; height: number; frames: number }
 
 // ---------------------------------------------------------------- timeline
-export type CueKind = 'whoosh' | 'swish' | 'click' | 'pop' | 'tick' | 'riser' | 'impact' | 'chime' | 'confirm' | 'bloom';
+export type CueKind = 'whoosh' | 'swish' | 'click' | 'pop' | 'tick' | 'riser' | 'impact' | 'chime' | 'confirm' | 'bloom' | 'note';
 /** `t` is where the sound's peak lands, in seconds. */
-export interface Cue { t: number; kind: CueKind; gain: number; pan: number }
+export interface Cue { t: number; kind: CueKind; gain: number; pan: number; /** for notes: how far up the scale */ step?: number }
 export interface Run { text: string; em: boolean }
 export interface Caption { at: number; runs: Run[] }
-export interface CameraMove { at: number; dur: number; from: Camera; to: Camera; /** region that stays lit while the rest dims */ spot?: string }
+export interface CameraMove { at: number; dur: number; from: Camera; to: Camera; /** regions that stay lit while the rest dims */ spot?: string[] }
 export interface Press { at: number; land: number; x: number; y: number; region: string }
 
 interface Base {
@@ -29,15 +38,16 @@ interface Base {
 	transition: { kind: 'push' | 'wipe' | 'cut'; dur: number };
 }
 // Times inside a shot are relative to its start.
-export type TStatement = Base & { type: 'statement'; lines: { at: number; runs: Run[] }[] };
+export type TStatement = Base & { type: 'statement'; lines: { at: number; runs: Run[] }[]; cards?: { screen: string; regions: string[] } };
 export type TUi = Base & {
 	type: 'ui'; enter: 'tilt' | 'rise'; window: Rect; settle: number; regionsAt: number;
-	screens: { at: number; name: string }[]; captions: Caption[]; moves: CameraMove[]; presses: Press[];
+	/** `order` lists the regions that change, in the order they change, `step` seconds apart */
+	screens: { at: number; name: string; order: string[]; step: number }[]; captions: Caption[]; moves: CameraMove[]; presses: Press[];
 };
 export type TLayers = Base & { type: 'ui-layers'; screen: string; explode: number; lines: { at: number; runs: Run[] }[] };
 export type TMetric = Base & { type: 'metric'; value: number; from: number; decimals: number; prefix: string; suffix: string; label: Run[]; countAt: number; countDur: number };
 export type TClip = Base & { type: 'clip'; window: Rect; clip: ClipInfo; captions: Caption[] };
-export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; nameAt: number; ctaAt: number };
+export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; gather?: string; logoAt: number; nameAt: number; ctaAt: number };
 export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TEnd;
 
 export interface Timeline {
@@ -84,7 +94,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		const base: Base = { id: shot.id, start, end, until: end, backdrop: shot.backdrop ?? BACKDROP[shot.type], transition };
 		const prev = shots[i - 1];
 		if (prev) prev.until = Math.min(prev.end + transition.dur, end);
-		const cue = (t: number, k: CueKind, gain = 1, x = f.w / 2) => cues.push({ t: start + t, kind: k, gain, pan: Math.round(((x / f.w) * 2 - 1) * 40) / 100 });
+		const cue = (t: number, k: CueKind, gain = 1, x = f.w / 2, step?: number) => cues.push({ t: start + t, kind: k, gain, step, pan: Math.round(((x / f.w) * 2 - 1) * 40) / 100 });
 		if (kind !== 'cut') cue(0.2, 'whoosh', shot.type === 'statement' ? 0.7 : 0.85);
 		const b = (n: number) => snap(start + n * beat) - start; // beat n of this shot
 		// Let a transition open the frame first. The very first shot is already moving at frame 0: it's also the thumbnail.
@@ -95,7 +105,8 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 				const gap = shot.beats >= shot.lines.length * 2 + 2 ? 1 : 0.5;
 				const lines = shot.lines.map((l, n) => ({ at: snap(intro + n * gap * beat), runs: runs(l) }));
 				lines.forEach((l) => cue(l.at + 0.12, l.runs.some((r) => r.em) ? 'bloom' : 'swish', 0.55));
-				shots.push({ ...base, type: 'statement', lines });
+				const cards = shot.cards && { screen: shot.cards.screen, regions: pieces(regionsOf(src.screens[shot.cards.screen], shot.cards.group)).map((r) => r.name) };
+				shots.push({ ...base, type: 'statement', lines, cards });
 				break;
 			}
 			case 'ui': {
@@ -109,7 +120,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 				const explode = b(shot.beats >= 8 ? 2 : 1);
 				cue(explode + 0.35, 'whoosh', 0.9);
 				cue(explode + 0.75, 'bloom', 0.8);
-				const lines = shot.lines.map((l, n) => ({ at: snap(explode + 0.3 + n * beat), runs: runs(l) }));
+				const lines = shot.lines.map((l, n) => ({ at: snap(explode + 0.6 + n * beat), runs: runs(l) })); // once the window has moved out of the way
 				shots.push({ ...base, type: 'ui-layers', screen: shot.screen, explode, lines });
 				break;
 			}
@@ -131,12 +142,14 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 				break;
 			}
 			case 'end-card': {
-				const ctaAt = b(Math.min(2, shot.beats - 1));
-				cue(0.1, 'impact', 1);
-				cue(0.35, 'chime', 0.7);
+				// With `gather`, the product's pieces need two beats to fly together; the logo lands on the hit.
+				const logoAt = shot.gather ? b(2) : 0;
+				const ctaAt = b(Math.min(shot.gather ? 4 : 2, shot.beats - 1));
+				cue(logoAt + (shot.gather ? 0 : 0.1), 'impact', 1);
+				cue(logoAt + 0.3, 'chime', 0.7);
 				cue(ctaAt + 0.08, 'pop', 0.8);
-				if (i) cues.push({ t: start, kind: 'riser', gain: 0.7, pan: 0 });
-				shots.push({ ...base, type: 'end-card', cta: runs(shot.cta), tagline: runs(shot.tagline ?? ''), nameAt: snap(intro + 0.1), ctaAt });
+				if (i || shot.gather) cue(logoAt, 'riser', 0.75);
+				shots.push({ ...base, type: 'end-card', cta: runs(shot.cta), tagline: runs(shot.tagline ?? ''), gather: shot.gather, logoAt, nameAt: snap(logoAt + (shot.gather ? 0.12 : intro + 0.1)), ctaAt });
 				break;
 			}
 		}
@@ -145,14 +158,14 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t) };
 }
 
-interface UiTools { beat: number; len: number; intro: number; b: (n: number) => number; snap: (t: number) => number; cue: (t: number, k: CueKind, gain?: number, x?: number) => void }
+interface UiTools { beat: number; len: number; intro: number; b: (n: number) => number; snap: (t: number) => number; cue: (t: number, k: CueKind, gain?: number, x?: number, step?: number) => void }
 
 function compileUi(shot: Extract<Shot, { type: 'ui' }>, base: Base, f: Frame, screens: ScreenMap, { b, snap, intro, cue }: UiTools): TUi {
 	let screen = screens[shot.screen];
 	const captioned = !!shot.caption || shot.actions.some((a) => a.caption);
 	const window = windowRect(f, screen.width, screen.height, captioned);
 	const captions: Caption[] = shot.caption ? [{ at: snap(intro + 0.15), runs: runs(shot.caption) }] : [];
-	const seen = [{ at: 0, name: shot.screen }];
+	const seen: TUi['screens'] = [{ at: 0, name: shot.screen, order: [], step: 0 }];
 	const moves: CameraMove[] = [];
 	const presses: Press[] = [];
 
@@ -168,9 +181,9 @@ function compileUi(shot: Extract<Shot, { type: 'ui' }>, base: Base, f: Frame, sc
 
 	let cam = HOME(f);
 	let at = lead;
-	const rectOf = (name: string) => toStage(window, screen.width, screen.regions.find((r) => r.name === name)!.rect);
+	const rectOf = (...names: string[]) => toStage(window, screen.width, union(names.flatMap((n) => regionsOf(screen, n)).map((r) => r.rect)));
 	const maxZoom = (screen.scale * screen.width) / window.w; // one captured pixel per output pixel
-	const go = (t: number, to: Camera, spot?: string) => {
+	const go = (t: number, to: Camera, spot?: string[]) => {
 		const dur = snap(moveSeconds(f, cam, to));
 		moves.push({ at: t, dur, from: cam, to, spot });
 		cue(t + dur * 0.5, 'whoosh', 0.5);
@@ -195,12 +208,29 @@ function compileUi(shot: Extract<Shot, { type: 'ui' }>, base: Base, f: Frame, sc
 			presses.push({ at: t, land: snap(press - 0.1), x: r.x + r.w * 0.62, y: r.y + r.h * 0.6, region: a.click });
 			cue(press, 'click', 1, through(f, cam, r).x);
 			if (a.to) {
+				const old = new Map(screen.regions.map((x) => [x.name, x.layer]));
 				screen = screens[a.to];
-				seen.push({ at: snap(press + 0.1), name: a.to });
-				cue(press + 0.35, 'confirm', 0.8);
+				// The change ripples outwards from the click.
+				const near = (x: Region) => { const c = toStage(window, screen.width, x.rect); return Math.hypot(c.x + c.w / 2 - (r.x + r.w / 2), (c.y + c.h / 2 - (r.y + r.h / 2)) * 1.6); };
+				const changed = screen.regions.filter((x) => old.get(x.name) !== x.layer);
+				// The card under a list changes just before the first of its rows.
+				const rank = new Map(changed.map((x) => [x.name, near(x)]));
+				for (const x of changed) if (x.group) {
+					const card = screen.regions.find((c) => c.group === x.group)!.name;
+					if (rank.has(card)) rank.set(card, Math.min(rank.get(card)!, near(x) - 1));
+				}
+				const order = changed.sort((x, y) => rank.get(x.name)! - rank.get(y.name)!).map((x) => x.name);
+				const step = Math.min(0.1, 1.1 / Math.max(1, order.length));
+				const at0 = snap(press + 0.1);
+				seen.push({ at: at0, name: a.to, order, step });
+				if (order.length > 3) order.slice(1).forEach((x, k) => cue(at0 + (k + 1) * step + 0.06, 'note', 0.75, through(f, cam, rectOf(x)).x, k));
+				cue(at0 + order.length * step + 0.12, 'confirm', 0.9);
 			}
 		} else if (a.zoom === 'out') go(t, HOME(f));
-		else go(t, frameRegion(f, rectOf(a.zoom), maxZoom), a.zoom);
+		else {
+			const names = [a.zoom].flat();
+			go(t, frameRegion(f, rectOf(...names), maxZoom), names.flatMap((n) => regionsOf(screen, n)).map((x) => x.name));
+		}
 		at += beats;
 	}
 	return { ...base, type: 'ui', enter: shot.enter, window, settle, regionsAt, screens: seen, captions, moves, presses };

@@ -52,7 +52,7 @@ export async function inspect(path: string) {
 	return {
 		title: p.video.title, seconds: tl.frames / tl.fps, formats: p.video.formats, bpm: tl.bpm,
 		shots: tl.shots.map((s) => ({ id: s.id, type: s.type, start: s.start, end: s.end })),
-		screens: Object.fromEntries(Object.values(p.screens).map((s) => [s.name, { size: `${s.width}x${s.height}`, regions: s.regions.map((r) => r.name) }])),
+		screens: Object.fromEntries(Object.values(p.screens).map((s) => [s.name, { size: `${s.width}x${s.height}`, regions: s.regions.map((r) => r.name), groups: [...new Set(s.regions.flatMap((r) => r.group ?? []))] }])),
 	};
 }
 

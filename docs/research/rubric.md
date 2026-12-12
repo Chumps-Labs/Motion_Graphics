@@ -3,6 +3,9 @@
 Scores any launch video, ours or a competitor's, on the craft items that the Phase 1 corpus links to hype,
 plus delivery gates and provisional pattern checks. It estimates craft. It does not predict sales.
 
+> **Owner's decision, 2026-12-12:** the owner alone judges which video is better. This rubric is a checklist for making videos, not
+> a verdict. Nothing is accepted or rejected on its score.
+
 **Status: v0.1, provisional.** Built from 56 short launch videos (≤ 240 s) that have both a blind breakdown sheet
 and a hype score. Evidence and caveats: [`hype-corpus.md`](hype-corpus.md). Re-fit when the corpus reaches
 about 100 analysed videos, and validate on a holdout before treating any weight as fixed.

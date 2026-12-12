@@ -1,7 +1,7 @@
 // Finds what a viewer would notice: text that can't be read in time, is too small, runs out of the safe area, sits on
 // clutter or lacks contrast. Most rules read the timeline; the rest look at real frames. Every finding says how to fix it.
 import { ffmpeg, loudness, probe, withStage, type Gl, type Stage } from '@mgs/engine';
-import { frameRegion, plain, toStage, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
+import { frameRegion, plain, toStage, union, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
 import { timelineOf, type Project } from './project.ts';
 
 export interface Finding {
@@ -56,15 +56,16 @@ export function checkTimeline(tl: Timeline): Finding[] {
 				if (!m.spot) continue;
 				const name = s.screens.findLast((x) => x.at <= m.at + m.dur)!.name;
 				const screen = tl.screens[name];
-				const r = screen.regions.find((x) => x.name === m.spot)!.rect;
+				const r = union(screen.regions.filter((x) => m.spot!.includes(x.name)).map((x) => x.rect));
+				const what = m.spot.length > 3 ? `${m.spot[0]} and ${m.spot.length - 1} more` : m.spot.join(' and ');
 				const inside = screen.texts.filter((t) => t.rect.x >= r.x - 1 && t.rect.y >= r.y - 1 && t.rect.x + t.rect.w <= r.x + r.w + 1 && t.rect.y + t.rect.h <= r.y + r.h + 1);
 				const scale = (s.window.w / screen.width) * m.to.z;
 				const sizes = inside.map((t) => t.px * scale).sort((a, b) => a - b);
 				const typical = sizes[Math.floor(sizes.length / 2)];
 				const least = 22 * tl.frame.u;
-				if (typical < least) say({ level: 'warning', rule: 'ui-text-size', shot: s.id, at: s.start + m.at + m.dur, problem: `text in "${m.spot}" is about ${Math.round(typical)} px tall when zoomed in; under ${Math.round(least)} px is hard to read`, fix: 'zoom into a smaller region' });
+				if (typical < least) say({ level: 'warning', rule: 'ui-text-size', shot: s.id, at: s.start + m.at + m.dur, problem: `text in "${what}" is about ${Math.round(typical)} px tall when zoomed in; under ${Math.round(least)} px is hard to read`, fix: 'zoom into a smaller region' });
 				const sharp = frameRegion(tl.frame, toStage(s.window, screen.width, r), Infinity).z;
-				if (sharp > m.to.z * 1.25) say({ level: 'warning', rule: 'capture-resolution', shot: s.id, at: s.start + m.at, problem: `"${m.spot}" can't fill the frame without blurring`, fix: 'zoom into a larger region' });
+				if (sharp > m.to.z * 1.25) say({ level: 'warning', rule: 'capture-resolution', shot: s.id, at: s.start + m.at, problem: `"${what}" can't fill the frame without blurring`, fix: 'zoom into a larger region' });
 			}
 		}
 	}

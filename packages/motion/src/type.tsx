@@ -26,9 +26,12 @@ export interface Fitted { size: number; lines: Word[][]; /** index of the source
 const words = (runs: Run[]): Word[] => runs.flatMap((r) => r.text.split(/\s+/).filter(Boolean).map((text) => ({ text, em: r.em })));
 const fits = new Map<string, Fitted>();
 
-/** The largest size at which the lines fit the box. Long lines wrap, and wrapped lines are balanced. */
-export function fit(lines: Run[][], box: { w: number; h: number }, max: number, font: string, weight: number, leading = 1.06): Fitted {
-	const key = JSON.stringify([lines, box, max, font, weight, leading]);
+/**
+ * The largest size at which the lines fit the box. Long lines wrap, and wrapped lines are balanced. With `whole`, lines stay
+ * unwrapped as long as that costs no more than this: 0.7 accepts type down to 70% of the maximum size.
+ */
+export function fit(lines: Run[][], box: { w: number; h: number }, max: number, font: string, weight: number, leading = 1.06, whole = 0): Fitted {
+	const key = JSON.stringify([lines, box, max, font, weight, leading, whole]);
 	const hit = fits.get(key);
 	if (hit) return hit;
 	const all = lines.map(words);
@@ -44,6 +47,8 @@ export function fit(lines: Run[][], box: { w: number; h: number }, max: number, 
 		return out;
 	};
 	let size = max;
+	const unwrapped = Math.min(max, box.h / (all.length * leading), ...all.map((ws) => (box.w / lineW(ws)) * 100));
+	if (unwrapped >= max * whole && whole) size = unwrapped * 0.999;
 	for (; size > 12; size *= 0.98) {
 		const limit = (box.w / size) * 100;
 		const rows = all.flatMap((ws) => wrap(ws, limit));
@@ -67,6 +72,9 @@ export function fit(lines: Run[][], box: { w: number; h: number }, max: number, 
 	fits.set(key, out);
 	return out;
 }
+
+/** Width in pixels of the first line of fitted text. */
+export const nameWidth = (f: Fitted, font: string, weight = 700) => (f.lines[0].reduce((s, w) => s + width(w.text, font, weight), 0) / 100) * f.size;
 
 export interface KineticProps {
 	fitted: Fitted;
