@@ -1,13 +1,13 @@
-# Handoff: start of milestone M2 (the quality gate)
+# Handoff: M2 is lost, waiting for the owner's decision
 
-Updated 2026-12-12, at the end of M1. Read this, then [`plan.md`](plan.md). The plan wins on design; `KICKOFF.md` wins on scope
-and ground rules.
+Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
+`KICKOFF.md` wins on scope and ground rules.
 
 ## Status
 
 - **Done:** Phases 1–3, and milestone M1: spec, engine, six shot types, sound, checks, CLI, one example project.
-- **Next:** **M2** in `plan.md` §10: finish the SaaS demo properly, have a
-  separate agent make the same brief with HyperFrames, and let the owner compare them without labels. Stop or go.
+- **M2 is judged:** the owner watched both films without labels and picked the HyperFrames one. **Don't start M3.** The owner
+  decides whether to rework the approach or stop.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
 - **Not done:** URL capture, the other shot types, automatic repair, the mobile and dev-tool demos, MCP, REST, web app, pricing.
 
@@ -19,10 +19,12 @@ and ground rules.
 4. `docs/progress.md`: M1 results, and bugs worth remembering.
 5. `docs/research/rubric.md` (v0.1) for scoring; `docs/legal/licences.md` for what may ship.
 
-## For M2
+## Open questions after M2
 
-- Ask the owner about the music first: nobody has listened to it.
-- Weak spots to fix: the 2 s zoom on one small card leaves the frame rather empty; the hook is type only.
+- What decided the owner's choice: the story, the motion, the sound, or something else?
+- Can an agent write custom shots on our engine without losing what we have (sound from the timeline, the checker, every format
+  from one file)? Our six shot types can't express what the winning film does.
+- Both films and the comparison page are in `D:\MotionSaaS\m2` (outside git).
 - Speed: try drawing motion-blur samples inside the page instead of taking a screenshot of each.
 
 ## Owner decisions (2026-12-12)

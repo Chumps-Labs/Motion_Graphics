@@ -38,6 +38,9 @@ is. We bet on the opposite:
 **What could prove this wrong:** closed shot types may look samey, or agents plus HyperFrames may already be good enough.
 Milestone 2 tests both. If we lose there, we stop and rethink before building the web app.
 
+**Result, 2026-12-13: we lost.** The owner picked the HyperFrames film without knowing who made it. This section's bet is under
+review, and nothing in M3 or later starts until the owner decides. Details: [`progress.md`](progress.md).
+
 Not in scope for v1: avatars, text-to-video, a free-form timeline editor, templates to browse.
 
 ## 3. Engine choice
@@ -244,7 +247,7 @@ Quality risk first, web app last. Each milestone ends with its test passing.
 
 | Measure | Target | Today |
 |---|---|---|
-| The owner's unlabelled pick against HyperFrames | ours | not judged yet |
+| The owner's unlabelled pick against HyperFrames | ours | **missed:** HyperFrames (M2, 2026-12-13) |
 | Hard checks | 0 failures in a delivered video | — |
 | Render, 30 s 1080p30, laptop GPU | ≤ 30 s per format | **missed:** about 65–78 s, scaled up from the 22 s demo with motion blur (M1) |
 | Render, no GPU | ≤ 90 s per format | 74 s (test scene) |
@@ -267,7 +270,7 @@ fails the build if a GPL or unknown licence enters the product.
 
 | Risk | What we do |
 |---|---|
-| HyperFrames is already good enough | M2 finds out with one demo, before the expensive parts |
+| HyperFrames is already good enough | **happened at M2:** its film won. Rethink before M3 |
 | Videos look alike | style tokens, varied compositions per shot type, and a sameness check across our own demos |
 | Generated music sounds cheap | judge it at M2; bring the music decision to the owner with examples |
 | We flatter ourselves | no AI judges; the owner compares without labels |
@@ -277,7 +280,7 @@ fails the build if a GPL or unknown licence enters the product.
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **At M2:** watch the unlabelled pair, pick the better one, and say go or stop.
+1. **Now:** the M2 pick went to HyperFrames. Say what decided it, and whether to rework the approach or stop.
 2. **Music licence:** after hearing the generated beds at M2.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.

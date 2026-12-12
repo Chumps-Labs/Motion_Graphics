@@ -3,7 +3,24 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
-## 2026-12-12 — Phase 4, milestone M2: the quality gate (waiting for the owner's choice)
+## 2026-12-13 — M2 result: we lost. M3 is on hold
+
+- **The owner watched both films without labels and picked film A, the HyperFrames one.** The reason isn't recorded yet. By
+  plan §2 we stop and rethink before building more; go or stop is still the owner's call.
+- **What the winner does that our spec can't express** (facts about how the films were built, not a score):
+  - one number carries the story: $107,377.50 opens the film and comes back as $0.00;
+  - one shape carries the visuals: a bar is a payment, then an hour, then part of the logo;
+  - drawings made for this product: 214 payments with 82 slipping out of line, and a spreadsheet full of #N/A;
+  - each match takes its own amount off the difference, on the beat.
+- **How it was made:** a separate Claude agent wrote a one-page film plan, then about 340 lines of HTML and animation code. It
+  took about two hours, with many rounds of looking at frames. Ours is 20 lines of JSON using six shot types.
+- **Not a clean test of the idea alone:** some of the gap is the script, which our tool could have told better. Both
+  soundtracks start from our generated music, so the result says little about the music.
+- **The rival's trouble, by its own report:** HyperFrames' motion blur looked uneven on camera moves, so it blended frames in
+  FFmpeg, and one segment silently failed to re-render.
+- **Checks:** type check clean, 24 of 24 tests pass.
+
+## 2026-12-12 — Phase 4, milestone M2: the quality gate (films made)
 
 - **The owner is the only judge.** No AI scores or votes (plan §7).
 - **Our film:** [`examples/tallyport`](../examples/tallyport/video.json), now 29 s, from [`brief.md`](../examples/tallyport/brief.md).
