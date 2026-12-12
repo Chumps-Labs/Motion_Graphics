@@ -8,7 +8,7 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
 - Pricing decided later. Both Remotion and HyperFrames may be tested. Music decided later; free music only for now,
   with a licence manifest. Public steps: none due yet (no product). Long-form gap accepted.
 - Repo `ParthVarekar/Motion_Graphics` is **public** with one unrelated commit (README). KICKOFF requires private,
-  so nothing is pushed. Waiting for the owner: make it private, or accept public.
+  owner accepted public (2026-12-12). Merged with the existing README commit and pushed (no force-push).
 - Phase 3 not started. Next session: read `docs/handoff.md`.
 
 ## 2026-12-12 — Phase 1 and 2 research drafted

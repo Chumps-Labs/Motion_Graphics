@@ -94,3 +94,5 @@ Nothing public, paid or account-based has been done.
    from you: make it private (then I push the local `main` without overwriting their commit), or confirm that
    public is acceptable.
 6. **Long-form gap:** accepted. The 12 videos over 240 s stay without sheets.
+
+**Update:** you accepted public. Local `main` was merged with the repo's existing README commit (no force-push) and pushed.

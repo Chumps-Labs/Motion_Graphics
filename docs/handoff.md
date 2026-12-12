@@ -34,9 +34,9 @@ unless it is marked as one.
   use. Keep a manifest per track (source, licence, URL, retrieval date). Use the owner's CC0 SFX pack first.
 - **Public steps:** none are due yet, because there is no product to show. No outreach, listings, emails or posts
   until a demo exists and the owner approves each step.
-- **Repo:** `https://github.com/ParthVarekar/Motion_Graphics` is **public** and contains one unrelated "Initial
-  commit" (a README). KICKOFF requires a private repo, so **nothing has been pushed**. The owner must choose:
-  make it private (then push local `main` without overwriting their commit, no force-push), or accept public.
+- **Repo:** `https://github.com/ParthVarekar/Motion_Graphics` is **public**. The owner accepted that on 2026-12-12.
+  Local `main` was merged with the existing README commit (no force-push) and pushed. Commits carry the owner's
+  Gmail address (owner's choice). Push only fast-forward to `origin main`.
 - **Long-form gap:** accepted. Videos over 240 s have no sheets; they are not used in any correlation.
 
 ## Phase 3 (what to produce first)
@@ -93,7 +93,7 @@ username was replaced. `KICKOFF.md` keeps the original paths because it is the o
 - Heavy files go to `D:\MotionSaaS\` (research, renders, cache, tmp), not git. Keep TEMP/TMP on D:, and clean up
   renders after each run.
 - Research footage is never redistributed, and never used in the product, templates or demos.
-- Git: local commits only until the owner decides the repo's visibility.
+- Git: the repo is public. Keep personal details out of committed files. Fast-forward pushes only.
 
 ## Known problems to keep in mind
 
