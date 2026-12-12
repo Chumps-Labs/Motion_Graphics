@@ -3,6 +3,18 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-12 — Phase 4, milestone M2: the quality gate (waiting for the owner's choice)
+
+- **The owner is the only judge.** No AI scores or votes (plan §7).
+- **Our film:** [`examples/tallyport`](../examples/tallyport/video.json), now 29 s, from [`brief.md`](../examples/tallyport/brief.md).
+  New in the tool: product pieces streaming past the hook, changes that ripple out from a click with a rising note each,
+  region groups, zooms that frame several regions, and an ending where the product's pieces become the logo.
+- **The rival:** a separate agent makes the same brief with HyperFrames 0.10.38 and its own skills. It gets the same product
+  page, fonts and logo, and our music without the effects. It hasn't seen our film.
+- **The comparison:** an unlabelled page with both films in random order, at the same loudness and encoding. It names the
+  makers only after the choice.
+- **Known weakness:** in 9:16 the two zoomed cards have small labels (19 px); the checker says so.
+
 ## 2026-12-12 — Phase 4, milestone M1: engine slice
 
 One JSON file becomes a finished video with sound: [`examples/tallyport`](../examples/tallyport/video.json), 22 s, from the
