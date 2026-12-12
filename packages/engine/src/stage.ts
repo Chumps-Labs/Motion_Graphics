@@ -13,11 +13,11 @@ import { chromePath, sha } from './env.ts';
 const require = createRequire(import.meta.url);
 const MIME: Record<string, string> = { '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 
-// OFL fonts from npm. Every font in the spec's FONTS list needs an entry here.
-const FONT_FILES = [
+// OFL fonts from npm. Every font in the spec's FONTS list needs an entry here. Captured pages use them as /asset/font-0.woff2 and so on.
+export const FONT_FILES = [
 	{ family: 'Instrument Sans', weight: '400 700', file: '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2' },
 	{ family: 'Inter', weight: '100 900', file: '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2' },
-	{ family: 'JetBrains Mono', weight: '400', file: '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2' },
+	{ family: 'JetBrains Mono', weight: '100 800', file: '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2' },
 ].map((f, i) => ({ ...f, key: `font-${i}.woff2`, path: require.resolve(f.file) }));
 
 let bundled: Promise<{ code: string; hash: string }> | undefined;
@@ -37,7 +37,7 @@ export async function serve(timeline: Timeline, assets: Assets): Promise<{ url: 
 	const { code } = await bundle();
 	const fonts = FONT_FILES.map(({ family, weight, key }) => ({ family, weight, key }));
 	const data = JSON.stringify({ timeline, fonts }).replace(/</g, '\\u003c');
-	const html = `<!doctype html><meta charset="utf-8"><body><div id="stage"></div><script id="data" type="application/json">${data}</script><script src="/page.js"></script>`;
+	const html = `<!doctype html><meta charset="utf-8"><body><div id="stage"></div><script id="data" type="application/json">${data}</script><script src="/page.js"></script>${timeline.code ? `<script src="${`/asset/${timeline.code}`}"></script>` : ''}`;
 	const files: Assets = { ...assets, ...Object.fromEntries(FONT_FILES.map((f) => [f.key, f.path])) };
 	const memory = new Map<string, Promise<Buffer>>(); // every worker loads the same pictures for every chunk
 	const server = createServer((req, res) => {

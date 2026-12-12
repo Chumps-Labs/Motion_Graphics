@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { join } from 'node:path';
 import test from 'node:test';
 import { compile, type CueKind } from '@mgs/spec';
 import { compose, effect, mix, random, SR } from './audio.ts';
 import { brandIn, video } from './helpers.ts';
-import { tempDir } from '../src/index.ts';
+import { AAC, ffmpeg, loudness, tempDir } from '../src/index.ts';
 
 const timeline = () => {
 	const tmp = tempDir();
@@ -44,4 +45,24 @@ test('the mix is -14 LUFS with peaks under -1 dBTP', async () => {
 	const m = await mix(tl, v.music);
 	assert.ok(Math.abs(m.lufs + 14) <= 0.6, `${m.lufs} LUFS`);
 	assert.ok(m.peakDb <= -1, `${m.peakDb} dBTP`);
+});
+
+test('a scene can stop the music for a moment, and sharp peaks stay under the limit once encoded', async () => {
+	const tmp = tempDir();
+	try {
+		const { brand } = brandIn(tmp.dir);
+		const v = video({ shots: [{ id: 'a', type: 'custom', beats: 16, scene: 'a', shows: 'x' }] });
+		const cues = Array.from({ length: 12 }, (_, i) => ({ kind: 'impact' as const, at: 4 + i * 0.25, gain: 2 }));
+		const tl = compile(v, '16:9', { brand, screens: {}, told: { a: { cues, music: { hush: [[2, 4]] } } } });
+		const { music } = compose(tl, v.music);
+		const level = (from: number, to: number) => { let e = 0; for (let i = Math.round(from * SR); i < to * SR; i++) e += music.l[i] ** 2; return Math.sqrt(e / ((to - from) * SR)); };
+		const [before, hush, after] = [level(0, 1.9), level(2.05, 3.95), level(4.1, 6)];
+		assert.ok(hush === 0 && before > 0.01 && after > 0.01, `before ${before}, hush ${hush}, after ${after}`);
+		const out = join(tmp.dir, 'a.m4a');
+		await ffmpeg(['-i', (await mix(tl, v.music)).path, ...AAC, out]);
+		const { peakDb } = loudness(out);
+		assert.ok(peakDb <= -1, `${peakDb} dBTP after encoding`);
+	} finally {
+		tmp.clean();
+	}
 });

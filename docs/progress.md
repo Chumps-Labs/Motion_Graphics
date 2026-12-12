@@ -3,6 +3,24 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — M2 rework: custom shots, and a second round (in progress)
+
+- **The owner said: rework, one more blind round.** If we lose again, we stop building our own engine, and either build on
+  HyperFrames or end the project.
+- **New: custom shots.** A shot can be drawn by code in the project folder ([`scenes.md`](scenes.md)). Around it, everything
+  stays automatic: sound on the cues, music, motion blur, the frame cache and the checks.
+  - Scene code runs only in the browser page, never in Node, and can import only the toolkit and its own project. That isn't a
+    full sandbox yet; running strangers' code on a server still needs one.
+  - Each scene has its own hash, so an edit redraws only its own seconds.
+  - The checker measures scenes as a viewer sees them: text that is covered, masked or moving doesn't count, and a scene that
+    remembers anything between frames is an error.
+- **Also new:** `mgs sheet` (a whole film in one picture), a transition per shot, silences and a planned home chord in the music,
+  two sounds (`alert`, `drop`).
+- **Fixed:** peaks could pass the -1 dB limit once the sound was encoded. The mixer now measures the encoded sound.
+- **Second round:** a new made-up product and brief; the rival gets the same instructions, HyperFrames version and materials as
+  in round one. Our film stays out of this repo until the owner has chosen.
+- **Checks:** type check clean, 31 of 31 tests pass.
+
 ## 2026-12-13 — M2 result: we lost. M3 is on hold
 
 - **The owner watched both films without labels and picked film A, the HyperFrames one.** The reason isn't recorded yet. By

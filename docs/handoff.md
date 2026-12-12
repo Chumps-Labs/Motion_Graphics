@@ -1,4 +1,4 @@
-# Handoff: M2 is lost, waiting for the owner's decision
+# Handoff: M2, second round
 
 Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
 `KICKOFF.md` wins on scope and ground rules.
@@ -6,8 +6,9 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
 ## Status
 
 - **Done:** Phases 1–3, and milestone M1: spec, engine, six shot types, sound, checks, CLI, one example project.
-- **M2 is judged:** the owner watched both films without labels and picked the HyperFrames one. **Don't start M3.** The owner
-  decides whether to rework the approach or stop.
+- **M2, first round:** the owner picked the HyperFrames film. They then chose to rework our tool for one more blind round.
+- **M2, second round:** custom shots are built ([`scenes.md`](scenes.md)). **Don't start M3** before the owner has judged the
+  second pair. If we lose again, we stop building our own engine.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
 - **Not done:** URL capture, the other shot types, automatic repair, the mobile and dev-tool demos, MCP, REST, web app, pricing.
 
@@ -22,9 +23,7 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
 ## Open questions after M2
 
 - What decided the owner's choice: the story, the motion, the sound, or something else?
-- Can an agent write custom shots on our engine without losing what we have (sound from the timeline, the checker, every format
-  from one file)? Our six shot types can't express what the winning film does.
-- Both films and the comparison page are in `D:\MotionSaaS\m2` (outside git).
+- The films and comparison pages are outside git: round one in `D:\MotionSaaS\m2`, round two in `D:\MotionSaaS\m2b`.
 - Speed: try drawing motion-blur samples inside the page instead of taking a screenshot of each.
 
 ## Owner decisions (2026-12-12)

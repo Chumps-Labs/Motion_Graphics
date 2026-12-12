@@ -22,7 +22,7 @@ const SONGS: Record<Mood, number[][][]> = {
 const KEYS = [50, 48, 53, 45, 52, 47]; // D, C, F, A, E, B (MIDI, around the third octave)
 
 /** How full the arrangement is under each kind of shot. */
-const ENERGY: Record<TShot['type'], number> = { statement: 1, ui: 3, 'ui-layers': 4, metric: 2, clip: 3, 'end-card': 0 };
+const ENERGY: Record<TShot['type'], number> = { custom: 3, statement: 1, ui: 3, 'ui-layers': 4, metric: 2, clip: 3, 'end-card': 0 };
 
 export interface Score { key: number; /** the root sounding at time t, MIDI */ rootAt: (t: number) => number; music: Stereo }
 
@@ -35,11 +35,18 @@ export function compose(tl: Timeline, opt: Video['music']): Score {
 	const key = KEYS[Math.floor(rnd() * KEYS.length)];
 	const song = SONGS[opt.mood][Math.floor(rnd() * 2)];
 	const card = tl.shots.findLast((s) => s.type === 'end-card');
-	const end = card ? card.start + card.logoAt : total; // the last chord lands with the logo
-	const chordAt = (t: number) => (t >= end - 1e-6 ? SONGS[opt.mood][0].find((c) => c[0] === 0)! : song[Math.floor(t / bar + 1e-6) % song.length]);
+	const finals = tl.shots.flatMap((s) => (s.type === 'custom' && s.music.final !== undefined ? [s.start + s.music.final] : []));
+	const end = finals.at(-1) ?? (card ? card.start + card.logoAt : total); // the last chord lands with the logo
+	// The progression can be shifted so that its home chord lands on a scene's big moment.
+	const homeBar = song.findIndex((c) => c[0] === 0);
+	const homes = tl.shots.flatMap((s) => (s.type === 'custom' && s.music.home !== undefined ? [Math.round((s.start + s.music.home) / bar)] : []));
+	const songBar = (n: number) => { const h = homes.find((x) => x >= n) ?? homes.at(-1) ?? homeBar; return (((n - h + homeBar) % song.length) + song.length) % song.length; };
+	const chordAt = (t: number) => (t >= end - 1e-6 ? SONGS[opt.mood][0].find((c) => c[0] === 0)! : song[songBar(Math.floor(t / bar + 1e-6))]);
 	const levelAt = (t: number) => {
 		const i = Math.max(0, tl.shots.findLastIndex((s) => t >= s.start - 1e-6));
-		const { type } = tl.shots[i];
+		const shot = tl.shots[i];
+		const { type } = shot;
+		if (shot.type === 'custom') return shot.music.energy?.findLast(([at]) => t >= shot.start + at - 1e-6)?.[1] ?? ENERGY.custom;
 		return type === 'statement' && i > 0 ? 2 : ENERGY[type]; // the opening line is the quietest; a second one starts the build
 	};
 	const lift = { bright: 1, calm: 0.7, driving: 1.2 }[opt.mood];
@@ -142,6 +149,16 @@ export function compose(tl: Timeline, opt: Video['music']): Score {
 	add(out, bells, 0, 1);
 	add(out, filterStereo(pingPong(echo, beat * 0.75, 0.45), 'high', 350), 0, 0.6);
 	add(out, filterStereo(reverb(wet, 1.9), 'high', 240), 0, 0.55);
+	// Silences a scene asked for. Everything stops at once, echoes too, and comes back at once.
+	for (const s of tl.shots) for (const [from, to] of (s.type === 'custom' && s.music.hush) || []) {
+		const [a, b] = [(s.start + from) * SR, (s.start + to) * SR];
+		const ramp = 0.012 * SR;
+		for (let i = Math.max(0, Math.floor(a - ramp)); i < Math.min(out.l.length, b + ramp / 4); i++) {
+			const g = Math.min(1, Math.max(0, (a - i) / ramp, (i - b) / (ramp / 4)));
+			out.l[i] *= g;
+			out.r[i] *= g;
+		}
+	}
 	// Gentle saturation glues the parts together.
 	const drive = 1.5 / peakOf(out);
 	const fade = Math.min(1.2, (total - end) * 0.5 || 0.3);

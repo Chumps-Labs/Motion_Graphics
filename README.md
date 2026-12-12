@@ -22,6 +22,7 @@ pnpm install
 pnpm mgs check examples/tallyport      # finds problems before rendering
 pnpm mgs render examples/tallyport     # 16:9 and 9:16 videos; prints where they are
 pnpm mgs still examples/tallyport --at 5 -o frame.jpg
+pnpm mgs sheet examples/tallyport -o sheet.jpg   # the whole video in one picture
 pnpm mgs --help
 ```
 
@@ -31,6 +32,9 @@ Add `--software` on a computer without a graphics card. Videos, caches and temp 
 **How a video is described:** [`examples/tallyport/video.json`](examples/tallyport/video.json) says what each shot shows and
 for how many beats of the music. There are no pixel positions, colours or timings in it: those come from the brand file and
 the shot types. Tallyport is a fictional product.
+
+**When the built-in shots can't show an idea,** a shot can be drawn by code in the project folder:
+[`docs/scenes.md`](docs/scenes.md) is the guide.
 
 ![Frames from the example video](docs/assets/m1-tallyport.jpg)
 
@@ -46,6 +50,7 @@ reusing the code elsewhere.
 |---|---|
 | The brief (scope and ground rules; authoritative) | [`KICKOFF.md`](KICKOFF.md) |
 | **The plan**: engine, scene spec, quality bar, milestones | [`docs/plan.md`](docs/plan.md) |
+| How to write custom shots | [`docs/scenes.md`](docs/scenes.md) |
 | What may ship: licences | [`docs/legal/licences.md`](docs/legal/licences.md) |
 | Renderer test: one scene in three engines | [`bench/engine-test/`](bench/engine-test/) |
 | The engine: spec, motion, rendering and sound, project commands | [`packages/`](packages/) |

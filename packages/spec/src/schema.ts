@@ -1,6 +1,7 @@
 // The scene spec, version 1: what an agent writes and the web app edits. One JSON file per video.
 // It says what each shot shows and for how many beats. It never holds seconds, pixels, colours, fonts or easing:
-// those come from the brand kit, the style and the shot types.
+// those come from the brand kit, the style and the shot types. What no shot type can show goes into a `custom` shot, whose
+// picture is code in the project folder; the spec still says when it plays and what it's for.
 import { z } from 'zod';
 
 export const SPEC_VERSION = 1 as const;
@@ -13,6 +14,7 @@ const beats = z.int().min(2).max(48).describe('length in beats of the music; mul
 const copy = (max: number, what: string) => z.string().min(1).max(max).describe(`${what}. Put *stars* around words to emphasise them`);
 const name = (what: string) => z.string().min(1).describe(what);
 const backdrop = z.enum(['brand', 'paper', 'ink']).optional().describe('background: brand colour, light paper or dark ink. Each shot type has a default');
+const transition = z.enum(['push', 'wipe', 'cut']).optional().describe('how this shot takes over from the one before it. The default is style.transition');
 
 export const Action = z.union([
 	z.strictObject({
@@ -30,13 +32,13 @@ export const Action = z.union([
 export type Action = z.infer<typeof Action>;
 
 export const Statement = z.strictObject({
-	id, type: z.literal('statement'), beats, backdrop,
+	id, type: z.literal('statement'), beats, backdrop, transition,
 	lines: z.array(copy(40, 'one line of big type, 1-5 words')).min(1).max(3),
 	cards: z.strictObject({ screen: name('captured screen'), group: name('group whose regions stream past, e.g. the rows of a list') }).optional().describe('real pieces of the product streaming past beside the type'),
 }).describe('big kinetic type: a hook, a problem or a claim');
 
 export const Ui = z.strictObject({
-	id, type: z.literal('ui'), beats, backdrop,
+	id, type: z.literal('ui'), beats, backdrop, transition,
 	screen: name('captured screen to show first'),
 	caption: copy(60, 'headline above the window').optional(),
 	enter: z.enum(['tilt', 'rise']).default('tilt').describe('how the window arrives'),
@@ -44,13 +46,13 @@ export const Ui = z.strictObject({
 }).describe('the real product UI in a window, with a cursor, clicks and zooms');
 
 export const UiLayers = z.strictObject({
-	id, type: z.literal('ui-layers'), beats, backdrop,
+	id, type: z.literal('ui-layers'), beats, backdrop, transition,
 	screen: name('captured screen to pull apart'),
 	lines: z.array(copy(40, 'one line of type beside the layers')).min(1).max(3),
 }).describe('the screen comes apart into floating layers in 3D, one per region');
 
 export const Metric = z.strictObject({
-	id, type: z.literal('metric'), beats, backdrop,
+	id, type: z.literal('metric'), beats, backdrop, transition,
 	value: z.number(),
 	from: z.number().default(0).describe('number the count starts at'),
 	decimals: z.int().min(0).max(2).default(0),
@@ -60,20 +62,27 @@ export const Metric = z.strictObject({
 }).describe('one number counting to its value');
 
 export const Clip = z.strictObject({
-	id, type: z.literal('clip'), beats, backdrop,
+	id, type: z.literal('clip'), beats, backdrop, transition,
 	src: name('video file, relative to the project folder'),
 	from: z.number().min(0).default(0).describe('second of the recording to start at'),
 	caption: copy(60, 'headline above the recording').optional(),
 }).describe('a screen recording in a window');
 
 export const EndCard = z.strictObject({
-	id, type: z.literal('end-card'), beats, backdrop,
+	id, type: z.literal('end-card'), beats, backdrop, transition,
 	cta: copy(50, 'the one next step, e.g. "Try it free at acme.com"'),
 	tagline: copy(60, 'short line under the logo').optional(),
 	gather: name('captured screen whose regions fly together and become the logo').optional(),
 }).describe('logo sting and one clear next step; use it last');
 
-export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, EndCard]);
+export const Custom = z.strictObject({
+	id, type: z.literal('custom'), transition,
+	beats: z.int().min(2).max(96).describe('length in beats of the music; multiples of 4 put the next shot on a downbeat'),
+	scene: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'use lowercase letters, digits and dashes').describe('file in the project\'s scenes folder: "hook" is scenes/hook.tsx'),
+	shows: z.string().min(1).max(240).describe('what the viewer sees and what it tells them, in a sentence or two'),
+}).describe('a picture made for this one video, drawn by code in the project folder. Use it when the idea needs something the other shots can\'t show');
+
+export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, EndCard, Custom]);
 export type Shot = z.infer<typeof Shot>;
 export type ShotType = Shot['type'];
 

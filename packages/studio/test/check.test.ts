@@ -8,12 +8,14 @@ import { checkProject, openProject, timelineOf } from '../src/index.ts';
 
 const EXAMPLE = join(import.meta.dirname, '../../../examples/tallyport');
 
-async function rules(shots: object[]): Promise<string[]> {
+async function rules(shots: object[], scenes: Record<string, string> = {}): Promise<string[]> {
 	const tmp = tempDir();
 	try {
 		const dir = join(tmp.dir, 'p');
 		mkdirSync(dir);
 		for (const f of ['brand.json', 'logo.svg', 'screens.json', 'ui']) cpSync(join(EXAMPLE, f), join(dir, f), { recursive: true });
+		mkdirSync(join(dir, 'scenes'));
+		for (const [name, code] of Object.entries(scenes)) writeFileSync(join(dir, 'scenes', `${name}.tsx`), code);
 		writeFileSync(join(dir, 'video.json'), JSON.stringify({ spec: 1, title: 'T', shots }));
 		return (await checkProject(dir)).map((f) => `${f.level}:${f.rule}:${f.shot ?? ''}`);
 	} finally {
@@ -28,7 +30,7 @@ test('the example has no errors in any format', async () => {
 
 test('the logo stays where it lands when the name appears beside it', async () => {
 	const p = await openProject(EXAMPLE);
-	const tl = timelineOf(p, '16:9');
+	const tl = await timelineOf(p, '16:9');
 	const end = tl.shots.at(-1) as { start: number; logoAt: number; nameAt: number };
 	const centre = (stage: Stage) => stage.page.evaluate((key) => { const r = document.querySelector(`img[src*="${key}"]`)!.getBoundingClientRect(); return r.x + r.width / 2; }, p.brand.logo);
 	await withStage(tl, p.assets, 'software', async (stage) => {
@@ -56,8 +58,22 @@ test('zooming into a region whose text stays tiny gets a warning', async () => {
 
 test('measuring motion survives a screen change, when pictures come and go between neighbouring moments', async () => {
 	const p = await openProject(EXAMPLE);
-	const tl = timelineOf(p, '16:9');
+	const tl = await timelineOf(p, '16:9');
 	const ui = tl.shots.find((s) => s.type === 'ui')!;
 	const swap = ui.start + (ui as { screens: { at: number }[] }).screens[1].at;
 	await withStage(tl, p.assets, 'software', async (stage) => { for (let t = swap - 0.1; t < swap + 1; t += 1 / 30) await stage.measure(Math.round(t * 30) / 30); });
+});
+
+test('text in a custom scene is measured as a viewer sees it', async () => {
+	const draw = (body: string, top = '') => `import { Fill, scene } from 'mgs';\n${top}\nexport default scene({ draw: ({ t, c }) => <Fill color={c.ink}>${body}</Fill> });\n`;
+	const text = (words: string, style: string) => `<div style={{ position: 'absolute', left: 200, top: 300, fontSize: 90, color: '#fff', ${style} }}>${words}</div>`;
+	const shot = (scene: string) => ({ id: scene, type: 'custom', beats: 4, scene, shows: 'x' });
+	const got = await rules(['good', 'rushed', 'covered', 'small', 'memory'].map(shot).concat(end as never), {
+		good: draw(text('Short and clear', '')),
+		rushed: draw(`{t > 1 && ${text('Nine words that nobody can read in one second', 'fontSize: 56')}}`),
+		covered: draw(`${text('Nine words that nobody will see because they are hidden', 'fontSize: 20')}<Fill color="#123456" />`),
+		small: draw(text('Too small', 'fontSize: 18')),
+		memory: draw(`<div>{(drawn++, '')}</div><div style={{ width: drawn }} />`, 'let drawn = 0;'),
+	});
+	assert.deepEqual(got.filter((r) => r.startsWith('error')).sort(), ['error:reading-time:rushed', 'error:repeatable:memory', 'error:text-size:small']);
 });

@@ -20,9 +20,9 @@ function pieces(rs: Region[]): Region[] {
 export interface ClipInfo { key: string; width: number; height: number; frames: number }
 
 // ---------------------------------------------------------------- timeline
-export type CueKind = 'whoosh' | 'swish' | 'click' | 'pop' | 'tick' | 'riser' | 'impact' | 'chime' | 'confirm' | 'bloom' | 'note';
+export type CueKind = 'whoosh' | 'swish' | 'click' | 'pop' | 'tick' | 'riser' | 'impact' | 'chime' | 'confirm' | 'bloom' | 'note' | 'alert' | 'drop';
 /** `t` is where the sound's peak lands, in seconds. */
-export interface Cue { t: number; kind: CueKind; gain: number; pan: number; /** for notes: how far up the scale */ step?: number }
+export interface Cue { t: number; kind: CueKind; gain: number; pan: number; /** for notes: how far up the scale; for drops: how far down */ step?: number }
 export interface Run { text: string; em: boolean }
 export interface Caption { at: number; runs: Run[] }
 export interface CameraMove { at: number; dur: number; from: Camera; to: Camera; /** regions that stay lit while the rest dims */ spot?: string[] }
@@ -48,7 +48,22 @@ export type TLayers = Base & { type: 'ui-layers'; screen: string; explode: numbe
 export type TMetric = Base & { type: 'metric'; value: number; from: number; decimals: number; prefix: string; suffix: string; label: Run[]; countAt: number; countDur: number };
 export type TClip = Base & { type: 'clip'; window: Rect; clip: ClipInfo; captions: Caption[] };
 export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; gather?: string; logoAt: number; nameAt: number; ctaAt: number };
-export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TEnd;
+export type TCustom = Omit<Base, 'backdrop'> & { type: 'custom'; /** the scene paints its own */ backdrop: 'none'; scene: string; /** hash of the scene's code, so an edit redraws only its own shots */ code: string; music: MusicMarks };
+export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TEnd | TCustom;
+
+/** What a custom scene asks of the music. Times are seconds into the shot. */
+export interface MusicMarks {
+	/** how full the arrangement is from each time on: 0 sparse, 1 quiet, 2 building, 3 full, 4 everything */
+	energy?: [at: number, level: number][];
+	/** silences, each from one time to another; effects still play */
+	hush?: [from: number, to: number][];
+	/** the progression arrives at its home chord here; use a downbeat */
+	home?: number;
+	/** the last chord lands here and rings out; for the end of the video */
+	final?: number;
+}
+/** What a custom scene says about itself, asked for by running it in the browser. Times are seconds into the shot. */
+export interface Told { cues: { kind: CueKind; at: number; gain?: number; /** 0 left edge, 1 right edge */ x?: number; step?: number }[]; music: MusicMarks }
 
 export interface Timeline {
 	frame: Frame;
@@ -60,9 +75,12 @@ export interface Timeline {
 	screens: ScreenMap;
 	shots: TShot[];
 	cues: Cue[];
+	/** asset key of the custom scenes' code */
+	code?: string;
 }
 
-export interface Sources { brand: Brand; screens: ScreenMap; /** by shot id */ clips?: Record<string, ClipInfo> }
+export interface SceneCode { /** asset key of the script with all scenes */ key: string; /** scene name -> hash of its code */ hashes: Record<string, string> }
+export interface Sources { brand: Brand; screens: ScreenMap; /** by shot id */ clips?: Record<string, ClipInfo>; scenes?: SceneCode; /** by shot id */ told?: Record<string, Told> }
 
 /** "Close *faster*" -> runs. */
 export function runs(text: string): Run[] {
@@ -70,7 +88,7 @@ export function runs(text: string): Run[] {
 }
 export const plain = (r: Run[]) => r.map((x) => x.text).join('');
 
-const BACKDROP: Record<Shot['type'], Base['backdrop']> = { statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', 'end-card': 'brand' };
+const BACKDROP: Record<Shot['type'], Base['backdrop']> = { custom: 'ink', statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', 'end-card': 'brand' };
 
 /** Seconds for one clip frame range: how many composition frames a clip shot needs. */
 export const clipFrames = (video: Video, shot: Shot) => Math.ceil(((shot.beats * 60) / video.music.bpm + 1) * video.fps);
@@ -89,9 +107,9 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		beatAt += shot.beats;
 		const end = snap(beatAt * beat);
 		const len = end - start;
-		const kind = i === 0 ? 'cut' : video.style.transition;
+		const kind = i === 0 ? 'cut' : shot.transition ?? video.style.transition;
 		const transition = { kind, dur: kind === 'cut' ? 0 : snap(0.75) } as const;
-		const base: Base = { id: shot.id, start, end, until: end, backdrop: shot.backdrop ?? BACKDROP[shot.type], transition };
+		const base: Base = { id: shot.id, start, end, until: end, backdrop: ('backdrop' in shot && shot.backdrop) || BACKDROP[shot.type], transition };
 		const prev = shots[i - 1];
 		if (prev) prev.until = Math.min(prev.end + transition.dur, end);
 		const cue = (t: number, k: CueKind, gain = 1, x = f.w / 2, step?: number) => cues.push({ t: start + t, kind: k, gain, step, pan: Math.round(((x / f.w) * 2 - 1) * 40) / 100 });
@@ -152,10 +170,16 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 				shots.push({ ...base, type: 'end-card', cta: runs(shot.cta), tagline: runs(shot.tagline ?? ''), gather: shot.gather, logoAt, nameAt: snap(logoAt + (shot.gather ? 0.12 : intro + 0.1)), ctaAt });
 				break;
 			}
+			case 'custom': {
+				const told = src.told?.[shot.id];
+				for (const c of told?.cues ?? []) cue(c.at, c.kind, c.gain, (c.x ?? 0.5) * f.w, c.step);
+				shots.push({ ...base, backdrop: 'none', type: 'custom', scene: shot.scene, code: src.scenes?.hashes[shot.scene] ?? '', music: told?.music ?? {} });
+				break;
+			}
 		}
 	});
 	const frames = Math.round(beatAt * beat * fps);
-	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t) };
+	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }) };
 }
 
 interface UiTools { beat: number; len: number; intro: number; b: (n: number) => number; snap: (t: number) => number; cue: (t: number, k: CueKind, gain?: number, x?: number, step?: number) => void }

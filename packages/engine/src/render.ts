@@ -6,6 +6,7 @@ import { cpus, freemem } from 'node:os';
 import { dirname, join } from 'node:path';
 import type { Timeline } from '@mgs/spec';
 import { CACHE, FFMPEG, ffmpeg, h264Args, sha, tempDir } from './env.ts';
+import { AAC } from './sound/mix.ts';
 import { bundle, launch, quit, serve, Stage, type Assets, type Gl } from './stage.ts';
 
 export interface RenderOptions {
@@ -101,7 +102,7 @@ export async function render(o: RenderOptions): Promise<RenderResult> {
 	const keyOf = (i: number) => {
 		const [a, b] = [(i * size) / tl.fps, ((i + 1) * size) / tl.fps];
 		const shots = tl.shots.filter((s) => s.start < b && s.until > a);
-		const { shots: _s, cues: _c, frames, ...look } = tl;
+		const { shots: _s, cues: _c, code: _k, frames, ...look } = tl; // a custom shot carries the hash of its own scene
 		return sha(hash, gl, JSON.stringify({ look, shots, enc, i, n: Math.min(size, frames - i * size) }));
 	};
 	const chunks = Array.from({ length: total }, (_, i) => join(store, `${keyOf(i)}.mp4`));
@@ -157,7 +158,7 @@ export async function render(o: RenderOptions): Promise<RenderResult> {
 		}));
 		const list = join(tmp.dir, 'list.txt');
 		writeFileSync(list, chunks.map((c) => `file '${c.replace(/\\/g, '/')}'`).join('\n'));
-		const audio = o.audio ? ['-i', o.audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] : [];
+		const audio = o.audio ? ['-i', o.audio, '-map', '0:v', '-map', '1:a', ...AAC] : [];
 		await ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, ...audio, '-c:v', 'copy', '-t', String(tl.frames / tl.fps), '-movflags', '+faststart', o.out]);
 	} finally {
 		server.close();

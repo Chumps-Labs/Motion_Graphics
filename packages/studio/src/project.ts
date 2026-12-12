@@ -1,11 +1,11 @@
-// A project is a folder: video.json, brand.json, screens.json, and the files they name.
+// A project is a folder: video.json, brand.json, screens.json, the files they name, and scenes/*.tsx for custom shots.
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
-import { fileHash, prepareClip, type Assets } from '@mgs/engine';
-import { Brand, checkReferences, clipFrames, compile, parseWith, Screens, SpecError, Video, type ClipInfo, type Format, type ScreenMap, type Timeline } from '@mgs/spec';
+import { buildScenes, fileHash, prepareClip, withStage, type Assets } from '@mgs/engine';
+import { Brand, checkReferences, clipFrames, compile, parseWith, Screens, SpecError, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 
-export interface Project { dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; assets: Assets }
+export interface Project { dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; assets: Assets }
 
 function json(dir: string, name: string, fallback?: unknown): unknown {
 	const path = join(dir, name);
@@ -50,7 +50,16 @@ export async function openProject(path: string): Promise<Project> {
 		clips[s.id] = r.clip;
 		assets[r.clip.key] = r.dir;
 	}
-	return { dir, video, brand: { ...brand, logo: key }, screens, clips, assets: { ...assets, [key]: logo } };
+	const used = [...new Set(video.shots.flatMap((s) => (s.type === 'custom' ? [s.scene] : [])))];
+	const custom = used.length ? await buildScenes(dir, used) : undefined;
+	return { dir, video, brand: { ...brand, logo: key }, screens, clips, scenes: custom?.scenes, assets: { ...assets, ...custom?.assets, [key]: logo } };
 }
 
-export const timelineOf = (p: Project, format: Format): Timeline => compile(p.video, format, { brand: p.brand, screens: p.screens, clips: p.clips });
+/** The exact times of everything. Custom scenes know their own sounds, so a browser asks them first. */
+export async function timelineOf(p: Project, format: Format): Promise<Timeline> {
+	const src = { brand: p.brand, screens: p.screens, clips: p.clips, scenes: p.scenes };
+	const plan = compile(p.video, format, src);
+	if (!p.scenes) return plan;
+	const told = await withStage(plan, p.assets, 'software', async (s) => (await s.page.evaluate('mgsTell()')) as Record<string, Told>);
+	return compile(p.video, format, { ...src, told });
+}

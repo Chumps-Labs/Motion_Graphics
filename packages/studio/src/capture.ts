@@ -2,14 +2,12 @@
 // transparency. The video can then move, dim, zoom and pull apart real UI without redrawing it.
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { createRequire } from 'node:module';
 import { dirname, extname, join, normalize, sep } from 'node:path';
-import { CACHE, launch, quit, sha, tempDir, type Assets } from '@mgs/engine';
+import { CACHE, FONT_FILES, launch, quit, sha, tempDir, type Assets } from '@mgs/engine';
 import type { Screen, ScreenMap, Screens } from '@mgs/spec';
 
 const SCALE = 3;
 const PAD = 8; // room for a region's own border and shadow
-const require = createRequire(import.meta.url);
 const MIME: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 export async function captureScreens(dir: string, screens: Screens): Promise<{ screens: ScreenMap; assets: Assets }> {
@@ -31,7 +29,7 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 		const tmp = tempDir();
 		const server = createServer((req, res) => {
 			const path = decodeURIComponent(new URL(req.url!, 'http://x').pathname);
-			const font = /^\/asset\/font-1\.woff2$/.test(path) ? require.resolve('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') : undefined;
+			const font = FONT_FILES.find((f) => path === `/asset/${f.key}`)?.path;
 			const file = font ?? normalize(join(dir, path));
 			if (!font && !file.startsWith(normalize(dir) + sep)) return res.writeHead(403).end();
 			if (!existsSync(file)) return res.writeHead(404).end();

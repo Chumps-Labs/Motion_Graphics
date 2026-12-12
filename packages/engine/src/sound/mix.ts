@@ -1,5 +1,5 @@
 // Cues -> effects, effects + music -> one mastered WAV. Each effect's loudest moment lands on its cue (craft B-5).
-import { existsSync, mkdirSync, readFileSync, renameSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Cue, CueKind, Timeline, Video } from '@mgs/spec';
 import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
@@ -12,7 +12,7 @@ const SAMPLES = (JSON.parse(readFileSync(join(DIR, 'manifest.json'), 'utf8')) as
 interface Sound { x: Stereo; /** seconds from the start to the moment that must land on the cue */ peak: number }
 
 /** Level of each kind against the music, before the cue's own gain. */
-const LEVEL: Record<CueKind, number> = { whoosh: 0.34, swish: 0.2, click: 0.6, pop: 0.42, tick: 0.28, riser: 0.3, impact: 0.5, chime: 0.3, confirm: 0.32, bloom: 0.26, note: 0.24 };
+const LEVEL: Record<CueKind, number> = { whoosh: 0.34, swish: 0.2, click: 0.6, pop: 0.42, tick: 0.28, riser: 0.3, impact: 0.5, chime: 0.3, confirm: 0.32, bloom: 0.26, note: 0.24, alert: 0.2, drop: 0.24 };
 
 const mono = (x: Float32Array): Stereo => ({ l: x, r: x });
 
@@ -92,6 +92,29 @@ export function effect(kind: CueKind, n: number, root: number, rnd: () => number
 			add(x, bell(midi(root + 12 + scale[step % 5] + 12 * Math.min(2, Math.floor(step / 5))), 0.16), 0, 0.8);
 			return { x: wet(x, 0.7, 0.18), peak: 0.004 };
 		}
+		case 'alert': { // a phone on a bedside table: two buzzes of a small motor, with a thin tone on top
+			const x = new Float32Array(0.42 * SR);
+			let [ph, hi] = [0, 0];
+			for (let i = 0; i < x.length; i++) {
+				const t = i / SR;
+				ph += 152 / SR;
+				hi += midi(root + 36) / SR;
+				const on = t < 0.15 ? Math.min(1, t / 0.006, (0.15 - t) / 0.012) : t > 0.21 ? Math.min(1, (t - 0.21) / 0.006, (0.4 - t) / 0.02) : 0;
+				x[i] = Math.max(0, on) * (Math.tanh(3 * Math.sin(2 * Math.PI * ph)) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 31 * t)) * 0.6 + 0.28 * Math.sin(2 * Math.PI * hi));
+			}
+			return { x: wet(mono(filter(x, 'low', 4200)), 0.4, 0.12), peak: 0.01 };
+		}
+		case 'drop': { // something small tips over and falls: a note that slides down and lands
+			const from = midi(root + 24 - [0, 2, 5, 7][step % 4]);
+			const x = new Float32Array(0.5 * SR);
+			let ph = 0;
+			for (let i = 0; i < x.length; i++) {
+				const t = i / SR;
+				ph += (from * 2 ** (-1.6 * Math.min(1, t / 0.34) ** 1.7)) / SR;
+				x[i] = (Math.sin(2 * Math.PI * ph) + 0.25 * Math.sin(6 * Math.PI * ph)) * Math.min(1, t / 0.003) * Math.exp(-t / 0.15);
+			}
+			return { x: wet(mono(x), 0.5, 0.15), peak: 0.004 };
+		}
 		default: { // bloom: a soft chord that opens
 			const x = silence(1.3);
 			[0, 7, 12].forEach((k, i) => add(x, shape(filter(mono(bell(midi(root + 12 + k), 0.5)).l, 'low', 1800), (t) => Math.min(1, t / 0.09)), 0, 0.5, (i - 1) * 0.5));
@@ -100,12 +123,15 @@ export function effect(kind: CueKind, n: number, root: number, rnd: () => number
 	}
 }
 
+/** How a video's sound is encoded. */
+export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
+
 export interface MixResult { path: string; lufs: number; peakDb: number }
 
 /** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7). Cached by content. */
 export async function mix(tl: Timeline, music: Video['music']): Promise<MixResult> {
 	const code = ['dsp', 'music', 'mix'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
-	const id = sha(...code, JSON.stringify([tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : 0])]));
+	const id = sha(...code, JSON.stringify([tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {
@@ -129,8 +155,17 @@ export async function mix(tl: Timeline, music: Video['music']): Promise<MixResul
 		const m = loudness(raw);
 		const part = join(dir, `${id}.part.wav`);
 		const gain = -14 - m.lufs;
-		const room = -1.5 - m.peakDb;
-		await ffmpeg(['-i', raw, '-af', gain <= room ? `volume=${gain}dB` : `volume=${gain}dB,alimiter=limit=${10 ** (-1.6 / 20)}:attack=3:release=60:level=disabled`, '-ar', String(SR), '-c:a', 'pcm_s24le', part]);
+		// AAC makes sharp peaks higher, by up to 2 dB. So listen to the encoded sound, and lower the ceiling until it passes.
+		const probe = join(dir, `${id}.probe.m4a`);
+		for (let ceiling = -1.6, tries = 0; tries < 4; tries++) {
+			const loud = gain > ceiling - m.peakDb;
+			await ffmpeg(['-y', '-i', raw, '-af', loud ? `volume=${gain}dB,alimiter=limit=${10 ** (ceiling / 20)}:attack=3:release=60:level=disabled` : `volume=${gain}dB`, '-ar', String(SR), '-c:a', 'pcm_s24le', part]);
+			await ffmpeg(['-y', '-i', part, ...AAC, probe]);
+			const over = loudness(probe).peakDb + 1.1;
+			if (over <= 0) break;
+			ceiling -= over + 0.1;
+		}
+		rmSync(probe, { force: true });
 		renameSync(part, path);
 	}
 	const { lufs, peakDb } = loudness(path);

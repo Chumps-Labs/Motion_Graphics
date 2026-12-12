@@ -15,12 +15,16 @@ export interface Finding {
 	fix: string;
 }
 
-interface Line { runs: Run[]; from: number; to: number; what: string }
+interface Line { runs: Run[]; from: number; to: number; what: string; /** when it's at rest, for copy that was measured */ rest?: number }
+
+/** The copy of custom shots, by shot id. It can't be read from the timeline, so `watch` measures it. */
+type Watched = Record<string, Line[]>;
 
 /** Every piece of copy in a shot, and when it's on screen (video time). */
-function copyOf(s: TShot): Line[] {
+function copyOf(s: TShot, watched: Watched): Line[] {
 	const at = (t: number) => s.start + t;
 	switch (s.type) {
+		case 'custom': return watched[s.id] ?? [];
 		case 'statement': case 'ui-layers': return [{ runs: s.lines.flatMap((l, i) => [...(i ? [{ text: ' ', em: false }] : []), ...l.runs]), from: at(s.lines[0].at), to: s.end, what: 'text' }];
 		case 'ui': case 'clip': return s.captions.map((c, i) => ({ runs: c.runs, from: at(c.at), to: s.captions[i + 1] ? at(s.captions[i + 1].at - 0.2) : s.end, what: 'caption' }));
 		case 'metric': return [{ runs: s.label, from: at(s.countAt + 0.15), to: s.end, what: 'label' }];
@@ -28,11 +32,11 @@ function copyOf(s: TShot): Line[] {
 	}
 }
 
-/** Seconds needed to read text (craft T-5), after a short entrance. */
-export const readingTime = (text: string) => Math.max(0.83, text.trim().split(/\s+/).length * 0.343, text.length / 20) + 0.2;
+/** Seconds needed to read text (craft T-5), after a short entrance. A bare number or a time is taken in at a glance. */
+export const readingTime = (text: string) => /^[\d\s.,:%$€£+-]+([ap]m)?$/.test(text) ? 0.5 : Math.max(0.83, text.trim().split(/\s+/).length * 0.343, text.length / 20) + 0.2;
 
 /** Checks that need no browser. */
-export function checkTimeline(tl: Timeline): Finding[] {
+export function checkTimeline(tl: Timeline, watched: Watched = {}): Finding[] {
 	const out: Finding[] = [];
 	const { format } = tl.frame;
 	const beat = 60 / tl.bpm;
@@ -41,7 +45,7 @@ export function checkTimeline(tl: Timeline): Finding[] {
 	for (const s of tl.shots) {
 		// Lines that share the screen are read one after another.
 		let busy = 0;
-		for (const l of copyOf(s)) {
+		for (const l of copyOf(s, watched)) {
 			const text = plain(l.runs);
 			const start = Math.max(busy, l.from);
 			busy = start + readingTime(text);
@@ -70,8 +74,8 @@ export function checkTimeline(tl: Timeline): Finding[] {
 		}
 	}
 	const last = tl.shots[tl.shots.length - 1];
-	if (last.type !== 'end-card') say({ level: 'warning', rule: 'ending', shot: last.id, at: last.start, problem: 'the video has no ending', fix: 'finish with an end-card shot that names one next step' });
-	if (!tl.shots.some((s) => ['ui', 'ui-layers', 'clip'].includes(s.type))) say({ level: 'warning', rule: 'product-shown', problem: 'the product is never shown', fix: 'add a ui or clip shot' });
+	if (last.type !== 'end-card' && !(last.type === 'custom' && last.music.final !== undefined)) say({ level: 'warning', rule: 'ending', shot: last.id, at: last.start, problem: 'the video has no ending', fix: 'finish with an end-card shot that names one next step, or a custom shot whose music has a `final` time' });
+	if (!tl.shots.some((s) => ['ui', 'ui-layers', 'clip', 'custom'].includes(s.type))) say({ level: 'warning', rule: 'product-shown', problem: 'the product is never shown', fix: 'add a ui or clip shot' });
 	return out;
 }
 
@@ -79,18 +83,61 @@ const channel = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055)
 const luminance = (r: number, g: number, b: number) => 0.2126 * channel(r / 255) + 0.7152 * channel(g / 255) + 0.0722 * channel(b / 255);
 const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
-interface SeenText { shot: string; text: string; size: number; colours: string[]; rect: { x: number; y: number; w: number; h: number } }
+interface SeenText { shot: string; text: string; size: number; opacity: number; colours: string[]; rect: { x: number; y: number; w: number; h: number } }
+
+/** Goes through the custom shots ten times a second and notes when each text can be read: in the frame, opaque and almost still. */
+async function watch(tl: Timeline, stage: Stage): Promise<{ watched: Watched; findings: Finding[] }> {
+	const { w, h, format } = tl.frame;
+	const watched: Watched = {};
+	const findings: Finding[] = [];
+	for (const s of tl.shots) {
+		if (s.type !== 'custom') continue;
+		const lines: Line[] = [];
+		const open = new Map<string, { line: Line; rect: SeenText['rect']; calm: number[] }>();
+		const times = Array.from({ length: Math.ceil((s.end - s.start) * 10) }, (_, i) => Math.round((s.start + i / 10) * tl.fps) / tl.fps);
+		for (const t of times) {
+			await stage.seek(t);
+			const now = ((await stage.page.evaluate('mgsTexts()')) as SeenText[]).filter((x) => x.shot === s.id && x.opacity > 0.6 && x.rect.x < w * 0.98 && x.rect.y < h * 0.98 && x.rect.x + x.rect.w > w * 0.02 && x.rect.y + x.rect.h > h * 0.02);
+			const here = new Set(now.map((x) => x.text));
+			for (const k of open.keys()) if (!here.has(k)) open.delete(k);
+			for (const x of now) {
+				const was = open.get(x.text);
+				const line = was?.line ?? { runs: [{ text: x.text, em: false }], from: t, to: t, what: 'text' };
+				if (!was) lines.push(line);
+				const moved = was ? Math.hypot(x.rect.x - was.rect.x, x.rect.y - was.rect.y) : Infinity;
+				// Reading starts once the text has stopped travelling.
+				if (was && moved > w * 0.03 && line.to - line.from < 0.5) line.from = t;
+				const calm = [...(was?.calm ?? []), ...(moved < 4 ? [t] : [])];
+				line.to = t + 0.1;
+				line.rest = calm[Math.floor(calm.length / 2)];
+				open.set(x.text, { line, rect: x.rect, calm });
+			}
+		}
+		watched[s.id] = lines.sort((a, b) => a.from - b.from);
+
+		// A scene must not remember anything: coming back to a moment has to give the same picture.
+		const looks = `mgsLooks('${s.id}')`;
+		const [mid, end] = [times[Math.floor(times.length / 2)], times[times.length - 1]];
+		await stage.seek(mid);
+		const first = await stage.page.evaluate(looks);
+		await stage.seek(end);
+		await stage.seek(times[0]);
+		await stage.seek(mid);
+		if ((await stage.page.evaluate(looks)) !== first) findings.push({ level: 'error', rule: 'repeatable', format, shot: s.id, at: mid, problem: 'the same moment looks different the second time it is drawn', fix: 'draw only from the time the scene is given, and keep nothing between calls' });
+	}
+	return { watched, findings };
+}
 
 /** Looks at real frames: once each piece of copy has arrived, and again just before it leaves. */
-async function checkFrames(tl: Timeline, stage: Stage): Promise<Finding[]> {
+async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promise<Finding[]> {
 	const { w, h, safe, minText, format } = tl.frame;
 	const out = new Map<string, Finding>();
 	const times = new Set<number>();
 	for (const s of tl.shots) {
-		for (const l of copyOf(s)) {
-			const settled = l.from + 1.15;
-			if (settled < l.to) times.add(Math.round(settled * tl.fps) / tl.fps);
-			times.add(Math.round((l.to - 0.1) * tl.fps) / tl.fps);
+		for (const l of copyOf(s, watched)) {
+			const settled = l.rest ?? l.from + 1.15;
+			if (settled < l.to && (s.type !== 'custom' || l.rest !== undefined)) times.add(Math.round(settled * tl.fps) / tl.fps);
+			if (s.type !== 'custom') times.add(Math.round((l.to - 0.1) * tl.fps) / tl.fps);
 		}
 		if (s.type === 'metric') times.add(s.end - 0.1);
 	}
@@ -101,7 +148,7 @@ async function checkFrames(tl: Timeline, stage: Stage): Promise<Finding[]> {
 			if (!out.has(key)) out.set(key, { ...f, format, shot: shot.id, at: Math.round(t * 100) / 100 });
 		};
 		await stage.seek(t);
-		const seen = ((await stage.page.evaluate('mgsTexts()')) as SeenText[]).filter((x) => x.shot === shot.id);
+		const seen = ((await stage.page.evaluate('mgsTexts()')) as SeenText[]).filter((x) => x.shot === shot.id && x.opacity > 0.6 && (shot.type !== 'custom' || watched[shot.id].some((l) => l.runs[0].text === x.text && l.rest !== undefined && Math.abs(Math.round(l.rest * tl.fps) / tl.fps - t) < 1e-3 && l.to - l.from > 0.35)));
 		await stage.page.evaluate('mgsInk(false)');
 		const behind = await ffmpeg(['-f', 'image2pipe', '-c:v', 'png', '-i', '-', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], [await stage.shoot('png')]);
 		await stage.page.evaluate('mgsInk(true)');
@@ -136,8 +183,11 @@ async function checkFrames(tl: Timeline, stage: Stage): Promise<Finding[]> {
 
 export async function check(p: Project, formats: Format[] = p.video.formats, gl: Gl = 'gpu'): Promise<Finding[]> {
 	const all = await Promise.all(formats.map(async (f) => {
-		const tl = timelineOf(p, f);
-		return [...checkTimeline(tl), ...(await withStage(tl, p.assets, gl, (s) => checkFrames(tl, s)))];
+		const tl = await timelineOf(p, f);
+		return withStage(tl, p.assets, gl, async (s) => {
+			const { watched, findings } = await watch(tl, s);
+			return [...checkTimeline(tl, watched), ...findings, ...(await checkFrames(tl, s, watched))];
+		});
 	}));
 	// The same timing problem in every format is one problem.
 	const seen = new Set<string>();

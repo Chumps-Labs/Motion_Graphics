@@ -4,13 +4,14 @@
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { Format, SpecError } from '@mgs/spec';
-import { checkProject, inspect, render, schemas, still, type Finding } from '@mgs/studio';
+import { checkProject, inspect, render, schemas, sheet, still, type Finding } from '@mgs/studio';
 
 const HELP = `mgs: launch videos from a JSON file
 
   mgs check <project>                     find problems before rendering
   mgs render <project>                    check, then render every format
   mgs still <project> --at 4.5 -o a.jpg   one frame as a picture
+  mgs sheet <project> -o a.jpg            many moments in one picture (--from 2 --to 4 --every 0.1)
   mgs inspect <project>                   shots, screens and the region names a spec can use
   mgs schema [video|brand]                the JSON Schema of video.json or brand.json
 
@@ -24,7 +25,8 @@ Options
   --force                render even if the check finds errors
   --json                 one JSON document on stdout
 
-A project is a folder with video.json, brand.json and, for product shots, screens.json. See examples/tallyport.`;
+A project is a folder with video.json, brand.json and, for product shots, screens.json. Custom shots are scenes/*.tsx: see docs/scenes.md.
+For an example, see examples/tallyport.`;
 
 class Usage extends Error {}
 const { values: o, positionals } = (() => {
@@ -32,7 +34,7 @@ const { values: o, positionals } = (() => {
 		return parseArgs({
 			allowPositionals: true,
 			options: {
-				format: { type: 'string' }, draft: { type: 'boolean' }, out: { type: 'string', short: 'o' }, at: { type: 'string' }, software: { type: 'boolean' },
+				format: { type: 'string' }, draft: { type: 'boolean' }, out: { type: 'string', short: 'o' }, at: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, every: { type: 'string' }, columns: { type: 'string' }, software: { type: 'boolean' },
 				workers: { type: 'string' }, 'no-cache': { type: 'boolean' }, force: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
 			},
 		});
@@ -43,7 +45,7 @@ const { values: o, positionals } = (() => {
 })();
 
 const [command, target] = positionals;
-const number = (name: 'at' | 'workers') => {
+const number = (name: 'at' | 'workers' | 'from' | 'to' | 'every' | 'columns') => {
 	const n = Number(o[name]);
 	if (o[name] !== undefined && !Number.isFinite(n)) throw new Usage(`--${name} needs a number`);
 	return o[name] === undefined ? undefined : n;
@@ -85,6 +87,12 @@ async function main(): Promise<number> {
 			if (!o.out) throw new Usage('Where to? Add -o frame.jpg');
 			const r = await still(project(), number('at') ?? 0, { format: formats?.[0], out: resolve(o.out), gl });
 			print(r, `${r.out} (shot "${r.shot}" at ${r.at.toFixed(2)} s)`);
+			return 0;
+		}
+		case 'sheet': {
+			if (!o.out) throw new Usage('Where to? Add -o sheet.jpg');
+			const r = await sheet(project(), { from: number('from'), to: number('to'), every: number('every'), columns: number('columns'), format: formats?.[0], out: resolve(o.out), gl });
+			print(r, [r.out, ...r.rows.map((x, i) => `  row ${i + 1}  ${x.at.map((t) => t.toFixed(2)).join('  ')}  ${x.shot}`)].join('\n'));
 			return 0;
 		}
 		case 'inspect': {
