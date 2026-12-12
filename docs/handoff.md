@@ -1,21 +1,28 @@
-# Handoff: start of Phase 4 (build)
+# Handoff: start of milestone M2 (the quality gate)
 
-Updated 2026-12-12, at the end of Phase 3. Read this, then [`plan.md`](plan.md). The plan wins on design; `KICKOFF.md` wins on
-scope and ground rules.
+Updated 2026-12-12, at the end of M1. Read this, then [`plan.md`](plan.md). The plan wins on design; `KICKOFF.md` wins on scope
+and ground rules.
 
 ## Status
 
-- **Done:** Phases 1–2 (research), Phase 3 (design, engine test, licence register, research re-check).
-- **Next:** milestone **M1** in `plan.md` §10. **No product code exists yet**; `bench/engine-test` is a test, not a start.
-- **Not done:** the demos, the CLI, MCP, REST and web app, music, pricing, any public step.
+- **Done:** Phases 1–3, and milestone M1: spec, engine, six shot types, sound, checks, CLI, one example project.
+- **Next:** **M2** in `plan.md` §10: finish the SaaS demo properly, score it blind, make the same brief with HyperFrames, and
+  let three judges compare (local model, Claude, the owner). Stop or go.
+- **Not done:** URL capture, the other shot types, automatic repair, the mobile and dev-tool demos, MCP, REST, web app, pricing.
 
 ## Read in this order
 
 1. `KICKOFF.md` (the brief), then `docs/plan.md` (the design).
-2. `bench/engine-test/README.md`: results, and six bugs that became engine rules.
-3. `docs/research/craft.md` (rule IDs the plan cites) and `docs/research/rubric.md` (v0.1, equal weights).
-4. `docs/legal/licences.md`: what may ship.
-5. `docs/reports/`: what the owner has been told.
+2. `README.md` ("Try it"), then `examples/tallyport/video.json`.
+3. `packages/spec/src/schema.ts` and `timeline.ts`: what a video is, and how it becomes exact times.
+4. `docs/progress.md`: M1 results, and bugs worth remembering.
+5. `docs/research/rubric.md` (v0.1) for scoring; `docs/legal/licences.md` for what may ship.
+
+## For M2
+
+- Ask the owner about the music first: nobody has listened to it.
+- Weak spots to fix: the 2 s zoom on one small card leaves the frame rather empty; the hook is type only.
+- Speed: try drawing motion-blur samples inside the page instead of taking a screenshot of each.
 
 ## Owner decisions (2026-12-12)
 
@@ -25,20 +32,9 @@ scope and ground rules.
 - **Music:** later. Free music only for now, CC0 or our own, with a record per track.
 - **Public steps:** the order is ours to choose; each step still needs the owner's OK when it comes up.
 - **Repo:** `https://github.com/ParthVarekar/Motion_Graphics` is public, accepted by the owner. Fast-forward pushes only.
-  Commits carry the owner's Gmail address, by choice. **The Phase 3 commits hold competitive strategy: push them only when
-  the owner says so.**
+  Commits carry the owner's Gmail address, by choice. The owner approved pushing, and wants it public for now so friends can
+  contribute.
 - **Long-form research videos:** the gap is accepted.
-
-## Start of M1
-
-1. pnpm workspace, TypeScript, tests; packages `spec`, `motion`, `engine`, `studio` and `apps/cli` (plan §9).
-2. **Prove embedded video first:** a screen recording playing frame-exact in our renderer. If that fails, switch the engine
-   to Remotion 4.x before building further.
-3. Reuse from Chumps Lab Studio (read-only, same owner): `engine/scripts/lib/ffmpeg.ts` (encoder ladder), `pipeline2.ts`
-   (chunks, audio graph, loudness) and the CC0 sound pack at `D:\ChumpsLabStudio\library\sfx` (206 files, `catalog.json`).
-   Add a line to `provenance.md` for each thing copied.
-4. The test scene has two layout faults (a zoom that cuts words, a caption over the UI). Use it as the checker's first
-   fixture.
 
 ## Constraints that still hold
 

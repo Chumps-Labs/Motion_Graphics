@@ -18,7 +18,9 @@ export function Pic({ src, style }: { src: string; style?: CSSProperties }) {
 	useLayoutEffect(() => {
 		const img = ref.current!;
 		img.src = src;
-		track(img.decode().catch(() => { throw new Error(`could not decode ${src}`); }));
+		// Measuring motion draws neighbouring moments too. A picture that has left the frame since, or changed, cancels its
+		// decode; only one that's still on screen must be there.
+		track(img.decode().catch(() => { if (img.isConnected && img.getAttribute('src') === src) throw new Error(`could not decode ${src}`); }));
 	}, [src]);
 	return <img ref={ref} alt="" draggable={false} style={{ display: 'block', ...style }} />;
 }

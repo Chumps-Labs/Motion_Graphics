@@ -57,6 +57,8 @@ Not in scope for v1: avatars, text-to-video, a free-form timeline editor, templa
 ours either way. **What it costs us:** embedded video clips, audio mixing, crash recovery and cloud scaling, which Remotion
 gives for free. We copy what we can from Chumps Lab Studio (encoder ladder, audio filter graph, chunk cache).
 
+**Settled in M1 (2026-12-12):** embedded recordings are frame-exact in our engine, so Remotion stays unused.
+
 **How we keep the exit open:** every shot is `draw(t)` with no engine imports. A Remotion adapter (about 40 lines) stays in
 the test suite; if our renderer fails the M1 exit test on video clips, we switch to Remotion 4.x, which the owner may use
 free.
@@ -245,7 +247,7 @@ Quality risk first, web app last. Each milestone ends with its test passing.
 | Blind craft score (equal weights) | ≥ 3.6; product shown and sound ≥ 4; nothing below 3 | corpus median 3.25; software median 3.21 |
 | Pairwise against corpus software launches | wins ≥ 75% | not measured |
 | Hard checks | 0 failures in a delivered video | — |
-| Render, 30 s 1080p30, laptop GPU | ≤ 30 s per format | 22 s (test scene) |
+| Render, 30 s 1080p30, laptop GPU | ≤ 30 s per format | **missed:** about 65–78 s, scaled up from the 22 s demo with motion blur (M1) |
 | Render, no GPU | ≤ 90 s per format | 74 s (test scene) |
 | Re-render after editing one shot | ≤ 10 s | — |
 | Brief to first full draft | ≤ 10 min, with one repair round | — |

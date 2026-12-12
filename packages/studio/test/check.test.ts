@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { tempDir } from '@mgs/engine';
+import { tempDir, withStage } from '@mgs/engine';
 import { Format } from '@mgs/spec';
-import { checkProject } from '../src/index.ts';
+import { checkProject, openProject, timelineOf } from '../src/index.ts';
 
 const EXAMPLE = join(import.meta.dirname, '../../../examples/tallyport');
 
@@ -39,4 +39,12 @@ test('a video needs the product and an ending, and reveals belong on downbeats',
 
 test('zooming into a region whose text stays tiny gets a warning', async () => {
 	assert.ok((await rules([{ id: 'u', type: 'ui', beats: 12, screen: 'closed', actions: [{ zoom: 'invoices' }] }, end])).includes('warning:ui-text-size:u'));
+});
+
+test('measuring motion survives a screen change, when pictures come and go between neighbouring moments', async () => {
+	const p = await openProject(EXAMPLE);
+	const tl = timelineOf(p, '16:9');
+	const ui = tl.shots.find((s) => s.type === 'ui')!;
+	const swap = ui.start + (ui as { screens: { at: number }[] }).screens[1].at;
+	await withStage(tl, p.assets, 'software', async (stage) => { for (let t = swap - 0.1; t < swap + 1; t += 1 / 30) await stage.measure(Math.round(t * 30) / 30); });
 });

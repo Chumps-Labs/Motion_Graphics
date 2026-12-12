@@ -6,7 +6,7 @@ import { cpus, freemem } from 'node:os';
 import { dirname, join } from 'node:path';
 import type { Timeline } from '@mgs/spec';
 import { CACHE, FFMPEG, ffmpeg, h264Args, sha, tempDir } from './env.ts';
-import { bundle, launch, serve, Stage, type Assets, type Gl } from './stage.ts';
+import { bundle, launch, quit, serve, Stage, type Assets, type Gl } from './stage.ts';
 
 export interface RenderOptions {
 	timeline: Timeline;
@@ -152,7 +152,7 @@ export async function render(o: RenderOptions): Promise<RenderResult> {
 				}
 			} finally {
 				averager.close();
-				await browser.close();
+				await quit(browser);
 			}
 		}));
 		const list = join(tmp.dir, 'list.txt');
@@ -174,7 +174,7 @@ export async function withStage<T>(tl: Timeline, assets: Assets, gl: Gl, use: (s
 	try {
 		return await use(await Stage.open(browser, server.url, tl.frame.w, tl.frame.h));
 	} finally {
-		await browser.close();
+		await quit(browser);
 		server.close();
 		tmp.clean();
 	}

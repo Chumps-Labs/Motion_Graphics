@@ -65,8 +65,13 @@ export async function ffmpeg(args: string[], input?: Iterable<Buffer> | AsyncIte
 	const closed = new Promise<number | null>((res, rej) => { p.on('error', rej); p.on('close', res); });
 	if (input) {
 		p.stdin!.on('error', () => {}); // a broken pipe means FFmpeg failed; its own message is the useful one
-		for await (const buf of input) if (!p.stdin!.write(buf)) await Promise.race([new Promise((r) => p.stdin!.once('drain', r)), closed]);
-		p.stdin!.end();
+		try {
+			for await (const buf of input) if (!p.stdin!.write(buf)) await Promise.race([new Promise((r) => p.stdin!.once('drain', r)), closed]);
+			p.stdin!.end();
+		} catch (e) {
+			p.kill(); // or it would wait for more pictures forever, and keep us alive with it
+			throw e;
+		}
 	}
 	const code = await closed;
 	if (code !== 0) throw new Error(`FFmpeg failed (${code}): ${err.trim().slice(-1500) || 'no message'}`);

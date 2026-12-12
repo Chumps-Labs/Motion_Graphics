@@ -71,6 +71,8 @@ async function listen(server: Server): Promise<number> {
 }
 
 export type Gl = 'gpu' | 'software';
+// Only Windows has been tested so far.
+const GPU = { win32: 'd3d11', darwin: 'metal' }[process.platform as string] ?? 'gl-egl';
 
 export async function launch(gl: Gl, profile: string): Promise<Browser> {
 	return puppeteer.launch({
@@ -78,7 +80,7 @@ export async function launch(gl: Gl, profile: string): Promise<Browser> {
 		headless: 'shell',
 		userDataDir: profile,
 		args: [
-			...(gl === 'gpu' ? ['--use-angle=d3d11', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
+			...(gl === 'gpu' ? [`--use-angle=${GPU}`, '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
 			// Without these two, every screenshot waits about five refreshes of a 60 Hz display that doesn't exist.
 			'--disable-gpu-vsync', '--disable-frame-rate-limit',
 			// Nothing from a job is reused, and every file written gets scanned by Windows Defender.
@@ -86,6 +88,21 @@ export async function launch(gl: Gl, profile: string): Promise<Browser> {
 			'--disable-partial-raster', '--hide-scrollbars', '--force-color-profile=srgb', '--disable-lcd-text', '--font-render-hinting=none', '--mute-audio',
 		],
 	});
+}
+
+/**
+ * Closes a browser we started. Puppeteer's own close() falls back to `taskkill /T` on Windows, which also kills whatever
+ * Windows takes for Chrome's children. Process ids get reused, so that can be us: renders died without a word.
+ */
+export async function quit(browser: Browser): Promise<void> {
+	const p = browser.process();
+	if (!p) return browser.close();
+	const gone = new Promise<void>((r) => (p.exitCode !== null || p.signalCode !== null ? r() : p.once('exit', () => r())));
+	const within = (ms: number) => Promise.race([gone.then(() => true), new Promise<boolean>((r) => setTimeout(r, ms, false))]);
+	void browser.target().createCDPSession().then((c) => c.send('Browser.close')).catch(() => {});
+	if (await within(2000)) return;
+	p.kill();
+	await within(2000);
 }
 
 export class Stage {

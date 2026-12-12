@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, normalize, sep } from 'node:path';
-import { CACHE, launch, sha, tempDir, type Assets } from '@mgs/engine';
+import { CACHE, launch, quit, sha, tempDir, type Assets } from '@mgs/engine';
 import type { Screen, ScreenMap, Screens } from '@mgs/spec';
 
 const SCALE = 3;
@@ -95,7 +95,7 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 				load(name, store);
 			}
 		} finally {
-			await browser.close();
+			await quit(browser);
 			server.close();
 			tmp.clean();
 		}

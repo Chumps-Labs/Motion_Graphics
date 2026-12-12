@@ -9,8 +9,36 @@ Two front doors:
    storyboard → render → check → export).
 2. **Subscription web app**: for founders and marketers who aren't editors.
 
-> **Status:** research (Phases 1–2) and design (Phase 3) are done. Next is Phase 4, the build.
-> See [`docs/plan.md`](docs/plan.md) and [`docs/progress.md`](docs/progress.md).
+> **Status:** the engine works: one JSON file becomes a finished launch video with sound, in four formats (milestone M1).
+> Next is the quality gate, M2. See [`docs/plan.md`](docs/plan.md) and [`docs/progress.md`](docs/progress.md).
+
+## Try it
+
+You need [Node.js 24 or newer](https://nodejs.org), [pnpm](https://pnpm.io) and [FFmpeg](https://ffmpeg.org) on your PATH.
+The first run downloads a headless Chrome (about 120 MB). So far it has only been tested on Windows 11.
+
+```bash
+pnpm install
+pnpm mgs check examples/tallyport      # finds problems before rendering
+pnpm mgs render examples/tallyport     # 16:9 and 9:16 videos; prints where they are
+pnpm mgs still examples/tallyport --at 5 -o frame.jpg
+pnpm mgs --help
+```
+
+Add `--software` on a computer without a graphics card. Videos, caches and temp files go to `~/.mgs`, or to the folder in
+`MGS_HOME`.
+
+**How a video is described:** [`examples/tallyport/video.json`](examples/tallyport/video.json) says what each shot shows and
+for how many beats of the music. There are no pixel positions, colours or timings in it: those come from the brand file and
+the shot types. Tallyport is a fictional product.
+
+![Frames from the example video](docs/assets/m1-tallyport.jpg)
+
+## Contributing
+
+Run `pnpm check` before a pull request: it type-checks and runs every test (about five minutes, because it renders real
+video). The design and its reasons are in [`docs/plan.md`](docs/plan.md). There is no licence file yet, so please ask before
+reusing the code elsewhere.
 
 ## Where things live
 
@@ -20,6 +48,9 @@ Two front doors:
 | **The plan**: engine, scene spec, quality bar, milestones | [`docs/plan.md`](docs/plan.md) |
 | What may ship: licences | [`docs/legal/licences.md`](docs/legal/licences.md) |
 | Renderer test: one scene in three engines | [`bench/engine-test/`](bench/engine-test/) |
+| The engine: spec, motion, rendering and sound, project commands | [`packages/`](packages/) |
+| The command line | [`apps/cli/`](apps/cli/) |
+| Example project | [`examples/tallyport/`](examples/tallyport/) |
 | Progress log | [`docs/progress.md`](docs/progress.md) |
 | Phase reports for the owner | [`docs/reports/`](docs/reports/) |
 | Research: Phase 1 hype corpus, Phase 2 craft + market | [`docs/research/`](docs/research/) |

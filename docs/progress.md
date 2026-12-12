@@ -3,6 +3,27 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-12 — Phase 4, milestone M1: engine slice
+
+One JSON file becomes a finished video with sound: [`examples/tallyport`](../examples/tallyport/video.json), 22 s, from the
+same file in 16:9, 9:16, 1:1 and 4:5.
+
+| M1 exit test | Result |
+|---|---|
+| One JSON file renders about 20 s in 16:9 and 9:16 | yes, with no findings from the checker |
+| A screen recording plays frame-exact | yes, at 30 fps, 60 fps and variable frame rate (barcode test). The Remotion fallback isn't needed |
+| Two software renders match at ≥ 60 dB | yes, 71 dB on the worst frame, compared losslessly |
+
+- **Speed misses the target.** Final quality takes 47–57 s per format for 22 s of video; the plan wants ≤ 30 s for 30 s.
+  Draft quality (no motion blur) takes 21–25 s. Nearly all the time is Chrome handing over screenshots, and motion blur needs
+  up to 32 of them per frame.
+- **Not judged yet:** the music. Its balance and loudness are measured, but nobody has listened to it. That's the owner's.
+- **Bugs worth remembering:** Chrome waits for a 60 Hz display unless told not to (`--disable-gpu-vsync`,
+  `--disable-frame-rate-limit`). Puppeteer's `close()` can run `taskkill /T` on Windows; renders started from Git Bash died
+  without a message about 1 time in 25, so we now close Chrome ourselves. Digits must be sampled once per frame, or motion
+  blur smears them.
+- **Next:** M2, the quality gate.
+
 ## 2026-12-12 — Phase 3: design done
 
 - **Plan:** [`plan.md`](plan.md). Own render engine, closed JSON scene spec timed in beats, sound generated from the
@@ -13,7 +34,7 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
 - **Research re-checked on Opus** (`tools/research/recheck.py`): v0's fitted weights don't hold for software launches, so the
   rubric is now v0.1 with equal weights; bar still 3.6. `hype-corpus.md` has the software-only table.
 - **Market corrected:** HyperFrames Studio now covers most of the wedge (URL to launch video, brand kits, free or $25/month).
-- **Not pushed:** the plan contains competitive strategy and the repo is public. Owner decides.
+- **Pushed** on the owner's word (2026-12-12). The repo stays public for now so friends can contribute.
 - **Next:** M1, starting with embedded video in our renderer.
 
 ## 2026-12-12 — Owner decisions and handoff
