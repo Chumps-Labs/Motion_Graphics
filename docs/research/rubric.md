@@ -1,9 +1,9 @@
-# Launch-video rubric v0
+# Launch-video rubric v0.1
 
 Scores any launch video, ours or a competitor's, on the craft items that the Phase 1 corpus links to hype,
 plus delivery gates and provisional pattern checks. It estimates craft. It does not predict sales.
 
-**Status: v0, provisional.** Built from 56 short launch videos (≤ 240 s) that have both a blind breakdown sheet
+**Status: v0.1, provisional.** Built from 56 short launch videos (≤ 240 s) that have both a blind breakdown sheet
 and a hype score. Evidence and caveats: [`hype-corpus.md`](hype-corpus.md). Re-fit when the corpus reaches
 about 100 analysed videos, and validate on a holdout before treating any weight as fixed.
 
@@ -51,35 +51,33 @@ analysts used, so ratings from the two sources are comparable.
 | `pacing` | rhythm with intent, breathing or accelerating | steady | drags or frantic (see section 5) |
 | `overall_craft` (1–10) | 10 = a top-agency showpiece | 6 = solid in-house work | 3 = amateur |
 
-## 3. Composite (v0)
+## 3. Composite (v0.1)
 
-Composite = weighted mean of the five items below plus `overall_craft ÷ 2` (so every term is on the 1–5 scale).
+Composite = **plain mean** of six items: `product_shown`, `ending`, `sound`, `motion`, `clarity`, and `overall_craft ÷ 2`
+(so every term is on the 1–5 scale). Skip a null item and average the rest.
 
-| Item | Weight |
-|---|---|
-| `ending` | 0.26 |
-| `product_shown` | 0.21 |
-| `overall_craft` (÷ 2) | 0.18 |
-| `sound` | 0.15 |
-| `motion` | 0.12 |
-| `clarity` | 0.09 |
+**The bar is ≥ 3.6.** For software launches, also aim for `sound` and `product_shown` of 4 or more.
 
-**Where the weights come from:** the partial correlations with hype, controlling for channel size (ending 0.46,
-product shown 0.38, overall 0.32, sound 0.27, motion 0.21, clarity 0.16), normalised. Weights are fitted on
-the same 56 videos, so the in-sample fit is optimistic. Checks:
+| Equal-weight composite | 25th | median | 75th | 90th | at or above 3.6 |
+|---|---|---|---|---|---|
+| All 56 videos | 3.08 | 3.25 | 3.62 | 4.04 | 14 |
+| 36 software launches | 3.06 | 3.21 | 3.35 | 3.67 | 4 |
 
-| Version | ρ with hype | Note |
+**Why equal weights (changed 2026-12-12).** v0 weighted the items by their fitted correlations. The Phase 3 re-check
+([`_work/recheck.md`](_work/recheck.md)) found that the weights don't generalise to the videos we make:
+
+| ρ with hype | All 56 | Software only (36) |
 |---|---|---|
-| Weighted (fitted) | **0.66** | in-sample |
-| Equal weights, no fitting | 0.61 | the honest test of the composite's structure |
-| Five items only, equal weights | 0.60 | without the 1–10 overall |
+| v0 weights, in-sample | 0.66 | 0.52 |
+| Weights refitted, tested on held-out videos (5-fold) | 0.61 | **0.32** |
+| Equal weights, nothing fitted | 0.62 | **0.50** |
 
-**Corpus distribution** (weighted composite, 1–5): median 3.30, quartiles 3.16 and 3.61, range 2.25–4.50. Videos
-with hype of 60 or more have a median composite of 3.65, against 3.19 for videos with hype under 40. The bar is **≥ 3.6**.
+**What holds for software launches:** sound (ρ 0.47, 95% interval 0.19 to 0.67) and product shown (0.42, 0.11 to 0.67).
+Ending, motion, clarity and overall craft have intervals that include zero there; much of their link comes from hardware
+films. Sound deserves a caution: 30 of the 36 software videos scored exactly 3, so its link rests on six videos.
 
-**Known problem:** the 1–10 overall score is compressed (34 of 61 sheets score 7 or higher). Item scores
-on the 1–5 scale spread a little more. For v1, add a pairwise comparison rater (which of two videos is better?),
-which separates close films better than an absolute scale.
+**Known problem:** ratings bunch around 3. Pairwise comparison ("which of these two is better made?") is the main measure
+from Phase 4 on; the composite is the floor.
 
 ## 4. Pattern checks (provisional, do not score)
 
@@ -115,7 +113,8 @@ Only `human:hands-on-product` reaches q < 0.1. Treat all as leads.
 
 ## 6. Versions
 
-- **v0 (now):** the items, gates, composite and tags above. Calibrated on 56 videos; no holdout yet.
+- **v0:** fitted weights.
+- **v0.1 (now):** equal weights, after the Phase 3 re-check (§3). Items, gates and tags unchanged.
 - **v1 (next):** a holdout (split the corpus, fit on half, test on the other); a pairwise rater; the hook
   retested on a sample built to vary the opening; long-form videos added once their sheets exist.
 - **Not in the rubric:** views and follower counts (not craft); the 16 videos with a paid-view flag stay in the

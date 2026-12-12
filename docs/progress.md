@@ -3,6 +3,19 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-12 — Phase 3: design done
+
+- **Plan:** [`plan.md`](plan.md). Own render engine, closed JSON scene spec timed in beats, sound generated from the
+  timeline, checks with automatic repair, quality gate at M2 before the web app. Owner report:
+  [`reports/phase-3-design.md`](reports/phase-3-design.md). Licences: [`legal/licences.md`](legal/licences.md).
+- **Renderer test** ([`bench/engine-test`](../bench/engine-test/README.md)): one scene in three engines, visually identical.
+  30 s video with GPU: ours 22 s, Remotion 29 s, HyperFrames 45 s. Without GPU: 74, 76 and 62 s.
+- **Research re-checked on Opus** (`tools/research/recheck.py`): v0's fitted weights don't hold for software launches, so the
+  rubric is now v0.1 with equal weights; bar still 3.6. `hype-corpus.md` has the software-only table.
+- **Market corrected:** HyperFrames Studio now covers most of the wedge (URL to launch video, brand kits, free or $25/month).
+- **Not pushed:** the plan contains competitive strategy and the repo is public. Owner decides.
+- **Next:** M1, starting with embedded video in our renderer.
+
 ## 2026-12-12 — Owner decisions and handoff
 
 - Pricing decided later. Both Remotion and HyperFrames may be tested. Music decided later; free music only for now,

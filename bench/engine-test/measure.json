@@ -1,0 +1,222 @@
+{
+ "own": {
+  "colour": {
+   "cobalt background": {
+    "got": [
+     26,
+     50,
+     232
+    ],
+    "want": [
+     27,
+     52,
+     232
+    ],
+    "max_channel_error": 2
+   },
+   "sun CTA pill": {
+    "got": [
+     254,
+     197,
+     46
+    ],
+    "want": [
+     255,
+     198,
+     46
+    ],
+    "max_channel_error": 1
+   }
+  },
+  "cut_frame": 60,
+  "audio_lag_ms": 0.0,
+  "frames": 300,
+  "mb": 5.92
+ },
+ "hf": {
+  "colour": {
+   "cobalt background": {
+    "got": [
+     26,
+     50,
+     232
+    ],
+    "want": [
+     27,
+     52,
+     232
+    ],
+    "max_channel_error": 2
+   },
+   "sun CTA pill": {
+    "got": [
+     254,
+     197,
+     46
+    ],
+    "want": [
+     255,
+     198,
+     46
+    ],
+    "max_channel_error": 1
+   }
+  },
+  "cut_frame": 60,
+  "audio_lag_ms": 0.0,
+  "frames": 300,
+  "mb": 5.67
+ },
+ "remotion": {
+  "colour": {
+   "cobalt background": {
+    "got": [
+     26,
+     50,
+     230
+    ],
+    "want": [
+     27,
+     52,
+     232
+    ],
+    "max_channel_error": 2
+   },
+   "sun CTA pill": {
+    "got": [
+     254,
+     197,
+     44
+    ],
+    "want": [
+     255,
+     198,
+     46
+    ],
+    "max_channel_error": 2
+   }
+  },
+  "cut_frame": 60,
+  "audio_lag_ms": 0.0,
+  "frames": 300,
+  "mb": 5.83
+ },
+ "own_png": {
+  "colour": {
+   "cobalt background": {
+    "got": [
+     26,
+     50,
+     232
+    ],
+    "want": [
+     27,
+     52,
+     232
+    ],
+    "max_channel_error": 2
+   },
+   "sun CTA pill": {
+    "got": [
+     254,
+     197,
+     46
+    ],
+    "want": [
+     255,
+     198,
+     46
+    ],
+    "max_channel_error": 1
+   }
+  },
+  "cut_frame": 60,
+  "audio_lag_ms": 0.0,
+  "frames": 300,
+  "mb": 4.38
+ },
+ "own_a vs own_b": {
+  "frames": 300,
+  "counts": [
+   300,
+   300
+  ],
+  "identical": 170,
+  "max_diff": 29,
+  "psnr_min": 60.3,
+  "psnr_median": 99.0,
+  "worst_frame": 245
+ },
+ "own_soft_a vs own_soft_b": {
+  "frames": 300,
+  "counts": [
+   300,
+   300
+  ],
+  "identical": 142,
+  "max_diff": 1,
+  "psnr_min": 85.1,
+  "psnr_median": 99.0,
+  "worst_frame": 142
+ },
+ "hf_a vs hf_b": {
+  "frames": 300,
+  "counts": [
+   300,
+   300
+  ],
+  "identical": 135,
+  "max_diff": 151,
+  "psnr_min": 44.4,
+  "psnr_median": 99.0,
+  "worst_frame": 231
+ },
+ "remotion_a vs remotion_b": {
+  "frames": 300,
+  "counts": [
+   300,
+   300
+  ],
+  "identical": 84,
+  "max_diff": 30,
+  "psnr_min": 60.9,
+  "psnr_median": 97.4,
+  "worst_frame": 250
+ },
+ "own_a vs hf_a": {
+  "frames": 300,
+  "counts": [
+   300,
+   300
+  ],
+  "identical": 102,
+  "max_diff": 153,
+  "psnr_min": 42.1,
+  "psnr_median": 98.7,
+  "worst_frame": 231
+ },
+ "own_a vs remotion_a": {
+  "frames": 300,
+  "counts": [
+   300,
+   300
+  ],
+  "identical": 43,
+  "max_diff": 153,
+  "psnr_min": 42.1,
+  "psnr_median": 90.2,
+  "worst_frame": 231
+ },
+ "hf_a vs remotion_a": {
+  "frames": 300,
+  "counts": [
+   300,
+   300
+  ],
+  "identical": 46,
+  "max_diff": 133,
+  "psnr_min": 42.1,
+  "psnr_median": 91.2,
+  "worst_frame": 278
+ }
+}

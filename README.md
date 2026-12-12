@@ -9,14 +9,17 @@ Two front doors:
    storyboard → render → check → export).
 2. **Subscription web app**: for founders and marketers who aren't editors.
 
-> **Status:** Phase 1 (hype corpus) and Phase 2 (craft + market) research in progress, started 2026-12-10.
-> See [`docs/progress.md`](docs/progress.md).
+> **Status:** research (Phases 1–2) and design (Phase 3) are done. Next is Phase 4, the build.
+> See [`docs/plan.md`](docs/plan.md) and [`docs/progress.md`](docs/progress.md).
 
 ## Where things live
 
 | What | Where |
 |---|---|
 | The brief (scope and ground rules; authoritative) | [`KICKOFF.md`](KICKOFF.md) |
+| **The plan**: engine, scene spec, quality bar, milestones | [`docs/plan.md`](docs/plan.md) |
+| What may ship: licences | [`docs/legal/licences.md`](docs/legal/licences.md) |
+| Renderer test: one scene in three engines | [`bench/engine-test/`](bench/engine-test/) |
 | Progress log | [`docs/progress.md`](docs/progress.md) |
 | Phase reports for the owner | [`docs/reports/`](docs/reports/) |
 | Research: Phase 1 hype corpus, Phase 2 craft + market | [`docs/research/`](docs/research/) |

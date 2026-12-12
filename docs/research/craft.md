@@ -186,8 +186,8 @@ Asking Epidemic or Soundstripe for a quote is outreach and needs the owner's OK.
 - Masks and blend modes; motion blur by sub-frame sampling; a 3D camera, with depth of field as the hard part.
 - Glow, grain and colour grading in WebGL passes; UI as DOM/SVG for crisp text.
 - **Remotion licence:** free for individuals and companies of up to 3; otherwise Automators $0.01 per render
-  with a $100/month minimum (checked on remotion.pro, 2026-12-11). HyperFrames (Apache-2.0) is the licence-free
-  candidate to test in Phase 3.
+  with a $100/month minimum (checked on remotion.pro, 2026-12-11). **Decided in Phase 3:** our own renderer, after a
+  test of all three ([`plan.md`](../plan.md) §3).
 - **Render on this laptop:** in the owner's earlier project, CPU encoding was 2.8× faster than NVENC while a
   local LLM held the VRAM (`vid_editor_claude/docs/launch/launch-video.md`).
 

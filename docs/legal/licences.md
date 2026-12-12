@@ -1,0 +1,43 @@
+# Licences: what may ship
+
+Engineering due diligence, 2026-12-12, not legal advice. "Ship" means it's in something a customer downloads, or in a
+customer's video. Running a tool on our own server is not shipping it. Facts were read on the linked pages or in the installed
+packages on the date given. Older findings come from [`../research/craft/sound.md`](../research/craft/sound.md) §5,
+[`../research/market/competitors/remotion.md`](../research/market/competitors/remotion.md) and the owner's audit of Chumps Lab
+Studio (9 Dec 2026, read-only).
+
+## Software
+
+| Item | Licence | Ship? | Rule |
+|---|---|---|---|
+| Our code | all rights reserved until the owner chooses | yes | the repo is **public without a LICENSE file**: people can read it but have no right to reuse it. The owner picks the licence |
+| React, esbuild, Zod and similar | MIT, BSD, ISC, Apache-2.0 | yes | keep the notices |
+| Headless Chrome (`chrome-headless-shell`) | BSD plus third-party notices | download on first run | never bundle |
+| FFmpeg | LGPL or **GPL**, depending on the build | LGPL build only | this PC's build is GPL: fine for our own renders and servers, not for an installer. Use the sibling project's encoder ladder, which needs no GPL encoder |
+| H.264 | patents (Via LA) | check before volume sales | hardware and operating-system encoders are covered by their vendors |
+| Remotion 4.x | source-available; free up to 3 people ([FAQ](https://www.remotion.dev/docs/license/faq), read 2026-12-12) | **not in the product** | development and test fallback. Above 3 people: $0.01 per render, $100/month minimum. Never pass a licence key in tests: that turns telemetry on |
+| HyperFrames 0.10 | Apache-2.0 | **not in the product** | used for comparison. Anything copied from it needs its notice and a line in `provenance.md`. Telemetry is on by default: set `HYPERFRAMES_NO_TELEMETRY=1` |
+| **GSAP** | Webflow's [Standard licence](https://gsap.com/community/standard-license/) (read 2026-12-12) | **no** | it bars use in tools that let people build animations without code in competition with Webflow. Most HyperFrames blocks load it |
+| Kokoro text-to-speech | Apache-2.0, but its phonemizer and espeak-ng are **GPL** | **no** | revisit with a permissive phonemizer |
+| Qwen4 local model | the user's own server | never bundled | development only |
+
+## Fonts, sound, pictures
+
+| Item | Licence | In customers' videos? | Rule |
+|---|---|---|---|
+| Inter, Geist, Manrope, Space Grotesk, IBM Plex, Instrument Serif, JetBrains Mono | OFL 1.1 | yes | include the licence text when the font files ship; never sell the font by itself |
+| A customer's brand font | theirs | only if they confirm they hold a licence | otherwise use the closest OFL font |
+| Sound effects (owner's 206 files) | CC0 or our own, per `catalog.json` | yes | keep source, author, URL and licence per file |
+| Our generated music | ours | yes | record the generator version and seed |
+| Free music from others | **CC0 only** for now | yes, per track | a record per track: source, licence, URL, date, and a copy of the licence text. CC-BY would force a credit into every customer's video. "Free" libraries (Pixabay, Mixkit, YouTube Audio Library) don't grant a platform the right to pass tracks on |
+| Paid music catalogue | by quote | owner's decision | Epidemic Sound or Soundstripe have platform terms; contacting them needs the owner's OK |
+| Generative clips | by vendor | off | check output rights and the customer-use clause per vendor first |
+| Research videos, their music, frames and logos | their owners | **never** | research only, on D:, not in git |
+| Demo videos | fictional products, our own UI | yes | no real logos, names or footage |
+
+## Enforced by the build
+
+1. The licence test fails on GPL, AGPL, unknown or custom licences in the product's dependency tree, and on any `gsap` or
+   `@remotion/*` package outside `bench/` and tests.
+2. Every audio and font file needs a manifest entry, or the build fails.
+3. Each exported video stores its asset list, so any track can be traced later.

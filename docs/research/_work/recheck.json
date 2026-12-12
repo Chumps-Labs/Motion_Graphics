@@ -1,0 +1,265 @@
+{
+ "n": {
+  "all": 56,
+  "software": 36,
+  "hardware": 20,
+  "no_controls": 48
+ },
+ "items": {
+  "product_shown": {
+   "n": 56,
+   "rho": 0.57,
+   "ci95": [
+    0.38,
+    0.71
+   ],
+   "software": 0.42,
+   "software_ci95": [
+    0.11,
+    0.67
+   ],
+   "hardware": 0.35,
+   "no_controls": 0.61,
+   "partial_all3": 0.3
+  },
+  "ending": {
+   "n": 56,
+   "rho": 0.41,
+   "ci95": [
+    0.16,
+    0.61
+   ],
+   "software": 0.25,
+   "software_ci95": [
+    -0.07,
+    0.54
+   ],
+   "hardware": 0.71,
+   "no_controls": 0.52,
+   "partial_all3": 0.51
+  },
+  "sound": {
+   "n": 56,
+   "rho": 0.45,
+   "ci95": [
+    0.25,
+    0.62
+   ],
+   "software": 0.47,
+   "software_ci95": [
+    0.19,
+    0.67
+   ],
+   "hardware": 0.03,
+   "no_controls": 0.54,
+   "partial_all3": 0.26
+  },
+  "motion": {
+   "n": 56,
+   "rho": 0.29,
+   "ci95": [
+    0.01,
+    0.52
+   ],
+   "software": 0.17,
+   "software_ci95": [
+    -0.23,
+    0.52
+   ],
+   "hardware": 0.44,
+   "no_controls": 0.32,
+   "partial_all3": 0.36
+  },
+  "clarity": {
+   "n": 56,
+   "rho": 0.34,
+   "ci95": [
+    0.1,
+    0.57
+   ],
+   "software": 0.31,
+   "software_ci95": [
+    -0.02,
+    0.62
+   ],
+   "hardware": 0.34,
+   "no_controls": 0.36,
+   "partial_all3": 0.17
+  },
+  "overall_craft": {
+   "n": 56,
+   "rho": 0.4,
+   "ci95": [
+    0.16,
+    0.6
+   ],
+   "software": 0.23,
+   "software_ci95": [
+    -0.11,
+    0.52
+   ],
+   "hardware": 0.41,
+   "no_controls": 0.39,
+   "partial_all3": 0.31
+  },
+  "hook": {
+   "n": 56,
+   "rho": -0.07,
+   "ci95": [
+    -0.31,
+    0.19
+   ],
+   "software": -0.14,
+   "software_ci95": [
+    -0.42,
+    0.17
+   ],
+   "hardware": 0.23,
+   "no_controls": -0.16,
+   "partial_all3": -0.07
+  },
+  "typography": {
+   "n": 53,
+   "rho": -0.0,
+   "ci95": [
+    -0.28,
+    0.28
+   ],
+   "software": 0.12,
+   "software_ci95": [
+    -0.24,
+    0.46
+   ],
+   "hardware": -0.04,
+   "no_controls": -0.06,
+   "partial_all3": 0.14
+  },
+  "pacing": {
+   "n": 56,
+   "rho": 0.03,
+   "ci95": [
+    -0.24,
+    0.31
+   ],
+   "software": -0.26,
+   "software_ci95": [
+    -0.54,
+    0.07
+   ],
+   "hardware": 0.35,
+   "no_controls": 0.02,
+   "partial_all3": -0.03
+  }
+ },
+ "median_hype": {
+  "software": 42.05,
+  "hardware": 65.30000000000001
+ },
+ "composite_all": {
+  "v0_in_sample": 0.663,
+  "ci95": [
+   0.49,
+   0.79
+  ],
+  "cv_fitted_mean": 0.606,
+  "equal_weights": 0.617,
+  "refit_weights": {
+   "ending": 0.26,
+   "product_shown": 0.21,
+   "overall_craft": 0.18,
+   "sound": 0.15,
+   "motion": 0.12,
+   "clarity": 0.09
+  },
+  "quartiles": [
+   3.16,
+   3.3,
+   3.61,
+   4.06
+  ],
+  "equal_quartiles": [
+   3.08,
+   3.25,
+   3.62,
+   4.04
+  ],
+  "at_or_above_bar_3_6": 14
+ },
+ "composite_software": {
+  "v0_in_sample": 0.515,
+  "ci95": [
+   0.22,
+   0.74
+  ],
+  "cv_fitted_mean": 0.32,
+  "equal_weights": 0.496,
+  "refit_weights": {
+   "ending": 0.19,
+   "product_shown": 0.15,
+   "overall_craft": 0.17,
+   "sound": 0.27,
+   "motion": 0.16,
+   "clarity": 0.07
+  },
+  "quartiles": [
+   3.09,
+   3.21,
+   3.37,
+   3.61
+  ],
+  "equal_quartiles": [
+   3.06,
+   3.21,
+   3.35,
+   3.67
+  ],
+  "at_or_above_bar_3_6": 4
+ },
+ "composite_no_controls": {
+  "v0_in_sample": 0.733,
+  "ci95": [
+   0.56,
+   0.83
+  ],
+  "cv_fitted_mean": 0.673,
+  "equal_weights": 0.672,
+  "refit_weights": {
+   "ending": 0.23,
+   "product_shown": 0.2,
+   "overall_craft": 0.16,
+   "sound": 0.19,
+   "motion": 0.13,
+   "clarity": 0.09
+  },
+  "quartiles": [
+   3.18,
+   3.3,
+   3.61,
+   4.06
+  ],
+  "equal_quartiles": [
+   3.15,
+   3.25,
+   3.62,
+   4.03
+  ],
+  "at_or_above_bar_3_6": 12
+ },
+ "software_duration_rho": 0.51,
+ "software_score_counts": {
+  "sound": {
+   "1": 0,
+   "2": 2,
+   "3": 30,
+   "4": 4,
+   "5": 0
+  },
+  "product_shown": {
+   "1": 0,
+   "2": 4,
+   "3": 11,
+   "4": 17,
+   "5": 4
+  }
+ }
+}

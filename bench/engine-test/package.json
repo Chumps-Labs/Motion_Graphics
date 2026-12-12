@@ -1,0 +1,23 @@
+{
+  "name": "engine-test",
+  "private": true,
+  "type": "module",
+  "description": "Phase 3 renderer test: one scene, three hosts (Remotion, HyperFrames, our own capture loop)",
+  "dependencies": {
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/motion-blur": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "esbuild": "0.25.11",
+    "hyperframes": "0.10.38",
+    "puppeteer-core": "24.26.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549",
+    "typescript": "5.9.3"
+  }
+}

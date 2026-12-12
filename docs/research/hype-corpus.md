@@ -22,6 +22,23 @@ are leads to test, not laws.
 - **Longer videos get more hype here** (ρ = 0.47), but the link may be an artifact: longer films are mostly big
   brands, and the score rewards likes, which long films collect more of. Treat it as a confound until tested.
 
+### Re-checked on 2026-12-12: software launches behave differently
+
+We make software launch videos, and 20 of the 56 scored videos are hardware or DTC films, which also score higher on hype
+(median 65, against 42). Splitting them ([`_work/recheck.md`](_work/recheck.md)):
+
+| Rating | All 56 | Software only (36), with 95% interval | Hardware and DTC (20) |
+|---|---|---|---|
+| Sound | 0.45 | **0.47** (0.19 to 0.67) | 0.03 |
+| Product shown | 0.57 | **0.42** (0.11 to 0.67) | 0.35 |
+| Clarity | 0.34 | 0.31 (−0.02 to 0.62) | 0.34 |
+| Ending | 0.41 | 0.25 (−0.07 to 0.54) | 0.71 |
+| Overall craft | 0.40 | 0.23 (−0.11 to 0.52) | 0.41 |
+| Motion | 0.29 | 0.17 (−0.23 to 0.52) | 0.44 |
+
+Only sound and product shown clearly hold for software. The ending result comes mostly from hardware films. Dropping the
+control films doesn't change the picture. The rubric now uses equal weights because of this.
+
 ## 1. The corpus
 
 | Dimension | Count |

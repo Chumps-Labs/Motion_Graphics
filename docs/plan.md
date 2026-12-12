@@ -1,0 +1,282 @@
+# Plan: the launch-video studio
+
+Phase 3 design, 2026-12-12, by the lead (Opus). It decides what Phase 4 builds. Evidence: the research in
+[`research/`](research/), a re-check of that research ([`_work/recheck.md`](research/_work/recheck.md)), and a renderer
+test run for this plan ([`bench/engine-test`](../bench/engine-test/README.md)). Estimates are marked **EST**; craft rule
+IDs (E-1, T-5, …) point to [`craft.md`](research/craft.md).
+
+## 1. The plan on one page
+
+- **What we build:** a program that turns a short brief and a product's real UI into a launch video, from a **closed,
+  versioned scene spec**. People use a web app; AI agents use a CLI, an MCP server or a REST API. All of them edit the same
+  spec through one command layer.
+- **Engine:** our own. A motion library of pure functions of time, drawn by headless Chrome and encoded by FFmpeg. In the
+  test it was faster than Remotion and HyperFrames on a GPU, about equal without one, and it has no per-render fee. The
+  same scene code runs unchanged in both, so either one is a fallback. (§3)
+- **Where quality comes from:** shot types with tuned motion, **sound designed from the timeline**, and a checker that
+  measures every video, repairs what fails, and scores the result against real launch videos. (§5–7)
+- **The market moved.** HyperFrames Studio now does "paste your URL, get a launch video" with brand kits, a storyboard step
+  and cut-downs, free or $25 a month. `market.md` called that combination uncovered; it no longer is. Our case is now
+  *better and more reliable videos*, and that has to be proven before we build a web app around it. (§2)
+- **So quality comes first.** Milestone 2 is a stop-or-go gate: one finished demo, judged blind against the corpus and
+  against HyperFrames. (§10)
+
+## 2. What we're betting on
+
+HyperFrames gives an agent a blank HTML page, good rules and about 450 ready-made blocks, then depends on how good the agent
+is. We bet on the opposite:
+
+| | HyperFrames | Us |
+|---|---|---|
+| An agent writes | HTML, CSS and animation code | a short JSON spec: what each shot says and shows |
+| Motion, timing, layout | the agent's choices, per video | tuned shot types, the same quality every time |
+| A weak or cheap model | produces weak videos | can only choose among good options |
+| Sound | added by the agent | generated from the timeline: each visible event carries its own cue |
+| "Is it good?" | lint and layout checks | checks, automatic repair, and a score against real launch videos |
+| Next release's video | ask the agent again | change the copy and the UI, keep the spec |
+
+**What could prove this wrong:** closed shot types may look samey, or agents plus HyperFrames may already be good enough.
+Milestone 2 tests both. If we lose there, we stop and rethink before building the web app.
+
+Not in scope for v1: avatars, text-to-video, a free-form timeline editor, templates to browse.
+
+## 3. Engine choice
+
+| | Own engine (**chosen**) | Remotion 4.x | HyperFrames |
+|---|---|---|---|
+| 30 s video, 1080p30, laptop GPU | **22 s** | 29 s | 45 s |
+| Same, no GPU (like a cheap server) | 74 s | 76 s | **62 s** |
+| Output quality | identical to the eye | identical to the eye | identical to the eye |
+| Repeatable output (software mode) | within 1 of 255 per pixel | not tested | not tested |
+| Motion blur on our motion code | works | works, 10 GB RAM | doesn't detect it |
+| Licence | ours | free up to 3 people, then $0.01 per render, $100/month minimum; terms can change | Apache-2.0 |
+| Live preview in our web app | same code, no licence | the Player needs the paid licence above 3 people | their player |
+| Main risk | we own every bug | fee and telemetry changes (5.0) | daily releases from a direct competitor |
+
+**Why our own:** the render loop is small (about 100 lines in the test), the hard part is the motion library, and that is
+ours either way. **What it costs us:** embedded video clips, audio mixing, crash recovery and cloud scaling, which Remotion
+gives for free. We copy what we can from Chumps Lab Studio (encoder ladder, audio filter graph, chunk cache).
+
+**How we keep the exit open:** every shot is `draw(t)` with no engine imports. A Remotion adapter (about 40 lines) stays in
+the test suite; if our renderer fails the M1 exit test on video clips, we switch to Remotion 4.x, which the owner may use
+free.
+
+**Ruled out:** Motion Canvas (no HTML UI, no audio) and raw WebGL/Skia (crisp UI text would have to be rebuilt). **GSAP is
+banned** from the product: its free licence excludes no-code animation tools that compete with Webflow, which our web app
+could be.
+
+**Generative video** can't show a real UI or render text reliably, costs $0.05–0.35 a second, and a vendor can
+vanish (OpenAI closed Sora this year). It's an optional `clip` source behind one interface, **off** until the owner
+approves spending. No test was rendered, because that costs money.
+
+## 4. The scene spec
+
+One JSON file per video. Agents write it, the web app edits it, the engine draws it.
+
+```json
+{
+  "spec": 1,
+  "brand": "tallyport",
+  "formats": ["16:9", "9:16"],
+  "style": { "tone": "saas", "backdrop": "gradient", "transition": "wipe" },
+  "music": { "track": "bright-120" },
+  "shots": [
+    { "id": "hook", "type": "statement", "beats": 4, "lines": ["Month-end close,", "*done by lunch.*"] },
+    { "id": "dash", "type": "ui", "beats": 8, "screen": "dashboard", "enter": "tilt",
+      "actions": [{ "click": "cash-card" }, { "zoom": "revenue-chart" }] },
+    { "id": "depth", "type": "ui-layers", "beats": 4, "screen": "dashboard", "caption": "Every invoice, matched." },
+    { "id": "end", "type": "end-card", "beats": 4, "cta": "Close your books at tallyport.example" }
+  ]
+}
+```
+
+**Rules that make weak agents safe**
+- **Time is in beats, never seconds.** The music's tempo turns beats into frames, so cuts land on the beat by construction.
+- **Targets have names** (`revenue-chart`), taken from the captured screen. Nobody writes pixel positions.
+- **Layout is chosen per format** by the shot type. A 9:16 version is a re-layout, not a crop.
+- **No colours, fonts, easing or coordinates in the spec.** They come from the brand kit and the style. An `overrides` block
+  accepts a short list of exceptions, and the checker reports each one.
+- **Versioned and validated:** Zod is the source, JSON Schema is exported, migrations upgrade old specs. Every error names
+  the field, the problem and a fix.
+- **No code in a spec.** That's also the security model: a hosted server never runs a customer's code.
+
+**Compiling:** `spec + brand + format → timeline`: every element with its box, its motion and its exact frames, plus a list
+of events. The renderer, the sound pass and the checker all read this one timeline.
+
+## 5. Motion library
+
+Twelve shot types, built from about twenty shared primitives (mask reveal, count-up, cursor path, camera move, layer
+explode, wipe…). Each primitive has tuned defaults, a tone range (corporate, SaaS, playful) and its own sound cue.
+
+| Shot type | Shows | Order |
+|---|---|---|
+| `statement` | 1–7 words of kinetic type | M1 |
+| `ui` | a real screen in a window or tilted in 3D; cursor, clicks, zooms, highlights | M1 |
+| `ui-layers` | the screen pulled apart into floating layers | M1 |
+| `metric` | one number counting up, with its meaning | M1 |
+| `end-card` | logo sting, one clear next step | M1 |
+| `device` | phone or laptop mockup with a real screen | M3 |
+| `chart` | a chart building itself | M3 |
+| `code` | typed code or a terminal, then its result | M3 |
+| `features` | 2–4 cards, one per feature | M3 |
+| `before-after` | the old way against the new | M3 |
+| `clip` | a screen recording, trimmed and framed | M1 (proof), M3 (finish) |
+| `quote` | a customer line with a name | M3 |
+
+**Defaults come from the research:** `enter` and `exit` curves (E-1, E-2), exits shorter than entrances (T-2), reading time
+for every line (T-5), zoom length by zoom size (T-7), overshoot capped by tone (S-2), slow drift during holds (E-6), and
+holds of three seconds or more on hero shots, because top videos are calmer, not faster (craft §0).
+
+**Engine rules learned in the test:** nothing is captured before assets are ready; our own CSS reset; noise seeded by frame;
+fixed 30-frame chunks on fresh pages (repeatable output, and a re-render touches only the chunks that changed); motion blur
+only on fast frames, with more samples the faster they move; one temp folder per render, always deleted.
+
+## 6. Sound
+
+**Sound gets more effort than the brief suggests.** It has the strongest link to hype among *software* launches (ρ 0.47),
+and only 4 of 36 scored above "a music bed". The evidence is thin (six videos carry that correlation), but it is also the
+cheapest way to stand out.
+
+- **Effects are automatic.** Every timeline event emits a cue (`whoosh`, `click`, `pop`, `tick`, `riser`, `impact`). The
+  mixer places each file so its **peak** lands on the event (B-5), pans it to the element, and keeps to one effect per event.
+- **Effects library:** the owner's 206-file CC0 pack, with time-to-peak measured once per file.
+- **Music, for now:** our own generated beds (known tempo, so sync is exact; separate stems, so the arrangement can build,
+  drop on the reveal and end on the logo), plus CC0 tracks, each with a licence record. A paid catalogue is the owner's later
+  decision. **If the beds sound cheap, that decision comes sooner.**
+- **Master:** −14 LUFS, at most −1 dBTP, AAC 48 kHz (B-7).
+- **Voiceover:** accepts a recorded file in v1, and ducks the music under it. Built-in text-to-speech waits: the local
+  option (Kokoro) depends on GPL code we can't ship.
+
+## 7. Checks, repair and score
+
+`check` runs on the timeline first (no rendering, under 3 s), then on frames.
+
+| Check | Source | If it fails, the repair |
+|---|---|---|
+| Text overflows, is clipped, or overlaps other content | L-2, Y-1 | shrink one step, re-wrap, move, then shorten the copy |
+| Text too small for the format | G1, G2 | enlarge, or zoom into the region |
+| Not enough time to read | T-5 | add beats to the shot |
+| Contrast too low on the worst frame | C-1 | scrim, then swap to the brand's other text colour |
+| Outside safe areas or under app buttons (9:16) | L-2, L-4 | re-layout |
+| Reveal, logo or call to action off the downbeat | B-3 | snap to the beat |
+| Brand colour drift in the encoded file | engine test | block: it's an engine bug |
+| Blank, frozen or flashing frames (over 3 flashes a second) | WCAG 2.3.1 | block |
+| Loudness, peaks, silence, codec, size | B-7, §9 | re-mix or re-encode |
+| Craft score by a vision model | rubric | the lowest item names the shot to change |
+
+Repairs are **typed edits to the spec**, so each one is logged, reversible and visible to the agent. At most three rounds,
+then it reports what's left. The renderer test's own scene is the first test case: it cuts words at a zoom's edge and puts
+a caption over the UI, and the checker must catch both.
+
+**The score, corrected.** The re-check changes the rubric to **equal weights**. The fitted weights of v0 don't hold up on
+software launches (cross-validated ρ 0.32, against 0.50 unfitted), and only sound and product shown have intervals clear of
+zero there. The bar stays at **3.6**: the top quarter of the corpus, and about the top tenth of its software launches.
+
+**Keeping ourselves honest:** our videos are rated blind, mixed in with corpus videos, by two raters (the local model and
+Claude). Pairwise questions ("which of these two is better made?") are the main measure, because the 1–5 scale bunches
+around 3.
+
+## 8. Inputs and planning
+
+- **Brand kit** from a URL: logo, colours with roles, fonts and tone, read by a headless browser and confirmed by the user.
+  A site's font is used only if the user says they hold a licence; otherwise the closest open font (OFL) replaces it.
+- **Screens:** captured at 3× size together with a map of named regions (cards, charts, buttons). Uploaded screenshots get
+  their regions from a vision model. Screens behind a login come from the user's screenshots or recordings; we never ask for
+  passwords.
+- **Safety:** capture refuses private and local addresses, SVG logos are cleaned, and text found on a site is treated as
+  content, never as instructions.
+- **Brief → script → storyboard → spec:** an agent that brings its own intelligence writes the spec directly, with `guide`
+  and the schema. For the web app, a planner calls any OpenAI-compatible model: the local one now, a paid one later if the
+  owner approves. The storyboard is a set of real frames, so approval happens before rendering.
+
+## 9. Architecture
+
+```mermaid
+flowchart LR
+  A[AI agents] --> CLI & MCP
+  W[Web app :5100] --> API
+  CLI --> S
+  MCP --> S
+  API --> S
+  subgraph S[studio: one command layer]
+    P[projects, history] --- PL[planner] --- BR[brand + capture] --- QA[check + repair]
+  end
+  S --> SP[spec: schema, compile]
+  S --> E[engine: chunks, sound, encode]
+  E --> M[motion: shot types, pure draw t]
+  W -. live preview .-> M
+```
+
+TypeScript monorepo, pnpm, Node 24. Four packages and three apps, no more until something needs it:
+
+| Part | Contents |
+|---|---|
+| `packages/spec` | Zod schema, JSON Schema, migrations, compile to timeline |
+| `packages/motion` | time functions, primitives, shot types, style tokens (React, no engine imports) |
+| `packages/engine` | Chrome capture, chunk cache, sound mix, FFmpeg encode, export presets |
+| `packages/studio` | command layer: projects, undo history, brand, planner, checks, repair, score |
+| `apps/cli` | `init brand brief plan storyboard render preview check export guide`; `--json` everywhere, `--dry-run` on edits, documented exit codes |
+| `apps/server` | REST and MCP over the same commands, port 5110 |
+| `apps/web` | projects, brand kit, storyboard editor, preview, renders, history, port 5100 |
+
+- **Projects are folders** (`project.json`, `assets/`, `history/`), so an agent, the web app and git can share them.
+  Accounts and jobs use SQLite, which is built into Node.
+- **Auth, billing and the render queue** are interfaces with a local implementation and a switch that is **off**.
+- **Outputs:** 16:9, 9:16, 1:1 and 4:5, with presets for YouTube, X, LinkedIn, Product Hunt, Reels/TikTok, App Store previews
+  and web hero loops (craft §9).
+
+## 10. Milestones
+
+Quality risk first, web app last. Each milestone ends with its test passing.
+
+| | Builds | Done when |
+|---|---|---|
+| **M1 Engine slice** | spec v1, five shot types, own renderer, automatic sound, static checks, `render` and `check` commands | one JSON file renders a 20 s video in 16:9 and 9:16; a screen recording plays frame-exact inside it; two software renders match at ≥ 60 dB |
+| **M2 Quality gate: stop or go** | the SaaS demo, finished properly; blind scoring; the same brief made with HyperFrames by a strong agent | score ≥ 3.6, beats at least 3 of 4 corpus software launches pairwise, and preferred over the HyperFrames version by at least 2 of 3 judges (local model, Claude, **the owner**) |
+| **M3 Full library** | the other shot types, URL capture, repair loop, the mobile and dev-tool demos | all three demos (20–45 s, 16:9 and 9:16) reach ≥ 3.6 with no item below 3 |
+| **M4 Agents** | full CLI, `guide`, MCP, REST | **a fresh agent with only `guide` makes a valid video scoring at least the corpus median (3.25)**; repeated with the small local model |
+| **M5 Web app** | projects to export in the browser; auth, billing and queue present but off | a non-editor path from brief to download works end to end |
+| **M6 Release check** | one command: types, tests, golden frames, scores, licence audit | it passes on a clean machine |
+
+## 11. What "top-notch" means, in numbers
+
+| Measure | Target | Today |
+|---|---|---|
+| Blind craft score (equal weights) | ≥ 3.6; product shown and sound ≥ 4; nothing below 3 | corpus median 3.25; software median 3.21 |
+| Pairwise against corpus software launches | wins ≥ 75% | not measured |
+| Hard checks | 0 failures in a delivered video | — |
+| Render, 30 s 1080p30, laptop GPU | ≤ 30 s per format | 22 s (test scene) |
+| Render, no GPU | ≤ 90 s per format | 74 s (test scene) |
+| Re-render after editing one shot | ≤ 10 s | — |
+| Brief to first full draft | ≤ 10 min, with one repair round | — |
+| Compute per video, all four formats | ≤ $0.10 | ≈ $0.07 **EST** |
+| Model calls per video | ≤ $0.50 | $0.10–0.60 **EST** |
+| Brand colour error in the final file | ≤ 2 of 255 | 2 |
+
+Compute **EST**: 74 s on 16 vCPU and 32 GB at AWS Fargate's on-demand price ($0.04048 per vCPU-hour, $0.004445 per
+GB-hour) is $0.016 per format, assuming a cloud vCPU matches a laptop thread. Embedded video and motion blur will add to it.
+
+## 12. Licences
+
+What may ship, and what may not, is in [`legal/licences.md`](legal/licences.md). In short: our code plus MIT, BSD and
+Apache packages; OFL fonts; CC0 or own sound. Not shipped: GSAP, a GPL FFmpeg, Kokoro's phonemizer, any brand asset. A test
+fails the build if a GPL or unknown licence enters the product.
+
+## 13. Risks
+
+| Risk | What we do |
+|---|---|
+| HyperFrames is already good enough | M2 finds out with one demo, before the expensive parts |
+| Videos look alike | style tokens, varied compositions per shot type, and a sameness check across our own demos |
+| Generated music sounds cheap | judge it at M2; bring the music decision to the owner with examples |
+| Our raters flatter us | blind mixing, pairwise votes, and the owner as a judge |
+| Screen recordings break our renderer | proven in M1, with Remotion as the fallback |
+| The rubric rewards the wrong things | 56 videos is a small sample; keep it as a floor and let pairwise votes decide |
+
+## 14. What needs the owner
+
+Nothing blocks M1. Coming up:
+1. **At M2:** watch two or three pairs of videos and pick the better ones, then say go or stop.
+2. **Music licence:** after hearing the generated beds at M2.
+3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
+4. **Name, pricing, and anything public:** after M3, when there is something to show.

@@ -10,6 +10,14 @@ that decision, not a decision.
 
 ---
 
+> **Correction, 2026-12-12 (Phase 3).** Section 2 says nobody combines real UI, designed motion, a brand kit, agent access
+> and a clear price. **HyperFrames Studio now does most of it**: paste a URL, get a launch video from the real screens,
+> with brand kits, storyboard approval and cut-downs per channel. It's free, or $25 a month for Pro
+> ([launch video maker](https://hyperframes.studio/tools/product-launch-video-maker),
+> [pricing](https://hyperframes.studio/pricing), read 2026-12-12). What it doesn't claim is a fixed scene spec, automatic
+> repair, or a quality score against real launch videos. So the wedge is **reliably better videos**, not an empty market,
+> and the prices in §7 must be judged against free and $25. [`plan.md`](../plan.md) §2 and §10 respond to this.
+
 ## 0. The answer on one page
 
 - **The gap.** Human-made launch videos cost **from $30 on freelance marketplaces to about $25,000 at premium studios, and take 1–6 weeks**. Self-serve AI and template tools
