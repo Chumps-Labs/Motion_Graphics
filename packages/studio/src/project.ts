@@ -25,7 +25,7 @@ const inFile = <T>(name: string, f: () => T): T => {
 	try {
 		return f();
 	} catch (e) {
-		if (e instanceof SpecError) throw new SpecError(e.problems.map((p) => ({ ...p, path: `${name}: ${p.path}` })));
+		if (e instanceof SpecError) throw new SpecError(e.problems.map((p) => ({ ...p, path: p.path === name ? name : `${name}: ${p.path}` })));
 		throw e;
 	}
 };

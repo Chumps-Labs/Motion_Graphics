@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "paths": { "mgs": ["./packages/motion/src/scene.tsx"], "mgs/3d": ["./packages/motion/src/kit3d.tsx"], "react": ["./node_modules/@types/react"], "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime"] }
   },
-  "include": ["packages/*/src", "packages/*/test", "apps/*/src", "examples/*/scenes"]
+  "include": ["packages/*/src", "packages/*/test", "apps/*/src", "apps/*/test", "examples/*/scenes"]
 }

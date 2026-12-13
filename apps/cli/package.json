@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "exports": { ".": "./src/main.ts" },
-  "dependencies": { "@mgs/studio": "workspace:*", "@mgs/spec": "workspace:*" }
+  "dependencies": { "@mgs/server": "workspace:*", "@mgs/studio": "workspace:*", "@mgs/spec": "workspace:*" }
 }

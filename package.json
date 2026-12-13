@@ -7,7 +7,7 @@
   "scripts": {
     "mgs": "node apps/cli/src/main.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --test --test-concurrency=4 --test-timeout=600000 \"packages/*/test/*.test.ts\"",
+    "test": "node --test --test-concurrency=4 --test-timeout=600000 \"packages/*/test/*.test.ts\" \"apps/*/test/*.test.ts\"",
     "check": "pnpm typecheck && pnpm test"
   },
   "devDependencies": {

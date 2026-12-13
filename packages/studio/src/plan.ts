@@ -1,0 +1,136 @@
+// `mgs plan`: from the brief to video.json, by any OpenAI-compatible model: the local one by default, a paid one only if the
+// owner approves. The model gets the guide, the brief, the brand and the real screen and region names; what the schema, the
+// references and the checker find goes back to it, at most a few rounds. A small model uses the built-in shot types only.
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Brand, compile, parseWith, Screens, SpecError, Video, checkReferences, videoJsonSchema, type ScreenMap } from '@mgs/spec';
+import { captureScreens } from './capture.ts';
+import { checkTimeline } from './check.ts';
+import { guide } from './guide.ts';
+
+export interface PlanOpts {
+	/** an OpenAI-compatible endpoint; the default is MGS_MODEL_URL, else the local model */
+	url?: string;
+	/** model name, for servers that serve several */
+	model?: string;
+	rounds?: number;
+	dryRun?: boolean;
+	/** a key for a paid model, from MGS_MODEL_KEY; never printed */
+	key?: string;
+	onRound?: (n: number, problems: string[]) => void;
+}
+export interface PlanResult { written: string | null; backup: string | null; rounds: { problems: string[] }[]; video: Video | null; model: string; seconds: number }
+
+const LOCAL = 'http://127.0.0.1:8081/v1';
+
+/** What the model is told: how to make a video (the guide, without code), and what to answer with. */
+function system(): string {
+	return [
+		'You plan launch videos for mgs. You answer with the JSON of one video.json and nothing else: no prose, no code fences.',
+		'Use only the built-in shot types (statement, ui, ui-layers, metric, clip, code, device, end-card); never `custom` or `clip`.',
+		'Use only facts from the brief; never invent customers, quotes or numbers. Use screen and region names exactly as listed.',
+		'',
+		guide(), '', guide('spec'), '', guide('3d').replace(/## 3D[\s\S]*$/, ''), '', guide('craft'),
+	].join('\n');
+}
+
+/** The brief, the brand and the screens, as the model sees them. */
+function ask(brief: string, brand: Brand, screens: ScreenMap): string {
+	const list = Object.values(screens).map((s) => {
+		const groups = [...new Set(s.regions.flatMap((r) => r.group ?? []))];
+		return `- "${s.name}" (${s.width}x${s.height}${s.width < 700 ? ', a phone screen' : ''}): regions ${s.regions.filter((r) => !r.group).map((r) => `"${r.name}"`).join(', ') || 'none'}${groups.length ? `; groups ${groups.map((g) => `"${g}"`).join(', ')}` : ''}; text on it: ${s.texts.slice(0, 12).map((t) => `"${t.text}"`).join(', ')}`;
+	});
+	return [
+		'## The brief', '', brief.trim(), '',
+		'## The brand', '', `${brand.name}; colours ${Object.entries(brand.colours).map(([k, v]) => `${k} ${v}`).join(', ')}`, '',
+		'## The product\'s screens', '', ...(list.length ? list : ['none: show the product with statement and metric shots, and say so in the plan']), '',
+		'Write video.json for this brief: formats ["16:9", "9:16"], 20 to 35 seconds.',
+	].join('\n');
+}
+
+/** The first JSON object in an answer, without fences or reasoning around it. */
+function jsonIn(text: string): unknown {
+	const body = text.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/```(?:json)?/g, '');
+	const [a, b] = [body.indexOf('{'), body.lastIndexOf('}')];
+	if (a < 0 || b < a) throw new Error('no JSON in the answer');
+	return JSON.parse(body.slice(a, b + 1));
+}
+
+/** Every problem with a planned video: the schema, the names it uses, and the checks that need no browser. */
+function problemsWith(raw: unknown, brand: Brand, screens: ScreenMap): { video: Video | null; problems: string[] } {
+	let video: Video;
+	try {
+		video = parseWith(Video, raw);
+	} catch (e) {
+		if (e instanceof SpecError) return { video: null, problems: e.problems.map((p) => `${p.path}: ${p.problem}${p.fix ? ` (fix: ${p.fix})` : ''}`) };
+		throw e;
+	}
+	const refs = checkReferences(video, screens);
+	if (refs.length) return { video, problems: refs.map((p) => `${p.path}: ${p.problem}${p.fix ? ` (fix: ${p.fix})` : ''}`) };
+	if (video.shots.some((s) => s.type === 'custom' || s.type === 'clip')) return { video, problems: ['use only built-in shot types: no custom or clip shots'] };
+	const found = video.formats.flatMap((f) => checkTimeline(compile(video, f, { brand, screens })));
+	return { video, problems: [...new Set(found.filter((x) => x.level === 'error').map((x) => `${x.shot ? `shot "${x.shot}": ` : ''}${x.problem} (fix: ${x.fix})`))] };
+}
+
+async function chat(url: string, key: string | undefined, model: string, messages: { role: string; content: string }[], schema: boolean): Promise<string> {
+	const body = { model, messages, temperature: 0.4, ...(schema ? { response_format: { type: 'json_object', schema: videoJsonSchema() } } : {}) };
+	const r = await fetch(`${url}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) }, body: JSON.stringify(body), signal: AbortSignal.timeout(20 * 60_000) });
+	if (!r.ok) throw new Error(`the model answered ${r.status}: ${(await r.text()).slice(0, 300)}`);
+	const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
+	return j.choices?.[0]?.message?.content ?? '';
+}
+
+/** Plans video.json from brief.md. Writes it only once nothing is left to fix (or with what's left, listed, after the last round). */
+export async function plan(dir: string, o: PlanOpts = {}): Promise<PlanResult> {
+	const t0 = performance.now();
+	const url = (o.url ?? process.env.MGS_MODEL_URL ?? LOCAL).replace(/\/$/, '');
+	const key = o.key ?? process.env.MGS_MODEL_KEY;
+	const briefFile = join(dir, 'brief.md');
+	if (!existsSync(briefFile)) throw new SpecError([{ path: 'brief.md', problem: 'there is no brief to plan from', fix: 'mgs brief <project> --text "..."' }]);
+	const brand = parseWith(Brand, JSON.parse(readFileSync(join(dir, 'brand.json'), 'utf8')));
+	const wanted = existsSync(join(dir, 'screens.json')) ? parseWith(Screens, JSON.parse(readFileSync(join(dir, 'screens.json'), 'utf8'))) : {};
+	const { screens } = await captureScreens(dir, wanted);
+	let model = o.model ?? '';
+	if (!model) {
+		const r = await fetch(`${url}/models`, { headers: key ? { authorization: `Bearer ${key}` } : {}, signal: AbortSignal.timeout(10_000) }).catch(() => null);
+		if (!r?.ok) throw new Error(`no model answers at ${url}. Start the local one, or set MGS_MODEL_URL`);
+		model = ((await r.json()) as { data?: { id: string }[] }).data?.[0]?.id ?? 'default';
+	}
+	const messages = [{ role: 'system', content: system() }, { role: 'user', content: ask(readFileSync(briefFile, 'utf8'), brand, screens) }];
+	const rounds: PlanResult['rounds'] = [];
+	let best: { video: Video | null; problems: string[]; raw: unknown } = { video: null, problems: ['no answer yet'], raw: null };
+	let schema = true;
+	for (let n = 0; n < (o.rounds ?? 3); n++) {
+		let answer: string;
+		try {
+			answer = await chat(url, key, model, messages, schema);
+		} catch (e) {
+			if (!schema) throw e;
+			schema = false; // the server can't hold the answer to the schema: ask plainly, and let the checks catch what's wrong
+			answer = await chat(url, key, model, messages, schema);
+		}
+		let raw: unknown;
+		let found: { video: Video | null; problems: string[] };
+		try {
+			raw = jsonIn(answer);
+			found = problemsWith(raw, brand, screens);
+		} catch (e) {
+			raw = null;
+			found = { video: null, problems: [`the answer was not one JSON object: ${(e as Error).message}`] };
+		}
+		rounds.push({ problems: found.problems });
+		o.onRound?.(n + 1, found.problems);
+		if (found.video && (!best.video || found.problems.length <= best.problems.length)) best = { ...found, raw };
+		if (!found.problems.length) break;
+		messages.push({ role: 'assistant', content: answer }, { role: 'user', content: `Your video.json has these problems:\n${found.problems.map((p) => `- ${p}`).join('\n')}\n\nAnswer with the whole corrected video.json, and nothing else.` });
+	}
+	let written: string | null = null;
+	let backup: string | null = null;
+	if (best.video && !o.dryRun) {
+		const file = join(dir, 'video.json');
+		if (existsSync(file)) copyFileSync(file, (backup = join(dir, 'video.before-plan.json')));
+		writeFileSync(file, `${JSON.stringify(best.raw, null, 2)}\n`);
+		written = file;
+	}
+	return { written, backup, rounds, video: best.video, model, seconds: Math.round((performance.now() - t0) / 100) / 10 };
+}

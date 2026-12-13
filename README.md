@@ -38,6 +38,19 @@ the shot types. Tallyport is a fictional product.
 
 ![Frames from the example video](docs/assets/m1-tallyport.jpg)
 
+## For AI agents
+
+`pnpm mgs guide` is everything an agent needs, with topics for the files, 3D, custom scenes, craft and the checks. Every
+command takes `--json`, and edits take `--dry-run`. The same commands are offered two more ways:
+
+- **MCP** (Claude, ChatGPT, Cursor, Codex and others): add a server that runs `node <this folder>/apps/cli/src/main.ts mcp`.
+  The guide comes as the server's instructions, and every command is a tool.
+- **HTTP:** `pnpm mgs serve` answers on `http://127.0.0.1:5110/v1` (GET it for the commands; `POST /v1/<command>` with a JSON
+  body runs one; renders become jobs at `/v1/jobs/<id>`).
+
+`pnpm mgs plan <project>` writes `video.json` from `brief.md` with a model: by default a local one at
+`http://127.0.0.1:8081/v1`, or any OpenAI-compatible endpoint in `MGS_MODEL_URL` (a key, if it needs one, in `MGS_MODEL_KEY`).
+
 ## Contributing
 
 Run `pnpm check` before a pull request: it type-checks and runs every test (about five minutes, because it renders real

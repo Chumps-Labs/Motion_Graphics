@@ -11,6 +11,7 @@ import type { Finding } from './check.ts';
 import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
 import { fix } from './fix.ts';
 import { guide, TOPICS } from './guide.ts';
+import { plan } from './plan.ts';
 import { brandReport, exportFor, init, PRESETS, preview, storyboard } from './make.ts';
 
 export interface Result { data: unknown; text: string; /** 0 done, 1 the project has problems */ code: 0 | 1 }
@@ -188,6 +189,22 @@ export const COMMANDS: Command[] = [
 		run: async (i) => { const s = schemas[i.of](); return { data: s, text: JSON.stringify(s, null, 1), code: 0 }; },
 	}),
 ];
+
+COMMANDS.splice(COMMANDS.findIndex((c) => c.name === 'storyboard'), 0, command({
+	name: 'plan', summary: 'turn brief.md into video.json with a model: the local one, or any OpenAI-compatible endpoint', args: ['project'], edits: true, long: true,
+	input: z.strictObject({
+		project, dryRun,
+		url: z.url().optional().describe('an OpenAI-compatible endpoint, such as http://127.0.0.1:8081/v1; the default is MGS_MODEL_URL, else the local model. A key, if needed, comes from MGS_MODEL_KEY'),
+		model: z.string().optional().describe('the model\'s name, for servers that serve several'),
+		rounds: z.int().min(1).max(6).optional().describe('how many times problems go back to the model; the default is 3'),
+	}),
+	run: async (i, ctx) => {
+		const r = await plan(resolve(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
+		const left = r.rounds.at(-1)?.problems ?? [];
+		const shots = r.video ? r.video.shots.map((s) => `  ${s.id.padEnd(14)} ${s.type.padEnd(10)} ${s.beats} beats`).join('\n') : '';
+		return { data: { ok: !left.length && !!r.video, ...r }, text: [`${r.model}, ${r.rounds.length} round${r.rounds.length > 1 ? 's' : ''}, ${r.seconds} s`, shots, r.written ? `wrote ${r.written}${r.backup ? ` (the file before: ${r.backup})` : ''}` : r.video ? 'not written (--dry-run)' : 'nothing usable came back', ...(left.length ? ['still found:', ...left.map((p) => `  ${p}`)] : ['No problems found. Next: mgs storyboard, then mgs render.'])].filter(Boolean).join('\n'), code: left.length || !r.video ? 1 : 0 };
+	},
+}));
 
 COMMANDS.unshift(command({
 	name: 'guide', summary: 'how to make a video with mgs: start here (topics: spec, 3d, scenes, craft, checks, all)', args: ['topic'],

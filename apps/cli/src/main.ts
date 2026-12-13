@@ -11,7 +11,8 @@ const usage = (c: Command) => `mgs ${c.name}${(c.args ?? []).map((a) => ` <${a}>
 function help(c?: Command): string {
 	if (!c) {
 		const width = Math.max(...COMMANDS.map((x) => usage(x).length));
-		return ['mgs: launch videos, motion graphics in 2D and 3D, from a JSON file', '', ...COMMANDS.map((x) => `  ${usage(x).padEnd(width)}   ${x.summary}`), '',
+		return ['mgs: launch videos, motion graphics in 2D and 3D, from a JSON file', '', ...COMMANDS.map((x) => `  ${usage(x).padEnd(width)}   ${x.summary}`),
+			`  ${'mgs mcp'.padEnd(width)}   every command as a tool for MCP clients, over stdio`, `  ${'mgs serve [--port 5110]'.padEnd(width)}   every command over HTTP on 127.0.0.1, for the web app and other programs`, '',
 			'Every command takes --json (one JSON document on stdout) and --help. Start with: mgs guide',
 			'Exit codes: 0 done, 1 the project has problems, 2 wrong usage, 3 something broke.'].join('\n');
 	}
@@ -26,8 +27,18 @@ const [name, ...rest] = process.argv.slice(2);
 const c = name && !name.startsWith('-') ? commandNamed(name) : undefined;
 const json = process.argv.includes('--json');
 
-async function main(): Promise<number> {
+async function main(): Promise<number | 'serving'> {
 	if (!name || name === '--help' || name === '-h') { process.stdout.write(`${help()}\n`); return name ? 0 : 2; }
+	// These two serve the commands rather than being one; they keep running until stopped.
+	if (name === 'mcp') { const { serveMcp } = await import('@mgs/server/mcp'); await serveMcp(); return 'serving'; }
+	if (name === 'serve') {
+		const at = rest.indexOf('--port');
+		const port = at >= 0 ? Number(rest[at + 1]) : 5110;
+		if (!(port >= 5100 && port <= 5199)) throw new Usage('--port: a port from 5100 to 5199');
+		const { serveRest } = await import('@mgs/server/rest');
+		process.stdout.write(`${(await serveRest(port)).url}\n  GET it for the commands; POST /v1/<command> to run one. Stop with Ctrl+C.\n`);
+		return 'serving';
+	}
 	if (!c) throw new Usage(`Unknown command "${name}"`);
 	const fields = fieldsOf(c);
 	let parsed: ReturnType<typeof parseArgs>;
@@ -54,7 +65,7 @@ async function main(): Promise<number> {
 	return r.code;
 }
 
-main().then((code) => { if (!c?.serves) process.exitCode = code; }, (e: unknown) => {
+main().then((code) => { if (code !== 'serving' && !c?.serves) process.exitCode = code; }, (e: unknown) => {
 	const say = (data: unknown, text: string) => process.stdout.write(`${json ? JSON.stringify(data, null, 1) : text}\n`);
 	if (e instanceof SpecError) {
 		say({ ok: false, problems: e.problems }, e.problems.map((p) => `${p.path}: ${p.problem}${p.fix ? `\n  fix: ${p.fix}` : ''}`).join('\n'));
