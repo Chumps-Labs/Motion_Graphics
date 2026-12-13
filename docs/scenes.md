@@ -1,5 +1,8 @@
 # Custom shots: how to write a scene
 
+(The built-in shot types still cover common moments without code: `statement`, `ui` with `"device": "phone"` for mobile apps,
+`ui-layers`, `metric`, `clip`, `code` for a diff, and `end-card`. `mgs schema` lists them.)
+
 The built-in shot types cover common moments. When a film needs a picture that only makes sense for this one product, use a
 `custom` shot: the spec says when it plays and what it's for, and a file in the project folder draws it.
 

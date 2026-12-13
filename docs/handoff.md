@@ -22,6 +22,12 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
 4. `docs/progress.md`: M1 results, and bugs worth remembering.
 5. `docs/research/rubric.md` (v0.1) for scoring; `docs/legal/licences.md` for what may ship.
 
+## Commands
+
+`mgs check`, `mgs fix` (safe repairs), `mgs render`, `mgs still`, `mgs sheet` (`--cuts`, `--format 9:16`), `mgs capture <url>`,
+`mgs inspect`, `mgs schema`. Projects: `examples/tallyport` (shot types), `examples/lastgood` and `examples/even` (custom scenes,
+both formats).
+
 ## Open questions after M2
 
 - What decided the owner's choice: the story, the motion, the sound, or something else?
