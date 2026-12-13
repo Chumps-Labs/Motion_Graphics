@@ -284,6 +284,28 @@ The owner stopped M3 after all seven steps were built. The one verdict given: th
 the previous version, made with the built-in shot types. Only the rebuild's zipper effect was better. So custom scenes don't win
 by default; Lastgood's did, Tallyport's didn't. Paused before M4 until the owner says go.
 
+### M4: agents (started 2026-12-13, on the owner's word)
+
+Any AI agent, and our own planner, can make a video end to end. In order:
+
+1. **One command layer:** each command is defined once in `packages/studio`, with its name, a line on what it does, its input
+   as a schema, whether it edits (and so takes `--dry-run`), and a handler that returns JSON. The CLI, the MCP server and the
+   REST API are generated from it, so they can't drift apart.
+2. **The missing commands:** `init` (a starter project), `brand` (show or check the brand kit; `--from <url>` captures it),
+   `brief` (write or show the brief), `plan` (brief to video.json), `storyboard` (one real frame per shot, approved before
+   rendering), `preview` (a player page on a local port that plays the film live), `export` (platform presets: YouTube, X,
+   LinkedIn, Reels and TikTok, Product Hunt, App Store previews, web hero loops) and `guide`.
+3. **`guide`:** everything an agent with no other docs needs: the workflow, the commands, the spec with an example of every
+   shot type (built from the schema's own descriptions, so it can't go stale), when to use 2D or 3D, custom scenes and their
+   toolkit, the craft rules, what each check means, and the exit codes. Topics: `spec`, `scenes`, `3d`, `craft`.
+4. **The planner:** `mgs plan` sends the brief, the guide and the project's screens to any OpenAI-compatible model (the local
+   Qwen by default) and gets video.json back. Errors from the schema and the checker go back to the model, at most three
+   rounds. A small model uses the built-in shot types only; custom scenes are for agents that can write and look at code.
+5. **MCP and REST:** `mgs mcp` serves every command as a tool over stdio, with the guide as its instructions. `apps/server`
+   serves the same commands over HTTP on 127.0.0.1:5110; renders run as jobs. Auth and billing are interfaces, switched off.
+6. **The exit test:** a fresh Claude agent with only `mgs guide` and a one-paragraph brief for a new fictional product makes a
+   video with the CLI; then the local model makes one from the same brief through `mgs plan`. The owner judges both.
+
 ## 11. What "top-notch" means, in numbers
 
 | Measure | Target | Today |
@@ -322,7 +344,7 @@ fails the build if a GPL or unknown licence enters the product.
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **Now:** paused after M3. Say go for M4 when ready.
+1. **Now:** M4 is under way (since 2026-12-13).
 2. **Music:** decided for now: our own generated music, with recorded drums. CC0 tracks remain an option per video.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.

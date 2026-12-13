@@ -3,6 +3,11 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — The owner's verdict: mixed 2D and 3D is better; M4 starts
+
+- **The mixed Tallyport beat the 2D original,** in the owner's words: "The mixed one is better." 3D in the right shots stays.
+- **M3 is closed;** the owner said go for M4.
+
 ## 2026-12-13 — 2D and 3D, mixed shot by shot
 
 - **The owner's verdict on the 3D proof:** almost perfect. They asked for 2D and 3D mixed freely in any film, the model making
