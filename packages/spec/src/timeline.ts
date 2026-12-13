@@ -5,7 +5,7 @@ import type { Brand, CueKind, Format, Shot, Video } from './schema.ts';
 
 // ---------------------------------------------------------------- captured screens
 export interface Region { name: string; /** regions that belong together, like the rows of a list; usable as a target */ group?: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
-export interface ScreenText { text: string; px: number; rect: Rect }
+export interface ScreenText { text: string; px: number; rect: Rect; /** as the page drew it, so a live copy can take over from the picture */ font?: string; weight?: number; color?: string; track?: number }
 export interface Screen { name: string; width: number; height: number; /** captured pixels per CSS px */ scale: number; base: string; regions: Region[]; texts: ScreenText[] }
 export type ScreenMap = Record<string, Screen>;
 /** The regions a name in a spec stands for: one region, or a whole group. */

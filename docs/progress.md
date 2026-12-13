@@ -3,6 +3,18 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — Music: two ways to better, with examples
+
+- **The owner's verdict on the music:** okay, but not the best. They asked for both routes, with examples, and then M3.
+- **Our own music** now uses real drum recordings (CC0, `packages/engine/assets/drums`) instead of drums made from noise.
+- **Recorded tracks:** a video can use a CC0 track, fitted to its tempo, bars and plan. Two candidates from OpenGameArt: "Funky House"
+  (128 BPM, A minor) and "Rhythm Garden" (116 BPM, D minor). Tempo, downbeat and key were measured, and checked against the kicks.
+- **Fixed:** FFmpeg's tempo stretch moved sound 18 ms early (now measured and corrected); with dense music the limiter left the mix
+  under -14 LUFS (now measured again after limiting).
+- **Openverse** showed a bot check after too many searches; I stopped instead of getting around it, and used OpenGameArt's pages.
+- **To compare:** `D:\MotionSaaS\m2b\music\index.html`, the Lastgood film with each of the three soundtracks.
+- **Checks:** 38 of 38 tests pass.
+
 ## 2026-12-13 — M2 passed: the owner picked our film
 
 - **The owner watched both Lastgood films and picked ours over the HyperFrames one.** The page named the makers, since both films

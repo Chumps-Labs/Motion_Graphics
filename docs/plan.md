@@ -244,10 +244,26 @@ Quality risk first, web app last. Each milestone ends with its test passing.
 |---|---|---|
 | **M1 Engine slice** | spec v1, five shot types, own renderer, automatic sound, static checks, `render` and `check` commands | one JSON file renders a 20 s video in 16:9 and 9:16; a screen recording plays frame-exact inside it; two software renders match at ≥ 60 dB |
 | **M2 Quality gate: stop or go** | the SaaS demo, finished properly; the same brief made with HyperFrames by a separate strong agent | **the owner** watches both without labels, picks the better one, and says go or stop |
-| **M3 Full library** | the other shot types, URL capture, repair loop, the mobile and dev-tool demos | the owner approves all three demos (20–45 s, 16:9 and 9:16) |
+| **M3 Full library** | see "M3, as replanned" below | the owner approves all three demos (20–45 s, 16:9 and 9:16) |
 | **M4 Agents** | full CLI, `guide`, MCP, REST | **a fresh agent with only `guide` makes a valid video that the owner would accept**; repeated with the small local model |
 | **M5 Web app** | projects to export in the browser; auth, billing and queue present but off | a non-editor path from brief to download works end to end |
 | **M6 Release check** | one command: types, tests, golden frames, licence audit | it passes on a clean machine |
+
+### M3, as replanned after M2 (2026-12-13)
+
+M2 was won by motion, effects and pictures made for the one video (the owner's words), so custom shots are now the main tool and
+the shot types are for common moments and weaker models. In order:
+
+1. **Music:** a recorded CC0 track can replace our own music, fitted to the video's tempo and plan; our generator gets real drum
+   recordings. The owner picks by ear from one film with three soundtracks.
+2. **Every format:** custom scenes lay themselves out for 9:16 as well, and the checker covers both. Lastgood in 9:16 first.
+3. **A toolkit from what the films needed:** camera paths with straight zooms, floods, rounded lines, live text over captured
+   pictures, colour worlds.
+4. **The three demos:** SaaS (Tallyport, rebuilt with custom shots), developer tool (Lastgood), and a new mobile app with phone
+   screens. Each in 16:9 and 9:16.
+5. **URL capture:** `mgs capture <url>` takes screenshots, regions and the brand kit from a public page, with the safety rules in §8.
+6. **The repair loop:** typed fixes for what the checker finds, at most three rounds; for custom scenes it reports instead.
+7. **Shot types** that the demos keep needing, such as a phone and a code diff.
 
 ## 11. What "top-notch" means, in numbers
 

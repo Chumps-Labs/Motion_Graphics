@@ -1,7 +1,17 @@
 // Our own music, written for one video: its tempo, its length and its shots. Quiet under the hook, full when the product
 // appears, thinner under a number, and one last chord that rings out under the logo.
 import type { Timeline, TShot, Video } from '@mgs/spec';
-import { add, filter, filterStereo, hit, midi, noise, peakOf, pingPong, random, reverb, saw, shape, silence, SR, type Stereo } from './dsp.ts';
+import { join } from 'node:path';
+import { add, filter, filterStereo, hit, midi, noise, peakOf, pingPong, random, readWav, reverb, saw, shape, silence, SR, type Stereo } from './dsp.ts';
+
+/** Recorded drum hits (CC0, see assets/drums/manifest.json). They sound far more like music than drums made from noise. */
+const DRUMS = Object.fromEntries(['kick', 'snare', 'hat', 'open-hat', 'shaker'].map((n) => [n, readWav(join(import.meta.dirname, '../../assets/drums', `${n}.wav`))]));
+/** The same hit, a little different each time it's played, like a drummer's. */
+const varied = (x: Stereo, rnd: () => number, by = 0.03): Stereo => {
+	const r = 1 + (rnd() - 0.5) * by;
+	const read = (c: Float32Array) => Float32Array.from({ length: Math.floor(c.length / r) }, (_, i) => { const p = i * r; const k = Math.floor(p); return c[k] + ((c[k + 1] ?? 0) - c[k]) * (p - k); });
+	return { l: read(x.l), r: read(x.r) };
+};
 
 type Mood = Video['music']['mood'];
 /** Chords as [bass note, ...voicing], in semitones above the key's root. One chord per bar. */
@@ -55,11 +65,12 @@ export function compose(tl: Timeline, opt: Video['music']): Score {
 	const [drums, bass, stabs, pad, bells] = Array.from({ length: 5 }, () => silence(n));
 
 	// ---- drums
-	const kick = kickDrum();
+	const kick = DRUMS.kick;
 	const clap = clapSound(rnd);
-	const hats = Array.from({ length: 4 }, () => hat(rnd, 0.028));
-	const open = hat(rnd, 0.11);
-	const shaker = shape(filter(noise(0.09, rnd), 'band', 6200, 0.9), (t) => Math.sin(Math.min(1, t / 0.07) * Math.PI) ** 2);
+	const snare = DRUMS.snare;
+	const hats = Array.from({ length: 4 }, () => varied(DRUMS.hat, rnd, 0.06));
+	const open = DRUMS['open-hat'];
+	const shaker = DRUMS.shaker;
 	const kicks: number[] = [];
 	const steps = Math.floor(end / six + 1e-6);
 	for (let k = 0; k < steps; k++) {
@@ -71,7 +82,7 @@ export function compose(tl: Timeline, opt: Video['music']): Score {
 			add(drums, kick, t, lv >= 3 ? 0.6 : 0.42);
 			kicks.push(t);
 		}
-		if (lv >= 3 && (s === 4 || s === 12)) add(drums, clap, t, 0.62);
+		if (lv >= 3 && (s === 4 || s === 12)) { add(drums, snare, t, 0.55); add(drums, clap, t, 0.3); }
 		if (lv >= 2) add(drums, hats[k % 4], t + (s % 2 ? six * 0.1 : 0), [0.4, 0.17, 0.32, 0.22][s % 4] * (0.85 + rnd() * 0.3) * lift, s % 4 === 2 ? 0.25 : -0.2);
 		if (lv >= 3 && s % 4 === 2) add(drums, open, t, 0.26 * lift, 0.3);
 		if (lv >= 4) add(drums, shaker, t - 0.03, s % 4 === 2 ? 0.3 : 0.15, -0.45);
@@ -171,21 +182,10 @@ export function compose(tl: Timeline, opt: Video['music']): Score {
 }
 
 // ---------------------------------------------------------------- instruments
-function kickDrum(): Float32Array {
-	const x = new Float32Array(0.34 * SR);
-	let ph = 0;
-	for (let i = 0; i < x.length; i++) {
-		const t = i / SR;
-		ph += (46 + 118 * Math.exp(-t / 0.022) + 24 * Math.exp(-t / 0.09)) / SR;
-		x[i] = Math.tanh(1.6 * Math.sin(2 * Math.PI * ph)) * Math.min(1, t / 0.001) * Math.exp(-t / 0.115) + 0.18 * Math.exp(-t / 0.0022) * Math.sin(2 * Math.PI * 1900 * t);
-	}
-	return x;
-}
 function clapSound(rnd: () => number): Stereo {
 	const make = () => shape(filter(filter(noise(0.26, rnd), 'band', 1750, 0.8), 'high', 700), (t) => [0, 0.011, 0.021].reduce((v, d) => Math.max(v, t >= d ? Math.exp(-(t - d) / 0.006) : 0), t > 0.021 ? 0.75 * Math.exp(-(t - 0.021) / 0.062) : 0));
 	return { l: make(), r: make() };
 }
-const hat = (rnd: () => number, decay: number) => shape(filter(filter(noise(decay * 6, rnd), 'high', 7800, 0.9), 'high', 6000), hit(0.0006, decay));
 
 function bassNote(hz: number, len: number): Float32Array {
 	const x = new Float32Array((len + 0.06) * SR);

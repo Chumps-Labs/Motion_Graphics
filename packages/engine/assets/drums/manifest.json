@@ -1,0 +1,10 @@
+{
+  "about": "Drum hits for our generated music. From the pack \"52 CC0 drums and synths\" by fvcalderan (made on a Roland MC-101), https://opengameart.org/content/52-cc0-drums-and-synths. Licence: CC0 1.0. Trimmed of leading silence, converted to 48 kHz mono, peaks set per file. Downloaded 2026-12-13.",
+  "files": {
+    "kick.wav": "kick8.ogg",
+    "snare.wav": "snare1.ogg",
+    "hat.wav": "hihat-closed.ogg",
+    "open-hat.wav": "hihat-open1.ogg",
+    "shaker.wav": "shaker.ogg"
+  }
+}

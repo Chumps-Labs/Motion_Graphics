@@ -164,9 +164,70 @@ export function Hand({ t, from, stops, clicks = [], exit, size = 134, dark = tru
 	);
 }
 
+/**
+ * A text from a captured screen, drawn live exactly where the picture has it, so the camera can go much closer than the picture
+ * allows. `at` is where the window stands and `w` its width. `children` may change the words, for a number that counts.
+ */
+export function PageText({ screen, text, at, w, color, children, style }: { screen: Screen; text: string; at: { x: number; y: number }; w: number; color?: string; children?: string; style?: CSSProperties }) {
+	const found = screen.texts.find((x) => x.text === text);
+	if (!found) throw new Error(`screen "${screen.name}" has no text "${text}"`);
+	const k = w / screen.width;
+	const size = found.px * k;
+	return (
+		<div style={{ position: 'absolute', left: at.x + found.rect.x * k, top: at.y + (found.rect.y + found.rect.h / 2) * k - size * 0.6, ...style }}>
+			<Text size={size} font={found.font} weight={found.weight} track={found.track ?? 0} color={color ?? found.color ?? '#000'} reads={children ?? text} style={{ lineHeight: 1.2 }}>{children ?? text}</Text>
+		</div>
+	);
+}
+
 // ---------------------------------------------------------------- frames and paint
 /** A full-frame layer. */
 export const Fill = ({ color, children, style }: { color?: string; children?: ReactNode; style?: CSSProperties }) => <div style={{ position: 'absolute', inset: 0, background: color, ...style }}>{children}</div>;
+
+export interface Shot3 { x: number; y: number; z: number }
+/**
+ * Where the camera is at time t, going from one stop to the next. Each stop says where it looks, how close, and the seconds it
+ * leaves and arrives. Zooms are exponential and the course straight, so nothing seems to slide sideways while it grows.
+ */
+export function cameraPath(t: number, start: Shot3, stops: (Shot3 & { from: number; to: number })[], e: Ease = ease.camera): Shot3 {
+	const cam = { ...start };
+	for (const s of stops) {
+		const p = e(clamp((t - s.from) / (s.to - s.from)));
+		const z = cam.z * (s.z / cam.z) ** p;
+		const g = Math.abs(s.z - cam.z) < 1e-3 ? p : (1 / cam.z - 1 / z) / (1 / cam.z - 1 / s.z);
+		cam.x = lerp(cam.x, s.x, g);
+		cam.y = lerp(cam.y, s.y, g);
+		cam.z = z;
+	}
+	return cam;
+}
+
+/** Where a world point appears on the canvas through a camera. */
+export const onScreen = (f: Frame, cam: Shot3, p: { x: number; y: number }) => ({ x: f.w / 2 + (p.x - cam.x) * cam.z, y: f.h / 2 + (p.y - cam.y) * cam.z });
+
+/** A circle of colour that opens from, or closes into, a point: 0 is a circle of radius `r`, 1 covers the frame. */
+export function Flood({ f, x, y, r = 0, p, color }: { f: Frame; x: number; y: number; r?: number; p: number; color: string }) {
+	const far = Math.max(...[[0, 0], [f.w, 0], [0, f.h], [f.w, f.h]].map(([a, b]) => Math.hypot(a - x, b - y))) + 4;
+	const R = lerp(r, far, p);
+	return R <= 0 ? null : <div style={{ position: 'absolute', left: x - R, top: y - R, width: R * 2, height: R * 2, borderRadius: '50%', background: color }} />;
+}
+
+/** An SVG path through points, with corners rounded by up to `r`. */
+export function rounded(ps: [number, number][], r = 0): string {
+	if (ps.length < 2) return '';
+	let d = `M${ps[0][0].toFixed(2)} ${ps[0][1].toFixed(2)}`;
+	for (let i = 1; i < ps.length - 1; i++) {
+		const [[ax, ay], [bx, by], [cx, cy]] = [ps[i - 1], ps[i], ps[i + 1]];
+		const [la, lc] = [Math.hypot(ax - bx, ay - by) || 1, Math.hypot(cx - bx, cy - by) || 1];
+		const k = Math.min(r, la / 2, lc / 2);
+		d += ` L${(bx + ((ax - bx) / la) * k).toFixed(2)} ${(by + ((ay - by) / la) * k).toFixed(2)} Q${bx.toFixed(2)} ${by.toFixed(2)} ${(bx + ((cx - bx) / lc) * k).toFixed(2)} ${(by + ((cy - by) / lc) * k).toFixed(2)}`;
+	}
+	const [x, y] = ps[ps.length - 1];
+	return `${d} L${x.toFixed(2)} ${y.toFixed(2)}`;
+}
+
+/** A full-frame SVG layer, for lines and shapes in canvas pixels. */
+export const Svg = ({ f, children }: { f: Frame; children: ReactNode }) => <svg width={f.w} height={f.h} viewBox={`0 0 ${f.w} ${f.h}`} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>{children}</svg>;
 
 /** A world seen through a camera: the world point cx, cy sits in the middle of the frame, z times as large. */
 export const Camera = ({ f, cx = f.w / 2, cy = f.h / 2, z = 1, turn = 0, children }: { f: Frame; cx?: number; cy?: number; z?: number; turn?: number; children: ReactNode }) => (

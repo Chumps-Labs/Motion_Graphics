@@ -21,7 +21,7 @@ export async function render(path: string, o: RenderOpts = {}): Promise<RenderRe
 	const videos: RenderReport['videos'] = [];
 	for (const format of formats) {
 		const tl = await timelineOf(p, format);
-		const audio = await mix(tl, p.video.music, p.sounds);
+		const audio = await mix(tl, p.video.music, p.sounds, p.track);
 		const out = join(dir, `${slug(p.video.title)}-${format.replace(':', 'x')}${o.quality === 'draft' ? '-draft' : ''}.mp4`);
 		const r = await renderVideo({ timeline: tl, assets: p.assets, out, audio: audio.path, quality: o.quality, gl: o.gl, workers: o.workers, cache: o.cache, onProgress: (d, t) => o.onProgress?.(format, d, t) });
 		findings.push(...(await verifyFile(out, tl)));

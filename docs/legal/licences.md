@@ -29,6 +29,8 @@ Studio (9 Dec 2026, read-only).
 | A customer's brand font | theirs | only if they confirm they hold a licence | otherwise use the closest OFL font |
 | Sound effects (owner's 206 files) | CC0 or our own, per `catalog.json` | yes | keep source, author, URL and licence per file |
 | HyperFrames' bundled sounds | [Pixabay Content License](https://pixabay.com/service/license-summary/) (terms checked 2026-12-13) | yes, mixed into a film | the files may not be shared on their own, so they never go into git or the product. `examples/lastgood` lists them in `sounds/manifest.json`; without them our own effects play |
+| CC0 music tracks ("Funky House", "Rhythm Garden") | CC0 1.0, as stated on their OpenGameArt pages (read 2026-12-13) | yes | recorded per project in `music/manifest.json` (title, creator, source, licence); the files stay out of git because of their size |
+| Drum hits in our generated music | CC0 1.0, ["52 CC0 drums and synths"](https://opengameart.org/content/52-cc0-drums-and-synths) by fvcalderan | yes | five files in `packages/engine/assets/drums`, with a manifest |
 | Our generated music | ours | yes | record the generator version and seed |
 | Free music from others | **CC0 only** for now | yes, per track | a record per track: source, licence, URL, date, and a copy of the licence text. CC-BY would force a credit into every customer's video. "Free" libraries (Pixabay, Mixkit, YouTube Audio Library) don't grant a platform the right to pass tracks on |
 | Paid music catalogue | by quote | owner's decision | Epidemic Sound or Soundstripe have platform terms; contacting them needs the owner's OK |

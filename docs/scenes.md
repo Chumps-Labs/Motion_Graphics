@@ -81,7 +81,10 @@ finished films. Break one on purpose, not by accident.
 - **Product:** `Product` is the whole window, and can swap to another screen region by region. `Piece` is one region on its own.
   `regionRect` says where a region is. `Hand` is a large pointer with a path and clicks. `screen.texts` says where every text on
   the page is, so a live copy can take over from the picture.
-- **Frame:** `Fill`, `Camera`, `Logo`, `tint`, `contrast`.
+- **Camera:** `cameraPath(t, start, stops)` goes from stop to stop with straight zooms; `onScreen` says where a world point lands.
+  `PageText` draws a text of a captured screen live, exactly where the picture has it, so the camera can dive far into it.
+- **Frame:** `Fill`, `Camera`, `Flood` (a circle of colour opening from a point), `rounded` (a line through points), `Svg`,
+  `Logo`, `tint`, `contrast`.
 - **Sounds:** `whoosh`, `swish`, `click`, `pop`, `tick`, `riser`, `impact`, `chime`, `confirm`, `bloom`, `note` (climbs with `step`),
   `alert`, `drop` (falls with `step`). `at` is when the sound is loudest.
 - **Music:** `energy` (0 sparse to 4 full, over time), `hush` (silences), `home` (the home chord lands here; use a downbeat) and
@@ -96,6 +99,13 @@ a recording that may not be shared can stay out of git.
 ```json
 [{ "kind": "pop", "file": "pop.wav", "gain": 1.2, "length": 0.5, "source": "where it's from", "licence": "CC0" }]
 ```
+
+## Recorded music
+
+Instead of our own music, a video can use a recorded track: `"music": { "bpm": 120, "track": "song.mp3" }` in video.json, and
+an entry in `music/manifest.json` with its tempo, first downbeat, key, source and licence (CC0 only for now). The engine stretches it
+to the video's tempo without changing its pitch, puts its downbeats on the video's, and follows the scenes' plan: quieter where they
+ask for less, silent in their pauses, fading at the end. Our effects are tuned to its key.
 
 ## Look at it
 

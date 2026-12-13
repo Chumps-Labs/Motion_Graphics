@@ -99,6 +99,7 @@ export const Video = z.strictObject({
 		bpm: z.int().min(80).max(140).default(120),
 		mood: z.enum(['bright', 'calm', 'driving']).default('bright'),
 		seed: z.int().default(1).describe('change it for a different arrangement'),
+		track: z.string().min(1).optional().describe('a recorded track from music/manifest.json, by file name, instead of our own music'),
 	}).prefault({}),
 	shots: z.array(Shot).min(1).max(30),
 }).describe('A launch video');
@@ -146,6 +147,20 @@ export const Sounds = z.array(z.strictObject({
 	licence: name('its licence'),
 }));
 export type Sounds = z.infer<typeof Sounds>;
+
+/** music/manifest.json: recorded tracks a video may use, each with what the engine needs to fit it, and where it's from. */
+export const Tracks = z.array(z.strictObject({
+	file: name('audio file in the music folder'),
+	title: name('its title'),
+	bpm: z.number().min(40).max(220).describe('its tempo; the engine stretches it to the video\'s, keeping the pitch'),
+	downbeat: z.number().min(0).describe('the second of its first downbeat'),
+	key: z.string().regex(/^[A-G][#b]? (major|minor)$/, 'like "A minor" or "F# major"').describe('its key, so effects are in tune with it'),
+	skip: z.int().min(0).default(0).describe('bars to skip before the video starts'),
+	source: name('where it comes from'),
+	creator: name('who made it'),
+	licence: z.literal('CC0').describe('only CC0 for now: nothing to credit, nothing to ask'),
+}));
+export type Tracks = z.infer<typeof Tracks>;
 
 export const videoJsonSchema = () => z.toJSONSchema(Video, { io: 'input' });
 export const brandJsonSchema = () => z.toJSONSchema(Brand, { io: 'input' });

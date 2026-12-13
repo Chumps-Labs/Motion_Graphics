@@ -1,4 +1,4 @@
-import { Camera, clamp, ease, Fill, Hand, lerp, Product, prog, scene, Text, tint, Title, tap } from 'mgs';
+import { Camera, cameraPath, clamp, ease, Fill, Hand, lerp, Product, prog, scene, Text, tint, Title, tap } from 'mgs';
 import { NUMBER } from './halves.tsx';
 import { GREEN, INK, onPage, WINDOW } from './parts.tsx';
 
@@ -25,19 +25,11 @@ export default scene({
 	draw: ({ t, now, b, f, screens, brand }) => {
 		const line = screens.alert.texts.find((x) => x.text === HEADLINE)!.rect;
 		const small = onPage(line.x, line.y + line.h / 2);
-		const cam = { x: f.w / 2, y: f.h / 2, z: 1 };
-		for (const s of [
-			{ from: 2.3, to: 3.4, x: BUTTON.x - 60, y: BUTTON.y + 70, z: 2.5 },
-			{ from: 4.4, to: 5.5, x: LIST.x, y: LIST.y, z: 1.85 },
-			{ from: IN[0], to: IN[1], x: small.x - (NUMBER.x - 960) / DIVE, y: small.y - (NUMBER.y + NUMBER.size * 0.52 - 540) / DIVE, z: DIVE },
-		]) {
-			const p = prog(t, b(s.from), b(s.to) - b(s.from), ease.camera);
-			const z = cam.z * (s.z / cam.z) ** p;
-			const g = Math.abs(s.z - cam.z) < 0.01 ? p : (1 / cam.z - 1 / z) / (1 / cam.z - 1 / s.z); // a straight course while zooming
-			cam.x = lerp(cam.x, s.x, g);
-			cam.y = lerp(cam.y, s.y, g);
-			cam.z = z;
-		}
+		const cam = cameraPath(t, { x: f.w / 2, y: f.h / 2, z: 1 }, [
+			{ from: b(2.3), to: b(3.4), x: BUTTON.x - 60, y: BUTTON.y + 70, z: 2.5 },
+			{ from: b(4.4), to: b(5.5), x: LIST.x, y: LIST.y, z: 1.85 },
+			{ from: b(IN[0]), to: b(IN[1]), x: small.x - (NUMBER.x - 960) / DIVE, y: small.y - (NUMBER.y + NUMBER.size * 0.52 - 540) / DIVE, z: DIVE },
+		]);
 		const click = b(CLICK);
 		const rise = prog(t, -0.14, 0.8, ease.expo);
 		const dive = prog(t, b(IN[0]), b(IN[1]) - b(IN[0]), ease.camera);

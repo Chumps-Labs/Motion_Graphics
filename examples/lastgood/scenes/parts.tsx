@@ -1,26 +1,12 @@
 // What the scenes share: the line, the clock and the commits.
-import type { ReactNode } from 'react';
-import { lerp, Scenery, Text, type Frame } from 'mgs';
+import { Scenery, Text } from 'mgs';
 
 export const RED = '#FF4D2E', GREEN = '#12B76A', INK = '#0C1512', PAPER = '#EEF3F0', MIST = '#8FA39A';
 
 // ---------------------------------------------------------------- the line
 export const LINE = { y: 936, w: 16 }; // where it rests under the clock
 
-/** A path through points, with rounded corners. */
-export function path(ps: [number, number][], r = 0): string {
-	if (ps.length < 2) return '';
-	let d = `M${ps[0][0].toFixed(2)} ${ps[0][1].toFixed(2)}`;
-	for (let i = 1; i < ps.length - 1; i++) {
-		const [[ax, ay], [bx, by], [cx, cy]] = [ps[i - 1], ps[i], ps[i + 1]];
-		const [la, lc] = [Math.hypot(ax - bx, ay - by) || 1, Math.hypot(cx - bx, cy - by) || 1];
-		const k = Math.min(r, la / 2, lc / 2);
-		d += ` L${(bx + ((ax - bx) / la) * k).toFixed(2)} ${(by + ((ay - by) / la) * k).toFixed(2)} Q${bx.toFixed(2)} ${by.toFixed(2)} ${(bx + ((cx - bx) / lc) * k).toFixed(2)} ${(by + ((cy - by) / lc) * k).toFixed(2)}`;
-	}
-	const [x, y] = ps[ps.length - 1];
-	return `${d} L${x.toFixed(2)} ${y.toFixed(2)}`;
-}
-export const Svg = ({ f, children }: { f: Frame; children: ReactNode }) => <svg width={f.w} height={f.h} viewBox={`0 0 ${f.w} ${f.h}`} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>{children}</svg>;
+export { rounded as path, Svg } from 'mgs';
 
 // ---------------------------------------------------------------- the clock
 export const CLOCK = { x: 118, y: 92, size: 560 };
@@ -78,9 +64,4 @@ export function snake(n: number, box: { x: number; y: number; w: number; h: numb
 }
 export const Ring = ({ x, y, r, w, color, inside }: { x: number; y: number; r: number; w: number; color: string; inside: string }) => (r > 0.2 ? <circle cx={x} cy={y} r={r} fill={inside} stroke={color} strokeWidth={w} /> : null);
 
-/** A circle of colour that opens from, or closes into, a point. `p` 0 is the small circle, 1 covers the frame. */
-export function Flood({ f, x, y, r = 0, p, color }: { f: Frame; x: number; y: number; r?: number; p: number; color: string }) {
-	const far = Math.max(...[[0, 0], [f.w, 0], [0, f.h], [f.w, f.h]].map(([a, b]) => Math.hypot(a - x, b - y))) + 4;
-	const R = lerp(r, far, p);
-	return R <= 0 ? null : <div style={{ position: 'absolute', left: x - R, top: y - R, width: R * 2, height: R * 2, borderRadius: '50%', background: color }} />;
-}
+export { Flood } from 'mgs';

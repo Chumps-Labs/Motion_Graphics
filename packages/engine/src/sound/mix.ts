@@ -6,6 +6,7 @@ import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
 import { add, filter, hit, limit, midi, noise, random, readWav, reverb, shape, silence, SR, writeWav, type Stereo } from './dsp.ts';
 import { bell, compose } from './music.ts';
 import { envelope, loadRecording, pitched, type Recording, type SoundFile } from './recordings.ts';
+import { trackBed, type Track } from './track.ts';
 
 const DIR = join(import.meta.dirname, '../../assets/sfx');
 const SAMPLES = (JSON.parse(readFileSync(join(DIR, 'manifest.json'), 'utf8')) as { file: string; kind: CueKind }[]);
@@ -140,16 +141,16 @@ export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 export interface MixResult { path: string; lufs: number; peakDb: number }
 
 /** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7). Cached by content. */
-export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = []): Promise<MixResult> {
-	const code = ['dsp', 'music', 'mix', 'recordings'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
-	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), JSON.stringify([sounds.map(({ path: _, ...s }) => s), tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
+export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
+	const code = ['dsp', 'music', 'mix', 'recordings', 'track'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
+	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {
 		mkdirSync(dir, { recursive: true });
 		const total = tl.frames / tl.fps;
 		const own = await Promise.all(sounds.map(loadRecording));
-		const score = compose(tl, music);
+		const score = track ? await trackBed(tl, track) : compose(tl, music);
 		const out = silence(total);
 		add(out, score.music, 0, 0.8);
 		const rnd = random(music.seed + 101);
@@ -166,16 +167,19 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 		// Two passes: measure, then one constant gain (linear), so nothing pumps.
 		const m = loudness(raw);
 		const part = join(dir, `${id}.part.wav`);
-		const gain = -14 - m.lufs;
+		let gain = -14 - m.lufs;
 		// AAC makes sharp peaks higher, by up to 2 dB. So listen to the encoded sound, and lower the ceiling until it passes.
 		const probe = join(dir, `${id}.probe.m4a`);
-		for (let ceiling = -1.6, tries = 0; tries < 4; tries++) {
+		// The limiter takes loudness away from dense music, so the level is checked again too.
+		for (let ceiling = -1.6, tries = 0; tries < 6; tries++) {
 			const loud = gain > ceiling - m.peakDb;
 			await ffmpeg(['-y', '-i', raw, '-af', loud ? `volume=${gain}dB,alimiter=limit=${10 ** (ceiling / 20)}:attack=3:release=60:level=disabled` : `volume=${gain}dB`, '-ar', String(SR), '-c:a', 'pcm_s24le', part]);
 			await ffmpeg(['-y', '-i', part, ...AAC, probe]);
-			const over = loudness(probe).peakDb + 1.1;
-			if (over <= 0) break;
-			ceiling -= over + 0.1;
+			const heard = loudness(probe);
+			const over = heard.peakDb + 1.1;
+			if (over > 0) ceiling -= over + 0.1;
+			else if (heard.lufs < -14.5) gain += -14 - heard.lufs;
+			else break;
 		}
 		rmSync(probe, { force: true });
 		renameSync(part, path);

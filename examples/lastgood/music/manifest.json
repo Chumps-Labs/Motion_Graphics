@@ -1,0 +1,4 @@
+[
+  { "file": "funky-house.mp3", "title": "Funky House", "bpm": 128, "downbeat": 0.052, "key": "A minor", "skip": 3, "creator": "Of Far Different Nature", "source": "https://opengameart.org/content/funky-house", "licence": "CC0" },
+  { "file": "rhythm-garden.ogg", "title": "Rhythm Garden", "bpm": 116, "downbeat": 0.264, "key": "D minor", "skip": 28, "creator": "congusbongus", "source": "https://opengameart.org/content/rhythm-garden", "licence": "CC0" }
+]

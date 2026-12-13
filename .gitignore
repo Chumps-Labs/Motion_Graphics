@@ -53,3 +53,10 @@ tmp/
 # Recordings whose licence allows use in videos but not sharing the files. sounds/manifest.json says where to get them.
 examples/*/sounds/*
 !examples/*/sounds/manifest.json
+
+# CC0 drum hits that our generated music uses (see packages/engine/assets/drums/manifest.json)
+!packages/engine/assets/drums/*.wav
+
+# CC0 music: free to share, but heavy. music/manifest.json says where each track comes from.
+examples/*/music/*
+!examples/*/music/manifest.json

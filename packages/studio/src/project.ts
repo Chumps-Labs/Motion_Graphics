@@ -2,11 +2,11 @@
 // sounds/manifest.json for recordings.
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
-import { buildScenes, fileHash, prepareClip, withStage, type Assets, type SoundFile } from '@mgs/engine';
-import { Brand, checkReferences, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
+import { buildScenes, fileHash, prepareClip, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
+import { Brand, checkReferences, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 
-export interface Project { dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; sounds: SoundFile[]; /** recordings the manifest names that aren't there */ missingSounds: string[]; assets: Assets }
+export interface Project { dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; sounds: SoundFile[]; track?: Track; /** recordings the manifest names that aren't there */ missingSounds: string[]; assets: Assets }
 
 function json(dir: string, name: string, fallback?: unknown): unknown {
 	const path = join(dir, name);
@@ -55,9 +55,20 @@ export async function openProject(path: string): Promise<Project> {
 	const listed = inFile('sounds/manifest.json', () => parseWith(Sounds, json(dir, 'sounds/manifest.json', []))).map((s) => ({ ...s, path: join(dir, 'sounds', s.file) }));
 	const sounds = listed.filter((s) => existsSync(s.path)).map(({ kind, path, gain, length }) => ({ kind, path, gain, length }));
 	const missingSounds = listed.filter((s) => !existsSync(s.path)).map((s) => s.file);
+	let track: Track | undefined;
+	if (video.music.track) {
+		const meta = inFile('music/manifest.json', () => parseWith(Tracks, json(dir, 'music/manifest.json', []))).find((m) => m.file === video.music.track);
+		if (!meta) throw new SpecError([{ path: 'video.json: music.track', problem: `"${video.music.track}" isn't in music/manifest.json`, fix: 'add it there, with its tempo, downbeat, key, source and licence' }]);
+		const path = join(dir, 'music', meta.file);
+		if (!existsSync(path)) throw new SpecError([{ path: 'video.json: music.track', problem: `music/${meta.file} not found`, fix: `get it from ${meta.source}` }]);
+		const [, note, sharp, mode] = /^([A-G])([#b]?) (major|minor)$/.exec(meta.key)!;
+		const pc = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[note as 'C'] + (sharp === '#' ? 1 : sharp === 'b' ? -1 : 0);
+		// Effects climb a major scale from the root, so a minor key lends them its relative major.
+		track = { path, bpm: meta.bpm, downbeat: meta.downbeat, skip: meta.skip, root: 48 + ((pc + (mode === 'minor' ? 3 : 0) + 12) % 12) };
+	}
 	const used = [...new Set(video.shots.flatMap((s) => (s.type === 'custom' ? [s.scene] : [])))];
 	const custom = used.length ? await buildScenes(dir, used) : undefined;
-	return { dir, video, brand: { ...brand, logo: key }, screens, clips, sounds, missingSounds, scenes: custom?.scenes, assets: { ...assets, ...custom?.assets, [key]: logo } };
+	return { dir, video, brand: { ...brand, logo: key }, screens, clips, sounds, track, missingSounds, scenes: custom?.scenes, assets: { ...assets, ...custom?.assets, [key]: logo } };
 }
 
 /** The exact times of everything. Custom scenes know their own sounds, so a browser asks them first. */

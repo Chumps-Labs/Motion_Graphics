@@ -7,6 +7,7 @@ import { compose, effect, mix, random, SR } from './audio.ts';
 import { brandIn, video } from './helpers.ts';
 import { AAC, ffmpeg, loudness, tempDir } from '../src/index.ts';
 import { envelope, loadRecording } from '../src/sound/recordings.ts';
+import { trackBed } from '../src/sound/track.ts';
 
 const timeline = () => {
 	const tmp = tempDir();
@@ -60,6 +61,28 @@ test('a recording is trimmed, as loud as the effect it replaces, and its hit is 
 		assert.ok(mine.peak < 0.03, `the hit is ${mine.peak} s in`);
 		const loud = (s: typeof mine) => Math.max(...envelope(s.x));
 		assert.ok(Math.abs(loud(mine) / loud(ours) - 1) < 0.1);
+	} finally {
+		tmp.clean();
+	}
+});
+
+test('a recorded track is stretched to the video\'s tempo and its beats land on the video\'s', async () => {
+	const tmp = tempDir();
+	try {
+		// A click on every beat of a 100 BPM track whose first downbeat is 0.3 s in.
+		const path = join(tmp.dir, 'track.wav');
+		await ffmpeg(['-f', 'lavfi', '-i', "aevalsrc='if(lt(mod(t-0.3+6,0.6),0.01)*gte(t,0.3),0.8*sin(2*PI*1000*t),0)':d=20:s=48000", path]);
+		const { brand } = brandIn(tmp.dir);
+		const v = video({ shots: [{ id: 'a', type: 'custom', beats: 16, scene: 'a', shows: 'x' }] });
+		const tl = compile(v, '16:9', { brand, screens: {}, told: { a: { cues: [], music: {} } } });
+		const { music } = await trackBed(tl, { path, bpm: 100, downbeat: 0.3, root: 50 });
+		const env = envelope(music); // 10 ms steps
+		for (const beat of [0, 4, 9, 13]) {
+			const at = beat * 0.5 * 100;
+			const near = env.slice(Math.max(0, at - 2), at + 3);
+			assert.ok(Math.max(...near) > 0.1, `nothing near beat ${beat}`);
+			assert.ok(Math.max(...env.slice(at + 10, at + 40)) < 0.02, `something between beat ${beat} and the next`);
+		}
 	} finally {
 		tmp.clean();
 	}

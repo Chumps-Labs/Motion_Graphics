@@ -47,7 +47,7 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 				const found = (await page.evaluate(() => {
 					const rect = (r: DOMRect) => ({ x: r.x, y: r.y, w: r.width, h: r.height });
 					const regions = [...document.querySelectorAll<HTMLElement>('[data-region]')].map((el) => ({ name: el.dataset.region!, group: el.dataset.group, rect: rect(el.getBoundingClientRect()), nested: !!el.parentElement?.closest('[data-region]') }));
-					const texts: { text: string; px: number; rect: { x: number; y: number; w: number; h: number } }[] = [];
+					const texts: Screen['texts'] = [];
 					const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 					while (walk.nextNode()) {
 						const el = walk.currentNode.parentElement!;
@@ -55,7 +55,8 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 						if (!text || ['SCRIPT', 'STYLE'].includes(el.tagName)) continue;
 						const r = document.createRange();
 						r.selectNodeContents(walk.currentNode);
-						texts.push({ text, px: parseFloat(getComputedStyle(el).fontSize), rect: rect(r.getBoundingClientRect()) });
+						const s = getComputedStyle(el);
+						texts.push({ text, px: parseFloat(s.fontSize), rect: rect(r.getBoundingClientRect()), font: s.fontFamily.split(',')[0].replace(/["']/g, '').trim(), weight: Number(s.fontWeight), color: s.color, track: s.letterSpacing === 'normal' ? 0 : parseFloat(s.letterSpacing) / parseFloat(s.fontSize) });
 					}
 					const css = document.createElement('style');
 					css.textContent = 'html.mgs-solo,html.mgs-solo body{background:transparent!important}html.mgs-solo *{visibility:hidden!important}html.mgs-solo .mgs-on,html.mgs-solo .mgs-on *{visibility:visible!important}html.mgs-base [data-region]{visibility:hidden!important}html.mgs-base [data-region] *{visibility:hidden!important}';
