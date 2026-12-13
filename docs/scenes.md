@@ -99,6 +99,26 @@ but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover
 - **Music:** `energy` (0 sparse to 4 full, over time), `hush` (silences), `home` (the home chord lands here; use a downbeat) and
   `final` (the last chord, at the end of the video).
 
+## 3D
+
+`import { Three, ... } from 'mgs/3d'` puts a 3D layer in a scene: three.js through React Three Fiber, set from `t` like the
+rest. It's transparent, so a DOM backdrop can sit under it and type over it, which stays sharp and checked. What it gives:
+
+- **The layer:** `<Three f={f} t={t}>` with React Three Fiber elements inside (`<mesh>`, lights, `<PerspectiveCamera makeDefault>`).
+  Nothing runs on its own clock; a frame looks the same whenever it's drawn.
+- **Studio light:** `Environment` with `Lightformer`s (soft boxes, strips, rings) makes reflections without any files; move a
+  narrow strip across for a highlight that runs over glass and metal. Add a key `directionalLight` so brand colours read true.
+- **Materials:** `meshPhysicalMaterial` (clearcoat plastic, metal, glass), `MeshTransmissionMaterial`.
+- **Helpers:** `screenTexture(screens.x)` (a captured screen as one texture, for a 3D phone or monitor), `picture(key)`,
+  `roundedRect`, `roundedPlane` (a screen-shaped plane), `gradient` (a backdrop), `memo` (build a geometry once, not every frame),
+  `RoundedBox`, `Center`, `ContactShadows`, and a `shadowMaterial` plane just behind things for a soft drop shadow.
+- **Effects:** `EffectComposer` with `DepthOfField`, `Bloom`, `N8AO`, `Vignette`, and `<ToneMapping mode={TONE.neutral} />`,
+  which keeps brand colours true. Use `multisampling={4}`: 8 runs a laptop GPU out of memory when two browsers render at once.
+- **Checks and blur see it:** each mesh's place on the screen is mirrored as a hidden element, so the checker counts 3D movement
+  and the renderer gives it motion blur.
+
+Text belongs in the DOM over the layer, not in 3D, so the reading checks keep working. Example: [`examples/even-3d`](../examples/even-3d/brief.md).
+
 ## Recorded sounds
 
 `sounds/manifest.json` replaces our effects with recordings, kind by kind. Each entry names its source and licence. The engine trims

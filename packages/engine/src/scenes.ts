@@ -8,7 +8,7 @@ import { CACHE, sha } from './env.ts';
 import type { Assets } from './stage.ts';
 
 /** What a scene may import, and where the page keeps it. */
-const GIVEN: Record<string, string> = { mgs: 'mgsKit', react: 'mgsReact', 'react/jsx-runtime': 'mgsJsx' };
+const GIVEN: Record<string, string> = { mgs: 'mgsKit', 'mgs/3d': 'mgs3d', react: 'mgsReact', 'react/jsx-runtime': 'mgsJsx' };
 /** A frame must look the same whenever it's drawn, so these throw an error that says what to use instead. */
 const BANNED = ['Math.random', 'Date', 'Date.now', 'performance.now', 'setTimeout', 'setInterval', 'requestAnimationFrame', 'fetch', 'XMLHttpRequest', 'WebSocket', 'localStorage'];
 
@@ -20,7 +20,7 @@ const only = (dir: string): Plugin => ({
 			if (GIVEN[a.path]) return { path: a.path, namespace: 'given' };
 			const at = resolve(a.resolveDir, a.path);
 			if (a.path.startsWith('.') && at.startsWith(dir + sep)) return;
-			return { errors: [{ text: `can't import "${a.path}": a scene can import 'mgs', 'react' and files in the project folder` }] };
+			return { errors: [{ text: `can't import "${a.path}": a scene can import 'mgs', 'mgs/3d', 'react' and files in the project folder` }] };
 		});
 		b.onLoad({ filter: /.*/, namespace: 'given' }, (a) => ({ contents: `module.exports = window.${GIVEN[a.path]}`, loader: 'js' }));
 	},

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Even: split a bill (fictional product)</title>
+<!-- data-region marks the parts the video can move, zoom and tap. #bill, #split and #paid are its three states. -->
+<style>
+@font-face{font-family:Inter;src:url(/asset/font-1.woff2);font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url(/asset/font-2.woff2);font-weight:100 800}
+*{box-sizing:border-box;margin:0}
+body{width:390px;height:844px;background:#F5F3FF;color:#17132B;font:500 16px/1.35 Inter,sans-serif;letter-spacing:-.011em;position:relative;overflow:hidden}
+[data-region]{position:absolute}
+.bar{left:0;top:0;width:390px;height:104px;padding:58px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.bar b{font-size:24px;font-weight:700;letter-spacing:-.03em}.bar span{font-size:15px;color:#6E6893}
+.card{background:#fff;border-radius:22px;box-shadow:0 1px 2px rgb(23 19 43/.05),0 8px 24px -12px rgb(23 19 43/.18)}
+.receipt{left:18px;top:116px;width:354px;height:262px;padding:18px 20px;font:500 14.5px/1.75 "JetBrains Mono";letter-spacing:0;color:#3A3456}
+.receipt div{display:flex;justify-content:space-between}.receipt .tot{border-top:1.5px dashed #CFC9EE;margin-top:8px;padding-top:8px;font-weight:700;color:#17132B;font-size:17px}
+.who{left:18px;top:394px;width:354px;height:72px;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+.who p{font-weight:600}.faces{display:flex}.face{width:38px;height:38px;border-radius:50%;margin-left:-8px;border:3px solid #fff;display:grid;place-items:center;font-weight:700;font-size:15px;color:#17132B}
+.share{left:18px;width:354px;height:64px;padding:0 16px;display:flex;align-items:center;gap:12px}
+.share .face{margin:0;border:0;width:40px;height:40px}.share p{flex:1;font-weight:600}.share b{font-variant-numeric:tabular-nums;font-size:17px}
+.tag{font-size:13px;font-weight:650;padding:5px 10px;border-radius:99px;margin-left:8px}.wait{background:#EFECFF;color:#5B49D6}.ok{background:#C8F560;color:#17132B}
+.btn{left:18px;top:748px;width:354px;height:58px;border-radius:18px;background:#6B4EFF;color:#fff;font-weight:650;font-size:18px;display:grid;place-items:center;box-shadow:0 10px 20px -10px rgb(107 78 255/.8)}
+.done .btn{background:#C8F560;color:#17132B;box-shadow:none}
+.big{left:18px;top:116px;width:354px;height:150px;padding:22px 22px;text-align:left}.big p{color:#6E6893}.big b{display:block;font-size:44px;font-weight:700;letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums}
+</style>
+<body>
+<script>
+const state = location.hash.slice(1) || 'bill';
+document.body.className = state === 'paid' ? 'done' : '';
+const people = [['You', '#C8F560'], ['Maya', '#FFC9B8'], ['Jon', '#B9E4FF'], ['Sam', '#FFE58A']];
+const items = [['2 x Ramen', '$34.00'], ['Gyoza', '$9.50'], ['Edamame', '$6.00'], ['4 x Lemonade', '$18.00'], ['Mochi', '$11.00'], ['Tax and tip', '$7.90']];
+const face = ([n, c]) => `<div class="face" style="background:${c}">${n[0]}</div>`;
+document.body.innerHTML = state === 'bill' ? `
+<div class="bar" data-region="top"><b>Split a bill</b><span>Kumo Noodle Bar</span></div>
+<div class="card receipt" data-region="receipt">${items.map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('')}<div class="tot"><span>Total</span><span>$86.40</span></div></div>
+<div class="card who" data-region="people"><p>4 people at the table</p><div class="faces">${people.map(face).join('')}</div></div>
+<div class="btn" data-region="button">Split 4 ways</div>` : `
+<div class="bar" data-region="top"><b>${state === 'paid' ? 'All settled' : 'Split 4 ways'}</b><span>${state === 'paid' ? '9 seconds' : 'Kumo Noodle Bar'}</span></div>
+<div class="card big" data-region="total"><p>${state === 'paid' ? 'Left to pay' : 'Each pays'}</p><b>${state === 'paid' ? '$0.00' : '$21.60'}</b></div>
+${people.map((p, i) => `<div class="card share" data-region="share-${i + 1}" data-group="shares" style="top:${284 + i * 76}px">${face(p)}<p>${p[0]}</p><b>$21.60</b><span class="tag ${state === 'paid' || i === 0 ? 'ok' : 'wait'}">${state === 'paid' || i === 0 ? 'Paid' : 'Request'}</span></div>`).join('')}
+<div class="btn" data-region="button">${state === 'paid' ? 'Done' : 'Send requests'}</div>`;
+</script>
+</body>
+</html>

@@ -45,3 +45,18 @@ test('editing one scene changes only its own hash', () => project({ 'a.tsx': BOX
 	assert.notEqual(before.hashes.b, after.hashes.b);
 	assert.notEqual(before.key, after.key);
 }));
+
+// A turning box in 3D, lit from a light of its own: no effects, so software drawing stays quick.
+const CUBE = "import { Fill, scene } from 'mgs';\nimport { Three } from 'mgs/3d';\nexport default scene({ draw: ({ t, f }) => <Fill color=\"#eef\"><Three f={f} t={t}><perspectiveCamera position={[0, 0, 5]} /><directionalLight position={[2, 3, 4]} /><mesh rotation={[0.4, t * 2, 0]}><boxGeometry /><meshStandardMaterial color=\"#6B4EFF\" /></mesh></Three></Fill> });\n";
+
+test('a 3D scene draws the same frame whenever it is drawn, and its movement is seen through the canvas', () => project({ 'cube.tsx': CUBE }, (dir) => stage(dir, 'cube', async (s) => {
+	await s.seek(0.5);
+	const first = await s.shoot('png');
+	await s.seek(1.5);
+	const other = await s.shoot('png');
+	await s.seek(0.5);
+	assert.ok(first.equals(await s.shoot('png')), 'the same time, the same picture');
+	assert.ok(!first.equals(other), 'another time, another picture');
+	assert.ok((await s.page.evaluate("document.querySelectorAll('[data-m]').length")) as number >= 1, 'the cube has a marker the checks can read');
+	assert.ok((await s.measure(0.5)) > 1, 'a turning cube counts as movement, so it gets motion blur');
+})));

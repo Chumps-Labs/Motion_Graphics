@@ -6,7 +6,8 @@ const pending = new Set<Promise<unknown>>();
 export async function settle(): Promise<void> {
 	while (pending.size) await Promise.all(pending);
 }
-const track = (p: Promise<unknown>) => {
+/** The frame isn't finished until `p` is: the stage waits for it before taking the picture. */
+export const track = (p: Promise<unknown>) => {
 	const q = p.finally(() => pending.delete(q));
 	pending.add(q);
 };

@@ -3,6 +3,23 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — M3 reopened: 3D
+
+- **The owner reopened M3 for 3D:** our films looked basic next to what Blender artists make with 3D elements. Anything used must
+  be sellable.
+- **`mgs/3d`:** a 3D layer for custom scenes, built on three.js and React Three Fiber (MIT). It draws in step with the rest of
+  the frame, so it's deterministic and cached like everything else. Studio light without files, glass and metal materials, depth
+  of field, bloom, ambient occlusion, a neutral tone curve that keeps brand colours true, captured screens as 3D textures, and
+  soft drop shadows. Each mesh's place on screen is mirrored for the checker and the motion blur. See `docs/scenes.md`.
+- **Proof:** [`examples/even-3d`](../examples/even-3d/brief.md), 10 s in 16:9 and 9:16: the real app on a 3D phone in a violet
+  studio, with the logo's quarters orbiting it in and out of focus; then the quarters fly in as bevelled 3D pieces and lock.
+- **Cost:** 3D renders 3 to 5 times slower than 2D (3 min for this 10 s film in 16:9, 5 min in 9:16), and needs 4× rather than 8×
+  antialiasing, or a laptop GPU runs out of memory with two browsers at once.
+- **Licences:** every new package is MIT, Apache-2.0, ISC, BSD or Zlib. Blender (GPL) stays a tool, not part of the product.
+- **Only films with 3D pay for it:** the 3D kit (1.5 MB) is a script of its own, loaded only when a film's scenes import it; the
+  page every 2D film loads stays at 710 KB. With it in the page, a busy test run timed out loading pages.
+- **Checks:** 45 of 45 tests pass, including one that a 3D frame is the same whenever it's drawn and that its movement is seen.
+
 ## 2026-12-13 — M3 stopped by the owner; paused before M4
 
 - **Tallyport: the previous version is better.** The owner's verdict on the rebuild with custom scenes: the zipper effect is the

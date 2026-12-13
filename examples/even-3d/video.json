@@ -1,0 +1,11 @@
+{
+  "spec": 1,
+  "title": "Even in 3D",
+  "formats": ["16:9", "9:16"],
+  "style": { "transition": "cut" },
+  "music": { "bpm": 120, "mood": "bright", "seed": 7 },
+  "shots": [
+    { "id": "hero", "type": "custom", "beats": 10, "scene": "hero", "shows": "The real app on a 3D phone turns under studio light, with the logo's quarters orbiting it." },
+    { "id": "logo", "type": "custom", "beats": 10, "scene": "logo", "shows": "The four quarters of the logo fly in as 3D pieces and lock together; Even, and its next step." }
+  ]
+}

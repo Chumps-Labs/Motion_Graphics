@@ -6,11 +6,12 @@
 //   mgsMeasure(t) shows time t and returns the fastest visible movement around it, in pixels per frame (for motion blur)
 // and for the checker: mgsTexts() lists the text on screen, mgsLooks(id) and
 // mgsStand(id) describe a shot, mgsInk(false) hides the letters but keeps what's behind them.
+import * as React from 'react';
 import * as jsx from 'react/jsx-runtime';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import type { TCustom, Timeline, TShot } from '@mgs/spec';
-import { assetUrl, settle } from './assets.tsx';
+import { assetUrl, settle, track } from './assets.tsx';
 import { Backdrop, paint, tint } from './backdrop.tsx';
 import * as toolkit from './scene.tsx';
 import { Shot } from './shots.tsx';
@@ -22,7 +23,8 @@ const { w, h } = tl.frame;
 // Custom scenes arrive in a script of their own, loaded after this one, and find the toolkit and React here.
 const scenes: Record<string, { default: toolkit.Scene }> = {};
 Object.assign(window, {
-	mgsScenes: scenes, mgsKit: toolkit, mgsReact: toolkit.react, mgsJsx: jsx,
+	// The 3D kit is a script of its own, loaded only for films that use it; it finds React and the picture tracking here.
+	mgsScenes: scenes, mgsKit: toolkit, mgsReact: toolkit.react, mgsJsx: jsx, mgsAssets: { assetUrl, track }, mgsReactAll: React,
 	// The scene builder points clocks, random numbers and the network here.
 	mgsBanned: new Proxy({}, { get: (_, what) => function banned() { throw new Error(`a scene can't use ${String(what).replace('_', '.')}: its picture may depend only on the time it's given. For fixed variety use rand(n) from 'mgs'`); } }),
 });

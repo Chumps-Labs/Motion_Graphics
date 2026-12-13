@@ -265,6 +265,14 @@ the shot types are for common moments and weaker models. In order:
 6. **The repair loop:** typed fixes for what the checker finds, at most three rounds; for custom scenes it reports instead.
 7. **Shot types** that the demos keep needing, such as a phone and a code diff.
 
+### M3, step 8: 3D (reopened by the owner, 2026-12-13)
+
+The owner reopened M3: our films are flat next to what Blender artists make with 3D elements. Anything used must be sellable.
+Choice: three.js inside our own renderer, not Blender. It's MIT, draws in the same page and frame as everything else (so 2D type,
+checks, motion blur and caching keep working), and models know it well. Blender is GPL and a separate world: fine as a tool for
+making models, or a server renderer later, if real-time light isn't enough. Proof: [`examples/even-3d`](../examples/even-3d/brief.md).
+Next, if the owner likes the look: 3D shots in the demos, a 3D device for the built-in `ui` shot, and extruded 3D type.
+
 ### M3 result (2026-12-13)
 
 The owner stopped M3 after all seven steps were built. The one verdict given: the Tallyport rebuild with custom scenes lost to

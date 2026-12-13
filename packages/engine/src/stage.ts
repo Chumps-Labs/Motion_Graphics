@@ -1,12 +1,12 @@
 // The stage: one browser page that shows a timeline and can be moved to any time. Rendering, stills and checks use it.
 import { execFile } from 'node:child_process';
-import { createReadStream, existsSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build } from 'esbuild';
+import { build, type Plugin } from 'esbuild';
 import puppeteer, { type Browser, type CDPSession, type Page } from 'puppeteer-core';
 import type { Timeline } from '@mgs/spec';
 import { chromePath, sha } from './env.ts';
@@ -21,14 +21,34 @@ export const FONT_FILES = [
 	{ family: 'JetBrains Mono', weight: '100 800', file: '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2' },
 ].map((f, i) => ({ ...f, key: `font-${i}.woff2`, path: require.resolve(f.file) }));
 
-let bundled: Promise<{ code: string; hash: string }> | undefined;
-/** The browser code (React and the shot types) as one script. Its hash is part of every cache key. */
+/** What the 3D script takes from the page instead of bundling its own: one React, and the page's picture tracking. */
+const FROM_PAGE: Plugin = {
+	name: 'from-page',
+	setup(b) {
+		const given: Record<string, string> = { react: 'mgsReactAll', 'react/jsx-runtime': 'mgsJsx' }; // all of React: its renderer needs the internals
+		b.onResolve({ filter: /^react(\/jsx-runtime)?$|\/assets\.tsx$/ }, (a) => ({ path: a.path, namespace: 'page' }));
+		b.onLoad({ filter: /.*/, namespace: 'page' }, (a) => ({ contents: `module.exports = window.${given[a.path] ?? 'mgsAssets'}`, loader: 'js' }));
+	},
+};
+
+let bundled: Promise<{ code: string; three: string; hash: string }> | undefined;
+/**
+ * The browser code as two scripts: React and the shot types, and the 3D kit (three.js), which only films with 3D load. Their hash
+ * is part of every cache key.
+ */
 export const bundle = () => (bundled ??= (async () => {
-	const entry = fileURLToPath(import.meta.resolve('@mgs/motion/page'));
-	const r = await build({ entryPoints: [entry], bundle: true, minify: true, write: false, format: 'iife', jsx: 'automatic', target: 'chrome140', define: { 'process.env.NODE_ENV': '"production"' } });
-	const code = r.outputFiles[0].text;
-	return { code, hash: sha(code) };
+	const at = (name: string) => fileURLToPath(import.meta.resolve(name));
+	const common = { bundle: true, minify: true, write: false, format: 'iife', jsx: 'automatic', target: 'chrome140', define: { 'process.env.NODE_ENV': '"production"' } } as const;
+	const [page, three] = await Promise.all([
+		build({ ...common, entryPoints: [at('@mgs/motion/page')] }),
+		build({ ...common, entryPoints: [at('@mgs/motion/three')], globalName: 'mgs3d', plugins: [FROM_PAGE] }),
+	]);
+	const [code, code3] = [page.outputFiles[0].text, three.outputFiles[0].text];
+	return { code, three: code3, hash: sha(code, code3) };
 })());
+
+/** Whether a film's scenes use the 3D kit: their script then reads window.mgs3d. */
+const uses3d = (timeline: Timeline, assets: Assets) => !!timeline.code && !!assets[timeline.code] && readFileSync(assets[timeline.code], 'utf8').includes('window.mgs3d');
 
 export type { Browser, Page } from 'puppeteer-core';
 
@@ -37,16 +57,17 @@ export type Assets = Record<string, string>;
 
 /** A private web server for one job. The project's dev servers use ports 5100-5119; jobs take 5120-5199. */
 export async function serve(timeline: Timeline, assets: Assets): Promise<{ url: string; close: () => void }> {
-	const { code } = await bundle();
+	const { code, three } = await bundle();
 	const fonts = FONT_FILES.map(({ family, weight, key }) => ({ family, weight, key }));
 	const data = JSON.stringify({ timeline, fonts }).replace(/</g, '\\u003c');
-	const html = `<!doctype html><meta charset="utf-8"><body><div id="stage"></div><script id="data" type="application/json">${data}</script><script src="/page.js"></script>${timeline.code ? `<script src="${`/asset/${timeline.code}`}"></script>` : ''}`;
+	const html = `<!doctype html><meta charset="utf-8"><body><div id="stage"></div><script id="data" type="application/json">${data}</script><script src="/page.js"></script>${uses3d(timeline, assets) ? '<script src="/three.js"></script>' : ''}${timeline.code ? `<script src="${`/asset/${timeline.code}`}"></script>` : ''}`;
 	const files: Assets = { ...assets, ...Object.fromEntries(FONT_FILES.map((f) => [f.key, f.path])) };
 	const memory = new Map<string, Promise<Buffer>>(); // every worker loads the same pictures for every chunk
 	const server = createServer((req, res) => {
 		const path = decodeURIComponent(new URL(req.url!, 'http://x').pathname);
 		if (path === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end(html);
 		if (path === '/page.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(code);
+		if (path === '/three.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(three);
 		const [, kind, key, sub] = /^\/(asset)\/([\w.-]+)(?:\/([\w-]+\.jpg))?$/.exec(path) ?? [];
 		const file = kind && files[key] ? (sub ? join(files[key], sub) : files[key]) : undefined;
 		if (!file || !existsSync(file)) return res.writeHead(404).end();
