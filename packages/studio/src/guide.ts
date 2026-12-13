@@ -1,0 +1,201 @@
+// `mgs guide`: all an agent needs to make a video with no other docs. What can go stale is generated: the commands come from the
+// command list, the file reference from the schemas' own descriptions, and the craft, 3D and scene chapters from docs/scenes.md.
+import { readFileSync } from 'node:fs';
+import { z } from 'zod';
+import { Brand, Screens, Shot, Video } from '@mgs/spec';
+import { COMMANDS } from './api.ts';
+
+export const TOPICS = ['spec', '3d', 'scenes', 'craft', 'checks', 'all'] as const;
+export type Topic = (typeof TOPICS)[number];
+
+// ---------------------------------------------------------------- from the schemas
+type Json = { type?: string | string[]; enum?: unknown[]; const?: unknown; description?: string; default?: unknown; minimum?: number; maximum?: number; minLength?: number; maxLength?: number; minItems?: number; maxItems?: number; items?: Json; properties?: Record<string, Json>; required?: string[]; anyOf?: Json[]; oneOf?: Json[]; pattern?: string; format?: string; additionalProperties?: Json | boolean };
+
+/** One line on what a field takes. */
+function kind(j: Json): string {
+	if (j.const !== undefined) return JSON.stringify(j.const);
+	if (j.enum) return j.enum.map((e) => JSON.stringify(e)).join(' | ');
+	const alt = j.anyOf ?? j.oneOf;
+	if (alt) return alt.map(kind).join(' or ');
+	const t = Array.isArray(j.type) ? j.type[0] : j.type;
+	const real = (n?: number) => (n !== undefined && Math.abs(n) < 1e12 ? n : undefined); // not the bounds of a safe integer
+	const range = (a?: number, b?: number) => { const [lo, hi] = [real(a), real(b)]; return lo !== undefined && hi !== undefined ? ` ${lo}-${hi}` : lo !== undefined ? ` ≥ ${lo}` : hi !== undefined ? ` ≤ ${hi}` : ''; };
+	if (t === 'string') return j.format === 'uri' ? 'URL' : j.maxLength ? `text, up to ${j.maxLength} characters` : 'text';
+	if (t === 'integer') return `whole number${range(j.minimum, j.maximum)}`;
+	if (t === 'number') return `number${range(j.minimum, j.maximum)}`;
+	if (t === 'boolean') return 'true or false';
+	if (t === 'array') return `list${j.minItems || j.maxItems ? ` of${range(j.minItems, j.maxItems)}` : ''}: ${kind(j.items ?? {})}`;
+	if (t === 'object' && j.properties) return `{ ${Object.entries(j.properties).map(([k, v]) => `${k}${j.required?.includes(k) ? '' : '?'}: ${kind(v)}`).join('; ')} }`;
+	if (t === 'object') return 'object';
+	return 'value';
+}
+
+/** The fields of an object schema as a list: name, what it takes, whether it's needed, its default, and what it's for. */
+function fields(schema: z.ZodType, skip: string[] = []): string[] {
+	const j = z.toJSONSchema(schema, { io: 'input' }) as Json;
+	return Object.entries(j.properties ?? {}).filter(([k]) => !skip.includes(k)).map(([k, v]) => {
+		const need = j.required?.includes(k) && v.default === undefined ? '**required**' : v.default !== undefined ? `default ${JSON.stringify(v.default)}` : 'optional';
+		const say = v.description ?? v.items?.description;
+		return `- \`${k}\` (${need}): ${kind(v)}.${say ? ` ${say[0].toUpperCase()}${say.slice(1)}.` : ''}`;
+	});
+}
+
+/** A working example of every shot type. */
+const EXAMPLES: Record<string, object> = {
+	statement: { id: 'hook', type: 'statement', beats: 6, lines: ['214 payments.', '*82 mysteries.*'] },
+	ui: { id: 'demo', type: 'ui', beats: 16, screen: 'open', caption: 'Your books, *waiting*', actions: [{ click: 'match-button', to: 'closed', caption: 'One click *matches all*', beats: 8 }, { zoom: 'difference', caption: 'Right to *the last cent*' }] },
+	'ui-layers': { id: 'layers', type: 'ui-layers', beats: 8, screen: 'closed', lines: ['Bank, bills,', 'ledger.', '*One place.*'] },
+	metric: { id: 'time', type: 'metric', beats: 8, from: 72, value: 3.5, decimals: 1, suffix: ' h', label: 'to close a month, down from three days' },
+	clip: { id: 'recording', type: 'clip', beats: 12, src: 'recordings/demo.mp4', from: 2, caption: 'Watch it *work*' },
+	code: { id: 'diff', type: 'code', beats: 8, file: 'deploy.yml', before: 'steps:\n  - run: npm test\n  - run: npm run deploy', after: 'steps:\n  - run: npm test\n  - run: lastgood check\n  - run: npm run deploy', caption: 'One line *guards it*' },
+	device: { id: 'hero', type: 'device', beats: 8, screen: 'closed', device: 'laptop', move: 'open', lines: ['Bank, bills,', 'ledger.', '*One place.*'] },
+	'end-card': { id: 'end', type: 'end-card', beats: 8, cta: 'Try it at tallyport.example', tagline: 'Month-end, minus the month', look: '3d' },
+	custom: { id: 'zip', type: 'custom', beats: 10, scene: 'zip', shows: 'The list\'s rows turn into teeth and one click zips 214 pairs shut.' },
+};
+
+function spec(): string {
+	const shots = (Shot as unknown as { options: z.ZodObject[] }).options;
+	return [
+		'# The files of a project',
+		'',
+		'A project is a folder. `video.json` says what plays and for how many beats; `brand.json` holds the name, logo, colours and',
+		'fonts; `screens.json` names the product screens that shots can show. Timing is in **beats** of the music: at 120 BPM a beat',
+		'is half a second. Shots that are a multiple of 4 beats long put the next cut on a downbeat. Put `*stars*` around words to',
+		'emphasise them: they take the accent colour. Run `mgs schema video` for the JSON Schema.',
+		'',
+		'## video.json',
+		'',
+		...fields(Video, ['shots']),
+		'- `shots` (**required**): 1-30 shots, played in order. Each is one of the types below.',
+		'',
+		'Fields every shot has: `id` (lowercase, unique), `type`, `beats`, and, except `custom`, `backdrop` ("brand", "paper" or',
+		'"ink"; each type has a default) and `transition` ("push", "wipe" or "cut"; the default is `style.transition`).',
+		'',
+		...shots.flatMap((s) => {
+			const type = (z.toJSONSchema(s.shape.type) as Json).const as string;
+			const what = s.description ?? '';
+			return [`### \`${type}\``, '', `${what[0]?.toUpperCase() ?? ''}${what.slice(1)}.`, '', ...fields(s, ['id', 'type', 'beats', 'backdrop', 'transition']), '', '```json', JSON.stringify(EXAMPLES[type]), '```', ''];
+		}),
+		'## brand.json',
+		'',
+		...fields(Brand),
+		'- Colours must stand apart: `mgs brand <project>` says where they don\'t. Fonts are open fonts only (OFL).',
+		'',
+		'## screens.json',
+		'',
+		'Names the product screens. Each is a captured public page (`{ "capture": "captures/home" }`, made by `mgs capture <url>`),',
+		'or an HTML file in the project (`{ "html": "ui/app.html", "state": "open", "width": 1440, "height": 900 }`). In the HTML,',
+		'`data-region="name"` marks a part a shot can click, zoom into or move, and `data-group="name"` joins parts that belong',
+		'together, like the rows of a list. One page can have several states: the page gets the state as its `#hash` and draws',
+		'itself accordingly. Give a phone app a 390 x 844 screen; `ui` shots then use `"device": "phone"` and `device` shots a phone.',
+		'`mgs inspect <project>` lists the screens and their region names.',
+		'',
+		'A product screen as HTML: the page is the screen at its size, each region an absolutely placed element, and the open',
+		'fonts are served as `/asset/font-0.woff2` (Instrument Sans), `font-1` (Inter) and `font-2` (JetBrains Mono). Make it look',
+		'like the real product: real labels, real numbers from the brief.',
+		'',
+		'```html',
+		'<!doctype html><meta charset="utf-8">',
+		'<style>@font-face{font-family:Inter;src:url(/asset/font-1.woff2);font-weight:100 900}',
+		'body{width:1440px;height:900px;margin:0;background:#F6F7FB;font:500 16px Inter;position:relative;overflow:hidden}',
+		'[data-region]{position:absolute}</style>',
+		'<div data-region="match-button" style="left:1228px;top:32px;width:180px;height:50px;background:#1B34E8;color:#fff;border-radius:12px;display:grid;place-items:center">Match all</div>',
+		'<div data-region="row-1" data-group="rows" style="left:268px;top:342px;width:740px;height:75px">Juniper Health  $24,800.00</div>',
+		'<script>if (location.hash === "#closed") document.querySelector("[data-region=match-button]").textContent = "All matched";</script>',
+		'```',
+		'',
+		'With `screens.json`: `{ "open": { "html": "ui/close.html", "state": "open" }, "closed": { "html": "ui/close.html", "state": "closed" } }`.',
+		'',
+		...fields(z.strictObject({ name: (Screens as unknown as z.ZodRecord).valueType as z.ZodType })).map((l) => l.replace('`name`', '`<screen name>`')),
+	].join('\n');
+}
+
+// ---------------------------------------------------------------- from docs/scenes.md
+const SCENES = new URL('../../../docs/scenes.md', import.meta.url);
+/** Chapters of docs/scenes.md, by heading; links to other files become plain names. */
+function chapters(...headings: string[]): string {
+	const text = readFileSync(SCENES, 'utf8');
+	const parts = text.split(/^(?=## )/m);
+	const pick = headings.map((h) => (h === '' ? parts[0] : parts.find((p) => p.startsWith(`## ${h}`))) ?? '');
+	return pick.join('\n').replace(/\[`?([^`\]]+)`?\]\(\.\.\/[^)]+\)/g, '`$1`').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+}
+
+// ---------------------------------------------------------------- written here
+const CHECKS: [rule: string, means: string][] = [
+	['reading-time', 'a line is not on screen long enough to read (about 0.34 s a word, after it lands): add beats, or use fewer words'],
+	['contrast', 'type does not stand out from what is behind it (3:1 at least): change the backdrop or the colour'],
+	['safe-area', 'type runs into the edges, or in 9:16 into the apps\' buttons: move it or use fewer words'],
+	['text-size', 'type is smaller than the format\'s minimum: fewer words, so it can be larger'],
+	['ui-text-size', 'a zoom shows product text too small to read: zoom into a smaller region'],
+	['overlap', 'two pieces of type cover each other'],
+	['downbeat', 'a cut or a reveal misses the beat: keep shot lengths to multiples of 4, or let `mgs fix` move it'],
+	['still-stretch', 'nothing changes for 3 s: shorten the shot or let something happen'],
+	['title-creeps', 'a title keeps drifting after it has landed: let it settle'],
+	['first-frame', 'the first frame is empty, and players show it as the thumbnail: start with the picture already there'],
+	['ending', 'the video has no ending: finish with an end-card'],
+	['product-shown', 'the product never appears: add a ui, device or clip shot'],
+	['flashing', 'the picture flashes more than three times a second, which can trigger seizures'],
+	['repeatable', 'a scene draws differently at the same time: it depends on something other than `t`'],
+	['sound-missing', 'a recording that sounds/manifest.json names is not there'],
+	['mostly-3d', 'built-in 3D shots fill over half the film: keep 3D for the hero moments'],
+	['clutter', 'too much on screen at once'],
+];
+
+function overview(): string {
+	const width = Math.max(...COMMANDS.map((c) => (c.name + (c.args ?? []).map((a) => ` <${a}>`).join('')).length));
+	return [
+		'# mgs: how to make a video',
+		'',
+		'mgs makes launch videos and other motion graphics, in 2D and 3D, with music and sound effects, from a JSON file. You',
+		'write what each shot shows and for how many beats; mgs draws it in the brand\'s colours and fonts, checks it like an editor',
+		'would, and renders MP4s for 16:9 and 9:16 (and 1:1, 4:5).',
+		'',
+		'## The way to work',
+		'',
+		'1. `mgs init <project> --name <Product>`: a folder with a brief, a brand kit, a placeholder logo and a video that renders.',
+		'2. `mgs brief <project> --text "..."`: what the product is, who it is for, and the facts the video may use. Invent nothing.',
+		'3. The brand: edit `brand.json` and the logo (an SVG is best: a 3D end card raises it), or `mgs brand <project> --from <url>`.',
+		'   `mgs brand <project>` checks that the colours stand apart.',
+		'4. The product\'s screens: `mgs capture <url> <project>` for a public page, or an HTML page in the project with named',
+		'   regions (see `mgs guide spec`). `mgs inspect <project>` lists the region names a shot can use.',
+		'5. Write `video.json`: the story first, then a shot type for each beat of it. `mgs guide spec` has every type with an',
+		'   example; `mgs guide 3d` says when to use 3D. A picture no shot type can make is a `custom` shot (`mgs guide scenes`).',
+		'6. `mgs check <project>`, then `mgs fix <project>` for what can be repaired safely; fix the rest by hand.',
+		'7. Look at it: `mgs storyboard <project>` (one frame per shot), `mgs sheet` (many moments of one stretch), `mgs still`, or',
+		'   `mgs preview <project>` to watch it play. Look at every picture you make before you call it done.',
+		'8. `mgs render <project>`, then `mgs export <project> --preset <where>` for each place it will be posted.',
+		'',
+		'## A good launch video',
+		'',
+		'- 20 to 35 seconds. One idea per shot; short lines (1-5 words); the facts from the brief only.',
+		'- A story: the problem (hook) → the promise → the product working (`ui`, clicks and zooms) → proof (`metric`) → the',
+		'  product\'s hero look (`device`, in 3D) → the logo and one next step (`end-card`, `"look": "3d"`).',
+		'- Show the real product. Keep shot lengths to multiples of 4 beats where you can, so cuts land on the downbeat.',
+		'- 3D for a few big moments, 2D for everything that is read or explained.',
+		'',
+		'## Commands',
+		'',
+		'Every command takes `--json` (one JSON document on stdout) and `--help`. Commands that change files take `--dry-run`.',
+		'Exit codes: 0 done, 1 the project has problems (the output says which, and how to fix them), 2 wrong usage, 3 something broke.',
+		'',
+		...COMMANDS.map((c) => { const u = `mgs ${c.name}${(c.args ?? []).map((a) => ` <${a}>`).join('')}`; return `- \`${u}\`${' '.repeat(width + 4 - u.length)}  ${c.summary}`; }),
+		'',
+		'## More',
+		'',
+		'`mgs guide spec` (the files, every shot type), `mgs guide 3d` (when and how to use 3D), `mgs guide scenes` (custom shots',
+		'in code), `mgs guide craft` (what makes it look made by a studio), `mgs guide checks` (what each check means), `mgs guide all`.',
+	].join('\n');
+}
+
+/** The guide, or one topic of it, as Markdown. */
+export function guide(topic?: Topic): string {
+	switch (topic) {
+		case undefined: return overview();
+		case 'spec': return spec();
+		case '3d': return chapters('2D or 3D', '3D');
+		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
+		case 'craft': return chapters('Start with the story', 'Craft rules', 'Every format');
+		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
+		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('craft'), guide('checks')].join('\n\n');
+	}
+}

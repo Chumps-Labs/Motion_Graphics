@@ -6,3 +6,4 @@ export * from './commands.ts';
 export * from './fix.ts';
 export * from './api.ts';
 export * from './make.ts';
+export * from './guide.ts';

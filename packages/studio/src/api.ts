@@ -10,6 +10,7 @@ import { captureUrl } from './capture-url.ts';
 import type { Finding } from './check.ts';
 import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
 import { fix } from './fix.ts';
+import { guide, TOPICS } from './guide.ts';
 import { brandReport, exportFor, init, PRESETS, preview, storyboard } from './make.ts';
 
 export interface Result { data: unknown; text: string; /** 0 done, 1 the project has problems */ code: 0 | 1 }
@@ -187,6 +188,12 @@ export const COMMANDS: Command[] = [
 		run: async (i) => { const s = schemas[i.of](); return { data: s, text: JSON.stringify(s, null, 1), code: 0 }; },
 	}),
 ];
+
+COMMANDS.unshift(command({
+	name: 'guide', summary: 'how to make a video with mgs: start here (topics: spec, 3d, scenes, craft, checks, all)', args: ['topic'],
+	input: z.strictObject({ topic: z.enum(TOPICS).optional().describe('one chapter; without it, the overview') }),
+	run: async (i) => { const text = guide(i.topic); return { data: { topic: i.topic ?? 'overview', markdown: text }, text, code: 0 }; },
+}));
 
 export const commandNamed = (name: string) => COMMANDS.find((c) => c.name === name);
 
