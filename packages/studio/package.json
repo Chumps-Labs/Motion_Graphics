@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@mgs/engine": "workspace:*", "@mgs/spec": "workspace:*" }
+  "dependencies": { "@mgs/engine": "workspace:*", "@mgs/spec": "workspace:*", "zod": "4.6.7" }
 }

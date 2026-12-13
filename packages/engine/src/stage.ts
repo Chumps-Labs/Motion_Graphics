@@ -12,7 +12,7 @@ import { is3d, type Timeline } from '@mgs/spec';
 import { chromePath, sha } from './env.ts';
 
 const require = createRequire(import.meta.url);
-const MIME: Record<string, string> = { '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const MIME: Record<string, string> = { '.wav': 'audio/wav', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 
 // OFL fonts from npm. Every font in the spec's FONTS list needs an entry here. Captured pages use them as /asset/font-0.woff2 and so on.
 export const FONT_FILES = [
@@ -57,11 +57,13 @@ export type { Browser, Page } from 'puppeteer-core';
 export type Assets = Record<string, string>;
 
 /** A private web server for one job. The project's dev servers use ports 5100-5119; jobs take 5120-5199. */
-export async function serve(timeline: Timeline, assets: Assets): Promise<{ url: string; close: () => void }> {
+/** Extra for a player: markup after the stage, files at fixed paths, and a port of its own (5100-5119 are for people). */
+export interface Extra { html?: string; files?: Record<string, string>; port?: number }
+export async function serve(timeline: Timeline, assets: Assets, extra: Extra = {}): Promise<{ url: string; close: () => void }> {
 	const { code, three } = await bundle();
 	const fonts = FONT_FILES.map(({ family, weight, key }) => ({ family, weight, key }));
 	const data = JSON.stringify({ timeline, fonts }).replace(/</g, '\\u003c');
-	const html = `<!doctype html><meta charset="utf-8"><body><div id="stage"></div><script id="data" type="application/json">${data}</script><script src="/page.js"></script>${uses3d(timeline, assets) ? '<script src="/three.js"></script>' : ''}${timeline.code ? `<script src="${`/asset/${timeline.code}`}"></script>` : ''}`;
+	const html = `<!doctype html><meta charset="utf-8"><body><div id="stage"></div><script id="data" type="application/json">${data}</script><script src="/page.js"></script>${uses3d(timeline, assets) ? '<script src="/three.js"></script>' : ''}${timeline.code ? `<script src="${`/asset/${timeline.code}`}"></script>` : ''}${extra.html ?? ''}`;
 	const files: Assets = { ...assets, ...Object.fromEntries(FONT_FILES.map((f) => [f.key, f.path])) };
 	const memory = new Map<string, Promise<Buffer>>(); // every worker loads the same pictures for every chunk
 	const server = createServer((req, res) => {
@@ -69,6 +71,7 @@ export async function serve(timeline: Timeline, assets: Assets): Promise<{ url: 
 		if (path === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end(html);
 		if (path === '/page.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(code);
 		if (path === '/three.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(three);
+		if (extra.files?.[path]) return void readFile(extra.files[path]).then((b) => res.writeHead(200, { 'content-type': MIME[extname(path)] ?? 'application/octet-stream' }).end(b), () => res.writeHead(404).end());
 		const [, kind, key, sub] = /^\/(asset)\/([\w.-]+)(?:\/([\w-]+\.jpg))?$/.exec(path) ?? [];
 		const file = kind && files[key] ? (sub ? join(files[key], sub) : files[key]) : undefined;
 		if (!file || !existsSync(file)) return res.writeHead(404).end();
@@ -77,8 +80,21 @@ export async function serve(timeline: Timeline, assets: Assets): Promise<{ url: 
 		if (!memory.has(file)) memory.set(file, readFile(file));
 		memory.get(file)!.then((b) => res.end(b), () => res.destroy());
 	});
-	const port = await listen(server);
+	const port = extra.port ? await listenOn(server, extra.port) : await listen(server);
 	return { url: `http://127.0.0.1:${port}/`, close: () => { server.closeAllConnections(); server.close(); } };
+}
+
+/** The given port, or the next free one up to 5119. */
+async function listenOn(server: Server, from: number): Promise<number> {
+	for (let port = from; port <= 5119; port++) {
+		const ok = await new Promise<boolean>((res, rej) => {
+			const fail = (e: NodeJS.ErrnoException) => (e.code === 'EADDRINUSE' || e.code === 'EACCES' ? res(false) : rej(e));
+			server.once('error', fail);
+			server.listen(port, '127.0.0.1', () => { server.off('error', fail); res(true); });
+		});
+		if (ok) return port;
+	}
+	throw new Error(`No free port between ${from} and 5119`);
 }
 
 async function listen(server: Server): Promise<number> {

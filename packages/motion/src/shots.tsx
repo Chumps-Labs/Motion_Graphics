@@ -6,7 +6,7 @@ import { assetUrl, Pic } from './assets.tsx';
 import { inks, tint } from './backdrop.tsx';
 import { Base, box, Cursor, fill, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
 import { clamp, ease, lerp, pop, prog } from './time.ts';
-import { Captions, fit, Kinetic, nameWidth } from './type.tsx';
+import { Captions, fit, Kinetic, nameWidth, spoken } from './type.tsx';
 
 interface Props<T extends TShot> { tl: Timeline; shot: T; t: number }
 export function Shot({ tl, shot, t }: Props<Exclude<TShot, TCustom>>): ReactNode {
@@ -363,7 +363,7 @@ function EndCard({ tl, shot, t }: Props<TEnd>) {
 				{tag && <Kinetic fitted={tag} font={font} weight={520} t={t} at={[shot.nameAt + 0.35]} by="word" color={text} em={text} align="center" />}
 			</div>
 			<div data-m="" data-text={shot.cta.map((r) => r.text).join('')} data-size={cta.size} style={{ marginTop: wide ? 50 : 60, padding: '0.55em 1.15em', borderRadius: 999, background: brand.colours.accent, color: button, fontFamily: `"${brand.fonts.body}"`, fontWeight: 600, fontSize: cta.size, lineHeight: 1.2, letterSpacing: '-0.02em', textAlign: 'center', whiteSpace: 'pre', opacity: clamp(c * 2.5), transform: `translateY(${(1 - c) * 40}px) scale(${lerp(0.94, 1, c)})` }}>
-				{cta.lines.map((line) => line.map((w) => w.text).join(' ')).join('\n')}
+				{cta.lines.map(spoken).join('\n')}
 			</div>
 		</div>
 	);

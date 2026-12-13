@@ -1,0 +1,213 @@
+// Every command, defined once. The CLI, the MCP server and the REST API are all made from this list, so they can't drift apart.
+// A command has a name, a line on what it does, its input as a schema (whose descriptions are the help), and a handler that
+// returns JSON for machines and text for people.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { z } from 'zod';
+import { Format } from '@mgs/spec';
+import type { Gl } from '@mgs/engine';
+import { captureUrl } from './capture-url.ts';
+import type { Finding } from './check.ts';
+import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
+import { fix } from './fix.ts';
+import { brandReport, exportFor, init, PRESETS, preview, storyboard } from './make.ts';
+
+export interface Result { data: unknown; text: string; /** 0 done, 1 the project has problems */ code: 0 | 1 }
+export interface Context { progress?: (line: string) => void }
+export interface Command<S extends z.ZodObject = z.ZodObject> {
+	name: string;
+	/** one line on what it does */
+	summary: string;
+	/** input fields that the CLI takes as positional arguments, in order */
+	args?: string[];
+	input: S;
+	/** it changes files, so it takes dryRun */
+	edits?: boolean;
+	/** it takes minutes: the REST API runs it as a job */
+	long?: boolean;
+	/** it keeps running and serving, like a preview */
+	serves?: boolean;
+	run: (input: z.output<S>, ctx: Context) => Promise<Result>;
+}
+const command = <S extends z.ZodObject>(c: Command<S>) => c as unknown as Command;
+
+// ---------------------------------------------------------------- shared fields
+const project = z.string().min(1).describe('the project folder: video.json, brand.json, and screens.json for product shots');
+const formats = z.array(Format).min(1).optional().describe('only these formats; the default is every format in video.json');
+const format = Format.optional().describe('the format to draw; the default is the first in video.json');
+const software = z.boolean().optional().describe('draw without the GPU: slower, and the same on every machine');
+const dryRun = z.boolean().optional().describe('say what would change, and change nothing');
+const glOf = (s?: boolean): Gl | undefined => (s ? 'software' : undefined);
+
+const failed = (fs: Finding[]) => fs.some((f) => f.level === 'error');
+export const listFindings = (fs: Finding[]) => fs.map((f) => `${f.level === 'error' ? 'ERROR  ' : 'warning'} ${f.format}  ${f.shot ? `${f.shot}${f.at !== undefined ? ` at ${f.at.toFixed(1)} s` : ''}: ` : ''}${f.problem}\n        fix: ${f.fix}`).join('\n');
+
+export const COMMANDS: Command[] = [
+	command({
+		name: 'init', summary: 'a starter project: a brief to fill in, a brand kit, a logo and a short video that renders as it is', args: ['project'], edits: true,
+		input: z.strictObject({ project, name: z.string().min(1).max(40).optional().describe('the product\'s name'), dryRun }),
+		run: async (i) => {
+			const r = init(resolve(i.project), { name: i.name, dryRun: i.dryRun });
+			return { data: r, text: [`${i.dryRun ? 'would write' : 'wrote'}: ${r.written.join(', ') || 'nothing'}`, r.kept.length ? `kept, as they were already there: ${r.kept.join(', ')}` : '', 'Next: write the brief (mgs brief), then the video (mgs guide spec, or mgs plan).'].filter(Boolean).join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'brand', summary: 'show and check the brand kit; --from a public page captures it', args: ['project'], edits: true,
+		input: z.strictObject({ project, from: z.url().optional().describe('a public page to take the name, colours and logo from'), allowLocal: z.boolean().optional().describe('allow local addresses (for tests only)'), dryRun }),
+		run: async (i) => {
+			const dir = resolve(i.project);
+			const notes: string[] = [];
+			if (i.from && !i.dryRun) notes.push(...(await captureUrl(i.from, dir, { allowLocal: i.allowLocal })).notes);
+			else if (i.from) notes.push(`would capture ${i.from} into ${dir}`);
+			if (!existsSync(join(dir, 'brand.json'))) return { data: { ok: false, notes }, text: [...notes, 'no brand.json yet: run mgs init, or mgs brand --from <url>'].join('\n'), code: 1 };
+			const r = brandReport(dir);
+			const { brand: b } = r;
+			return { data: { ok: true, ...r, notes: [...notes, ...r.notes] }, text: [`${b.name}: logo ${b.logo}`, `colours: ${Object.entries(b.colours).map(([k, v]) => `${k} ${v}`).join(', ')}`, `fonts: ${b.fonts.display} for headlines, ${b.fonts.body} for the rest`, ...[...notes, ...r.notes].map((n) => `note: ${n}`)].join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'brief', summary: 'write the brief, or show it: what the product is, who it is for, the facts a video may use', args: ['project'], edits: true,
+		input: z.strictObject({ project, text: z.string().min(20).optional().describe('the brief, as plain text or Markdown; without it, the brief is shown'), dryRun }),
+		run: async (i) => {
+			const file = join(resolve(i.project), 'brief.md');
+			if (i.text) { if (!i.dryRun) writeFileSync(file, `${i.text.trim()}\n`); return { data: { file, written: !i.dryRun }, text: `${i.dryRun ? 'would write' : 'wrote'} ${file}`, code: 0 }; }
+			if (!existsSync(file)) return { data: { file, brief: null }, text: 'no brief yet: mgs brief <project> --text "..."', code: 1 };
+			const brief = readFileSync(file, 'utf8');
+			return { data: { file, brief }, text: brief, code: 0 };
+		},
+	}),
+	command({
+		name: 'storyboard', summary: 'one real frame per shot, and a sheet of them all: approve the plan before rendering', args: ['project'],
+		input: z.strictObject({ project, format, out: z.string().optional().describe('folder for the frames; the default is storyboard/ in the project'), software }),
+		run: async (i) => {
+			const r = await storyboard(resolve(i.project), { format: i.format, out: i.out, gl: glOf(i.software) });
+			return { data: r, text: [r.sheet, ...r.shots.map((s, n) => `  ${String(n + 1).padStart(2)}  ${s.id.padEnd(14)} ${s.type.padEnd(10)} ${s.look.padEnd(4)} at ${s.at.toFixed(2)} s`)].join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'preview', summary: 'a player page on a local port: the film plays live, with sound, as it will render', args: ['project'], serves: true,
+		input: z.strictObject({ project, format, port: z.int().min(5101).max(5119).optional().describe('the port; the default is the first free one from 5101') }),
+		run: async (i) => {
+			const r = await preview(resolve(i.project), { format: i.format, port: i.port });
+			return { data: { url: r.url, format: r.format, seconds: r.seconds }, text: `${r.url}\n  ${r.format}, ${r.seconds.toFixed(1)} s. Open it in a browser; space plays and pauses. Stop with Ctrl+C.`, code: 0 };
+		},
+	}),
+	command({
+		name: 'export', summary: 'the files a platform wants: YouTube, X, LinkedIn, Reels and TikTok, Product Hunt, App Store, web hero loop', args: ['project'], long: true,
+		input: z.strictObject({
+			project, preset: z.enum(Object.keys(PRESETS) as [string, ...string[]]).describe(Object.entries(PRESETS).map(([k, v]) => `${k}: ${v.what}`).join('; ')),
+			out: z.string().optional().describe('output folder; the default is the exports folder'), software,
+			force: z.boolean().optional().describe('export even if the check finds errors or the length is outside the platform\'s limits'),
+		}),
+		run: async (i) => {
+			const r = await exportFor(resolve(i.project), i.preset, { out: i.out, gl: glOf(i.software), force: i.force });
+			return { data: { ok: r.files.length > 0, ...r }, text: [listFindings(r.findings), ...r.files, ...r.notes.map((n) => `note: ${n}`), r.files.length ? '' : 'Not exported: fix the errors above, or use --force.'].filter(Boolean).join('\n'), code: failed(r.findings) ? 1 : 0 };
+		},
+	}),
+	command({
+		name: 'check', summary: 'find problems before rendering: reading time, contrast, safe areas, timing, sound', args: ['project'],
+		input: z.strictObject({ project, format: formats, software }),
+		run: async (i) => {
+			const findings = await checkProject(resolve(i.project), i.format, glOf(i.software));
+			return { data: { ok: !failed(findings), findings }, text: findings.length ? listFindings(findings) : 'No problems found.', code: failed(findings) ? 1 : 0 };
+		},
+	}),
+	command({
+		name: 'fix', summary: 'repair what the check finds, where it is safe: reading time, beats, contrast (at most three rounds)', args: ['project'], edits: true,
+		input: z.strictObject({ project, dryRun, software }),
+		run: async (i) => {
+			const r = await fix(resolve(i.project), { dryRun: i.dryRun, gl: glOf(i.software) });
+			const edits = r.rounds.flatMap((x, n) => x.edits.map((e) => `round ${n + 1}: ${e.shot}: ${e.op} ${e.from} -> ${e.to}, because ${e.why}`));
+			return { data: r, text: [edits.length ? edits.join('\n') : 'Nothing to repair.', r.backup ? `the file before: ${r.backup}` : '', r.left.length ? `still found:\n${listFindings(r.left)}` : 'No problems left.'].filter(Boolean).join('\n'), code: failed(r.left) ? 1 : 0 };
+		},
+	}),
+	command({
+		name: 'render', summary: 'check, then render every format to MP4 with music and sound', args: ['project'], long: true,
+		input: z.strictObject({
+			project, format: formats, software,
+			out: z.string().optional().describe('output folder; the default is the renders folder'),
+			draft: z.boolean().optional().describe('faster and rougher: no motion blur'),
+			workers: z.int().min(1).max(12).optional().describe('number of browsers to draw with'),
+			noCache: z.boolean().optional().describe('draw everything again'),
+			force: z.boolean().optional().describe('render even if the check finds errors'),
+		}),
+		run: async (i, ctx) => {
+			const r = await render(resolve(i.project), {
+				formats: i.format, gl: glOf(i.software), quality: i.draft ? 'draft' : 'final', out: i.out && resolve(i.out), workers: i.workers, cache: !i.noCache, force: i.force,
+				onProgress: (f, d, t) => ctx.progress?.(`${f}  ${d}/${t} chunks`),
+			});
+			const done = r.videos.map((v) => `${v.out}\n  ${v.format}, ${v.seconds} s to render, ${v.cached} of ${v.chunks} chunks from the cache, ${v.lufs} LUFS`).join('\n');
+			return { data: { ok: !failed(r.findings) && r.videos.length > 0, ...r }, text: [listFindings(r.findings), done || 'Not rendered: fix the errors above, or use --force.'].filter(Boolean).join('\n'), code: failed(r.findings) ? 1 : 0 };
+		},
+	}),
+	command({
+		name: 'still', summary: 'one frame as a picture', args: ['project'],
+		input: z.strictObject({ project, at: z.number().min(0).default(0).describe('seconds into the video'), out: z.string().describe('the picture to write, .jpg'), format, software }),
+		run: async (i) => {
+			const r = await still(resolve(i.project), i.at, { format: i.format, out: resolve(i.out), gl: glOf(i.software) });
+			return { data: r, text: `${r.out} (shot "${r.shot}" at ${r.at.toFixed(2)} s)`, code: 0 };
+		},
+	}),
+	command({
+		name: 'sheet', summary: 'many moments in one picture: the quickest way to look at motion', args: ['project'],
+		input: z.strictObject({
+			project, out: z.string().describe('the picture to write, .jpg'), format, software,
+			from: z.number().min(0).optional().describe('first second'), to: z.number().min(0).optional().describe('last second'),
+			every: z.number().positive().optional().describe('seconds between pictures'), columns: z.int().min(1).max(12).optional(),
+			cuts: z.boolean().optional().describe('one row per cut, from just before it to just after'),
+		}),
+		run: async (i) => {
+			const r = await sheet(resolve(i.project), { ...i, out: resolve(i.out), gl: glOf(i.software) });
+			return { data: r, text: [r.out, ...r.rows.map((x, n) => `  row ${n + 1}  ${x.at.map((t) => t.toFixed(2)).join('  ')}  ${x.shot}`)].join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'capture', summary: 'a public web page becomes a screen with named regions, and a first brand kit', args: ['url', 'project'], edits: true,
+		input: z.strictObject({
+			url: z.url().describe('a public http(s) page'), project,
+			name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).optional().describe('name for the screen; the default comes from the page'),
+			allowLocal: z.boolean().optional().describe('allow local addresses (for tests only)'),
+		}),
+		run: async (i) => {
+			const r = await captureUrl(i.url, resolve(i.project), { name: i.name, allowLocal: i.allowLocal });
+			return { data: r, text: [`captured ${i.url} as screen "${r.screen}" in ${r.folder}`, `regions: ${r.regions.join(', ') || 'none'}`, `brand: ${r.brand.name}, ${Object.entries(r.brand.colours).map(([k, v]) => `${k} ${v}`).join(', ')}`, ...r.notes.map((n) => `note: ${n}`)].join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'inspect', summary: 'the shots, and the screens and region names a spec can use', args: ['project'],
+		input: z.strictObject({ project }),
+		run: async (i) => {
+			const r = await inspect(resolve(i.project));
+			return { data: r, text: [`${r.title}: ${r.seconds} s at ${r.bpm} BPM, ${r.formats.join(' and ')}`, ...r.shots.map((s) => `  ${s.start.toFixed(2).padStart(6)} - ${s.end.toFixed(2).padStart(6)} s  ${s.type.padEnd(10)} ${s.id}`), ...Object.entries(r.screens).map(([n, s]) => `screen "${n}" (${s.size}): ${s.regions.join(', ')}`)].join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'schema', summary: 'the JSON Schema of video.json or brand.json', args: ['of'],
+		input: z.strictObject({ of: z.enum(['video', 'brand']).default('video').describe('which file') }),
+		run: async (i) => { const s = schemas[i.of](); return { data: s, text: JSON.stringify(s, null, 1), code: 0 }; },
+	}),
+];
+
+export const commandNamed = (name: string) => COMMANDS.find((c) => c.name === name);
+
+// ---------------------------------------------------------------- describing inputs
+export interface Field { name: string; kind: 'string' | 'number' | 'boolean' | 'list' | 'choice'; required: boolean; description: string; choices?: string[] }
+type Def = { type: string; innerType?: z.ZodType; element?: z.ZodType; entries?: Record<string, string> };
+const defOf = (t: z.ZodType) => (t as unknown as { _zod: { def: Def } })._zod.def;
+/** A command's input as plain fields, for the CLI's flags and help. */
+export function fieldsOf(c: Command): Field[] {
+	return Object.entries(c.input.shape).map(([name, t]) => {
+		let type = t as z.ZodType;
+		let required = true;
+		const description = type.description ?? '';
+		while (['optional', 'default', 'nullable'].includes(defOf(type).type)) { required = false; type = defOf(type).innerType!; }
+		const d = defOf(type);
+		const enumOf = (x: Def) => (x.type === 'enum' ? Object.values(x.entries!) : undefined);
+		if (d.type === 'array') return { name, kind: 'list', required, description: description || (type.description ?? ''), choices: enumOf(defOf(d.element!)) };
+		if (d.type === 'enum') return { name, kind: 'choice', required, description, choices: enumOf(d) };
+		return { name, kind: d.type === 'number' || d.type === 'int' ? 'number' : d.type === 'boolean' ? 'boolean' : 'string', required, description };
+	});
+}
+
+/** Problems with an input, one line each, saying which field and why. */
+export const inputProblems = (e: z.ZodError) => e.issues.map((i) => `${i.path.join('.') || 'input'}: ${i.message}`);

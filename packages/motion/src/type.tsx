@@ -21,10 +21,25 @@ function width(text: string, font: string, weight: number): number {
 	return w;
 }
 
-interface Word { text: string; em: boolean }
+/** `glue`: no space before it, as when emphasis ends mid-word: in "is *slow*." the full stop belongs to "slow". */
+interface Word { text: string; em: boolean; glue?: boolean }
 export interface Fitted { size: number; lines: Word[][]; /** index of the source line each wrapped line came from */ from: number[]; leading: number }
 
-const words = (runs: Run[]): Word[] => runs.flatMap((r) => r.text.split(/\s+/).filter(Boolean).map((text) => ({ text, em: r.em })));
+function words(runs: Run[]): Word[] {
+	const out: Word[] = [];
+	let open = false; // the text so far ends inside a word
+	for (const r of runs) {
+		for (const part of r.text.split(/(\s+)/)) {
+			if (!part) continue;
+			if (/^\s+$/.test(part)) { open = false; continue; }
+			out.push({ text: part, em: r.em, ...(open ? { glue: true } : {}) });
+			open = true;
+		}
+	}
+	return out;
+}
+/** The words of a line as they read, with spaces only where the text has them. */
+export const spoken = (ws: Word[]) => ws.map((w, i) => (i && !w.glue ? ' ' : '') + w.text).join('');
 const fits = new Map<string, Fitted>();
 
 /**
@@ -37,12 +52,12 @@ export function fit(lines: Run[][], box: { w: number; h: number }, max: number, 
 	if (hit) return hit;
 	const all = lines.map(words);
 	const space = width(' ', font, weight);
-	const lineW = (ws: Word[]) => ws.reduce((s, w, i) => s + width(w.text, font, weight) + (i ? space : 0), 0);
+	const lineW = (ws: Word[]) => ws.reduce((s, w, i) => s + width(w.text, font, weight) + (i && !w.glue ? space : 0), 0);
 	const wrap = (ws: Word[], limit: number) => {
 		const out: Word[][] = [[]];
 		for (const w of ws) {
 			const cur = out[out.length - 1];
-			if (cur.length && lineW([...cur, w]) > limit) out.push([w]);
+			if (cur.length && !w.glue && lineW([...cur, w]) > limit) out.push([w]);
 			else cur.push(w);
 		}
 		return out;
@@ -104,13 +119,14 @@ export function Kinetic({ fitted, font, weight, t, at, out, by, color, em, align
 	const pace = enter === 'rise' ? undefined : ENTRANCES[enter];
 	const gone = out === undefined ? 0 : prog(t, out, pace ? 0.18 : 0.28, pace ? ease.linear : ease.exit);
 	const started: Record<number, number> = {};
+	const gap = (width(' ', font, weight) / 100) * size;
 	if (t < Math.min(...at) || gone >= 1) return null;
 	return (
-		<div data-text={lines.map((l) => l.map((w) => w.text).join(' ')).join(' ')} data-size={size} style={{ fontFamily: `"${font}"`, fontWeight: weight, fontSize: size, lineHeight: leading, letterSpacing: `${TRACK}em`, color, whiteSpace: 'pre', ...style }}>
+		<div data-text={lines.map(spoken).join(' ')} data-size={size} style={{ fontFamily: `"${font}"`, fontWeight: weight, fontSize: size, lineHeight: leading, letterSpacing: `${TRACK}em`, color, whiteSpace: 'pre', ...style }}>
 			{lines.map((line, li) => {
 				const src = from[li];
 				return (
-					<div key={li} style={{ display: 'flex', justifyContent: align === 'center' ? 'center' : 'flex-start', gap: `${(width(' ', font, weight) / 100) * size}px` }}>
+					<div key={li} style={{ display: 'flex', justifyContent: align === 'center' ? 'center' : 'flex-start', gap: `${gap}px` }}>
 						{line.map((w, wi) => {
 							const unit = (k: number): CSSProperties => {
 								// A title that came into focus leaves the same way: a quick blur, with no travel.
@@ -123,7 +139,7 @@ export function Kinetic({ fitted, font, weight, t, at, out, by, color, em, align
 							started[src] = first + (by === 'letter' ? w.text.length : 1);
 							return (
 								// The mask has room for descenders and for the slant of the first letter.
-								<span key={wi} style={{ display: 'inline-block', overflow: each || pace ? undefined : 'hidden', padding: `0.08em 0.06em 0.2em`, margin: `-0.08em -0.06em -0.2em`, color: w.em ? em : undefined }}>
+								<span key={wi} style={{ display: 'inline-block', overflow: each || pace ? undefined : 'hidden', padding: `0.08em 0.06em 0.2em`, marginTop: '-0.08em', marginRight: '-0.06em', marginBottom: '-0.2em', marginLeft: w.glue ? `calc(-0.06em - ${gap}px)` : '-0.06em', color: w.em ? em : undefined }}>
 									{by === 'word' ? <span data-m="" style={unit(first)}>{w.text}</span> : [...w.text].map((ch, i, all) => {
 										const prev = all[i - 1];
 										const kern = prev ? (width(prev + ch, font, weight) - width(prev, font, weight) - width(ch, font, weight)) / 100 : 0;

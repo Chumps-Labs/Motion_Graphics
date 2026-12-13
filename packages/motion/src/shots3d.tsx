@@ -124,8 +124,12 @@ export function EndIcon({ tl, shot, t }: Props<TEnd>): ReactNode {
  * through the origin, seen from the end card's camera, maps page pixels to the world: H is its half height.
  */
 function Placed({ id, logo, w, h, H, land, turn }: { id: string; logo: string; w: number; h: number; H: number; land: number; turn: number }) {
-	const box = document.querySelector(`[data-shot="${id}"] [data-icon3d]`)?.getBoundingClientRect();
-	if (!box) return null;
+	const seen = document.querySelector(`[data-shot="${id}"] [data-icon3d]`)?.getBoundingClientRect();
+	const stage = document.getElementById('stage')?.getBoundingClientRect();
+	if (!seen || !stage) return null;
+	// In stage pixels: a player scales the stage to fit its window, a render doesn't.
+	const k = stage.width / w;
+	const box = { left: (seen.left - stage.left) / k, top: (seen.top - stage.top) / k, width: seen.width / k, height: seen.height / k };
 	const [x, y] = [((box.left + box.width / 2 - w / 2) / (h / 2)) * H, (-(box.top + box.height / 2 - h / 2) / (h / 2)) * H];
 	const size = (box.width / (h / 2)) * H;
 	return (

@@ -81,7 +81,7 @@ export function checkTimeline(tl: Timeline, watched: Watched = {}): Finding[] {
 	}
 	const last = tl.shots[tl.shots.length - 1];
 	if (last.type !== 'end-card' && !(last.type === 'custom' && last.music.final !== undefined)) say({ level: 'warning', rule: 'ending', shot: last.id, at: last.start, problem: 'the video has no ending', fix: 'finish with an end-card shot that names one next step, or a custom shot whose music has a `final` time' });
-	if (!tl.shots.some((s) => ['ui', 'ui-layers', 'clip', 'custom'].includes(s.type))) say({ level: 'warning', rule: 'product-shown', problem: 'the product is never shown', fix: 'add a ui or clip shot' });
+	if (!tl.shots.some((s) => ['ui', 'ui-layers', 'clip', 'device', 'custom'].includes(s.type))) say({ level: 'warning', rule: 'product-shown', problem: 'the product is never shown', fix: 'add a ui, device or clip shot' });
 	return out;
 }
 
