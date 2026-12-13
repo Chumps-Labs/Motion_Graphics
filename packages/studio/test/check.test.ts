@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { tempDir, withStage, type Stage } from '@mgs/engine';
 import { Format } from '@mgs/spec';
-import { checkProject, openProject, timelineOf } from '../src/index.ts';
+import { checkProject, fix, openProject, timelineOf } from '../src/index.ts';
 
 const EXAMPLE = join(import.meta.dirname, '../../../examples/tallyport');
 
@@ -87,4 +87,22 @@ test('a creeping title, a long standstill, an empty first frame and a missing re
 		stands: scene(title()),
 	}, [{ kind: 'pop', file: 'gone.wav', source: 'somewhere', licence: 'CC0' }]);
 	assert.deepEqual(got.filter((r) => /title-creeps|still-stretch|first-frame|sound-missing/.test(r)).sort(), ['warning:first-frame:creeps', 'warning:sound-missing:', 'warning:still-stretch:stands', 'warning:title-creeps:creeps']);
+});
+
+test('the repair loop adds beats where copy is rushed and moves reveals onto the downbeat, and keeps the old file', async () => {
+	const tmp = tempDir();
+	try {
+		const dir = join(tmp.dir, 'p');
+		mkdirSync(dir);
+		for (const f of ['brand.json', 'logo.svg', 'screens.json', 'ui']) cpSync(join(EXAMPLE, f), join(dir, f), { recursive: true });
+		writeFileSync(join(dir, 'video.json'), JSON.stringify({ spec: 1, title: 'T', shots: [{ id: 'a', type: 'statement', beats: 2, lines: ['Close your books before', 'anyone asks about them'] }, { id: 'm', type: 'metric', beats: 8, value: 5, label: 'good things' }, end] }));
+		const r = await fix(dir);
+		assert.ok(r.rounds.length >= 1 && r.rounds[0].edits.some((e) => e.shot === 'a' && e.op === 'beats'));
+		assert.deepEqual(r.left.filter((f) => f.level === 'error' || f.rule === 'downbeat'), []);
+		assert.ok(existsSync(join(dir, 'video.before-fix.json')));
+		const beats = (JSON.parse(readFileSync(join(dir, 'video.json'), 'utf8')) as { shots: { beats: number }[] }).shots[0].beats;
+		assert.equal(beats % 4, 0, `${beats} beats leave the next reveal off the downbeat`);
+	} finally {
+		tmp.clean();
+	}
 });

@@ -4,12 +4,13 @@
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { Format, SpecError } from '@mgs/spec';
-import { captureUrl, checkProject, inspect, render, schemas, sheet, still, type Finding } from '@mgs/studio';
+import { captureUrl, checkProject, fix, inspect, render, schemas, sheet, still, type Finding } from '@mgs/studio';
 
 const HELP = `mgs: launch videos from a JSON file
 
   mgs capture <url> <project>             a public page becomes a screen (--name home), and a first brand kit
   mgs check <project>                     find problems before rendering
+  mgs fix <project>                       repair what the check finds, where it's safe (--dry-run to see)
   mgs render <project>                    check, then render every format
   mgs still <project> --at 4.5 -o a.jpg   one frame as a picture
   mgs sheet <project> -o a.jpg            many moments in one picture (--from 2 --to 4 --every 0.1, or --cuts)
@@ -35,7 +36,7 @@ const { values: o, positionals } = (() => {
 		return parseArgs({
 			allowPositionals: true,
 			options: {
-				format: { type: 'string' }, draft: { type: 'boolean' }, out: { type: 'string', short: 'o' }, at: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, every: { type: 'string' }, columns: { type: 'string' }, software: { type: 'boolean' }, name: { type: 'string' }, 'allow-local': { type: 'boolean' }, cuts: { type: 'boolean' },
+				format: { type: 'string' }, draft: { type: 'boolean' }, out: { type: 'string', short: 'o' }, at: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, every: { type: 'string' }, columns: { type: 'string' }, software: { type: 'boolean' }, 'dry-run': { type: 'boolean' }, name: { type: 'string' }, 'allow-local': { type: 'boolean' }, cuts: { type: 'boolean' },
 				workers: { type: 'string' }, 'no-cache': { type: 'boolean' }, force: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
 			},
 		});
@@ -73,6 +74,12 @@ async function main(): Promise<number> {
 			const findings = await checkProject(project(), formats, gl);
 			print({ ok: !failed(findings), findings }, findings.length ? list(findings) : 'No problems found.');
 			return failed(findings) ? 1 : 0;
+		}
+		case 'fix': {
+			const r = await fix(project(), { dryRun: o['dry-run'], gl });
+			const edits = r.rounds.flatMap((x, i) => x.edits.map((e) => `round ${i + 1}: ${e.shot}: ${e.op} ${e.from} -> ${e.to}, because ${e.why}`));
+			print(r, [edits.length ? edits.join('\n') : 'Nothing to repair.', r.backup ? `the file before: ${r.backup}` : '', r.left.length ? `still found:\n${list(r.left)}` : 'No problems left.'].filter(Boolean).join('\n'));
+			return failed(r.left) ? 1 : 0;
 		}
 		case 'render': {
 			const r = await render(project(), {
