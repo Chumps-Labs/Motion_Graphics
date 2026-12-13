@@ -3,6 +3,13 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — The owner's music pick: our own
+
+- **The owner picked our own generated music** (with the new recorded drums). The two recorded tracks sounded like effects only,
+  and that was a bug: the scenes' pauses silenced the track everywhere *except* inside the pauses. Fixed, with a test that has a
+  pause in it. The page was rebuilt with the tracks audible, in case the owner wants to compare again.
+- **Demos use our own music** from now on. A recorded CC0 track stays possible per video.
+
 ## 2026-12-13 — M3 under way: every format, and capture from a web address
 
 - **Lastgood in 9:16:** every scene has a vertical layout; text keeps above y 1248, clear of the apps' buttons. Both formats pass

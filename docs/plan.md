@@ -295,7 +295,7 @@ fails the build if a GPL or unknown licence enters the product.
 | HyperFrames is already good enough | it won M2's first round; ours won the second, with its rules rebuilt as checks |
 | Custom shots are code written by an agent | it runs only in the browser page, with few imports; a real sandbox comes before any hosted version |
 | Videos look alike | style tokens, varied compositions per shot type, and a sameness check across our own demos |
-| Generated music sounds cheap | **the owner at M2:** okay, but not the best. Next: a better generator, CC0 tracks, or both; the owner picks from examples |
+| Generated music sounds cheap | **the owner at M2:** okay, but not the best. With recorded drums, the owner picked it over two CC0 tracks (2026-12-13) |
 | We flatter ourselves | no AI judges; the owner compares without labels |
 | Screen recordings break our renderer | proven in M1, with Remotion as the fallback |
 | The rubric rewards the wrong things | 56 videos is a small sample; it's a checklist; the owner decides |
@@ -304,6 +304,6 @@ fails the build if a GPL or unknown licence enters the product.
 
 Nothing blocks M1. Coming up:
 1. **Now:** say go for M3. (The M2 pick was decided by motion, effects and the elements made for the video.)
-2. **Music:** the generated music is okay but not the best. Choose between improving it and free (CC0) tracks, from examples.
+2. **Music:** decided for now: our own generated music, with recorded drums. CC0 tracks remain an option per video.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.

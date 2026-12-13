@@ -73,7 +73,7 @@ export async function trackBed(tl: Timeline, t: Track): Promise<Score> {
 		const target = LEVEL[Math.max(0, Math.min(4, Math.round(energy(time))))] * (time > end ? Math.max(0, 1 - (time - end) / Math.max(0.8, total - end)) ** 1.5 : 1);
 		g = target + (g - target) * smooth;
 		// Pauses cut hard, with a 12 ms ramp, and come back with the beat.
-		const quiet = hush.reduce((q, [a, b]) => Math.min(q, Math.max(0, Math.min(1, (a - time) / 0.012, (time - b) / 0.003))), 1);
+		const quiet = hush.reduce((q, [a, b]) => Math.min(q, Math.min(1, Math.max(0, (a - time) / 0.012, (time - b) / 0.003))), 1);
 		music.l[i] *= g * quiet;
 		music.r[i] *= g * quiet;
 	}

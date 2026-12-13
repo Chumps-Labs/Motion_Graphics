@@ -74,7 +74,7 @@ test('a recorded track is stretched to the video\'s tempo and its beats land on 
 		await ffmpeg(['-f', 'lavfi', '-i', "aevalsrc='if(lt(mod(t-0.3+6,0.6),0.01)*gte(t,0.3),0.8*sin(2*PI*1000*t),0)':d=20:s=48000", path]);
 		const { brand } = brandIn(tmp.dir);
 		const v = video({ shots: [{ id: 'a', type: 'custom', beats: 16, scene: 'a', shows: 'x' }] });
-		const tl = compile(v, '16:9', { brand, screens: {}, told: { a: { cues: [], music: {} } } });
+		const tl = compile(v, '16:9', { brand, screens: {}, told: { a: { cues: [], music: { hush: [[5.8, 6.2]] } } } });
 		const { music } = await trackBed(tl, { path, bpm: 100, downbeat: 0.3, root: 50 });
 		const env = envelope(music); // 10 ms steps
 		for (const beat of [0, 4, 9, 13]) {
@@ -83,6 +83,9 @@ test('a recorded track is stretched to the video\'s tempo and its beats land on 
 			assert.ok(Math.max(...near) > 0.1, `nothing near beat ${beat}`);
 			assert.ok(Math.max(...env.slice(at + 10, at + 40)) < 0.02, `something between beat ${beat} and the next`);
 		}
+		// The pause is silent, and only the pause.
+		assert.ok(Math.max(...env.slice(590, 615)) < 0.001, 'the beat at 6 s plays through the pause');
+		assert.ok(Math.max(...env.slice(645, 655)) > 0.1, 'the beat after the pause is missing');
 	} finally {
 		tmp.clean();
 	}
