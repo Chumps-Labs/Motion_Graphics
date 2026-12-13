@@ -1,7 +1,7 @@
 // Where big files live, and finding Chrome and FFmpeg.
 import { createHash } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -19,23 +19,51 @@ export const sha = (...parts: (string | Buffer)[]) => {
 };
 export const fileHash = async (path: string) => sha(await readFile(path));
 
-/** Removes a folder if it can. Windows may hold a closed browser's files for a moment; the next sweep gets what's left. */
-function discard(dir: string) {
+/** One try at removing a folder; false if something still holds a file in it. */
+function removed(dir: string): boolean {
 	try {
-		rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
-	} catch { /* swept later */ }
+		rmSync(dir, { recursive: true, force: true });
+		return true;
+	} catch {
+		return false;
+	}
 }
 
-/** A temp folder for one job. Killed runs leave theirs behind, so each new job also sweeps folders over three hours old. */
-export function tempDir(): { dir: string; clean: () => void } {
+/**
+ * Removes a folder. Windows holds a closed browser's files for up to half a second more, and Node 24's rmSync then fails at once
+ * with EPERM, whatever its maxRetries says, so this waits and tries again itself, for up to six seconds.
+ */
+export async function discard(dir: string): Promise<void> {
+	for (let wait = 50; !removed(dir) && wait <= 3200; wait *= 2) await new Promise((r) => setTimeout(r, wait));
+}
+
+/** Whether a process is running. A reused id says yes for a stranger, which only keeps a folder a little longer. */
+function running(pid: number): boolean {
+	try {
+		process.kill(pid, 0);
+		return true;
+	} catch (e) {
+		return (e as NodeJS.ErrnoException).code === 'EPERM';
+	}
+}
+
+/**
+ * A temp folder for one job, marked with the process that owns it. Killed runs, and folders a busy machine held too long, stay
+ * behind; so each new job sweeps folders whose owner has gone, and any over three hours old.
+ */
+export function tempDir(): { dir: string; clean: () => Promise<void> } {
 	mkdirSync(TMP, { recursive: true });
 	for (const d of readdirSync(TMP).filter((x) => x.startsWith('mgs-'))) {
-		const age = Date.now() - (statSync(join(TMP, d), { throwIfNoEntry: false })?.mtimeMs ?? Date.now());
-		if (age > 3 * 36e5) discard(join(TMP, d));
+		const at = join(TMP, d);
+		const age = Date.now() - (statSync(at, { throwIfNoEntry: false })?.mtimeMs ?? Date.now());
+		const owner = Number(existsSync(join(at, OWNER)) ? readFileSync(join(at, OWNER), 'utf8') : NaN);
+		if (age > 3 * 36e5 || (owner > 0 && owner !== process.pid && !running(owner))) removed(at);
 	}
 	const dir = mkdtempSync(join(TMP, 'mgs-'));
+	writeFileSync(join(dir, OWNER), String(process.pid));
 	return { dir, clean: () => discard(dir) };
 }
+const OWNER = 'owner.pid';
 
 // The build the Phase 3 renderer test used. Changing it can change pixels, so golden frames must be re-made with it.
 const CHROME_BUILD = '158.0.8127.107';

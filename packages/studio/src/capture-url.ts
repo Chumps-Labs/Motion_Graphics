@@ -94,7 +94,7 @@ export async function captureUrl(url: string, project: string, o: { name?: strin
 		return { screen: name, folder, regions: found.regions, brand: found.brand, notes };
 	} finally {
 		await quit(browser);
-		tmp.clean();
+		await tmp.clean();
 	}
 }
 

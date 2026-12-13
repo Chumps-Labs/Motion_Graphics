@@ -20,7 +20,7 @@ async function rules(shots: object[], scenes: Record<string, string> = {}, sound
 		writeFileSync(join(dir, 'video.json'), JSON.stringify({ spec: 1, title: 'T', shots }));
 		return (await checkProject(dir)).map((f) => `${f.level}:${f.rule}:${f.shot ?? ''}`);
 	} finally {
-		tmp.clean();
+		await tmp.clean();
 	}
 }
 const end = { id: 'end', type: 'end-card', beats: 8, cta: 'Try it' };
@@ -103,6 +103,6 @@ test('the repair loop adds beats where copy is rushed and moves reveals onto the
 		const beats = (JSON.parse(readFileSync(join(dir, 'video.json'), 'utf8')) as { shots: { beats: number }[] }).shots[0].beats;
 		assert.equal(beats % 4, 0, `${beats} beats leave the next reveal off the downbeat`);
 	} finally {
-		tmp.clean();
+		await tmp.clean();
 	}
 });

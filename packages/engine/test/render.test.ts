@@ -28,7 +28,7 @@ test('two software renders match at 60 dB or better, whatever the number of work
 		const [r, g, bl] = await ffmpeg(['-ss', '3.8', '-i', files[0], '-frames:v', '1', '-vf', 'crop=4:4:868:712,scale=1:1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']);
 		for (const [got, want] of [[r, 255], [g, 198], [bl, 46]]) assert.ok(Math.abs(got - want) <= 3, `button is ${r},${g},${bl}`);
 	} finally {
-		tmp.clean();
+		await tmp.clean();
 	}
 });
 
@@ -44,6 +44,6 @@ test('an edit re-renders only the chunks it touches', async () => {
 		assert.equal(second.chunks, 4);
 		assert.equal(second.cached, 2, 'the first shot should come from the cache');
 	} finally {
-		tmp.clean();
+		await tmp.clean();
 	}
 });

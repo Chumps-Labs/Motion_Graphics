@@ -162,7 +162,7 @@ export async function render(o: RenderOptions): Promise<RenderResult> {
 		await ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, ...audio, '-c:v', 'copy', '-t', String(tl.frames / tl.fps), '-movflags', '+faststart', o.out]);
 	} finally {
 		server.close();
-		tmp.clean();
+		await tmp.clean();
 	}
 	return { out: o.out, frames: tl.frames, seconds: Math.round((performance.now() - t0) / 100) / 10, chunks: total, cached, blurred };
 }
@@ -177,6 +177,6 @@ export async function withStage<T>(tl: Timeline, assets: Assets, gl: Gl, use: (s
 	} finally {
 		await quit(browser);
 		server.close();
-		tmp.clean();
+		await tmp.clean();
 	}
 }

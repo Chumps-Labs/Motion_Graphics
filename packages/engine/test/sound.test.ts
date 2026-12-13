@@ -16,7 +16,7 @@ const timeline = () => {
 		const v = video({ shots: [{ id: 'a', type: 'statement', beats: 4, lines: ['Hello'] }, { id: 'm', type: 'metric', beats: 8, value: 9, label: 'things' }, { id: 'e', type: 'end-card', beats: 8, cta: 'Go' }] });
 		return { v, tl: compile(v, '16:9', { brand, screens: {} }) };
 	} finally {
-		tmp.clean();
+		void tmp.clean(); // nothing holds these files, so it's gone at the first try
 	}
 };
 
@@ -62,7 +62,7 @@ test('a recording is trimmed, as loud as the effect it replaces, and its hit is 
 		const loud = (s: typeof mine) => Math.max(...envelope(s.x));
 		assert.ok(Math.abs(loud(mine) / loud(ours) - 1) < 0.1);
 	} finally {
-		tmp.clean();
+		await tmp.clean();
 	}
 });
 
@@ -87,7 +87,7 @@ test('a recorded track is stretched to the video\'s tempo and its beats land on 
 		assert.ok(Math.max(...env.slice(590, 615)) < 0.001, 'the beat at 6 s plays through the pause');
 		assert.ok(Math.max(...env.slice(645, 655)) > 0.1, 'the beat after the pause is missing');
 	} finally {
-		tmp.clean();
+		await tmp.clean();
 	}
 });
 
@@ -107,6 +107,6 @@ test('a scene can stop the music for a moment, and sharp peaks stay under the li
 		const { peakDb } = loudness(out);
 		assert.ok(peakDb <= -1, `${peakDb} dBTP after encoding`);
 	} finally {
-		tmp.clean();
+		await tmp.clean();
 	}
 });

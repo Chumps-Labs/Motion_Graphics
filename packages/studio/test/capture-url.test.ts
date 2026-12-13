@@ -40,6 +40,6 @@ test('a page becomes a screen with regions, a brand kit and a logo, and a local 
 		assert.ok(p.screens.home.regions.some((x) => x.name === 'start-free'));
 	} finally {
 		server.close();
-		tmp.clean();
+		await tmp.clean();
 	}
 });

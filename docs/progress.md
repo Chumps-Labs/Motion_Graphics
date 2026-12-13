@@ -31,6 +31,12 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
   the books is zipping them shut: the real list's cells turn into teeth and one click zips 214 pairs; the matched pairs stack into
   the logo's three bars. The first Tallyport project stays as the example of the built-in shot types. No problems from the
   checker in either format.
+- **Temp folders fixed:** every render, still and check left its temp folder behind (215 in an afternoon, about half a GB).
+  Two causes: the browser was killed when its graceful close took over 2 s, which it often does, orphaning helpers that held its
+  profile; and Node 24's `rmSync` fails at once on a file Windows still holds, whatever its retry options say. Now a stuck close is ended at 5 s together with the
+  browser's own helpers (found by parent and start time, so a reused process id can't point at a stranger), removal retries for
+  up to 6 s, and each folder names its owner, so the next job sweeps any whose owner has gone. Cost: the full test suite, which
+  overloads the machine, takes about 10 minutes instead of 4.
 - **Left in M3:** the owner approves the three demos (all seven steps of the replanned M3 are built).
 - **Checks:** 41 of 41 tests pass.
 

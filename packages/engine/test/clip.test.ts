@@ -67,7 +67,7 @@ for (const c of cases) {
 				assert.ok(shown <= want + 1 / 60 + 1e-6 && next >= want - 1 / 60 - 1e-6, `frame ${f}: shows source frame ${got} (${shown?.toFixed(4)} s), wanted ${want.toFixed(4)} s`);
 			}
 		} finally {
-			tmp.clean();
+			await tmp.clean();
 		}
 	});
 }

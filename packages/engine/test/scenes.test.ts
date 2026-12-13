@@ -14,7 +14,7 @@ async function project<T>(files: Record<string, string>, use: (dir: string) => P
 		for (const [name, code] of Object.entries(files)) writeFileSync(join(tmp.dir, 'scenes', name), code);
 		return await use(tmp.dir);
 	} finally {
-		tmp.clean();
+		await tmp.clean();
 	}
 }
 const stage = async <T>(dir: string, scene: string, use: Parameters<typeof withStage<T>>[3]) => {

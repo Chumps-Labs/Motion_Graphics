@@ -63,7 +63,7 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 		} finally {
 			await quit(browser);
 			server.close();
-			tmp.clean();
+			await tmp.clean();
 		}
 	}
 	return { screens: out, assets };

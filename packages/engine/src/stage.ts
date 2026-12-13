@@ -1,4 +1,5 @@
 // The stage: one browser page that shows a timeline and can be moved to any time. Rendering, stills and checks use it.
+import { execFile } from 'node:child_process';
 import { createReadStream, existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
@@ -93,6 +94,19 @@ export async function launch(gl: Gl, profile: string): Promise<Browser> {
 }
 
 /**
+ * On Windows, the helper processes of a browser we started (GPU, renderers, utilities): a killed browser's helpers live on and
+ * hold its profile folder. A process is one only if the browser is its parent *and* it started after the browser. Process ids
+ * get reused, so the parent id alone can name a stranger's process, or ours.
+ */
+function helpersOf(pid: number): Promise<number[]> {
+	if (process.platform !== 'win32') return Promise.resolve([]);
+	const ps = `$b = Get-CimInstance Win32_Process -Filter "ProcessId=${pid}"; if ($b) { Get-CimInstance Win32_Process -Filter "ParentProcessId=${pid}" | Where-Object { $_.CreationDate -ge $b.CreationDate } | ForEach-Object { $_.ProcessId } }`;
+	return new Promise((done) => execFile('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps], { windowsHide: true, timeout: 30000 }, (_, out) => {
+		done(String(out ?? '').split(/\s+/).filter(Boolean).map(Number).filter((n) => n > 0 && n !== process.pid));
+	}));
+}
+
+/**
  * Closes a browser we started. Puppeteer's own close() falls back to `taskkill /T` on Windows, which also kills whatever
  * Windows takes for Chrome's children. Process ids get reused, so that can be us: renders died without a word.
  */
@@ -102,8 +116,16 @@ export async function quit(browser: Browser): Promise<void> {
 	const gone = new Promise<void>((r) => (p.exitCode !== null || p.signalCode !== null ? r() : p.once('exit', () => r())));
 	const within = (ms: number) => Promise.race([gone.then(() => true), new Promise<boolean>((r) => setTimeout(r, ms, false))]);
 	void browser.target().createCDPSession().then((c) => c.send('Browser.close')).catch(() => {});
+	// A graceful close takes up to 3 s on a quiet machine, and a minute when every core is busy. Past 5 s, the browser goes, and
+	// its helpers with it: left alone, they hold the profile and the job's temp folder can't be removed. Finding them can take
+	// seconds on a busy machine too, so that starts at 2 s, while the browser may still close by itself.
 	if (await within(2000)) return;
+	const helpers = helpersOf(p.pid!);
+	if (await within(3000)) return;
+	const ids = await helpers;
+	if (await within(0)) return;
 	p.kill();
+	for (const h of ids) try { process.kill(h); } catch { /* gone already */ }
 	await within(2000);
 }
 
