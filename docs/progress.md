@@ -3,7 +3,16 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
-## 2026-12-13 — M2: learning from HyperFrames (waiting for the owner's choice)
+## 2026-12-13 — M2 passed: the owner picked our film
+
+- **The owner watched both Lastgood films and picked ours over the HyperFrames one.** The page named the makers, since both films
+  had been described during the work. What decided it isn't recorded yet.
+- **What made the difference** in the work: the toolkit and checks taken from HyperFrames (below), shots drawn by code, and the
+  engine's own sound, motion blur and frame cache.
+- **Still open:** nobody has given a verdict on the generated music. Only the 16:9 version of the film was made and checked.
+- **Next:** M3, once the owner says go.
+
+## 2026-12-13 — M2: learning from HyperFrames
 
 - **The owner's call:** HyperFrames' result is still better; take as much from them as the licence allows, and beat it. This
   replaces the second blind round: both films were described while they were being made, so the pick can't be blind any more.

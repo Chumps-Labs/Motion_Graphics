@@ -38,13 +38,14 @@ is. We bet on the opposite:
 **What could prove this wrong:** closed shot types may look samey, or agents plus HyperFrames may already be good enough.
 Milestone 2 tests both. If we lose there, we stop and rethink before building the web app.
 
-**Result, 2026-12-13: we lost.** The owner picked the HyperFrames film without knowing who made it. Details:
+**Result, 2026-12-13: we lost the first round, then won.** The owner first picked the HyperFrames film without knowing who made it. Details:
 [`progress.md`](progress.md).
 
 **The changed bet.** Closed shot types alone can't show an idea that belongs to one product. So a strong agent may now write its
 own shots in code ([`scenes.md`](scenes.md)), on an engine that takes care of sound, motion blur, formats, caching and checks. The
 shot types stay for common moments and weaker models. The owner then asked us to take what HyperFrames does better, as far as its
-licence allows, and beat it. Nothing in M3 or later starts before the owner prefers our film.
+licence allows, and beat it. With custom shots and what we learned from HyperFrames, the owner picked our film for the second brief
+(both films named on the page).
 
 Not in scope for v1: avatars, text-to-video, a free-form timeline editor, templates to browse.
 
@@ -252,7 +253,7 @@ Quality risk first, web app last. Each milestone ends with its test passing.
 
 | Measure | Target | Today |
 |---|---|---|
-| The owner's unlabelled pick against HyperFrames | ours | **missed:** HyperFrames (M2, 2026-12-13) |
+| The owner's pick against HyperFrames | ours | **met** on the second brief, after losing the first (M2, 2026-12-13) |
 | Hard checks | 0 failures in a delivered video | — |
 | Render, 30 s 1080p30, laptop GPU | ≤ 30 s per format | **missed:** about 65–78 s, scaled up from the 22 s demo with motion blur (M1) |
 | Render, no GPU | ≤ 90 s per format | 74 s (test scene) |
@@ -275,7 +276,7 @@ fails the build if a GPL or unknown licence enters the product.
 
 | Risk | What we do |
 |---|---|
-| HyperFrames is already good enough | **happened in M2's first round.** The second round decides |
+| HyperFrames is already good enough | it won M2's first round; ours won the second, with its rules rebuilt as checks |
 | Custom shots are code written by an agent | it runs only in the browser page, with few imports; a real sandbox comes before any hosted version |
 | Videos look alike | style tokens, varied compositions per shot type, and a sameness check across our own demos |
 | Generated music sounds cheap | judge it at M2; bring the music decision to the owner with examples |
@@ -286,7 +287,7 @@ fails the build if a GPL or unknown licence enters the product.
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **Now:** watch both films for the second brief and say which one is better, and why.
+1. **Now:** say go for M3, and what decided the M2 pick.
 2. **Music licence:** after hearing the generated beds at M2.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.
