@@ -42,6 +42,7 @@ export const Ui = z.strictObject({
 	screen: name('captured screen to show first'),
 	caption: copy(60, 'headline above the window').optional(),
 	enter: z.enum(['tilt', 'rise']).default('tilt').describe('how the window arrives'),
+	device: z.enum(['window', 'phone']).default('window').describe('a desktop window, or a phone for a mobile app\'s screens'),
 	actions: z.array(Action).max(6).default([]),
 }).describe('the real product UI in a window, with a cursor, clicks and zooms');
 
@@ -68,6 +69,14 @@ export const Clip = z.strictObject({
 	caption: copy(60, 'headline above the recording').optional(),
 }).describe('a screen recording in a window');
 
+export const Code = z.strictObject({
+	id, type: z.literal('code'), beats, backdrop, transition,
+	file: z.string().min(1).max(60).optional().describe('file name shown above the code'),
+	before: z.string().min(1).max(1500).describe('the code before, lines separated by newlines; keep it short, 3-12 lines'),
+	after: z.string().min(1).max(1500).describe('the code after'),
+	caption: copy(60, 'headline above the code').optional(),
+}).describe('a change to code: removed lines turn red and close up, added lines open in green');
+
 export const EndCard = z.strictObject({
 	id, type: z.literal('end-card'), beats, backdrop, transition,
 	cta: copy(50, 'the one next step, e.g. "Try it free at acme.com"'),
@@ -82,7 +91,7 @@ export const Custom = z.strictObject({
 	shows: z.string().min(1).max(240).describe('what the viewer sees and what it tells them, in a sentence or two'),
 }).describe('a picture made for this one video, drawn by code in the project folder. Use it when the idea needs something the other shots can\'t show');
 
-export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, EndCard, Custom]);
+export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, Code, EndCard, Custom]);
 export type Shot = z.infer<typeof Shot>;
 export type ShotType = Shot['type'];
 

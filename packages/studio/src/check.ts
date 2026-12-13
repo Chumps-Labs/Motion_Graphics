@@ -26,7 +26,7 @@ function copyOf(s: TShot, watched: Watched): Line[] {
 	switch (s.type) {
 		case 'custom': return watched[s.id] ?? [];
 		case 'statement': case 'ui-layers': return [{ runs: s.lines.flatMap((l, i) => [...(i ? [{ text: ' ', em: false }] : []), ...l.runs]), from: at(s.lines[0].at), to: s.end, what: 'text' }];
-		case 'ui': case 'clip': return s.captions.map((c, i) => ({ runs: c.runs, from: at(c.at), to: s.captions[i + 1] ? at(s.captions[i + 1].at - 0.2) : s.end, what: 'caption' }));
+		case 'ui': case 'clip': case 'code': return s.captions.map((c, i) => ({ runs: c.runs, from: at(c.at), to: s.captions[i + 1] ? at(s.captions[i + 1].at - 0.2) : s.end, what: 'caption' }));
 		case 'metric': return [{ runs: s.label, from: at(s.countAt + 0.15), to: s.end, what: 'label' }];
 		case 'end-card': return [{ runs: s.tagline, from: at(s.nameAt + 0.35), to: s.end, what: 'tagline' }, { runs: s.cta, from: at(s.ctaAt), to: s.end, what: 'cta' }].filter((l) => l.runs.length);
 	}

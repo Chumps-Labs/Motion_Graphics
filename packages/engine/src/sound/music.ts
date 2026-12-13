@@ -32,7 +32,7 @@ const SONGS: Record<Mood, number[][][]> = {
 const KEYS = [50, 48, 53, 45, 52, 47]; // D, C, F, A, E, B (MIDI, around the third octave)
 
 /** How full the arrangement is under each kind of shot. */
-const ENERGY: Record<TShot['type'], number> = { custom: 3, statement: 1, ui: 3, 'ui-layers': 4, metric: 2, clip: 3, 'end-card': 0 };
+const ENERGY: Record<TShot['type'], number> = { custom: 3, code: 2, statement: 1, ui: 3, 'ui-layers': 4, metric: 2, clip: 3, 'end-card': 0 };
 
 export interface Score { key: number; /** the root sounding at time t, MIDI */ rootAt: (t: number) => number; music: Stereo }
 

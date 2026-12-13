@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Brand, checkReferences, compile, frameRegion, frameFor, Format, mixCamera, parseVideo, parseWith, SpecError, through, toStage, videoJsonSchema, windowRect, type Screen } from '../src/index.ts';
+import { Brand, checkReferences, compile, diffLines, frameRegion, frameFor, Format, mixCamera, parseVideo, parseWith, SpecError, through, toStage, videoJsonSchema, windowRect, type Screen } from '../src/index.ts';
 
 const brand = parseWith(Brand, { name: 'Testly', logo: 'logo.svg', colours: { primary: '#1B34E8', accent: '#FFC62E', ink: '#0D1330', paper: '#F4F6FC' } });
 const region = (name: string, x: number, y: number, w: number, h: number) => ({ name, rect: { x, y, w, h }, pic: { x, y, w, h }, layer: `${name}.png` });
@@ -95,4 +95,10 @@ test('a custom shot brings its own sounds and music, at the right time, and any 
 	assert.equal(drop.t, own.start + 0.5);
 	assert.equal(drop.pan, 0.4);
 	assert.equal(tl.code, 'scenes-x.js');
+});
+
+test('a code change is shown line by line, with each removed line just above the line that replaces it', () => {
+	assert.deepEqual(diffLines('a\nb\nc\nd', 'a\nB\nc\nd\ne').map((l) => `${l.kind === 'same' ? ' ' : l.kind === 'del' ? '-' : '+'}${l.text}`), [' a', '-b', '+B', ' c', ' d', '+e']);
+	const tl = compile(parseVideo({ ...raw, shots: [{ id: 'c', type: 'code', beats: 8, before: 'x = 1', after: 'x = 2' }] }), '16:9', { brand, screens: {} });
+	assert.ok(tl.cues.some((c) => c.kind === 'drop') && tl.cues.some((c) => c.kind === 'confirm'));
 });

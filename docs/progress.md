@@ -21,8 +21,11 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
 - **`mgs fix <project>`:** the repair loop. It adds beats where copy can't be read in time (rounded so the next reveal stays on a
   downbeat), moves reveals onto the downbeat, and swaps a backdrop when contrast is too low. At most three rounds; the file before
   is kept as `video.before-fix.json`. Words and custom scenes are reported, never changed.
-- **Left in M3:** the mobile-app demo, Tallyport rebuilt with custom shots, both in 16:9 and 9:16, and the phone and code shot
-  types. The owner approves the three demos.
+- **Shot types:** `code` (a diff: removed lines turn red and close, added lines open in green) and `"device": "phone"` on `ui`
+  shots (a phone frame and a finger instead of a pointer). The built-in product shot lost its slow drift and click rings, and its
+  pointer is twice as big.
+- **Left in M3:** the mobile-app demo and Tallyport rebuilt with custom shots, both in 16:9 and 9:16. The owner approves the
+  three demos.
 - **Checks:** 41 of 41 tests pass.
 
 ## 2026-12-13 — Music: two ways to better, with examples

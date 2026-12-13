@@ -1,6 +1,6 @@
 // compile(): spec + brand + screens + format -> timeline. The timeline has exact times (seconds, snapped to frames),
 // camera moves and sound cues. The renderer, the sound mixer and the checker all read this one object.
-import { frameFor, frameRegion, HOME, moveSeconds, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
+import { frameFor, frameRegion, HOME, moveSeconds, phoneRect, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
 import type { Brand, CueKind, Format, Shot, Video } from './schema.ts';
 
 // ---------------------------------------------------------------- captured screens
@@ -40,16 +40,17 @@ interface Base {
 // Times inside a shot are relative to its start.
 export type TStatement = Base & { type: 'statement'; lines: { at: number; runs: Run[] }[]; cards?: { screen: string; regions: string[] } };
 export type TUi = Base & {
-	type: 'ui'; enter: 'tilt' | 'rise'; window: Rect; settle: number; regionsAt: number;
+	type: 'ui'; enter: 'tilt' | 'rise'; device: 'window' | 'phone'; window: Rect; settle: number; regionsAt: number;
 	/** `order` lists the regions that change, in the order they change, `step` seconds apart */
 	screens: { at: number; name: string; order: string[]; step: number }[]; captions: Caption[]; moves: CameraMove[]; presses: Press[];
 };
 export type TLayers = Base & { type: 'ui-layers'; screen: string; explode: number; lines: { at: number; runs: Run[] }[] };
 export type TMetric = Base & { type: 'metric'; value: number; from: number; decimals: number; prefix: string; suffix: string; label: Run[]; countAt: number; countDur: number };
 export type TClip = Base & { type: 'clip'; window: Rect; clip: ClipInfo; captions: Caption[] };
+export type TCode = Base & { type: 'code'; file?: string; lines: { text: string; kind: 'same' | 'del' | 'add' }[]; changeAt: number; captions: Caption[] };
 export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; gather?: string; logoAt: number; nameAt: number; ctaAt: number };
 export type TCustom = Omit<Base, 'backdrop'> & { type: 'custom'; /** the scene paints its own */ backdrop: 'none'; scene: string; /** hash of the scene's code, so an edit redraws only its own shots */ code: string; music: MusicMarks };
-export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TEnd | TCustom;
+export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TCode | TEnd | TCustom;
 
 /** What a custom scene asks of the music. Times are seconds into the shot. */
 export interface MusicMarks {
@@ -88,7 +89,7 @@ export function runs(text: string): Run[] {
 }
 export const plain = (r: Run[]) => r.map((x) => x.text).join('');
 
-const BACKDROP: Record<Shot['type'], Base['backdrop']> = { custom: 'ink', statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', 'end-card': 'brand' };
+const BACKDROP: Record<Shot['type'], Base['backdrop']> = { custom: 'ink', code: 'ink', statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', 'end-card': 'brand' };
 
 /** Seconds for one clip frame range: how many composition frames a clip shot needs. */
 export const clipFrames = (video: Video, shot: Shot) => Math.ceil(((shot.beats * 60) / video.music.bpm + 1) * video.fps);
@@ -159,6 +160,14 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 				shots.push({ ...base, type: 'clip', window, clip, captions: shot.caption ? [{ at: snap(intro + 0.1), runs: runs(shot.caption) }] : [] });
 				break;
 			}
+			case 'code': {
+				const lines = diffLines(shot.before, shot.after);
+				const changeAt = b(shot.beats >= 6 ? 2 : 1);
+				lines.filter((l) => l.kind !== 'same').forEach((l, k) => cue(changeAt + 0.06 + k * 0.09, l.kind === 'del' ? 'drop' : 'note', 0.8, f.w / 2, k));
+				cue(changeAt + 0.2 + lines.filter((l) => l.kind !== 'same').length * 0.09, 'confirm', 0.8);
+				shots.push({ ...base, type: 'code', file: shot.file, lines, changeAt, captions: shot.caption ? [{ at: snap(intro + 0.1), runs: runs(shot.caption) }] : [] });
+				break;
+			}
 			case 'end-card': {
 				// With `gather`, the product's pieces need two beats to fly together; the logo lands on the hit.
 				const logoAt = shot.gather ? b(2) : 0;
@@ -182,12 +191,29 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }) };
 }
 
+/** The lines of two versions of a text, as kept, removed and added (a longest-common-subsequence diff). */
+export function diffLines(before: string, after: string): TCode['lines'] {
+	const [a, b] = [before.replace(/\r/g, '').split('\n'), after.replace(/\r/g, '').split('\n')];
+	const L = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+	for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+	const out: TCode['lines'] = [];
+	let [i, j] = [0, 0];
+	while (i < a.length || j < b.length) {
+		if (i < a.length && j < b.length && a[i] === b[j]) { out.push({ text: a[i], kind: 'same' }); i++; j++; }
+		else if (j < b.length && (i === a.length || L[i][j + 1] >= L[i + 1][j])) out.push({ text: b[j++], kind: 'add' });
+		else out.push({ text: a[i++], kind: 'del' });
+	}
+	// A removed line reads best right above the line that replaces it.
+	for (let k = 1; k < out.length; k++) if (out[k].kind === 'del' && out[k - 1].kind === 'add') [out[k - 1], out[k]] = [out[k], out[k - 1]];
+	return out;
+}
+
 interface UiTools { beat: number; len: number; intro: number; b: (n: number) => number; snap: (t: number) => number; cue: (t: number, k: CueKind, gain?: number, x?: number, step?: number) => void }
 
 function compileUi(shot: Extract<Shot, { type: 'ui' }>, base: Base, f: Frame, screens: ScreenMap, { b, snap, intro, cue }: UiTools): TUi {
 	let screen = screens[shot.screen];
 	const captioned = !!shot.caption || shot.actions.some((a) => a.caption);
-	const window = windowRect(f, screen.width, screen.height, captioned);
+	const window = (shot.device === 'phone' ? phoneRect : windowRect)(f, screen.width, screen.height, captioned);
 	const captions: Caption[] = shot.caption ? [{ at: snap(intro + 0.15), runs: runs(shot.caption) }] : [];
 	const seen: TUi['screens'] = [{ at: 0, name: shot.screen, order: [], step: 0 }];
 	const moves: CameraMove[] = [];
@@ -257,5 +283,5 @@ function compileUi(shot: Extract<Shot, { type: 'ui' }>, base: Base, f: Frame, sc
 		}
 		at += beats;
 	}
-	return { ...base, type: 'ui', enter: shot.enter, window, settle, regionsAt, screens: seen, captions, moves, presses };
+	return { ...base, type: 'ui', enter: shot.enter, device: shot.device, window, settle, regionsAt, screens: seen, captions, moves, presses };
 }

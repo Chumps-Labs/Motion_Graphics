@@ -45,6 +45,16 @@ export function windowRect(f: Frame, sw: number, sh: number, captioned: boolean)
 	return { x, y, w, h };
 }
 
+/** Where a phone showing a `sw` x `sh` screen stands: as tall as the frame allows under the caption, in the middle. */
+export function phoneRect(f: Frame, sw: number, sh: number, captioned: boolean): Rect {
+	const top = captioned ? f.caption.y + f.caption.h + 44 * f.u : f.portrait ? f.safe.y + 20 : 70 * f.u;
+	const bottom = f.portrait ? 1640 : f.h - 60 * f.u;
+	let h = bottom - top;
+	let w = (h / sh) * sw;
+	if (w > f.w * 0.82) { w = f.w * 0.82; h = (w / sw) * sh; }
+	return { x: (f.w - w) / 2, y: top, w, h };
+}
+
 export const HOME = (f: Frame): Camera => ({ cx: f.w / 2, cy: f.h / 2, z: 1 });
 
 /** Screen rect (CSS px of the captured page) to stage rect. */

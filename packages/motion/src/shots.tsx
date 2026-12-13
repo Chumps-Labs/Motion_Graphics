@@ -1,6 +1,6 @@
 // The shot types. Each is a pure function of the timeline and the time since the shot began.
-import type { ReactNode } from 'react';
-import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TCustom, type TEnd, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
+import type { CSSProperties, ReactNode } from 'react';
+import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TEnd, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
 import { assetUrl, Pic } from './assets.tsx';
 import { inks, tint } from './backdrop.tsx';
 import { Base, box, Cursor, fill, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
@@ -15,6 +15,7 @@ export function Shot({ tl, shot, t }: Props<Exclude<TShot, TCustom>>): ReactNode
 		case 'ui-layers': return <Layers tl={tl} shot={shot} t={t} />;
 		case 'metric': return <Metric tl={tl} shot={shot} t={t} />;
 		case 'clip': return <Clip tl={tl} shot={shot} t={t} />;
+		case 'code': return <Code tl={tl} shot={shot} t={t} />;
 		case 'end-card': return <EndCard tl={tl} shot={shot} t={t} />;
 	}
 }
@@ -132,26 +133,23 @@ function Ui({ tl: { frame: f, brand, screens, tone }, shot, t }: Props<TUi>) {
 	const last = shot.presses.at(-1);
 	const cursorOn = shot.presses.length && last ? clamp((t - shot.presses[0].at) / 0.2) * (1 - clamp((t - last.land - 0.9) / 0.3)) : 0;
 	const cur = cursorAt(shot, t);
-	const drift = lerp(1, 1.05, clamp(t / (shot.end - shot.start)));
+	const phone = shot.device === 'phone';
 	return (
 		<>
 			<div style={{ ...fill, maskImage: mask }}>
 				<div data-m="" style={{ ...fill, transformOrigin: '0 0', transform: `translate(${f.w / 2 - cam.cx * cam.z}px, ${f.h / 2 - cam.cy * cam.z}px) scale(${cam.z})` }}>
 					<div style={{ ...fill, perspective: 2400, perspectiveOrigin: '50% 40%' }}>
-						<div data-m="" style={{ ...box(shot.window), transformOrigin: '50% 30%', transform: `translateY(${(1 - p) * f.h * 0.62}px) rotateX(${tilt * 26}deg) rotateY(${tilt * -16}deg) rotateZ(${tilt * 2}deg) scale(${lerp(0.9, 1, p) * drift})` }}>
-							<div data-window="" style={{ ...fill, ...windowStyle(brand) }}>
+						<div data-m="" style={{ ...box(shot.window), transformOrigin: '50% 30%', transform: `translateY(${(1 - p) * f.h * 0.62}px) rotateX(${tilt * 26}deg) rotateY(${tilt * -16}deg) rotateZ(${tilt * 2}deg) scale(${lerp(0.9, 1, p)})` }}>
+							<div data-window="" style={{ ...fill, ...(phone ? phoneStyle(shot.window.w) : windowStyle(brand)) }}>
 								{before && <Base screen={before} w={shot.window.w} opacity={faded} />}
 								<Base screen={screen} w={shot.window.w} opacity={faded * (before ? prog(t, now.at, 0.25, ease.linear) : 1)} />
 								{/* The old picture of a changed region stays until its replacement has landed on it. */}
 								<Regions screen={screen} w={shot.window.w} brand={brand} look={look} before={before} old={(n) => (changed.includes(n) && t < swapped(n) + 0.05 ? settled : null)} />
+								{phone && <div style={{ position: 'absolute', left: '35%', top: shot.window.w * 0.03, width: '30%', height: shot.window.w * 0.085, borderRadius: 99, background: '#0B0D12' }} />}
 							</div>
 							{cursorOn > 0 && (
 								<div data-m="" style={{ position: 'absolute', left: cur.x - shot.window.x, top: cur.y - shot.window.y, opacity: cursorOn, transform: `scale(${1 / cam.z})`, transformOrigin: '0 0' }}>
-									{shot.presses.map((c, i) => {
-										const r = prog(t, c.land + 0.1, 0.5, ease.enter);
-										return r > 0 && r < 1 && <div key={i} style={{ position: 'absolute', left: -60 * r, top: -60 * r, width: 120 * r, height: 120 * r, borderRadius: '50%', border: `4px solid ${brand.colours.primary}`, opacity: 1 - r }} />;
-									})}
-									<Cursor brand={brand} press={shot.presses.reduce((v, c) => Math.max(v, tap(t, c.land + 0.1)), 0)} />
+									{phone ? <Touch w={shot.window.w} press={shot.presses.reduce((v, c) => Math.max(v, tap(t, c.land + 0.1)), 0)} /> : <div style={{ transform: 'scale(1.9)', transformOrigin: '0 0' }}><Cursor brand={brand} press={shot.presses.reduce((v, c) => Math.max(v, tap(t, c.land + 0.1)), 0)} /></div>}
 								</div>
 							)}
 						</div>
@@ -175,6 +173,65 @@ function cursorAt(shot: TUi, t: number): { x: number; y: number } {
 		from = c;
 	}
 	return from;
+}
+
+/** A phone around a screen: rounded glass in a thin dark bezel. */
+const phoneStyle = (w: number): CSSProperties => ({
+	borderRadius: w * 0.13, overflow: 'hidden', background: '#fff',
+	boxShadow: `0 0 0 ${w * 0.03}px #0B0D12, 0 0 0 ${w * 0.036}px #3A3F49, 0 ${w * 0.12}px ${w * 0.26}px -${w * 0.08}px rgb(0 0 0 / .45)`,
+});
+/** A finger on glass: a soft circle that presses down. */
+const Touch = ({ w, press }: { w: number; press: number }) => {
+	const d = w * 0.16 * (1 - press * 0.18);
+	return <div style={{ position: 'absolute', left: -d / 2, top: -d / 2, width: d, height: d, borderRadius: '50%', background: 'rgb(255 255 255 / .38)', border: `${w * 0.006}px solid rgb(255 255 255 / .9)`, boxShadow: '0 6px 18px rgb(0 0 0 / .25)' }} />;
+};
+
+// ---------------------------------------------------------------- code
+const RED_LINE = '#F25F4C', GREEN_LINE = '#3DD68C';
+function Code({ tl: { frame: f, brand }, shot, t }: Props<TCode>) {
+	const { text, em } = inks(brand, shot.backdrop);
+	const wide = f.format === '16:9';
+	const top = shot.captions.length ? f.caption.y + f.caption.h + 40 * f.u : f.safe.y + 40 * f.u;
+	const panel = { x: f.safe.x + 10, y: top, w: f.safe.w - 20, h: Math.min(f.safe.y + f.safe.h, f.h * (wide ? 0.92 : 0.66)) - top };
+	const longest = Math.max(...shot.lines.map((l) => l.text.length + 2), 12);
+	const rows = shot.lines.length + (shot.file ? 1.6 : 0);
+	// Every letter of a code font is 0.6 em wide; the lines fit the panel both ways.
+	const size = Math.min(wide ? 64 : 58, (panel.w - 96) / (longest * 0.6), (panel.h - 80) / (rows * 1.45));
+	const lh = size * 1.45;
+	panel.h = Math.min(panel.h, rows * lh + size * 2.2 + (shot.file ? lh * 0.6 : 0)); // the panel wraps its code
+	const enter = prog(t, 0.05, 0.7, ease.expo);
+	const close = (k: number) => prog(t, shot.changeAt + 0.06 + k * 0.09, 0.38, ease.move);
+	let y = 0;
+	let k = 0;
+	const placed = shot.lines.map((l) => {
+		const q = l.kind === 'same' ? 1 : close(k++);
+		const h = l.kind === 'del' ? lh * (1 - prog(t, shot.changeAt + 0.5, 0.35, ease.move)) : l.kind === 'add' ? lh * q : lh;
+		const at = y;
+		y += h;
+		return { ...l, at, h, q };
+	});
+	return (
+		<>
+			<div data-m="" style={{ ...box(panel), borderRadius: 26, background: tint(brand.colours.ink, '#000000', 0.25), boxShadow: '0 40px 90px -30px rgb(0 0 0 / .5)', padding: `${size * 1.1}px ${size * 1.2}px`, overflow: 'hidden', opacity: clamp(enter * 2), transform: `translateY(${(1 - enter) * 80}px)` }}>
+				{shot.file && <div data-text={shot.file} data-size={size} style={{ fontFamily: '"JetBrains Mono"', fontSize: size, color: tint(text, brand.colours.ink, 0.45), marginBottom: lh * 0.6 }}>{shot.file}</div>}
+				<div style={{ position: 'relative', height: y }}>
+					{placed.map((l, i) => {
+						if (l.h < 0.5) return null;
+						const tone = l.kind === 'del' ? RED_LINE : l.kind === 'add' ? GREEN_LINE : undefined;
+						const lit = l.kind === 'same' ? 0 : l.q;
+						return (
+							<div key={i} style={{ position: 'absolute', left: -size * 0.6, right: -size * 0.6, top: l.at, height: l.h, overflow: 'hidden', background: tone ? tint(brand.colours.ink, tone, 0.22 * lit) : undefined }}>
+								<div data-text={l.text.trim() || ' '} data-size={size} style={{ display: 'flex', fontFamily: '"JetBrains Mono"', fontSize: size, lineHeight: `${lh}px`, whiteSpace: 'pre', color: tone && lit > 0.5 ? tone : text, paddingLeft: size * 0.6, textDecoration: l.kind === 'del' && lit > 0.5 ? 'line-through' : undefined }}>
+									<span style={{ width: size * 1.2, opacity: lit, color: tone }}>{l.kind === 'del' ? '-' : l.kind === 'add' ? '+' : ' '}</span>{l.text}
+								</div>
+							</div>
+						);
+					})}
+				</div>
+			</div>
+			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={wide ? 'center' : 'left'} />
+		</>
+	);
 }
 
 // ---------------------------------------------------------------- exploded layers
