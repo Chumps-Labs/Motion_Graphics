@@ -1,5 +1,8 @@
 # Tallyport, rebuilt with custom scenes
 
+> **The owner's verdict (2026-12-13):** the zipper effect is the only thing they liked. In everything else, the previous version
+> in [`../tallyport`](../tallyport) was better, so that one is the Tallyport demo. This rebuild stays as a record.
+
 The first Tallyport film (in [`../tallyport`](../tallyport), kept as the example of the built-in shot types) lost to HyperFrames in
 M2. This one uses custom scenes, with ideas of its own.
 

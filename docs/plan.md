@@ -265,6 +265,12 @@ the shot types are for common moments and weaker models. In order:
 6. **The repair loop:** typed fixes for what the checker finds, at most three rounds; for custom scenes it reports instead.
 7. **Shot types** that the demos keep needing, such as a phone and a code diff.
 
+### M3 result (2026-12-13)
+
+The owner stopped M3 after all seven steps were built. The one verdict given: the Tallyport rebuild with custom scenes lost to
+the previous version, made with the built-in shot types. Only the rebuild's zipper effect was better. So custom scenes don't win
+by default; Lastgood's did, Tallyport's didn't. Paused before M4 until the owner says go.
+
 ## 11. What "top-notch" means, in numbers
 
 | Measure | Target | Today |
@@ -303,7 +309,7 @@ fails the build if a GPL or unknown licence enters the product.
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **Now:** say go for M3. (The M2 pick was decided by motion, effects and the elements made for the video.)
+1. **Now:** paused after M3. Say go for M4 when ready.
 2. **Music:** decided for now: our own generated music, with recorded drums. CC0 tracks remain an option per video.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.

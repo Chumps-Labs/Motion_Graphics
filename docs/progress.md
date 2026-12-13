@@ -3,6 +3,17 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — M3 stopped by the owner; paused before M4
+
+- **Tallyport: the previous version is better.** The owner's verdict on the rebuild with custom scenes: the zipper effect is the
+  only thing they liked; in everything else, the previous version (built-in shot types, [`examples/tallyport`](../examples/tallyport/),
+  as rendered for M2) was better. So the Tallyport demo is the previous version. The rebuild stays in
+  [`examples/tallyport-film`](../examples/tallyport-film/story.md) as a record, and its zipper is the part worth keeping.
+- **The owner stopped M3 here.** All seven steps of the replanned M3 were built. They didn't comment on Lastgood or Even.
+- **Paused.** M4 (agents) starts only when the owner says so.
+- **Note:** the built-in product shot changed during M3 (no slow drift or click rings, a pointer twice as big), so rendering
+  `examples/tallyport` today doesn't reproduce the M2 film exactly. That film is kept in the renders folder.
+
 ## 2026-12-13 — The owner's music pick: our own
 
 - **The owner picked our own generated music** (with the new recorded drums). The two recorded tracks sounded like effects only,
@@ -30,15 +41,14 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
 - **Tallyport, rebuilt:** [`examples/tallyport-film`](../examples/tallyport-film/story.md), in 16:9 and 9:16 (30 s). Closing
   the books is zipping them shut: the real list's cells turn into teeth and one click zips 214 pairs; the matched pairs stack into
   the logo's three bars. The first Tallyport project stays as the example of the built-in shot types. No problems from the
-  checker in either format.
+  checker in either format. **The owner preferred the previous version, except for the zipper** (see the entry above).
 - **Temp folders fixed:** every render, still and check left its temp folder behind (215 in an afternoon, about half a GB).
   Two causes: the browser was killed when its graceful close took over 2 s, which it often does, orphaning helpers that held its
   profile; and Node 24's `rmSync` fails at once on a file Windows still holds, whatever its retry options say. Now a stuck close is ended at 5 s together with the
   browser's own helpers (found by parent and start time, so a reused process id can't point at a stranger), removal retries for
   up to 6 s, and each folder names its owner, so the next job sweeps any whose owner has gone. Cost: the full test suite, which
   overloads the machine, takes about 10 minutes instead of 4.
-- **Left in M3:** the owner approves the three demos (all seven steps of the replanned M3 are built).
-- **Checks:** 41 of 41 tests pass.
+- **Checks:** 44 of 44 tests pass.
 
 ## 2026-12-13 — Music: two ways to better, with examples
 

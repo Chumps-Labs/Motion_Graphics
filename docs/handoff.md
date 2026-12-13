@@ -1,4 +1,4 @@
-# Handoff: M2 passed
+# Handoff: M3 stopped, paused before M4
 
 Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
 `KICKOFF.md` wins on scope and ground rules.
@@ -9,10 +9,14 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
 - **M2, first round:** the owner picked the HyperFrames film. They then chose to rework our tool for one more blind round.
 - **M2, second round:** after taking what HyperFrames does better (custom shots, its measured moves and review rules, see
   [`scenes.md`](scenes.md)), the owner picked our Lastgood film over theirs. **M2 is passed.** What won it: motion, effects and the elements made for the video. The music
-  is "okayish, but not the best". M3 is under way (see the top of
-  `progress.md` for what's done and what's left).
+  is "okayish, but not the best".
+- **M3, stopped by the owner** after all seven steps were built: our own music, every format (16:9 and 9:16), a bigger toolkit,
+  `mgs capture <url>`, `mgs fix`, phone and code shots, and the demos. Tallyport: the owner prefers the previous version
+  (`examples/tallyport`, built-in shot types) to the custom-scene rebuild (`examples/tallyport-film`); only the rebuild's zipper
+  effect was better.
+- **Paused.** M4 (agents) starts only when the owner says so.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
-- **Not done:** URL capture, the other shot types, automatic repair, the mobile and dev-tool demos, MCP, REST, web app, pricing.
+- **Not done:** the remaining shot types (chart, features, before-after, quote), MCP, REST, the web app, pricing.
 
 ## Read in this order
 
