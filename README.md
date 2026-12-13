@@ -55,7 +55,7 @@ reusing the code elsewhere.
 | Renderer test: one scene in three engines | [`bench/engine-test/`](bench/engine-test/) |
 | The engine: spec, motion, rendering and sound, project commands | [`packages/`](packages/) |
 | The command line | [`apps/cli/`](apps/cli/) |
-| Example project | [`examples/tallyport/`](examples/tallyport/) |
+| Example projects | [`examples/tallyport/`](examples/tallyport/) (shot types), [`examples/lastgood/`](examples/lastgood/story.md) and [`examples/even/`](examples/even/story.md) (custom scenes, 16:9 and 9:16) |
 | Progress log | [`docs/progress.md`](docs/progress.md) |
 | Phase reports for the owner | [`docs/reports/`](docs/reports/) |
 | Research: Phase 1 hype corpus, Phase 2 craft + market | [`docs/research/`](docs/research/) |

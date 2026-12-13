@@ -1,0 +1,5 @@
+{
+  "bill": { "html": "ui/app.html", "state": "bill", "width": 390, "height": 844 },
+  "split": { "html": "ui/app.html", "state": "split", "width": 390, "height": 844 },
+  "paid": { "html": "ui/app.html", "state": "paid", "width": 390, "height": 844 }
+}

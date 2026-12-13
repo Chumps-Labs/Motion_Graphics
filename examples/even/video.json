@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "title": "Even launch",
+  "formats": ["9:16", "16:9"],
+  "style": { "transition": "cut" },
+  "music": { "bpm": 120, "mood": "bright", "seed": 7 },
+  "shots": [
+    { "id": "receipt", "type": "custom", "beats": 6, "scene": "receipt", "shows": "Dinner was great. A receipt prints line by line, and the total lands: $86.40." },
+    { "id": "maths", "type": "custom", "beats": 6, "scene": "maths", "shows": "Four friends around the receipt, each doing a different sum. Who owes what?" },
+    { "id": "app", "type": "custom", "beats": 8, "scene": "app", "shows": "The real app reads the receipt; one tap splits it four ways, another sends the requests." },
+    { "id": "pie", "type": "custom", "beats": 8, "scene": "pie", "shows": "The bill becomes a pie cut into four slices of $21.60; yours is already paid." },
+    { "id": "pay", "type": "custom", "beats": 8, "scene": "pay", "shows": "The other three pay on three beats; left to pay runs down to $0.00, and the slices close up." },
+    { "id": "proof", "type": "custom", "beats": 6, "scene": "proof", "shows": "The app says all settled, in 9 seconds." },
+    { "id": "logo", "type": "custom", "beats": 8, "scene": "logo", "shows": "The mark, the name, and a tap on the one next step." }
+  ]
+}

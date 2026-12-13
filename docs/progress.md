@@ -24,8 +24,10 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
 - **Shot types:** `code` (a diff: removed lines turn red and close, added lines open in green) and `"device": "phone"` on `ui`
   shots (a phone frame and a finger instead of a pointer). The built-in product shot lost its slow drift and click rings, and its
   pointer is twice as big.
-- **Left in M3:** the mobile-app demo and Tallyport rebuilt with custom shots, both in 16:9 and 9:16. The owner approves the
-  three demos.
+- **The mobile-app demo:** [`examples/even`](../examples/even/story.md), a bill-splitting app, in 9:16 and 16:9 (25 s). One
+  receipt travels: it prints, lands in the app, becomes a pie of four $21.60 slices, and the slices close into the logo. No errors
+  from the checker in either format.
+- **Left in M3:** Tallyport rebuilt with custom shots. The owner approves the three demos.
 - **Checks:** 41 of 41 tests pass.
 
 ## 2026-12-13 — Music: two ways to better, with examples
