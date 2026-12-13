@@ -3,6 +3,25 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — 2D and 3D, mixed shot by shot
+
+- **The owner's verdict on the 3D proof:** almost perfect. They asked for 2D and 3D mixed freely in any film, the model making
+  it deciding which shots need 3D.
+- **3D is now a choice in the video file, not only in code:**
+  - `device`: a captured screen on a 3D phone or laptop in a lit studio. `auto` picks the device from the screen's width; moves
+    are `rise`, `orbit` and `open` (laptops). Type beside it in 16:9, above it in 9:16.
+  - `end-card` with `"look": "3d"`: the same card, with its logo tile built in 3D and the SVG logo raised on it in its own
+    colours (a picture logo is printed on the tile). It flies in, lands, turns to face us and catches a light.
+  - Custom scenes stay free to use `mgs/3d`, which now also offers `Studio`, `Phone`, `Laptop` and `LogoTile`.
+- **The rules a model follows** are in `docs/scenes.md` ("2D or 3D") and in the schema's own descriptions, which `mgs schema`
+  prints: 3D for the product as an object and the logo, 2D for what's read or explained, a few big 3D moments per film. The
+  checker warns when built-in 3D fills over half a film, and refuses what 3D can't do (a phone that "opens", a 3D card that
+  gathers a screen).
+- **Example:** [`examples/tallyport-mixed`](../examples/tallyport-mixed/brief.md), the owner's preferred Tallyport with a 3D
+  laptop for the product's hero look and a 3D logo tile. 29 s; about 6 minutes to render per format.
+- **Tests:** 46 of 46 pass. Test files now run four at a time, and the two-renders test may take 20 minutes: with other apps
+  busy on this laptop it ran past the 10-minute limit, though it passes in about 3 minutes on its own.
+
 ## 2026-12-13 — M3 reopened: 3D
 
 - **The owner reopened M3 for 3D:** our films looked basic next to what Blender artists make with 3D elements. Anything used must

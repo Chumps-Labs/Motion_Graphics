@@ -1,7 +1,7 @@
 // Parsing with errors an agent can act on: where, what's wrong, and how to fix it.
 import type { z } from 'zod';
 import { Video, type Shot } from './schema.ts';
-import { regionsOf, type Screen, type ScreenMap } from './timeline.ts';
+import { deviceFor, regionsOf, type Screen, type ScreenMap } from './timeline.ts';
 
 export interface Problem {
 	path: string;
@@ -66,6 +66,11 @@ export function checkReferences(video: Video, screens: ScreenMap): Problem[] {
 		seen.add(shot.id);
 		if (shot.type === 'ui-layers') screenAt(`${at}.screen`, shot.screen);
 		if (shot.type === 'end-card' && shot.gather) screenAt(`${at}.gather`, shot.gather);
+		if (shot.type === 'end-card' && shot.gather && shot.look === '3d') out.push({ path: `${at}.look`, problem: 'a 3D end card can\'t gather a screen into the logo', fix: 'drop `gather`, or use look "2d"' });
+		if (shot.type === 'device') {
+			const s = screenAt(`${at}.screen`, shot.screen);
+			if (s && shot.move === 'open' && deviceFor(shot.device, s) === 'phone') out.push({ path: `${at}.move`, problem: 'a phone doesn\'t open', fix: 'use move "rise" or "orbit", or device "laptop"' });
+		}
 		if (shot.type === 'statement' && shot.cards) {
 			const s = screenAt(`${at}.cards.screen`, shot.cards.screen);
 			if (s) regionAt(`${at}.cards.group`, s, shot.cards.group);

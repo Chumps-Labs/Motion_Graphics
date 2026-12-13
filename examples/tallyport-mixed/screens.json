@@ -1,0 +1,4 @@
+{
+  "open": { "html": "ui/close.html", "state": "open" },
+  "closed": { "html": "ui/close.html", "state": "closed" }
+}

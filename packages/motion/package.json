@@ -6,7 +6,7 @@
   "exports": {
     ".": "./src/types.ts",
     "./page": "./src/page.tsx",
-    "./three": "./src/three.tsx"
+    "./three": "./src/kit3d.tsx"
   },
   "dependencies": {
     "@mgs/spec": "workspace:*",

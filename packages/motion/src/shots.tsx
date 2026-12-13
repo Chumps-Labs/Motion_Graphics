@@ -1,6 +1,7 @@
 // The shot types. Each is a pure function of the timeline and the time since the shot began.
 import type { CSSProperties, ReactNode } from 'react';
-import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TEnd, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
+import type * as Kit3d from './kit3d.tsx';
+import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TDevice, type TEnd, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
 import { assetUrl, Pic } from './assets.tsx';
 import { inks, tint } from './backdrop.tsx';
 import { Base, box, Cursor, fill, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
@@ -17,8 +18,12 @@ export function Shot({ tl, shot, t }: Props<Exclude<TShot, TCustom>>): ReactNode
 		case 'clip': return <Clip tl={tl} shot={shot} t={t} />;
 		case 'code': return <Code tl={tl} shot={shot} t={t} />;
 		case 'end-card': return <EndCard tl={tl} shot={shot} t={t} />;
+		case 'device': { const K = kit3d(); return K && <K.DeviceShot tl={tl} shot={shot as TDevice} t={t} />; }
 	}
 }
+
+/** The 3D script, which the page loads only for films with 3D. */
+const kit3d = () => (window as unknown as { mgs3d?: typeof Kit3d }).mgs3d;
 
 // ---------------------------------------------------------------- statement
 function Statement({ tl: { frame: f, brand, screens }, shot, t }: Props<TStatement>) {
@@ -327,7 +332,8 @@ function Clip({ tl: { frame: f, brand, fps }, shot, t }: Props<TClip>) {
 }
 
 // ---------------------------------------------------------------- ending
-function EndCard({ tl: { frame: f, brand, tone, screens }, shot, t }: Props<TEnd>) {
+function EndCard({ tl, shot, t }: Props<TEnd>) {
+	const { frame: f, brand, tone, screens } = tl;
 	const { text } = inks(brand, shot.backdrop);
 	const wide = f.format === '16:9';
 	const font = brand.fonts.display;
@@ -343,10 +349,11 @@ function EndCard({ tl: { frame: f, brand, tone, screens }, shot, t }: Props<TEnd
 	const body = (
 		<div style={{ position: 'absolute', left: 0, right: 0, top: f.portrait ? 760 : f.h / 2, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(-50%) scale(${lerp(1, 1.035, clamp(t / (shot.end - shot.start)))})` }}>
 			<div style={{ display: 'flex', flexDirection: wide ? 'row' : 'column', alignItems: 'center', gap: wide ? 46 : 40 }}>
-				<div data-m="" style={{ position: 'relative', width: icon, height: icon, borderRadius: icon * 0.235, background: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 34px 70px -22px rgb(0 0 0 / .42)', opacity: clamp(l * (shot.gather ? 9 : 3)), transform: `scale(${lerp(shot.gather ? 0.5 : 0.82, 1, l)}) rotate(${(1 - l) * -8}deg)` }}>
+				{/* In 3D the tile is drawn by the 3D script, in this box; the box keeps the layout the same. */}
+				{shot.look === '3d' ? <div data-icon3d="" style={{ width: icon, height: icon }} /> : <div data-m="" style={{ position: 'relative', width: icon, height: icon, borderRadius: icon * 0.235, background: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 34px 70px -22px rgb(0 0 0 / .42)', opacity: clamp(l * (shot.gather ? 9 : 3)), transform: `scale(${lerp(shot.gather ? 0.5 : 0.82, 1, l)}) rotate(${(1 - l) * -8}deg)` }}>
 					{shot.gather && ring > 0 && ring < 1 && <div style={{ position: 'absolute', inset: -icon * 1.5 * ring, borderRadius: icon * (0.235 + 0.7 * ring), border: `${lerp(16, 1, ring)}px solid ${text}`, opacity: (1 - ring) * 0.6 }} />}
 					<Pic src={assetUrl(brand.logo)} style={{ width: icon * 0.62, height: icon * 0.62, objectFit: 'contain' }} />
-				</div>
+				</div>}
 				{/* The name's place is kept from the start, or the logo would jump aside when it appears. */}
 				<div style={{ width: nameWidth(name, font), height: name.size * name.leading }}>
 					<Kinetic fitted={name} font={font} weight={700} t={t} at={[shot.nameAt]} by="letter" color={text} em={text} />
@@ -360,6 +367,8 @@ function EndCard({ tl: { frame: f, brand, tone, screens }, shot, t }: Props<TEnd
 			</div>
 		</div>
 	);
+	const K = shot.look === '3d' ? kit3d() : undefined;
+	if (K) return <>{<K.EndIcon tl={tl} shot={shot} t={t} />}{body}</>;
 	if (!shot.gather) return body;
 	// Where the logo tile will stand: beside the name when wide, above it otherwise.
 	const tile = wide ? { x: f.w / 2 - (name.lines.length ? nameWidth(name, font) + 46 + icon : icon) / 2 + icon / 2, y: f.h / 2 - 108 } : { x: f.w / 2, y: (f.portrait ? 760 : f.h / 2) - 250 };

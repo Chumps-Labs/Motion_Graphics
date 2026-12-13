@@ -7,7 +7,8 @@ import { brandIn, rawFrames, video } from './helpers.ts';
 
 const spec = (cta = 'Try it') => video({ shots: [{ id: 'a', type: 'statement', beats: 4, lines: ['Same every', '*time*'] }, { id: 'b', type: 'end-card', beats: 4, cta }] });
 
-test('two software renders match at 60 dB or better, whatever the number of workers', async () => {
+// Two lossless software renders with motion blur: about 3 minutes on a quiet laptop, over 10 when other apps keep it busy.
+test('two software renders match at 60 dB or better, whatever the number of workers', { timeout: 1_200_000 }, async () => {
 	const tmp = tempDir();
 	try {
 		const { brand, assets } = brandIn(tmp.dir);

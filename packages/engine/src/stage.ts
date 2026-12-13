@@ -8,7 +8,7 @@ import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, type Plugin } from 'esbuild';
 import puppeteer, { type Browser, type CDPSession, type Page } from 'puppeteer-core';
-import type { Timeline } from '@mgs/spec';
+import { is3d, type Timeline } from '@mgs/spec';
 import { chromePath, sha } from './env.ts';
 
 const require = createRequire(import.meta.url);
@@ -25,9 +25,10 @@ export const FONT_FILES = [
 const FROM_PAGE: Plugin = {
 	name: 'from-page',
 	setup(b) {
-		const given: Record<string, string> = { react: 'mgsReactAll', 'react/jsx-runtime': 'mgsJsx' }; // all of React: its renderer needs the internals
-		b.onResolve({ filter: /^react(\/jsx-runtime)?$|\/assets\.tsx$/ }, (a) => ({ path: a.path, namespace: 'page' }));
-		b.onLoad({ filter: /.*/, namespace: 'page' }, (a) => ({ contents: `module.exports = window.${given[a.path] ?? 'mgsAssets'}`, loader: 'js' }));
+		// All of React, as its 3D renderer needs the internals; the toolkit, for the built-in 3D shots; and the picture tracking.
+		const given = (p: string) => ({ react: 'mgsReactAll', 'react/jsx-runtime': 'mgsJsx' })[p] ?? (p.endsWith('scene.tsx') ? 'mgsKit' : 'mgsAssets');
+		b.onResolve({ filter: /^react(\/jsx-runtime)?$|\/(assets|scene)\.tsx$/ }, (a) => ({ path: a.path, namespace: 'page' }));
+		b.onLoad({ filter: /.*/, namespace: 'page' }, (a) => ({ contents: `module.exports = window.${given(a.path)}`, loader: 'js' }));
 	},
 };
 
@@ -47,8 +48,8 @@ export const bundle = () => (bundled ??= (async () => {
 	return { code, three: code3, hash: sha(code, code3) };
 })());
 
-/** Whether a film's scenes use the 3D kit: their script then reads window.mgs3d. */
-const uses3d = (timeline: Timeline, assets: Assets) => !!timeline.code && !!assets[timeline.code] && readFileSync(assets[timeline.code], 'utf8').includes('window.mgs3d');
+/** Whether a film uses the 3D kit: a built-in 3D shot, or scenes whose script reads window.mgs3d. */
+const uses3d = (timeline: Timeline, assets: Assets) => timeline.shots.some(is3d) || (!!timeline.code && !!assets[timeline.code] && readFileSync(assets[timeline.code], 'utf8').includes('window.mgs3d'));
 
 export type { Browser, Page } from 'puppeteer-core';
 

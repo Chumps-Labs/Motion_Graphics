@@ -63,7 +63,7 @@ export async function trackBed(tl: Timeline, t: Track): Promise<Score> {
 	const energy = (time: number) => {
 		const shot = tl.shots.findLast((s) => time >= s.start - 1e-6) ?? tl.shots[0];
 		if (shot.type === 'custom') return shot.music.energy?.findLast(([at]) => time >= shot.start + at - 1e-6)?.[1] ?? 3;
-		return { statement: 1, ui: 3, 'ui-layers': 4, metric: 2, clip: 3, code: 2, 'end-card': 2 }[shot.type];
+		return { statement: 1, ui: 3, 'ui-layers': 4, metric: 2, clip: 3, code: 2, device: 3, 'end-card': 2 }[shot.type];
 	};
 	const hush = tl.shots.flatMap((s) => (s.type === 'custom' ? (s.music.hush ?? []).map(([a, b]) => [s.start + a, s.start + b]) : []));
 	let g = LEVEL[energy(0)];

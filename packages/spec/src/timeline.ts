@@ -48,9 +48,15 @@ export type TLayers = Base & { type: 'ui-layers'; screen: string; explode: numbe
 export type TMetric = Base & { type: 'metric'; value: number; from: number; decimals: number; prefix: string; suffix: string; label: Run[]; countAt: number; countDur: number };
 export type TClip = Base & { type: 'clip'; window: Rect; clip: ClipInfo; captions: Caption[] };
 export type TCode = Base & { type: 'code'; file?: string; lines: { text: string; kind: 'same' | 'del' | 'add' }[]; changeAt: number; captions: Caption[] };
-export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; gather?: string; logoAt: number; nameAt: number; ctaAt: number };
+export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; gather?: string; look: '2d' | '3d'; logoAt: number; nameAt: number; ctaAt: number };
+/** 3D: a captured screen on a 3D device. `ready` is when the device has arrived (and a laptop has opened). */
+export type TDevice = Base & { type: 'device'; screen: string; device: 'phone' | 'laptop'; move: 'rise' | 'orbit' | 'open'; ready: number; sweep: number; lines: { at: number; runs: Run[] }[] };
 export type TCustom = Omit<Base, 'backdrop'> & { type: 'custom'; /** the scene paints its own */ backdrop: 'none'; scene: string; /** hash of the scene's code, so an edit redraws only its own shots */ code: string; music: MusicMarks };
-export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TCode | TEnd | TCustom;
+export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TCode | TDevice | TEnd | TCustom;
+/** The device a `device` shot shows: auto picks a phone for a screen narrower than a tablet. */
+export const deviceFor = (d: 'auto' | 'phone' | 'laptop', s: Screen): 'phone' | 'laptop' => (d === 'auto' ? (s.width < 700 ? 'phone' : 'laptop') : d);
+/** Shots drawn with the 3D kit, which the page then loads. */
+export const is3d = (s: TShot) => s.type === 'device' || (s.type === 'end-card' && s.look === '3d');
 
 /** What a custom scene asks of the music. Times are seconds into the shot. */
 export interface MusicMarks {
@@ -89,7 +95,7 @@ export function runs(text: string): Run[] {
 }
 export const plain = (r: Run[]) => r.map((x) => x.text).join('');
 
-const BACKDROP: Record<Shot['type'], Base['backdrop']> = { custom: 'ink', code: 'ink', statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', 'end-card': 'brand' };
+const BACKDROP: Record<Shot['type'], Base['backdrop']> = { custom: 'ink', code: 'ink', statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', device: 'brand', 'end-card': 'brand' };
 
 /** Seconds for one clip frame range: how many composition frames a clip shot needs. */
 export const clipFrames = (video: Video, shot: Shot) => Math.ceil(((shot.beats * 60) / video.music.bpm + 1) * video.fps);
@@ -176,7 +182,23 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 				cue(logoAt + 0.3, 'chime', 0.7);
 				cue(ctaAt + 0.08, 'pop', 0.8);
 				if (i || shot.gather) cue(logoAt, 'riser', 0.75);
-				shots.push({ ...base, type: 'end-card', cta: runs(shot.cta), tagline: runs(shot.tagline ?? ''), gather: shot.gather, logoAt, nameAt: snap(logoAt + (shot.gather ? 0.12 : intro + 0.1)), ctaAt });
+				if (shot.look === '3d') cue(0.15, 'whoosh', 0.8); // the tile flies in
+				shots.push({ ...base, type: 'end-card', cta: runs(shot.cta), tagline: runs(shot.tagline ?? ''), gather: shot.gather, look: shot.look, logoAt, nameAt: snap(logoAt + (shot.gather ? 0.12 : intro + 0.1)), ctaAt });
+				break;
+			}
+			case 'device': {
+				const device = deviceFor(shot.device, src.screens[shot.screen]);
+				const move = device === 'phone' && shot.move === 'open' ? 'rise' : shot.move;
+				if (i && !shots.some((s) => s.type === 'ui' || s.type === 'clip' || s.type === 'device')) cues.push({ t: start, kind: 'riser', gain: 0.6, pan: 0 });
+				// The device arrives (a laptop opens) in a beat and a half, then a light runs across it.
+				const ready = b(move === 'open' ? 2 : 1.5);
+				const sweep = b(Math.min(shot.beats - 2, 3));
+				cue(0.12, 'whoosh', 0.9, f.w * 0.65);
+				if (move === 'open') cue(ready - 0.05, 'impact', 0.5);
+				cue(sweep + 0.4, 'swish', 0.5);
+				const lines = shot.lines.map((l, n) => ({ at: snap(Math.max(intro, 0) + b(1) + n * 0.5 * beat), runs: runs(l) }));
+				lines.forEach((l) => cue(l.at + 0.12, l.runs.some((r) => r.em) ? 'bloom' : 'swish', 0.5));
+				shots.push({ ...base, type: 'device', screen: shot.screen, device, move, ready, sweep, lines });
 				break;
 			}
 			case 'custom': {

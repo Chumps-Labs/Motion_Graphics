@@ -77,11 +77,20 @@ export const Code = z.strictObject({
 	caption: copy(60, 'headline above the code').optional(),
 }).describe('a change to code: removed lines turn red and close up, added lines open in green');
 
+export const Device = z.strictObject({
+	id, type: z.literal('device'), beats, backdrop, transition,
+	screen: name('captured screen shown on the device'),
+	device: z.enum(['auto', 'phone', 'laptop']).default('auto').describe('the 3D device; auto picks a phone for a mobile screen and a laptop for a desktop one'),
+	move: z.enum(['rise', 'orbit', 'open']).default('rise').describe('rise: the device rises into the light and turns to face us. orbit: the camera circles it. open: a laptop opens, then the camera moves in (laptops only)'),
+	lines: z.array(copy(40, 'one line of type beside the device, 1-5 words')).max(3).default([]),
+}).describe('3D: the real product on a 3D phone or laptop in a lit studio, with reflections and depth of field. For the hero look at the product, once or twice a film. To show clicks and zooms, use `ui`');
+
 export const EndCard = z.strictObject({
 	id, type: z.literal('end-card'), beats, backdrop, transition,
 	cta: copy(50, 'the one next step, e.g. "Try it free at acme.com"'),
 	tagline: copy(60, 'short line under the logo').optional(),
 	gather: name('captured screen whose regions fly together and become the logo').optional(),
+	look: z.enum(['2d', '3d']).default('2d').describe('3d: the logo tile is a 3D object, the logo raised on its face, that flies in, lands and catches the light. Not with `gather`'),
 }).describe('logo sting and one clear next step; use it last');
 
 export const Custom = z.strictObject({
@@ -89,9 +98,9 @@ export const Custom = z.strictObject({
 	beats: z.int().min(2).max(96).describe('length in beats of the music; multiples of 4 put the next shot on a downbeat'),
 	scene: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'use lowercase letters, digits and dashes').describe('file in the project\'s scenes folder: "hook" is scenes/hook.tsx'),
 	shows: z.string().min(1).max(240).describe('what the viewer sees and what it tells them, in a sentence or two'),
-}).describe('a picture made for this one video, drawn by code in the project folder. Use it when the idea needs something the other shots can\'t show');
+}).describe('a picture made for this one video, drawn by code in the project folder, in 2D, or in 3D with `mgs/3d`. Use it when the idea needs something the other shots can\'t show');
 
-export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, Code, EndCard, Custom]);
+export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, Code, Device, EndCard, Custom]);
 export type Shot = z.infer<typeof Shot>;
 export type ShotType = Shot['type'];
 

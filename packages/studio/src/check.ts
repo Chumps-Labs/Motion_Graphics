@@ -1,7 +1,7 @@
 // Finds what a viewer would notice: text that can't be read in time, is too small, runs out of the safe area, sits on
 // clutter or lacks contrast. Most rules read the timeline; the rest look at real frames. Every finding says how to fix it.
 import { ffmpeg, loudness, probe, withStage, type Gl, type Stage } from '@mgs/engine';
-import { frameRegion, plain, toStage, union, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
+import { frameRegion, is3d, plain, toStage, union, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
 import { timelineOf, type Project } from './project.ts';
 
 export interface Finding {
@@ -25,7 +25,8 @@ function copyOf(s: TShot, watched: Watched): Line[] {
 	const at = (t: number) => s.start + t;
 	switch (s.type) {
 		case 'custom': return watched[s.id] ?? [];
-		case 'statement': case 'ui-layers': return [{ runs: s.lines.flatMap((l, i) => [...(i ? [{ text: ' ', em: false }] : []), ...l.runs]), from: at(s.lines[0].at), to: s.end, what: 'text' }];
+		case 'statement': case 'ui-layers': case 'device': if (!s.lines.length) return [];
+			return [{ runs: s.lines.flatMap((l, i) => [...(i ? [{ text: ' ', em: false }] : []), ...l.runs]), from: at(s.lines[0].at), to: s.end, what: 'text' }];
 		case 'ui': case 'clip': case 'code': return s.captions.map((c, i) => ({ runs: c.runs, from: at(c.at), to: s.captions[i + 1] ? at(s.captions[i + 1].at - 0.2) : s.end, what: 'caption' }));
 		case 'metric': return [{ runs: s.label, from: at(s.countAt + 0.15), to: s.end, what: 'label' }];
 		case 'end-card': return [{ runs: s.tagline, from: at(s.nameAt + 0.35), to: s.end, what: 'tagline' }, { runs: s.cta, from: at(s.ctaAt), to: s.end, what: 'cta' }].filter((l) => l.runs.length);
@@ -41,6 +42,11 @@ export function checkTimeline(tl: Timeline, watched: Watched = {}): Finding[] {
 	const { format } = tl.frame;
 	const beat = 60 / tl.bpm;
 	const say = (f: Omit<Finding, 'format'>) => out.push({ ...f, format });
+
+	// 3D is for the moments that need depth: everywhere, it stops being special and renders three to five times slower.
+	const total = tl.shots.at(-1)?.end ?? 0;
+	const deep = tl.shots.filter(is3d).reduce((sum, s) => sum + (s.end - s.start), 0);
+	if (total && deep / total > 0.5) say({ level: 'warning', rule: 'mostly-3d', problem: `${Math.round((deep / total) * 100)}% of the film is built-in 3D shots`, fix: 'keep 3D for the product\'s hero look and the logo; tell the rest in 2D' });
 
 	for (const s of tl.shots) {
 		// Lines that share the screen are read one after another.

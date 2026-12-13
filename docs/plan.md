@@ -273,6 +273,11 @@ checks, motion blur and caching keep working), and models know it well. Blender 
 making models, or a server renderer later, if real-time light isn't enough. Proof: [`examples/even-3d`](../examples/even-3d/brief.md).
 Next, if the owner likes the look: 3D shots in the demos, a 3D device for the built-in `ui` shot, and extruded 3D type.
 
+The owner then asked for 2D and 3D mixed freely, shot by shot, the model deciding where 3D is needed. Built: the `device` shot
+type (a captured screen on a 3D phone or laptop: rise, orbit or open), `"look": "3d"` on the end card (a 3D logo tile, the
+SVG logo raised on it), the rules for choosing in `docs/scenes.md` ("2D or 3D"), and a warning when 3D fills most of a film.
+Example: [`examples/tallyport-mixed`](../examples/tallyport-mixed/brief.md).
+
 ### M3 result (2026-12-13)
 
 The owner stopped M3 after all seven steps were built. The one verdict given: the Tallyport rebuild with custom scenes lost to

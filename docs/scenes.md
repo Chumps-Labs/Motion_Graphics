@@ -99,6 +99,24 @@ but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover
 - **Music:** `energy` (0 sparse to 4 full, over time), `hush` (silences), `home` (the home chord lands here; use a downbeat) and
   `final` (the last chord, at the end of the video).
 
+## 2D or 3D: how to choose
+
+A film mixes both, shot by shot. The model making it decides, by these rules:
+
+- **3D where depth tells something:** the product as an object (a phone or laptop with the real screen: the `device` shot), the
+  logo as an object at the end (`end-card` with `"look": "3d"`), or a custom scene whose idea is physical: pieces that fall,
+  stack, lock or open.
+- **2D for everything read or explained:** headlines (`statement`), clicks and zooms in the product (`ui`), numbers (`metric`),
+  code, diagrams and charts. Type stays 2D even over a 3D layer: it's sharper, and the reading checks can see it.
+- **Few 3D moments, and big ones:** usually one or two shots in a 20-35 s film, the hero look and the logo. 3D everywhere stops
+  feeling special and renders 3 to 5 times slower; the checker warns when built-in 3D fills over half the film.
+- **Hand over cleanly:** cut or push into and out of 3D shots; keep the same backdrop colour on both sides of the cut, so the
+  move into depth reads as the same world.
+- **No 3D for its own sake:** if the shot would say the same thing flat, make it flat.
+
+Example: [`examples/tallyport-mixed`](../examples/tallyport-mixed/brief.md) is the Tallyport film with a 3D laptop for the
+product's hero look and a 3D logo tile; the rest stays 2D.
+
 ## 3D
 
 `import { Three, ... } from 'mgs/3d'` puts a 3D layer in a scene: three.js through React Three Fiber, set from `t` like the
@@ -109,6 +127,8 @@ rest. It's transparent, so a DOM backdrop can sit under it and type over it, whi
 - **Studio light:** `Environment` with `Lightformer`s (soft boxes, strips, rings) makes reflections without any files; move a
   narrow strip across for a highlight that runs over glass and metal. Add a key `directionalLight` so brand colours read true.
 - **Materials:** `meshPhysicalMaterial` (clearcoat plastic, metal, glass), `MeshTransmissionMaterial`.
+- **Props:** `Studio` (the light, with a highlight that sweeps), `Phone` and `Laptop` (with a captured screen), `LogoTile` (the
+  brand's logo raised on a tile), `phoneSize`, `laptopSize`.
 - **Helpers:** `screenTexture(screens.x)` (a captured screen as one texture, for a 3D phone or monitor), `picture(key)`,
   `roundedRect`, `roundedPlane` (a screen-shaped plane), `gradient` (a backdrop), `memo` (build a geometry once, not every frame),
   `RoundedBox`, `Center`, `ContactShadows`, and a `shadowMaterial` plane just behind things for a soft drop shadow.

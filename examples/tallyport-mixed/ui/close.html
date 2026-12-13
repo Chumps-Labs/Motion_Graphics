@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tallyport: month-end close (fictional product)</title>
+<!-- Captured by `mgs capture`. data-region marks the parts the video can move, zoom and click. data-group joins regions that belong together.
+     #open and #closed are its two states. -->
+<style>
+@font-face{font-family:Inter;src:url(/asset/font-1.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;background:#F6F7FB;color:#0D1330;font:500 16px/1.4 Inter,sans-serif;letter-spacing:-.011em;position:relative;overflow:hidden}
+[data-region]{position:absolute}
+.nav{left:0;top:0;width:236px;height:900px;padding:28px 20px;background:#EDEFF7;border-right:1px solid #DFE3EF}
+.brand{display:flex;gap:11px;align-items:center;font-weight:680;font-size:21px;letter-spacing:-.03em;padding:0 8px 26px}
+.nav a{display:flex;justify-content:space-between;padding:11px 12px;border-radius:9px;color:#5A6385;margin-bottom:3px}
+.nav a.on{background:#fff;color:#1B34E8;font-weight:640;box-shadow:0 1px 3px rgb(13 19 48/.1)}
+.nav b{font:600 14px Inter;color:#8089A8}.nav h4{font:600 13.5px Inter;color:#8890AE;padding:24px 12px 8px}
+.head{left:268px;top:26px;width:620px;height:62px}
+h1{font-size:30px;font-weight:680;letter-spacing:-.032em;line-height:1.15}.head p{color:#5A6385;font-size:16px;margin-top:4px}
+.btn{left:1228px;top:32px;width:180px;height:50px;border-radius:12px;background:#1B34E8;color:#fff;font-weight:640;font-size:17px;display:grid;place-items:center;box-shadow:0 8px 18px -8px rgb(27 52 232/.6)}
+.closed .btn{background:#E3F5EC;color:#0B7A52;box-shadow:none}
+.card{background:#fff;border:1px solid #E1E5F0;border-radius:16px;box-shadow:0 1px 2px rgb(13 19 48/.04)}
+.kpi{top:112px;width:366px;height:138px;padding:20px 22px}
+.kpi p{color:#5A6385;font-size:16px}.kpi strong{display:block;font-size:38px;font-weight:670;letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:15px;font-weight:600}.good{color:#0B7A52}.warn{color:#A65A00}
+.list{left:268px;top:274px;width:742px;height:594px;padding:22px 0 0;overflow:hidden}
+.list h2,.side h2{font-size:19px;font-weight:660;letter-spacing:-.022em}.list header{display:flex;justify-content:space-between;align-items:center;padding:0 24px 14px}
+.row{left:269px;width:740px;display:grid;grid-template-columns:1fr 1fr 112px 122px;gap:12px;align-items:center;height:75px;border-top:1px solid #EDF0F7;padding:0 24px}
+.row div:nth-child(1){font-weight:620;font-size:17px}.row small{display:block;color:#7780A0;font-size:14.5px;font-weight:500;margin-top:1px}
+.row .amt{text-align:right;font-weight:640;font-variant-numeric:tabular-nums;font-size:17px}
+.tag{justify-self:end;font-weight:640;font-size:14.5px;padding:6px 12px;border-radius:99px;background:#FFF1D6;color:#8A4B00}
+.closed .tag{background:#E3F5EC;color:#0B7A52}.none{color:#9AA2BC}
+.side{left:1034px;width:374px;padding:22px 24px}
+.cash{top:274px;height:314px}.todo{top:612px;height:256px}
+.todo li{list-style:none;display:flex;align-items:center;gap:12px;margin-top:17px;font-size:16.5px}
+.todo i{width:24px;height:24px;border-radius:50%;border:2px solid #C3CADF;display:grid;place-items:center;flex:none}
+.todo .ok i{background:#0FA36B;border-color:#0FA36B}.todo .ok i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.4px 2.4px;rotate:-45deg;margin-top:-3px}
+</style>
+<body>
+<script>
+const closed = location.hash === '#closed';
+document.body.className = closed ? 'closed' : 'open';
+const rows = [
+  ['Juniper Health', 'INV-2048', 'Wire from Juniper', '$24,800.00'], ['Northfield Labs', 'INV-2051', 'ACH Northfield', '$18,250.00'],
+  ['Pier 9 Coffee', 'INV-2053', 'Card payout 12/09', '$6,412.50'], ['Vantage Freight', 'INV-2057', 'Wire from Vantage', '$31,900.00'],
+  ['Oak & Rye', 'INV-2060', 'ACH Oak Rye LLC', '$9,075.00'], ['Harbor Studio', 'INV-2062', 'Check 1180', '$4,300.00'], ['Millbrook Co-op', 'INV-2064', 'ACH Millbrook', '$12,640.00'],
+];
+const bars = [34, 41, 38, 52, 49, 61, 58, 74];
+const ok = (done) => (done ? 'class="ok"' : '');
+document.body.innerHTML = `
+<nav class="nav" data-region="nav"><div class="brand"><svg width="28" height="28" viewBox="0 0 40 40"><rect x="3" y="22" width="9" height="15" rx="2.6" fill="#1B34E8"/><rect x="15.5" y="12" width="9" height="25" rx="2.6" fill="#1B34E8"/><rect x="28" y="3" width="9" height="34" rx="2.6" fill="#FFB81F"/></svg>Tallyport</div>
+<a>Home</a><a class="on">Close <b>Dec</b></a><a>Bank feeds <b>3</b></a><a>Bills <b>12</b></a><a>Ledger</a><a>Reports</a><h4>Entities</h4><a>Tidewater Inc.</a><a>Tidewater UK</a></nav>
+<div class="head" data-region="title"><h1>December close</h1><p>${closed ? 'Closed today at 11:42 by Dana' : 'Due in 3 days. 82 payments need a match'}</p></div>
+<div class="btn" data-region="match-button">${closed ? 'All matched' : 'Match all'}</div>
+<div class="card kpi" style="left:268px" data-region="matched"><p>Payments matched</p><strong>${closed ? '214' : '132'} of 214</strong><span class="${closed ? 'good' : 'warn'}">${closed ? 'Nothing left to do' : '82 to go'}</span></div>
+<div class="card kpi" style="left:651px" data-region="difference"><p>Unexplained difference</p><strong>${closed ? '$0.00' : '$107,377.50'}</strong><span class="${closed ? 'good' : 'warn'}">${closed ? 'Bank and ledger agree' : 'Bank and ledger disagree'}</span></div>
+<div class="card kpi" style="left:1034px;width:374px" data-region="cash-total"><p>Cash on hand</p><strong>$1,284,610</strong><span class="good">+8.2% this month</span></div>
+<section class="card list" data-region="invoice-list" data-group="invoices"><header><h2>Payments and invoices</h2><span style="color:#5A6385;font-size:15.5px">${closed ? 'All paired' : 'Waiting for a match'}</span></header></section>
+${rows.map(([who, inv, pay, amt], i) => `<div class="row" data-region="invoice-${i + 1}" data-group="invoices" style="top:${342 + i * 75}px"><div>${who}<small>${inv}</small></div><div class="${closed ? '' : 'none'}">${closed ? pay : 'No payment found'}<small>${closed ? 'Dec 9, 2026' : 'Search the bank feed'}</small></div><div class="amt">${amt}</div><span class="tag">${closed ? 'Matched' : 'Open'}</span></div>`).join('')}
+<section class="card side cash" data-region="cash-chart"><h2>Cash in, by month</h2><svg width="326" height="232" viewBox="0 0 326 232" style="margin-top:12px">${bars.map((b, i) => `<rect x="${i * 41.5 + 2}" y="${196 - b * 2.35}" width="29" height="${b * 2.35}" rx="6" fill="${i === 7 ? '#1B34E8' : '#CBD3FA'}"/><text x="${i * 41.5 + 16.5}" y="222" text-anchor="middle" font-family="Inter" font-size="14.5" font-weight="500" fill="#6B7494">${'MJJASOND'[i]}</text>`).join('')}</svg></section>
+<section class="card side todo" data-region="checklist"><h2>Close checklist</h2><ul style="padding:0"><li class="ok"><i></i>Bank feeds synced</li><li ${ok(closed)}><i></i>Payments matched</li><li ${ok(closed)}><i></i>Differences explained</li><li ${ok(closed)}><i></i>Books locked</li></ul></section>`;
+</script>
+</body>
+</html>

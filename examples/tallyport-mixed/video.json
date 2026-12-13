@@ -1,0 +1,91 @@
+{
+  "spec": 1,
+  "title": "Tallyport mixed",
+  "formats": [
+    "16:9",
+    "9:16"
+  ],
+  "music": {
+    "bpm": 120,
+    "mood": "bright"
+  },
+  "shots": [
+    {
+      "id": "problem",
+      "type": "statement",
+      "beats": 6,
+      "lines": [
+        "214 payments.",
+        "*82 mysteries.*"
+      ],
+      "cards": {
+        "screen": "open",
+        "group": "invoices"
+      }
+    },
+    {
+      "id": "promise",
+      "type": "statement",
+      "beats": 6,
+      "backdrop": "ink",
+      "lines": [
+        "Month-end close,",
+        "*done by lunch.*"
+      ]
+    },
+    {
+      "id": "match",
+      "type": "ui",
+      "beats": 20,
+      "screen": "open",
+      "caption": "Your books, waiting on you",
+      "actions": [
+        {
+          "click": "match-button",
+          "to": "closed",
+          "caption": "One click *matches everything*",
+          "beats": 8
+        },
+        {
+          "zoom": [
+            "matched",
+            "difference"
+          ],
+          "caption": "Right to *the last cent*",
+          "beats": 6
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "type": "device",
+      "beats": 8,
+      "screen": "closed",
+      "device": "laptop",
+      "move": "open",
+      "lines": [
+        "Bank, bills,",
+        "ledger.",
+        "*One place.*"
+      ]
+    },
+    {
+      "id": "time",
+      "type": "metric",
+      "beats": 8,
+      "from": 72,
+      "value": 3.5,
+      "decimals": 1,
+      "suffix": " h",
+      "label": "to close a month, down from three days"
+    },
+    {
+      "id": "end",
+      "type": "end-card",
+      "beats": 10,
+      "cta": "Try it at tallyport.example",
+      "tagline": "Month-end, minus the month",
+      "look": "3d"
+    }
+  ]
+}

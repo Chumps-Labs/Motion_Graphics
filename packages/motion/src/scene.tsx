@@ -4,7 +4,7 @@ import { Children, cloneElement, createContext, createElement, forwardRef, Fragm
 import type { Brand, CueKind, Frame, MusicMarks, Run, Screen, ScreenMap, Told } from '@mgs/spec';
 import { runs } from '@mgs/spec';
 import { assetUrl, Pic } from './assets.tsx';
-import { contrast, tint } from './backdrop.tsx';
+import { contrast, inks, tint } from './backdrop.tsx';
 import { Base, Cursor as Pointer, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
 import { press, travel, type Entrance, type Stop } from './moves.ts';
 import { clamp, ease, lerp, type Ease } from './time.ts';
@@ -12,7 +12,7 @@ import { fit, Kinetic, type Fitted, type KineticProps } from './type.tsx';
 
 export { bezier, clamp, ease, lerp, pop, prog, type Ease } from './time.ts';
 export * from './moves.ts';
-export { contrast, fit, tap, tint };
+export { contrast, fit, inks, tap, tint };
 export type { Brand, Frame, LayerLook, Screen };
 
 // ---------------------------------------------------------------- what a scene is

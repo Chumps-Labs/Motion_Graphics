@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Brand, checkReferences, compile, diffLines, frameRegion, frameFor, Format, mixCamera, parseVideo, parseWith, SpecError, through, toStage, videoJsonSchema, windowRect, type Screen } from '../src/index.ts';
+import { Brand, checkReferences, compile, is3d, diffLines, frameRegion, frameFor, Format, mixCamera, parseVideo, parseWith, SpecError, through, toStage, videoJsonSchema, windowRect, type Screen } from '../src/index.ts';
 
 const brand = parseWith(Brand, { name: 'Testly', logo: 'logo.svg', colours: { primary: '#1B34E8', accent: '#FFC62E', ink: '#0D1330', paper: '#F4F6FC' } });
 const region = (name: string, x: number, y: number, w: number, h: number) => ({ name, rect: { x, y, w, h }, pic: { x, y, w, h }, layer: `${name}.png` });
@@ -82,7 +82,7 @@ test('a camera move starts and ends exactly where it should', () => {
 
 test('the JSON Schema covers every shot type', () => {
 	const text = JSON.stringify(videoJsonSchema());
-	for (const t of ['statement', 'ui', 'ui-layers', 'metric', 'clip', 'end-card']) assert.ok(text.includes(`"${t}"`));
+	for (const t of ['statement', 'ui', 'ui-layers', 'metric', 'clip', 'code', 'device', 'end-card']) assert.ok(text.includes(`"${t}"`));
 });
 
 test('a custom shot brings its own sounds and music, at the right time, and any shot can choose its transition', () => {
@@ -101,4 +101,18 @@ test('a code change is shown line by line, with each removed line just above the
 	assert.deepEqual(diffLines('a\nb\nc\nd', 'a\nB\nc\nd\ne').map((l) => `${l.kind === 'same' ? ' ' : l.kind === 'del' ? '-' : '+'}${l.text}`), [' a', '-b', '+B', ' c', ' d', '+e']);
 	const tl = compile(parseVideo({ ...raw, shots: [{ id: 'c', type: 'code', beats: 8, before: 'x = 1', after: 'x = 2' }] }), '16:9', { brand, screens: {} });
 	assert.ok(tl.cues.some((c) => c.kind === 'drop') && tl.cues.some((c) => c.kind === 'confirm'));
+});
+
+test('a film mixes 2D and 3D shot by shot: the device fits the screen, and the checks know what 3D can\'t do', () => {
+	const phone: Screen = { ...screen, name: 'app', width: 390, height: 844 };
+	const all = { ...screens, app: phone };
+	const mixed = { ...raw, shots: [raw.shots[0], { id: 'hero', type: 'device', beats: 8, screen: 'home', move: 'open', lines: ['All in *one place*'] }, { id: 'mobile', type: 'device', beats: 6, screen: 'app' }, { id: 'end', type: 'end-card', beats: 8, cta: 'Try it', look: '3d' }] };
+	const tl = compile(parseVideo(mixed, all), '16:9', { brand, screens: all });
+	const [, hero, mobile, end] = tl.shots;
+	assert.ok(hero.type === 'device' && hero.device === 'laptop' && hero.move === 'open', 'a desktop screen goes on a laptop');
+	assert.ok(mobile.type === 'device' && mobile.device === 'phone' && mobile.move === 'rise', 'a mobile screen goes on a phone');
+	assert.deepEqual(tl.shots.map(is3d), [false, true, true, true], 'the page loads the 3D kit for these');
+	assert.ok(end.type === 'end-card' && end.look === '3d');
+	assert.deepEqual(problems(() => parseVideo({ ...mixed, shots: [{ id: 'p', type: 'device', beats: 6, screen: 'app', move: 'open' }] }, all)).map((x) => x.path), ['shots[0].move']);
+	assert.deepEqual(problems(() => parseVideo({ ...mixed, shots: [{ id: 'e', type: 'end-card', beats: 8, cta: 'Go', look: '3d', gather: 'home' }] }, all)).map((x) => x.path), ['shots[0].look']);
 });

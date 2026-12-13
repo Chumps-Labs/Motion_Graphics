@@ -179,7 +179,7 @@ Object.assign(window, {
 	mgsLooks: looks,
 	mgsStand: stand,
 	mgsInk: (on: boolean) => { if (on) noInk.remove(); else document.head.append(noInk); },
-	mgsReady: load(),
+	mgsReady: load().then(settle), // and whatever the 3D script began loading as it started
 	mgsTell: () => Object.fromEntries(tl.shots.flatMap((s) => (s.type === 'custom' ? [[s.id, toolkit.tell(sceneOf(s), setting(s))]] : []))),
 	mgsSeek: async (t: number, hold = false) => { paint.off = hold; draw(t); paint.off = false; await settle(); },
 	// Measuring draws two neighbouring times first. All three draws happen in one go, so Chrome never shows the other two.
