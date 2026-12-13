@@ -6,10 +6,11 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
 ## 2026-12-13 — M2 passed: the owner picked our film
 
 - **The owner watched both Lastgood films and picked ours over the HyperFrames one.** The page named the makers, since both films
-  had been described during the work. What decided it isn't recorded yet.
+  had been described during the work. **What decided it, in the owner's words:** the motion and effects were better, and so
+  were the elements made for the video.
 - **What made the difference** in the work: the toolkit and checks taken from HyperFrames (below), shots drawn by code, and the
   engine's own sound, motion blur and frame cache.
-- **Still open:** nobody has given a verdict on the generated music. Only the 16:9 version of the film was made and checked.
+- **The music:** "okayish, but not the best". It's the weakest part now. Only the 16:9 version of the film was made and checked.
 - **Next:** M3, once the owner says go.
 
 ## 2026-12-13 — M2: learning from HyperFrames

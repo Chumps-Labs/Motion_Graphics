@@ -8,7 +8,8 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
 - **Done:** Phases 1–3, and milestone M1: spec, engine, six shot types, sound, checks, CLI, one example project.
 - **M2, first round:** the owner picked the HyperFrames film. They then chose to rework our tool for one more blind round.
 - **M2, second round:** after taking what HyperFrames does better (custom shots, its measured moves and review rules, see
-  [`scenes.md`](scenes.md)), the owner picked our Lastgood film over theirs. **M2 is passed.** M3 starts when the owner says go.
+  [`scenes.md`](scenes.md)), the owner picked our Lastgood film over theirs. **M2 is passed.** What won it: motion, effects and the elements made for the video. The music
+  is "okayish, but not the best". M3 starts when the owner says go.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
 - **Not done:** URL capture, the other shot types, automatic repair, the mobile and dev-tool demos, MCP, REST, web app, pricing.
 
