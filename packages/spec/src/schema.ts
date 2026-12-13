@@ -126,12 +126,15 @@ export const Brand = z.strictObject({
 export type Brand = z.infer<typeof Brand>;
 
 /** Where each named screen comes from. Captured by the studio package into ScreenMap. */
-export const Screens = z.record(z.string(), z.strictObject({
-	html: name('HTML file to capture, relative to the project folder'),
-	state: z.string().optional().describe('passed to the page as its #hash, so one page can have several states'),
-	width: z.int().min(320).max(2560).default(1440),
-	height: z.int().min(320).max(2560).default(900),
-}));
+export const Screens = z.record(z.string(), z.union([
+	z.strictObject({
+		html: name('HTML file to capture, relative to the project folder'),
+		state: z.string().optional().describe('passed to the page as its #hash, so one page can have several states'),
+		width: z.int().min(320).max(2560).default(1440),
+		height: z.int().min(320).max(2560).default(900),
+	}),
+	z.strictObject({ capture: name('folder with a capture made by `mgs capture`, relative to the project folder') }),
+]));
 export type Screens = z.infer<typeof Screens>;
 
 export const CueKind = z.enum(['whoosh', 'swish', 'click', 'pop', 'tick', 'riser', 'impact', 'chime', 'confirm', 'bloom', 'note', 'alert', 'drop']);

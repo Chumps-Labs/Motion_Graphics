@@ -1,6 +1,7 @@
 {
   "spec": 1,
   "title": "Lastgood launch",
+  "formats": ["16:9", "9:16"],
   "style": { "transition": "cut" },
   "music": { "bpm": 120, "mood": "driving", "seed": 4 },
   "shots": [

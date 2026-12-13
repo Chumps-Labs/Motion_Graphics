@@ -29,6 +29,8 @@ export const bundle = () => (bundled ??= (async () => {
 	return { code, hash: sha(code) };
 })());
 
+export type { Browser, Page } from 'puppeteer-core';
+
 /** Asset key -> file path, or folder path for a recording's frames. */
 export type Assets = Record<string, string>;
 

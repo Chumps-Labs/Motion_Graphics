@@ -4,10 +4,11 @@
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { Format, SpecError } from '@mgs/spec';
-import { checkProject, inspect, render, schemas, sheet, still, type Finding } from '@mgs/studio';
+import { captureUrl, checkProject, inspect, render, schemas, sheet, still, type Finding } from '@mgs/studio';
 
 const HELP = `mgs: launch videos from a JSON file
 
+  mgs capture <url> <project>             a public page becomes a screen (--name home), and a first brand kit
   mgs check <project>                     find problems before rendering
   mgs render <project>                    check, then render every format
   mgs still <project> --at 4.5 -o a.jpg   one frame as a picture
@@ -34,7 +35,7 @@ const { values: o, positionals } = (() => {
 		return parseArgs({
 			allowPositionals: true,
 			options: {
-				format: { type: 'string' }, draft: { type: 'boolean' }, out: { type: 'string', short: 'o' }, at: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, every: { type: 'string' }, columns: { type: 'string' }, software: { type: 'boolean' }, cuts: { type: 'boolean' },
+				format: { type: 'string' }, draft: { type: 'boolean' }, out: { type: 'string', short: 'o' }, at: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, every: { type: 'string' }, columns: { type: 'string' }, software: { type: 'boolean' }, name: { type: 'string' }, 'allow-local': { type: 'boolean' }, cuts: { type: 'boolean' },
 				workers: { type: 'string' }, 'no-cache': { type: 'boolean' }, force: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
 			},
 		});
@@ -93,6 +94,13 @@ async function main(): Promise<number> {
 			if (!o.out) throw new Usage('Where to? Add -o sheet.jpg');
 			const r = await sheet(project(), { from: number('from'), to: number('to'), every: number('every'), cuts: o.cuts, columns: number('columns'), format: formats?.[0], out: resolve(o.out), gl });
 			print(r, [r.out, ...r.rows.map((x, i) => `  row ${i + 1}  ${x.at.map((t) => t.toFixed(2)).join('  ')}  ${x.shot}`)].join('\n'));
+			return 0;
+		}
+		case 'capture': {
+			const where = positionals[2];
+			if (!target || !where) throw new Usage('Which page, and into which project? For example: mgs capture https://example.com my-project');
+			const r = await captureUrl(target, resolve(where), { name: o.name, allowLocal: o['allow-local'] });
+			print(r, [`captured ${target} as screen "${r.screen}" in ${r.folder}`, `regions: ${r.regions.join(', ') || 'none'}`, `brand: ${r.brand.name}, ${Object.entries(r.brand.colours).map(([k, v]) => `${k} ${v}`).join(', ')}`, ...r.notes.map((n) => `note: ${n}`)].join('\n'));
 			return 0;
 		}
 		case 'inspect': {

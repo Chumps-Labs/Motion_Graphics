@@ -3,6 +3,15 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — M3 under way: every format, and capture from a web address
+
+- **Lastgood in 9:16:** every scene has a vertical layout; text keeps above y 1248, clear of the apps' buttons. Both formats pass
+  the checker (warnings only) and render. The 16:9 version is unchanged.
+- **`mgs capture <url> <project>`:** a public page becomes a screen with its buttons, cards and pictures as regions, plus a first
+  brand kit (name, colours, logo). Saved in the project, so the video stays the same when the site changes. Only public http(s)
+  addresses, for the page and everything it loads; nothing on the page is treated as an instruction.
+- **Toolkit:** `cameraPath`, `onScreen`, `PageText`, `Flood`, `rounded`, `Svg`; captures record each text's font and colour.
+
 ## 2026-12-13 — Music: two ways to better, with examples
 
 - **The owner's verdict on the music:** okay, but not the best. They asked for both routes, with examples, and then M3.

@@ -53,6 +53,12 @@ finished films. Break one on purpose, not by accident.
 - **Sounds have a cause on screen.** Few and exact. Recordings beat computer tones.
 - **Nothing on screen for over 3 s without a change.** If a shot has time left, it needs more story, not a floating loop.
 
+## Every format
+
+Scenes get `f` and `wide`. Keep one table of positions per format at the top of a scene and pick one with `wide`; draw the
+same story in both. In 9:16 text must stay inside `f.safe` (above y 1248): the bottom of the frame belongs to the apps' buttons,
+but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover the vertical version.
+
 ## The rules
 
 - **`draw` depends only on the time it's given.** Frames are drawn in any order, by several browsers at once. Clocks, random

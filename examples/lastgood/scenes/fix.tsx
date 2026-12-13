@@ -1,13 +1,29 @@
 import { Camera, clamp, ease, Fill, Hand, lerp, press, Product, prog, regionRect, scene, Scenery, spring, Text, tint, Title } from 'mgs';
-import { Flood, GREEN, INK, onPage, RED, Svg, WINDOW } from './parts.tsx';
+import { Flood, GREEN, INK, lay, onPage, RED, Svg, windowOf } from './parts.tsx';
+import type { Frame } from 'mgs';
 
 // The whole shot happens on the real page. It starts so close to one line of code that the line fills the frame.
 const CODE = 'timeout: 30_000,';
-const SIZE = 18 * WINDOW.k;
-const STEP = SIZE * 0.6; // every letter of a code font is equally wide
-const LINE = onPage(1032.6, 662); // the line's left end and middle
-const CLOSE = { z: 8.6, x: LINE.x + (960 - 108) / 8.6, y: LINE.y + (540 - 400) / 8.6 };
-const WIDE = { z: 1.13, x: 960, y: 742 };
+/** Where things are, in each format. */
+function geo(f: Frame) {
+	const wide = f.format === '16:9';
+	const WINDOW = windowOf(f);
+	const SIZE = 18 * WINDOW.k;
+	const LINE = onPage(f, 1032.6, 662); // the line's left end and middle
+	// Close: the line's letters 103 px wide in 16:9 and 56 in 9:16, its left end at the margin.
+	const z = (wide ? 172 : 94) / SIZE;
+	const [left, high] = wide ? [108, 400] : [64, 600];
+	const end = onPage(f, 1150, 470);
+	return {
+		wide, WINDOW, SIZE, STEP: SIZE * 0.6, LINE,
+		CLOSE: { z, x: LINE.x + (f.w / 2 - left) / z, y: LINE.y + (f.h / 2 - high) / z },
+		// Wide: the whole window in 16:9; in 9:16, its right half, where the result is.
+		WIDE: wide ? { z: 1.13, x: 960, y: 742 } : { z: 1.75, x: end.x - 70, y: end.y },
+		BUTTON: wide ? { x: 112, y: 812, w: 486 } : { x: 64, y: 1010, w: 400 },
+		title: wide ? { x: 112, y: 606, w: 1200, size: 104 } : { x: 64, y: 820, w: 900, size: 82 },
+		flood: wide ? { x: 1440, y: 400 } : { x: 860, y: 600 },
+	};
+}
 
 /** The letters that fall, the beat each falls on, and the beat it's back. */
 const FALL: Record<number, [down: number, back: number]> = { 14: [0.5, 5], 13: [0.95, 4.5], 12: [1.4, 4], 11: [1.52, 3.5] };
@@ -15,8 +31,8 @@ const SHUT = 1.8; // the comma moves up
 const CLICK = 3;
 const HOME = 5; // the last zero lands: everything works again
 const BACK = [7.3, 8.9]; // the camera pulls back
-const BUTTON = { x: 112, y: 812, w: 486 };
-export const CHART_Y = 540 + (onPage(0, 397.6).y - WIDE.y) * WIDE.z;
+/** Where the chart's flat line ends up on screen: the next shot picks it up there. */
+export const chartY = (f: Frame) => { const { WIDE } = geo(f); return f.h / 2 + (onPage(f, 0, 397.6).y - WIDE.y) * WIDE.z; };
 
 export default scene({
 	cues: ({ b, len }) => [
@@ -31,6 +47,7 @@ export default scene({
 	],
 	music: ({ b }) => ({ energy: [[0, 1], [b(HOME), 4]], hush: [[b(0.4), b(SHUT)], [b(CLICK - 0.1), b(HOME)]], home: b(HOME) }),
 	draw: ({ t, now, b, f, len, screens, brand }) => {
+		const { wide, WINDOW, SIZE, STEP, LINE, CLOSE, WIDE, BUTTON, title, flood } = geo(f);
 		const back = prog(t, b(BACK[0]), b(BACK[1]) - b(BACK[0]), ease.camera);
 		const z = CLOSE.z * (WIDE.z / CLOSE.z) ** back;
 		const g = (1 / CLOSE.z - 1 / z) / (1 / CLOSE.z - 1 / WIDE.z);
@@ -53,8 +70,8 @@ export default scene({
 			const r = regionRect(screens.fixed, name, 1440);
 			return b(8.2) + (Math.hypot(r.x + r.w / 2 - 1172, r.y + r.h / 2 - 662) / 1300) * 0.6;
 		};
-		const y = f.h / 2 + (onPage(0, 397.6).y - cam.y) * z;
-		const [x0, x1] = [75, 901].map((x) => f.w / 2 + (onPage(x, 0).x - cam.x) * z);
+		const y = f.h / 2 + (onPage(f, 0, 397.6).y - cam.y) * z;
+		const [x0, x1] = [75, 901].map((x) => f.w / 2 + (onPage(f, x, 0).x - cam.x) * z);
 		const spread = prog(t, len - 0.6, 0.34, ease.camera);
 		const night = prog(t, len - 0.34, 0.34, ease.exit);
 		const letter = { fontFamily: '"JetBrains Mono"', fontSize: SIZE, lineHeight: 1.2, whiteSpace: 'pre', fontWeight: 700, color: tint(INK, '#086B3E', clamp(back * 2 - 1)) } as const;
@@ -78,7 +95,7 @@ export default scene({
 				</Camera>
 				{ground > 0 && (
 					<Fill color={RED} style={{ opacity: ground }}>
-						{green > 0 && <Flood f={f} x={1440} y={400} p={green} color={GREEN} />}
+						{green > 0 && <Flood f={f} x={flood.x} y={flood.y} p={green} color={GREEN} />}
 					</Fill>
 				)}
 				<Camera f={f} z={z} cx={cam.x} cy={cam.y}>
@@ -100,16 +117,16 @@ export default scene({
 						</Scenery>
 					)}
 				</Camera>
-				<Title lines="Tidied up three zeros" x={112} y={606} w={1200} h={140} size={104} t={t} at={0.04} out={b(CLICK) + 0.04} enter="ink" color={INK} />
-				<Title lines="One click puts it back" x={112} y={606} w={1200} h={140} size={104} t={t} at={b(3.45)} out={b(7.3)} enter="blur" color={INK} />
+				<Title lines="Tidied up three zeros" x={title.x} y={title.y} w={title.w} h={title.size * 1.35} size={title.size} t={t} at={0.04} out={b(CLICK) + 0.04} enter="ink" color={INK} />
+				<Title lines="One click puts it back" x={title.x} y={title.y} w={title.w} h={title.size * 1.35} size={title.size} t={t} at={b(3.45)} out={b(7.3)} enter="blur" color={INK} />
 				{t > b(2) && gone < 1 && (
-					<div style={{ position: 'absolute', left: BUTTON.x, top: BUTTON.y, transform: `translateY(${gone * 320}px) scale(${pop * (1 - 0.06 * hit)})`, transformOrigin: '30% 50%', borderRadius: 13 * (BUTTON.w / button.w), boxShadow: '0 26px 50px -18px rgb(60 6 0 / .5)', background: INK }}>
-						<Scenery><div style={{ width: BUTTON.w, height: (BUTTON.w * button.h) / button.w, display: 'grid', placeItems: 'center' }}><Text size={58} font="Inter" weight={640} track={-0.011} color="#fff">Revert</Text></div></Scenery>
+					<div style={{ position: 'absolute', left: BUTTON.x, top: BUTTON.y, transform: `translateY(${gone * (wide ? 320 : 500)}px) scale(${pop * (1 - 0.06 * hit)})`, transformOrigin: '30% 50%', borderRadius: 13 * (BUTTON.w / button.w), boxShadow: '0 26px 50px -18px rgb(60 6 0 / .5)', background: INK }}>
+						<Scenery><div style={{ width: BUTTON.w, height: (BUTTON.w * button.h) / button.w, display: 'grid', placeItems: 'center' }}><Text size={BUTTON.w * 0.12} font="Inter" weight={640} track={-0.011} color="#fff">Revert</Text></div></Scenery>
 					</div>
 				)}
-				<Hand t={t} from={{ x: 1500, y: 1300 }} stops={[{ x: BUTTON.x + BUTTON.w * 0.7, y: BUTTON.y + 70, at: b(2.75), dur: 0.55 }]} clicks={[b(CLICK)]} exit={{ x: 1300, y: 1300, at: b(5.3), dur: 0.5 }} />
+				<Hand t={t} from={wide ? { x: 1500, y: 1300 } : { x: 900, y: 2120 }} stops={[{ x: BUTTON.x + BUTTON.w * 0.7, y: BUTTON.y + BUTTON.w * 0.14, at: b(2.75), dur: 0.55 }]} clicks={[b(CLICK)]} exit={{ ...(wide ? { x: 1300, y: 1300 } : { x: 800, y: 2120 }), at: b(5.3), dur: 0.5 }} size={wide ? 134 : 120} />
 				{night > 0 && <div style={{ position: 'absolute', left: 0, right: 0, top: lerp(y, 0, night), height: lerp(0, f.h, night), background: INK }} />}
-				{spread > 0 && <Svg f={f}><path d={`M${lerp(x0, -20, spread)} ${y}H${lerp(x1, f.w + 20, spread)}`} stroke={GREEN} strokeWidth={lerp(5 * WINDOW.k * z, 16, spread)} strokeLinecap="round" /></Svg>}
+				{spread > 0 && <Svg f={f}><path d={`M${lerp(x0, -20, spread)} ${y}H${lerp(x1, f.w + 20, spread)}`} stroke={GREEN} strokeWidth={lerp(5 * WINDOW.k * z, lay(f).line.w, spread)} strokeLinecap="round" /></Svg>}
 			</Fill>
 		);
 	},
