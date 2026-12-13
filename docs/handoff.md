@@ -25,7 +25,7 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
 ## Commands
 
 `mgs check`, `mgs fix` (safe repairs), `mgs render`, `mgs still`, `mgs sheet` (`--cuts`, `--format 9:16`), `mgs capture <url>`,
-`mgs inspect`, `mgs schema`. Projects: `examples/tallyport` (shot types), `examples/lastgood` and `examples/even` (custom scenes,
+`mgs inspect`, `mgs schema`. Projects: `examples/tallyport` (shot types), `examples/tallyport-film`, `examples/lastgood` and `examples/even` (custom scenes,
 both formats).
 
 ## Open questions after M2

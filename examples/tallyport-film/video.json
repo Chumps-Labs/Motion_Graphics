@@ -1,0 +1,17 @@
+{
+  "spec": 1,
+  "title": "Tallyport film",
+  "formats": ["16:9", "9:16"],
+  "style": { "transition": "cut" },
+  "music": { "bpm": 120, "mood": "bright", "seed": 3 },
+  "shots": [
+    { "id": "mess", "type": "custom", "beats": 6, "scene": "mess", "shows": "214 payments and their invoices; 82 can't find a partner." },
+    { "id": "clock", "type": "custom", "beats": 6, "scene": "clock", "shows": "The old way: a clock spins round six times, three days of checking." },
+    { "id": "ask", "type": "custom", "beats": 8, "scene": "ask", "shows": "The real December close screen. One click on Match all." },
+    { "id": "zip", "type": "custom", "beats": 10, "scene": "zip", "shows": "A zipper runs down the list; every payment locks into its invoice, 214 of 214." },
+    { "id": "zero", "type": "custom", "beats": 8, "scene": "zero", "shows": "The unexplained difference runs down to $0.00." },
+    { "id": "time", "type": "custom", "beats": 6, "scene": "time", "shows": "The clock again: 3.5 hours, a short arc, not three days." },
+    { "id": "stacks", "type": "custom", "beats": 6, "scene": "stacks", "shows": "The pairs stack into bank, bills and ledger, in one place." },
+    { "id": "logo", "type": "custom", "beats": 8, "scene": "logo", "shows": "The stacks become the logo's bars, and one click on the next step." }
+  ]
+}

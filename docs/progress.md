@@ -27,7 +27,11 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
 - **The mobile-app demo:** [`examples/even`](../examples/even/story.md), a bill-splitting app, in 9:16 and 16:9 (25 s). One
   receipt travels: it prints, lands in the app, becomes a pie of four $21.60 slices, and the slices close into the logo. No errors
   from the checker in either format.
-- **Left in M3:** Tallyport rebuilt with custom shots. The owner approves the three demos.
+- **Tallyport, rebuilt:** [`examples/tallyport-film`](../examples/tallyport-film/story.md), in 16:9 and 9:16 (30 s). Closing
+  the books is zipping them shut: the real list's cells turn into teeth and one click zips 214 pairs; the matched pairs stack into
+  the logo's three bars. The first Tallyport project stays as the example of the built-in shot types. No problems from the
+  checker in either format.
+- **Left in M3:** the owner approves the three demos (all seven steps of the replanned M3 are built).
 - **Checks:** 41 of 41 tests pass.
 
 ## 2026-12-13 — Music: two ways to better, with examples
