@@ -1,4 +1,4 @@
-# Handoff: M4 built, its exit test waits for the owner
+# Handoff: M4 passed, M5 (the web app) under way
 
 Updated 2026-12-14. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
 `KICKOFF.md` wins on scope and ground rules.
@@ -19,7 +19,8 @@ Updated 2026-12-14. Read this, then [`progress.md`](progress.md) (top entry) and
 - **M4 built** (2026-12-13/14): one command layer (`packages/studio/src/api.ts`) behind the CLI, MCP (`mgs mcp`) and HTTP
   (`mgs serve`); new commands `init`, `brand`, `brief`, `plan`, `storyboard`, `preview`, `export`, `guide`. The exit test ran:
   a fresh Claude agent with only `mgs guide` made a Recap film, and the local model planned Recap and Tallyport through
-  `mgs plan`. The films are for the owner to judge; M4 passes only on their word.
+  `mgs plan`. The owner: "Perfect." **M4 is passed.**
+- **M5, the web app, started 2026-12-14** on the owner's word: see the plan's "M5" section.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
 - **Not done:** the remaining shot types (chart, features, before-after, quote), the web app (M5), the release check (M6),
   pricing. Known weak spots: `mgs fix` only adds beats, so it can push a film past its length; a desktop screen in a 9:16 `ui`

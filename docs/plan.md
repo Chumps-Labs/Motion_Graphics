@@ -306,10 +306,28 @@ Any AI agent, and our own planner, can make a video end to end. In order:
 6. **The exit test:** a fresh Claude agent with only `mgs guide` and a one-paragraph brief for a new fictional product makes a
    video with the CLI; then the local model makes one from the same brief through `mgs plan`. The owner judges both.
 
-**Where M4 stands (2026-12-14):** all six steps are built. The exit test ran on a new brief (Recap, a meeting-notes app): the
+**M4 passed (2026-12-14):** the owner called the agent-test films "Perfect." All six steps are built. The exit test ran on a new brief (Recap, a meeting-notes app): the
 Claude agent made a complete film with a custom scene, its own app screen and 3D where the rules put it; the local model
 planned the same brief, and Tallyport, with the built-in shot types. What the agent found missing went into the tools and the
 guide. The films wait for the owner's verdict.
+
+### M5: the web app (started 2026-12-14, on the owner's word)
+
+For founders and marketers who aren't editors: from a brief to a downloaded video, in the browser. In order:
+
+1. **Projects and history:** projects live in the mgs home folder; every edit made through the command layer keeps the version
+   before it in `history/`, so any version can be looked at and brought back. Jobs (plans, renders, exports) go through a queue
+   stored in SQLite (built into Node), so they survive a restart and run one at a time.
+2. **The API for a browser:** uploads (a logo, screenshots, recordings) into a project, the project's pictures and videos back
+   out, and job progress. `mgs web` serves the app and the API from one port, 5100; `mgs serve` stays on 5110 for programs.
+3. **The web app** (`apps/web`, React, built with esbuild like the rest): a list of projects and "New video"; a short form for
+   the brief; the brand from a website or from a logo and colours, with the contrast notes; the product's screens from a website
+   or uploaded screenshots; "Plan my video", then the storyboard: one real frame per shot, its words editable, shots reordered,
+   removed, made 2D or 3D, longer or shorter; a live preview; render and download, with the platform presets; the history.
+4. **Screenshots as screens:** an uploaded screenshot becomes a screen whose regions the local vision model finds (the user can
+   correct them), so `ui` shots can click and zoom on it.
+5. **Auth, billing and a hosted queue:** interfaces with a local version, all switched off until the owner approves.
+6. **The exit test:** the owner, as someone who isn't an editor, goes from a brief to a downloaded video in the browser.
 
 ## 11. What "top-notch" means, in numbers
 
@@ -349,7 +367,7 @@ fails the build if a GPL or unknown licence enters the product.
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **Now:** M4 is under way (since 2026-12-13).
+1. **Now:** M5 is under way (since 2026-12-14).
 2. **Music:** decided for now: our own generated music, with recorded drums. CC0 tracks remain an option per video.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.

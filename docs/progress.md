@@ -3,6 +3,11 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-14 — M4 passed; M5 starts
+
+- **The owner on the agent-test films** (the fresh Claude agent's Recap, the local model's Recap and Tallyport): "Perfect."
+  M4 is passed, and the owner said go for M5, the web app.
+
 ## 2026-12-13 — M4: any agent can drive it
 
 - **One command layer:** every command is defined once in `packages/studio/src/api.ts`, with its input as a schema. The CLI,
