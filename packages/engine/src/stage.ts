@@ -12,7 +12,7 @@ import { is3d, type Timeline } from '@mgs/spec';
 import { chromePath, sha } from './env.ts';
 
 const require = createRequire(import.meta.url);
-const MIME: Record<string, string> = { '.wav': 'audio/wav', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const MIME: Record<string, string> = { '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream', '.hdr': 'image/vnd.radiance', '.glsl': 'text/plain', '.wav': 'audio/wav', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 
 // OFL fonts from npm. Every font in the spec's FONTS list needs an entry here. Captured pages use them as /asset/font-0.woff2 and so on.
 export const FONT_FILES = [
@@ -72,7 +72,8 @@ export async function serve(timeline: Timeline, assets: Assets, extra: Extra = {
 		if (path === '/page.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(code);
 		if (path === '/three.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(three);
 		if (extra.files?.[path]) return void readFile(extra.files[path]).then((b) => res.writeHead(200, { 'content-type': MIME[extname(path)] ?? 'application/octet-stream' }).end(b), () => res.writeHead(404).end());
-		const [, kind, key, sub] = /^\/(asset)\/([\w.-]+)(?:\/([\w-]+\.jpg))?$/.exec(path) ?? [];
+		// A folder asset (a recording's frames, a model with its textures) serves the files in it; nothing above it.
+		const [, kind, key, sub] = /^\/(asset)\/([\w.-]+)(?:\/((?:[\w-]+\/)*[\w-][\w.-]*))?$/.exec(path) ?? [];
 		const file = kind && files[key] ? (sub ? join(files[key], sub) : files[key]) : undefined;
 		if (!file || !existsSync(file)) return res.writeHead(404).end();
 		res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream', 'cache-control': 'max-age=3600' });
@@ -191,7 +192,8 @@ export class Stage {
 
 	/** Loads the page afresh, so what was drawn before can't affect the next frame. */
 	async reset(): Promise<void> {
-		await this.page.goto(this.url, { waitUntil: 'load' });
+		// A local page, but a busy machine can take over the default 30 s to load it: the limit only guards against a hang.
+		await this.page.goto(this.url, { waitUntil: 'load', timeout: 120_000 });
 		await this.page.evaluate('window.mgsReady');
 		this.check();
 	}

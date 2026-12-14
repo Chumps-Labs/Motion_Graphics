@@ -3,6 +3,28 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-14 — M4.5: the asset library
+
+- **`mgs library <words> [--kind]`** searches free assets on the internet, live: 3D models (glTF; Poly Haven also keeps the
+  original Blender files), HDRIs, physical materials, icons, open fonts and GLSL shader code, from Poly Haven, ambientCG, the
+  Khronos glTF samples, Iconify, Fontsource and webgl-noise. No account or key anywhere.
+- **Only what may be sold:** CC0, MIT, Apache, BSD, ISC and OFL pass; CC-BY with a credit; the rest is refused, with why.
+- **Fetched on use, never ahead:** `mgs use <project> <ref> --as <name>` fetches an asset, checks its licence and names it in
+  `assets.json`; `assets.lock.json` records each file's address, checksum, licence and credit. Files go to the cache, so a
+  render can be made again offline; `mgs assets` lists what a project owes in credits.
+- **In scenes:** `<Model>` (any model fitted to a size), `<Hdri>`, `<Material>` in `mgs/3d`; `Icon`, any added font and
+  `glsl()` in `mgs`. MCP and the HTTP API offer the three new commands like every other.
+- **Proof:** [`examples/library-demo`](../examples/library-demo/brief.md): props from Poly Haven on an ambientCG wood desk in an
+  HDRI studio, titles in Space Grotesk, a Lucide icon, and a noise field in GLSL. Only the two JSON files are in the repo.
+- **Learned:** a CC0 camera model carried its maker's name, and a film must show no real brands, so the guide now says to look
+  at a model before keeping it. Some models have no glTF; a source being down or missing an asset gives a clear error.
+- **Checks:** 56 tests; a page load on a saturated machine took over 30 s once, so a page now gets two minutes to load.
+
+## 2026-12-14 — M4.5 added: an asset library on the internet; M5 waits
+
+- **The owner:** do M5 later; first connect as many assets as possible (three.js, WebGL, GLSL, Blender models of all sorts) so
+  any AI model can use them, fetched from the internet rather than downloaded ahead. See the plan's "M4.5".
+
 ## 2026-12-14 — M5, step 1: projects, versions and a job queue
 
 - **Projects** live in the mgs home folder's `projects/` (`mgs new "<name>"`, `mgs projects`). Commands take a project's name

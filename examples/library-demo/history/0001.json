@@ -1,0 +1,10 @@
+{
+ "id": "0001",
+ "at": "2026-12-14T16:40:16.132Z",
+ "what": "before use",
+ "files": {
+  "video.json": "{\n  \"spec\": 1,\n  \"title\": \"Deskly launch\",\n  \"formats\": [\n    \"16:9\",\n    \"9:16\"\n  ],\n  \"music\": {\n    \"bpm\": 120,\n    \"mood\": \"bright\"\n  },\n  \"shots\": [\n    {\n      \"id\": \"hook\",\n      \"type\": \"statement\",\n      \"beats\": 6,\n      \"lines\": [\n        \"The old way\",\n        \"is *slow*.\"\n      ]\n    },\n    {\n      \"id\": \"promise\",\n      \"type\": \"statement\",\n      \"beats\": 6,\n      \"backdrop\": \"ink\",\n      \"lines\": [\n        \"Deskly makes it\",\n        \"*one step.*\"\n      ]\n    },\n    {\n      \"id\": \"end\",\n      \"type\": \"end-card\",\n      \"beats\": 8,\n      \"cta\": \"Try it at deskly.example\",\n      \"look\": \"3d\"\n    }\n  ]\n}\n",
+  "brand.json": "{\n  \"name\": \"Deskly\",\n  \"logo\": \"logo.svg\",\n  \"colours\": {\n    \"primary\": \"#2440D8\",\n    \"accent\": \"#FFD84D\",\n    \"ink\": \"#111426\",\n    \"paper\": \"#F5F6FA\"\n  },\n  \"fonts\": {\n    \"display\": \"Instrument Sans\",\n    \"body\": \"Inter\"\n  }\n}\n",
+  "brief.md": "# Brief: Deskly\n\nWhat Deskly is, who it's for, and the one thing it does better than anything else. The facts a video may use\n(numbers, names, claims), and what it must not say. The tone. Where the video will be posted.\n\n- **Make:** a launch video, 20 to 35 seconds, in 16:9 and 9:16, with music and sound effects, no voiceover.\n- **End with:** the logo and one next step, such as \"Try it at deskly.example\".\n"
+ }
+}

@@ -147,6 +147,28 @@ rest. It's transparent, so a DOM backdrop can sit under it and type over it, whi
 
 Text belongs in the DOM over the layer, not in 3D, so the reading checks keep working. Example: [`examples/even-3d`](../examples/even-3d/brief.md).
 
+## The asset library
+
+Free assets from the internet, fetched the first time a project uses them and kept in the cache: 3D models (glTF, made in
+Blender and other tools), HDRI light, physical materials, icons, open fonts and GLSL shader code. Only what may be sold is
+offered: CC0, MIT, Apache, BSD, ISC and OFL, and CC-BY with a credit. Sources: Poly Haven, ambientCG, the Khronos glTF
+samples, Iconify, Fontsource and webgl-noise.
+
+1. Find: `mgs library "office chair" --kind model` (kinds: `model`, `hdri`, `material`, `icon`, `font`, `glsl`).
+2. Add: `mgs use <project> polyhaven:model/ArmChair_01 --as chair` fetches it, checks its licence, and names it in the
+   project's `assets.json` (the lock file records exactly what was fetched). Add `@2k` to a reference for more detail.
+3. Use it in a scene, by its name:
+   - `mgs/3d`: `<Model name="chair" size={1.5} stand />` (fits its longest side to `size`, stands on the floor),
+     `<Hdri name="studio" />` (light and reflections; `background` to see it), and a material inside a mesh:
+     `<mesh><boxGeometry /><Material name="wood" repeat={2} /></mesh>`.
+   - `mgs`: `<Icon name="rocket" size={96} color={c.accent} />`, any added font by its family (`<Title font="Space Grotesk">`),
+     and `glsl('noise')`, the source of shader functions to put in a `ShaderMaterial` (webgl-noise gives `snoise(vec3)`).
+4. `mgs assets <project>` lists what a project uses and the credits a video owes; put those in the post's description.
+
+**Look before you use:** a free licence covers copyright, not trademarks. Some models copy real products (a camera may carry
+its maker's name), and the films must show no real brands, so look at a model in a still before keeping it. A model that has
+no glTF, or a source that is down, gives a clear error: pick another.
+
 ## Recorded sounds
 
 `sounds/manifest.json` replaces our effects with recordings, kind by kind. Each entry names its source and licence. The engine trims

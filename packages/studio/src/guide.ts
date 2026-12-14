@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { Brand, Screens, Shot, Video } from '@mgs/spec';
 import { COMMANDS } from './api.ts';
 
-export const TOPICS = ['spec', '3d', 'scenes', 'craft', 'checks', 'all'] as const;
+export const TOPICS = ['spec', '3d', 'scenes', 'assets', 'craft', 'checks', 'all'] as const;
 export type Topic = (typeof TOPICS)[number];
 
 // ---------------------------------------------------------------- from the schemas
@@ -183,7 +183,8 @@ function overview(): string {
 		'## More',
 		'',
 		'`mgs guide spec` (the files, every shot type), `mgs guide 3d` (when and how to use 3D), `mgs guide scenes` (custom shots',
-		'in code), `mgs guide craft` (what makes it look made by a studio), `mgs guide checks` (what each check means), `mgs guide all`.',
+		'in code), `mgs guide assets` (free models, HDRIs, materials, icons, fonts and shaders from the internet), `mgs guide craft`',
+		'(what makes it look made by a studio), `mgs guide checks` (what each check means), `mgs guide all`.',
 	].join('\n');
 }
 
@@ -193,9 +194,10 @@ export function guide(topic?: Topic): string {
 		case undefined: return overview();
 		case 'spec': return spec();
 		case '3d': return chapters('2D or 3D', '3D');
+		case 'assets': return chapters('The asset library');
 		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
 		case 'craft': return chapters('Start with the story', 'Craft rules', 'Every format');
 		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
-		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('craft'), guide('checks')].join('\n\n');
+		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('assets'), guide('craft'), guide('checks')].join('\n\n');
 	}
 }

@@ -3,10 +3,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { buildScenes, fileHash, prepareClip, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
-import { Brand, checkReferences, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
+import { Brand, checkReferences, type LibraryAsset, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
+import { libraryOf } from './assets.ts';
 
-export interface Project { dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; sounds: SoundFile[]; track?: Track; /** recordings the manifest names that aren't there */ missingSounds: string[]; assets: Assets }
+export interface Project { library: Record<string, LibraryAsset>; dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; sounds: SoundFile[]; track?: Track; /** recordings the manifest names that aren't there */ missingSounds: string[]; assets: Assets }
 
 function json(dir: string, name: string, fallback?: unknown): unknown {
 	const path = join(dir, name);
@@ -66,14 +67,15 @@ export async function openProject(path: string): Promise<Project> {
 		// Effects climb a major scale from the root, so a minor key lends them its relative major.
 		track = { path, bpm: meta.bpm, downbeat: meta.downbeat, skip: meta.skip, root: 48 + ((pc + (mode === 'minor' ? 3 : 0) + 12) % 12) };
 	}
+	const lib = await libraryOf(dir);
 	const used = [...new Set(video.shots.flatMap((s) => (s.type === 'custom' ? [s.scene] : [])))];
 	const custom = used.length ? await buildScenes(dir, used) : undefined;
-	return { dir, video, brand: { ...brand, logo: key }, screens, clips, sounds, track, missingSounds, scenes: custom?.scenes, assets: { ...assets, ...custom?.assets, [key]: logo } };
+	return { dir, video, brand: { ...brand, logo: key }, screens, clips, sounds, track, missingSounds, scenes: custom?.scenes, library: lib.library, assets: { ...assets, ...custom?.assets, ...lib.assets, [key]: logo } };
 }
 
 /** The exact times of everything. Custom scenes know their own sounds, so a browser asks them first. */
 export async function timelineOf(p: Project, format: Format): Promise<Timeline> {
-	const src = { brand: p.brand, screens: p.screens, clips: p.clips, scenes: p.scenes };
+	const src = { brand: p.brand, screens: p.screens, clips: p.clips, scenes: p.scenes, library: p.library };
 	const plan = compile(p.video, format, src);
 	if (!p.scenes) return plan;
 	const told = await withStage(plan, p.assets, 'software', async (s) => (await s.page.evaluate('mgsTell()')) as Record<string, Told>);

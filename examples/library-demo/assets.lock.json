@@ -1,0 +1,321 @@
+{
+  "plant": {
+    "ref": "polyhaven:model/potted_plant_01",
+    "kind": "model",
+    "name": "Potted Plant 01",
+    "source": "Poly Haven",
+    "page": "https://polyhaven.com/a/potted_plant_01",
+    "licence": "CC0-1.0",
+    "credit": "Potted Plant 01 by Rico Cilliers, Poly Haven (CC0)",
+    "main": "potted_plant_01.gltf",
+    "files": [
+      {
+        "path": "potted_plant_01.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_01/potted_plant_01_1k.gltf",
+        "md5": "199e9e3d68f5447142db4066d60ae3f0",
+        "sha256": "23b30294407684b02f14800d6685bd8938da5d2111e17753ac8dd3c37d8c88a0"
+      },
+      {
+        "path": "textures/potted_plant_01_pot_rough_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_rough_1k.jpg",
+        "md5": "8f2e400f94843a9239229bfe99d16688",
+        "sha256": "1256199fe3a88a0534bcd4c8bf141cfa9a28b68fce3f286193d0713796fd8561"
+      },
+      {
+        "path": "textures/potted_plant_01_leaves_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_nor_gl_1k.jpg",
+        "md5": "0a7ea996bb2a4e9e19a5299a5b654406",
+        "sha256": "2faa756e0ee2b8341c752b283b93599157bf56f4083a9f61b825cdfa0c7138ff"
+      },
+      {
+        "path": "textures/potted_plant_01_pot_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_diff_1k.jpg",
+        "md5": "67114dcd68232a6da88c627e144e65c4",
+        "sha256": "51c9d80e8abe585bd3dbcebe7cba1d3ed1a22b137c7cb66baf0e462c08dca312"
+      },
+      {
+        "path": "potted_plant_01.bin",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin",
+        "md5": "18377bd8d99b20a8d5fc5cf03cbf94b2",
+        "sha256": "a8dd1f7ce75f50dc25bbedc20809da02ee4193815c155b883a329925fa5548f7"
+      },
+      {
+        "path": "textures/potted_plant_01_leaves_rough_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_rough_1k.jpg",
+        "md5": "6251bfd59ced0360c16d9c286adbb131",
+        "sha256": "765e3bd1bfdad39dd0d1cd755eafd1f9f1d46cbbb6013988cbfd1197de27a1f9"
+      },
+      {
+        "path": "textures/potted_plant_01_pot_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_nor_gl_1k.jpg",
+        "md5": "7388c8cba421175fd70969df077988a1",
+        "sha256": "ec02e51751e0822d229d48bea1373b06e2675c3725ff04fd1f87ac516719e620"
+      },
+      {
+        "path": "textures/potted_plant_01_leaves_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg",
+        "md5": "8cbaaa24c18c61be4201c473773dbffc",
+        "sha256": "b73891a0a606e139d0fcdd9e6fe503cd1210be3fc9c55fbd033941288231ccaa"
+      }
+    ]
+  },
+  "lamp": {
+    "ref": "polyhaven:model/desk_lamp_arm_01",
+    "kind": "model",
+    "name": "Desk Lamp Arm 01",
+    "source": "Poly Haven",
+    "page": "https://polyhaven.com/a/desk_lamp_arm_01",
+    "licence": "CC0-1.0",
+    "credit": "Desk Lamp Arm 01 by Yann Kervran, Kuutti Siitonen, Poly Haven (CC0)",
+    "main": "desk_lamp_arm_01.gltf",
+    "files": [
+      {
+        "path": "desk_lamp_arm_01.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+        "md5": "29b204485d30e66ee3f183ef45bf4bb3",
+        "sha256": "2ac8389afc1519449a9cfdf7efd9fa36780a2177bb47ab58f7a7dda7d247dc8c"
+      },
+      {
+        "path": "textures/desk_lamp_arm_01_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_nor_gl_1k.jpg",
+        "md5": "5aabbfe920ea6726d5299be7d6224551",
+        "sha256": "feefedc3835ecef3634e97a24977451671f8f57747a023f48cd14c84bc73513a"
+      },
+      {
+        "path": "textures/desk_lamp_arm_01_arm_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_arm_1k.jpg",
+        "md5": "0b887af80f561216baa3da94d001d51a",
+        "sha256": "206404c79fb7dcf8e2c4558c13544342f87d2190526231a1750c3c9adc256fbc"
+      },
+      {
+        "path": "textures/desk_lamp_arm_01_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_diff_1k.jpg",
+        "md5": "a5c1bf5465da39ca6ca9039dd4e3fd66",
+        "sha256": "159eb178aba3271bd555cbe07ca36431d8af9a006f0b8e9d8c67030cbdc9e4d3"
+      },
+      {
+        "path": "desk_lamp_arm_01.bin",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+        "md5": "29ffa5bb6bee35b066e46073124fee1a",
+        "sha256": "07f34e32abecbaa63d28b9d12d6a0eb82b775a0f50c92327655909d72ff8489b"
+      }
+    ]
+  },
+  "studio": {
+    "ref": "polyhaven:hdri/blocky_photo_studio",
+    "kind": "hdri",
+    "name": "Blocky Photo Studio",
+    "source": "Poly Haven",
+    "page": "https://polyhaven.com/a/blocky_photo_studio",
+    "licence": "CC0-1.0",
+    "credit": "Blocky Photo Studio by Sergej Majboroda, Poly Haven (CC0)",
+    "main": "blocky_photo_studio.hdr",
+    "files": [
+      {
+        "path": "blocky_photo_studio.hdr",
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/blocky_photo_studio_1k.hdr",
+        "md5": "ec4045848f5b355b79cb72a6349e9828",
+        "sha256": "45ecf08f0d6e3f11ccfa70c5b34f478833940a4784d6ccb5842938e90e6e66ac"
+      }
+    ]
+  },
+  "desk": {
+    "ref": "ambientcg:material/Wood049",
+    "kind": "material",
+    "name": "Wood 049",
+    "source": "ambientCG",
+    "page": "https://ambientcg.com/view?id=Wood049",
+    "licence": "CC0-1.0",
+    "credit": "Wood 049, ambientCG (CC0)",
+    "main": "color.jpg",
+    "maps": {
+      "color": "color.jpg",
+      "normal": "normal.jpg",
+      "roughness": "roughness.jpg",
+      "displacement": "displacement.jpg"
+    },
+    "files": [
+      {
+        "path": "material.zip",
+        "url": "https://ambientcg.com/get?file=Wood049_1K-JPG.zip",
+        "unzip": true,
+        "sha256": "74ec51bcf5ddfc2e9af6205dc5cbcc90ad51c22117e013ff8b1c7258f8ecbc69"
+      }
+    ]
+  },
+  "rocket": {
+    "ref": "iconify:icon/lucide:rocket",
+    "kind": "icon",
+    "name": "rocket from Lucide",
+    "source": "Iconify",
+    "page": "https://icon-sets.iconify.design/lucide/rocket/",
+    "licence": "ISC",
+    "credit": "Lucide icons by Lucide Contributors, ISC",
+    "main": "rocket.svg",
+    "files": [
+      {
+        "path": "rocket.svg",
+        "url": "https://api.iconify.design/lucide/rocket.svg",
+        "sha256": "88eeceec679baa147fd50b8fe19de68e042abcc96e6e835252e3d1811d1b4bde"
+      }
+    ]
+  },
+  "grotesk": {
+    "ref": "fontsource:font/space-grotesk",
+    "kind": "font",
+    "name": "Space Grotesk",
+    "source": "Fontsource",
+    "page": "https://fontsource.org/fonts/space-grotesk",
+    "licence": "OFL-1.1",
+    "credit": "Space Grotesk, OFL-1.1",
+    "main": "400.woff2",
+    "files": [
+      {
+        "path": "400.woff2",
+        "url": "https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@5.3.1/latin-400-normal.woff2",
+        "sha256": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673"
+      },
+      {
+        "path": "500.woff2",
+        "url": "https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@5.3.1/latin-500-normal.woff2",
+        "sha256": "1b1a8131d9edf975d9decee81e2f2bf504812f7a4f498e5500f28a613e22e64c"
+      },
+      {
+        "path": "600.woff2",
+        "url": "https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@5.3.1/latin-600-normal.woff2",
+        "sha256": "685bbbf69fa616df1ef81847c85fc76be097ddfb3468ff2257be54511ab3130f"
+      },
+      {
+        "path": "700.woff2",
+        "url": "https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@5.3.1/latin-700-normal.woff2",
+        "sha256": "35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55"
+      }
+    ],
+    "family": "Space Grotesk",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "noise": {
+    "ref": "glsl:glsl/noise3D",
+    "kind": "glsl",
+    "name": "noise3D",
+    "source": "webgl-noise",
+    "page": "https://github.com/stegu/webgl-noise",
+    "licence": "MIT",
+    "credit": "webgl-noise noise3D by Stefan Gustavson and Ian McEwan (MIT)",
+    "main": "noise3D.glsl",
+    "files": [
+      {
+        "path": "noise3D.glsl",
+        "url": "https://cdn.jsdelivr.net/gh/stegu/webgl-noise@master/src/noise3D.glsl",
+        "sha256": "bf18982b8edd25218b5096cba6f7838a0508416be51acd1fd88d0ba8acb5169e"
+      }
+    ]
+  },
+  "books": {
+    "ref": "polyhaven:model/book_encyclopedia_set_01",
+    "kind": "model",
+    "name": "Book Encyclopedia Set 01",
+    "source": "Poly Haven",
+    "page": "https://polyhaven.com/a/book_encyclopedia_set_01",
+    "licence": "CC0-1.0",
+    "credit": "Book Encyclopedia Set 01 by John Malcolm, Poly Haven (CC0)",
+    "main": "book_encyclopedia_set_01.gltf",
+    "files": [
+      {
+        "path": "book_encyclopedia_set_01.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf",
+        "md5": "d0a77d421a6ea2c9d82bcaaa64e8479b",
+        "sha256": "89eb80fffd619ebbe5043d632bd8cf25b2d68a3614aee2f356e850c69ae498ba"
+      },
+      {
+        "path": "textures/book_encyclopedia_set_01_cover_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff_1k.jpg",
+        "md5": "00a10b1b5a28efa4670d68a089a64ef3",
+        "sha256": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382"
+      },
+      {
+        "path": "book_encyclopedia_set_01.bin",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/book_encyclopedia_set_01/book_encyclopedia_set_01.bin",
+        "md5": "ac617be6503e537c5d1a16a94313e866",
+        "sha256": "bbc726698b6e40ab5537b73e082f7bb4db97b9e6f978f52cdaf763dddc85d9ba"
+      },
+      {
+        "path": "textures/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+        "md5": "816a51a0b6520cf5e08751089722fc46",
+        "sha256": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d"
+      },
+      {
+        "path": "textures/book_encyclopedia_set_01_cover_arm_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_arm_1k.jpg",
+        "md5": "0e5788b0ee9ce810823356e187c31a8c",
+        "sha256": "ab19b627092da77770de2212a04785940feb2df0957cab8993742a6b8b3f7bff"
+      },
+      {
+        "path": "textures/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+        "md5": "488fa9696ad4f1773a2d81f3af7b6c76",
+        "sha256": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17"
+      },
+      {
+        "path": "textures/book_encyclopedia_set_01_paper_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff_1k.jpg",
+        "md5": "7798b8e38721a4fc1ed45319ecc81b67",
+        "sha256": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c"
+      },
+      {
+        "path": "textures/book_encyclopedia_set_01_paper_roughness_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_roughness_1k.jpg",
+        "md5": "b8e5b8431b0c53b20d83ec0bcff51747",
+        "sha256": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3"
+      }
+    ]
+  },
+  "vase": {
+    "ref": "polyhaven:model/ceramic_vase_01",
+    "kind": "model",
+    "name": "Ceramic Vase 01",
+    "source": "Poly Haven",
+    "page": "https://polyhaven.com/a/ceramic_vase_01",
+    "licence": "CC0-1.0",
+    "credit": "Ceramic Vase 01 by James Ray Cock, Poly Haven (CC0)",
+    "main": "ceramic_vase_01.gltf",
+    "files": [
+      {
+        "path": "ceramic_vase_01.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+        "md5": "8f11b5472424578c2c505dee271a0868",
+        "sha256": "4e2c69eb5bbccf86e9fbf92af438464669d804c1f0eae041ee28651a5b57d91e"
+      },
+      {
+        "path": "textures/ceramic_vase_01_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_nor_gl_1k.jpg",
+        "md5": "46081f52a4e9bb58d706477318627a22",
+        "sha256": "c35b59d15e0f08db44b0bc8a5870bc65ae781819e5abf0447996d0faf05b7722"
+      },
+      {
+        "path": "textures/ceramic_vase_01_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_diff_1k.jpg",
+        "md5": "52337c4fedc46490476d46a8950e1d6b",
+        "sha256": "5f7d22178b74a59fe92aa0ccc958b897e2fb80df514eb28b97000097c0e71beb"
+      },
+      {
+        "path": "textures/ceramic_vase_01_arm_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_arm_1k.jpg",
+        "md5": "14e56f6d0f810525ddcf9305fa09f495",
+        "sha256": "121469880a7900513717685e9035dfc1b04613f85c778ab4e9dba98c1675d660"
+      },
+      {
+        "path": "ceramic_vase_01.bin",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ceramic_vase_01/ceramic_vase_01.bin",
+        "md5": "73f8a0f911f2d377e3b925b0ae9c7d4c",
+        "sha256": "56ffadcafff3f56538d04b0b43c06c9704baeec2ac3ec286ef01c313c82906f0"
+      }
+    ]
+  }
+}

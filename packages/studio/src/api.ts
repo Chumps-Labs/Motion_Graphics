@@ -14,6 +14,8 @@ import { guide, TOPICS } from './guide.ts';
 import { plan } from './plan.ts';
 import { brandReport, exportFor, init, PRESETS, preview, storyboard } from './make.ts';
 import { keep, KEPT, newId, projectDir, projects, PROJECTS, restore, save, versions } from './store.ts';
+import { KINDS, search as searchLibrary } from './library.ts';
+import { assetReport, useAsset } from './assets.ts';
 
 export interface Result { data: unknown; text: string; /** 0 done, 1 the project has problems */ code: 0 | 1 }
 export interface Context { progress?: (line: string) => void }
@@ -217,7 +219,7 @@ COMMANDS.splice(COMMANDS.findIndex((c) => c.name === 'storyboard'), 0, command({
 }));
 
 COMMANDS.unshift(command({
-	name: 'guide', summary: 'how to make a video with mgs: start here (topics: spec, 3d, scenes, craft, checks, all)', args: ['topic'],
+	name: 'guide', summary: 'how to make a video with mgs: start here (topics: spec, 3d, scenes, assets, craft, checks, all)', args: ['topic'],
 	input: z.strictObject({ topic: z.enum(TOPICS).optional().describe('one chapter; without it, the overview') }),
 	run: async (i) => { const text = guide(i.topic); return { data: { topic: i.topic ?? 'overview', markdown: text }, text, code: 0 }; },
 }));
@@ -239,6 +241,31 @@ COMMANDS.splice(1, 0,
 	}),
 );
 COMMANDS.push(
+	command({
+		name: 'library', summary: 'search free assets on the internet: 3D models, HDRIs, materials, icons, fonts, shader code (only what may be sold)', args: ['words'],
+		input: z.strictObject({ words: z.string().min(1).describe('what you are looking for, such as "office chair" or "rocket"'), kind: z.enum(KINDS).optional().describe('only this kind'), limit: z.int().min(1).max(100).optional().describe('how many; the default is 30') }),
+		run: async (i) => {
+			const r = await searchLibrary(i.words, { kind: i.kind, limit: i.limit });
+			const lines = r.hits.map((h) => `${h.ref.padEnd(44)} ${h.kind.padEnd(8)} ${h.name}  [${h.source}, ${h.licence}]`);
+			return { data: r, text: [...(lines.length ? lines : ['nothing found; try other words, or another kind']), ...(r.failed.length ? [`(not answering now: ${r.failed.join(', ')})`] : []), lines.length ? 'Use one: mgs use <project> <ref> --as <name>' : ''].filter(Boolean).join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'use', summary: 'add a library asset to a project under a name, fetched now and its licence checked', args: ['project', 'ref'], edits: true,
+		input: z.strictObject({ project, ref: z.string().min(3).describe('the asset, as mgs library shows it, such as polyhaven:model/ArmChair_01 (add @2k for more detail)'), as: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe('the name scenes use for it'), dryRun }),
+		run: async (i) => {
+			const r = await useAsset(projectDir(i.project), i.ref, i.as, { dryRun: i.dryRun });
+			return { data: r, text: [`${i.dryRun ? 'would add' : 'added'} "${i.as}": ${r.name}, from ${r.source} (${r.licence})`, r.credit && !/CC0|MIT|OFL|Apache|ISC|BSD/i.test(r.licence) ? `credit owed: ${r.credit}` : '', `use it in a scene: ${{ model: `<Model name="${i.as}" size={2} />`, hdri: `<Hdri name="${i.as}" />`, material: `<mesh><boxGeometry /><Material name="${i.as}" /></mesh>`, icon: `<Icon name="${i.as}" size={96} color={c.accent} />`, font: `<Title font="${r.family}" ... />`, glsl: `\${glsl('${i.as}')} in a shader` }[r.kind]}`].filter(Boolean).join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'assets', summary: 'the library assets a project uses, their licences, and the credits a video owes', args: ['project'],
+		input: z.strictObject({ project }),
+		run: async (i) => {
+			const r = assetReport(projectDir(i.project));
+			return { data: r, text: [...(r.assets.length ? r.assets.map((a) => `${a.name.padEnd(16)} ${a.ref}  [${a.source ?? '?'}, ${a.licence}]`) : ['no library assets: mgs library <words>, then mgs use']), ...(r.credits.length ? ['', 'Credits the video owes (put them in the post or the description):', ...r.credits.map((x) => `  ${x}`)] : [])].join('\n'), code: 0 };
+		},
+	}),
 	command({
 		name: 'history', summary: 'every version of a project\'s files, newest first: each edit keeps the one before', args: ['project'],
 		input: z.strictObject({ project }),

@@ -9,3 +9,5 @@ export * from './make.ts';
 export * from './guide.ts';
 export * from './plan.ts';
 export * from './store.ts';
+export * from './library.ts';
+export * from './assets.ts';

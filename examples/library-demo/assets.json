@@ -1,0 +1,11 @@
+{
+  "plant": "polyhaven:model/potted_plant_01",
+  "lamp": "polyhaven:model/desk_lamp_arm_01",
+  "studio": "polyhaven:hdri/blocky_photo_studio",
+  "desk": "ambientcg:material/Wood049",
+  "rocket": "iconify:icon/lucide:rocket",
+  "grotesk": "fontsource:font/space-grotesk",
+  "noise": "glsl:glsl/noise3D",
+  "books": "polyhaven:model/book_encyclopedia_set_01",
+  "vase": "polyhaven:model/ceramic_vase_01"
+}

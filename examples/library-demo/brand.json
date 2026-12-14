@@ -1,0 +1,14 @@
+{
+  "name": "Deskly",
+  "logo": "logo.svg",
+  "colours": {
+    "primary": "#2440D8",
+    "accent": "#FFD84D",
+    "ink": "#111426",
+    "paper": "#F5F6FA"
+  },
+  "fonts": {
+    "display": "Instrument Sans",
+    "body": "Inter"
+  }
+}

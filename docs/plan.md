@@ -311,7 +311,25 @@ Claude agent made a complete film with a custom scene, its own app screen and 3D
 planned the same brief, and Tallyport, with the built-in shot types. What the agent found missing went into the tools and the
 guide. The films wait for the owner's verdict.
 
-### M5: the web app (started 2026-12-14, on the owner's word)
+### M4.5: an asset library on the internet (added by the owner, 2026-12-14; M5 waits)
+
+Any model making a video can find and use real assets: 3D models (from Blender and other tools, as glTF), HDRI lighting, PBR
+materials, icons, fonts and GLSL shader code. Nothing is shipped or downloaded ahead: an asset is fetched the first time a film
+uses it, then kept in the cache, and a lock file in the project records its address, checksum, licence and credit, so a render
+can be made again exactly and its licences audited.
+
+- **Sources, all open APIs with no account or key:** Poly Haven (CC0 models, HDRIs, textures; its API terms ask for our
+  software's name on every call and a visible "Poly Haven" credit where we show its content), ambientCG (CC0 materials),
+  the Khronos glTF sample models (licence per model), Iconify (icon sets, licence per set), Fontsource (open fonts) and GLSL
+  code from repositories with known licences (for example stegu's webgl-noise, MIT).
+- **Only what may be sold:** CC0, public domain, MIT, Apache-2.0, BSD, ISC and OFL pass; CC-BY passes with an automatic credit;
+  anything non-commercial, share-alike, no-derivatives, GPL or unknown is refused, with the reason.
+- **Commands:** `mgs assets search <words>` (by kind), `mgs assets add <project> <ref> --as <name>`, `mgs assets <project>`
+  (what a project uses, its licences and credits). Projects list theirs in `assets.json`.
+- **In scenes:** `<Model>`, `<Hdri>` and `<Material>` in `mgs/3d`; `Icon` and any open font in `mgs`; `glsl()` for shader code.
+- **The guide** gets an `assets` chapter, so any agent knows how to look for and use them.
+
+### M5: the web app (planned 2026-12-14; after M4.5, on the owner's word)
 
 For founders and marketers who aren't editors: from a brief to a downloaded video, in the browser. In order:
 
@@ -367,7 +385,7 @@ fails the build if a GPL or unknown licence enters the product.
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **Now:** M5 is under way (since 2026-12-14).
+1. **Now:** M4.5, the asset library (since 2026-12-14). M5 follows.
 2. **Music:** decided for now: our own generated music, with recorded drums. CC0 tracks remain an option per video.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.

@@ -1,0 +1,10 @@
+{
+ "id": "0002",
+ "at": "2026-12-14T16:47:42.200Z",
+ "what": "before use",
+ "files": {
+  "video.json": "{\n  \"spec\": 1,\n  \"title\": \"Library demo\",\n  \"formats\": [\"16:9\", \"9:16\"],\n  \"style\": { \"transition\": \"cut\" },\n  \"music\": { \"bpm\": 120, \"mood\": \"bright\", \"seed\": 5 },\n  \"shots\": [\n    { \"id\": \"desk\", \"type\": \"custom\", \"beats\": 10, \"scene\": \"desk\", \"shows\": \"Three real props from the library on a wooden desk, lit by a photo studio: all fetched from the internet when first used.\" },\n    { \"id\": \"shader\", \"type\": \"custom\", \"beats\": 8, \"scene\": \"shader\", \"shows\": \"A moving field of simplex noise in the brand colours, written in GLSL, with an icon and a library font.\" }\n  ]\n}\n",
+  "brand.json": "{\n  \"name\": \"Deskly\",\n  \"logo\": \"logo.svg\",\n  \"colours\": {\n    \"primary\": \"#2440D8\",\n    \"accent\": \"#FFD84D\",\n    \"ink\": \"#111426\",\n    \"paper\": \"#F5F6FA\"\n  },\n  \"fonts\": {\n    \"display\": \"Instrument Sans\",\n    \"body\": \"Inter\"\n  }\n}\n",
+  "brief.md": "# Brief: the asset library, shown\n\nA proof that a film can use free assets from the internet, fetched the first time they're used: 3D models, an HDRI, a\nmaterial, an icon, a font and shader code, named in assets.json. Deskly is a fictional product made for this demo.\n"
+ }
+}

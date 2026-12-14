@@ -48,6 +48,9 @@ command takes `--json`, and edits take `--dry-run`. The same commands are offere
 - **HTTP:** `pnpm mgs serve` answers on `http://127.0.0.1:5110/v1` (GET it for the commands; `POST /v1/<command>` with a JSON
   body runs one; renders become jobs at `/v1/jobs/<id>`).
 
+`pnpm mgs library "office chair"` searches free models, HDRIs, materials, icons, fonts and shader code on the internet;
+`pnpm mgs use <project> <ref> --as <name>` adds one, fetched when first used and checked for a licence that allows selling.
+
 `pnpm mgs plan <project>` writes `video.json` from `brief.md` with a model: by default a local one at
 `http://127.0.0.1:8081/v1`, or any OpenAI-compatible endpoint in `MGS_MODEL_URL` (a key, if it needs one, in `MGS_MODEL_KEY`).
 

@@ -1,0 +1,11 @@
+{
+  "spec": 1,
+  "title": "Library demo",
+  "formats": ["16:9", "9:16"],
+  "style": { "transition": "cut" },
+  "music": { "bpm": 120, "mood": "bright", "seed": 5 },
+  "shots": [
+    { "id": "desk", "type": "custom", "beats": 10, "scene": "desk", "shows": "Three real props from the library on a wooden desk, lit by a photo studio: all fetched from the internet when first used." },
+    { "id": "shader", "type": "custom", "beats": 8, "scene": "shader", "shows": "A moving field of simplex noise in the brand colours, written in GLSL, with an icon and a library font." }
+  ]
+}

@@ -3,7 +3,7 @@
 import { Children, cloneElement, createContext, createElement, forwardRef, Fragment, isValidElement, memo, useContext, useMemo, type CSSProperties, type ReactNode } from 'react';
 import type { Brand, CueKind, Frame, MusicMarks, Run, Screen, ScreenMap, Told } from '@mgs/spec';
 import { runs } from '@mgs/spec';
-import { assetUrl, Pic } from './assets.tsx';
+import { assetUrl, library, libraryUrl, Pic } from './assets.tsx';
 import { contrast, inks, tint } from './backdrop.tsx';
 import { Base, Cursor as Pointer, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
 import { press, travel, type Entrance, type Stop } from './moves.ts';
@@ -235,6 +235,19 @@ export const Camera = ({ f, cx = f.w / 2, cy = f.h / 2, z = 1, turn = 0, childre
 );
 
 /** The brand's logo mark. */
+/** An icon from the library (assets.json), in any colour: `<Icon name="rocket" size={96} color={c.accent} />`. */
+export const Icon = ({ name, size, color, style }: { name: string; size: number; color: string; style?: CSSProperties }) => {
+	const url = `url(${libraryUrl(name)})`;
+	return <div style={{ width: size, height: size, backgroundColor: color, maskImage: url, maskSize: 'contain', maskRepeat: 'no-repeat', maskPosition: 'center', WebkitMaskImage: url, WebkitMaskSize: 'contain', WebkitMaskRepeat: 'no-repeat', WebkitMaskPosition: 'center', ...style }} />;
+};
+/** Shader code from the library (assets.json), to put in a ShaderMaterial: `${glsl('noise')}` defines its functions. */
+export function glsl(name: string): string {
+	const code = library.glsl[name];
+	if (code === undefined) throw new Error(`no shader code called "${name}" in assets.json; add one with mgs use`);
+	return code;
+}
+export { libraryUrl };
+
 export const Logo = ({ brand, size, style }: { brand: Brand; size: number; style?: CSSProperties }) => <Pic src={assetUrl(brand.logo)} style={{ width: size, height: size, objectFit: 'contain', ...style }} />;
 
 // ---------------------------------------------------------------- what `import ... from 'react'` gives a scene: no state, no effects

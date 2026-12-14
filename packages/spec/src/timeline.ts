@@ -84,10 +84,14 @@ export interface Timeline {
 	cues: Cue[];
 	/** asset key of the custom scenes' code */
 	code?: string;
+	/** the project's assets from the library, by name */
+	library?: Record<string, LibraryAsset>;
 }
 
 export interface SceneCode { /** asset key of the script with all scenes */ key: string; /** scene name -> hash of its code */ hashes: Record<string, string> }
-export interface Sources { brand: Brand; screens: ScreenMap; /** by shot id */ clips?: Record<string, ClipInfo>; scenes?: SceneCode; /** by shot id */ told?: Record<string, Told> }
+/** An asset from the library, as the page loads it: `/asset/<key>/<main>`, and for a material its maps, for a font its weights. */
+export interface LibraryAsset { key: string; kind: 'model' | 'hdri' | 'material' | 'icon' | 'font' | 'glsl'; main: string; maps?: Record<string, string>; family?: string; weights?: number[] }
+export interface Sources { brand: Brand; screens: ScreenMap; /** by shot id */ clips?: Record<string, ClipInfo>; scenes?: SceneCode; /** by shot id */ told?: Record<string, Told>; /** the project's assets from the library, by name */ library?: Record<string, LibraryAsset> }
 
 /** "Close *faster*" -> runs. */
 export function runs(text: string): Run[] {
@@ -210,7 +214,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		}
 	});
 	const frames = Math.round(beatAt * beat * fps);
-	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }) };
+	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }), ...(src.library && Object.keys(src.library).length && { library: src.library }) };
 }
 
 /** The lines of two versions of a text, as kept, removed and added (a longest-common-subsequence diff). */

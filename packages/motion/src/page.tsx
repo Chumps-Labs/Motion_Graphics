@@ -11,7 +11,7 @@ import * as jsx from 'react/jsx-runtime';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import type { TCustom, Timeline, TShot } from '@mgs/spec';
-import { assetUrl, settle, track } from './assets.tsx';
+import { assetUrl, library, libraryUrl, settle, track } from './assets.tsx';
 import { Backdrop, paint, tint } from './backdrop.tsx';
 import * as toolkit from './scene.tsx';
 import { Shot } from './shots.tsx';
@@ -24,7 +24,7 @@ const { w, h } = tl.frame;
 const scenes: Record<string, { default: toolkit.Scene }> = {};
 Object.assign(window, {
 	// The 3D kit is a script of its own, loaded only for films that use it; it finds React and the picture tracking here.
-	mgsScenes: scenes, mgsKit: toolkit, mgsReact: toolkit.react, mgsJsx: jsx, mgsAssets: { assetUrl, track }, mgsReactAll: React,
+	mgsScenes: scenes, mgsKit: toolkit, mgsReact: toolkit.react, mgsJsx: jsx, mgsAssets: { assetUrl, track, library, libraryUrl }, mgsReactAll: React,
 	// The scene builder points clocks, random numbers and the network here.
 	mgsBanned: new Proxy({}, { get: (_, what) => function banned() { throw new Error(`a scene can't use ${String(what).replace('_', '.')}: its picture may depend only on the time it's given. For fixed variety use rand(n) from 'mgs'`); } }),
 });
@@ -76,7 +76,15 @@ const root = createRoot(document.getElementById('stage')!);
 const last = tl.frames / tl.fps - 1e-4;
 const draw = (t: number) => flushSync(() => root.render(<Scene t={Math.min(last, Math.max(0, t))} />));
 
+library.index = tl.library ?? {};
 async function load() {
+	// The project's library assets: open fonts under their own names, icons warmed, shader code read.
+	const lib = Object.entries(library.index);
+	await Promise.all(lib.flatMap(([name, a]) => [
+		...(a.kind === 'font' ? (a.weights ?? []).map(async (w) => document.fonts.add(await new FontFace(a.family!, `url(${libraryUrl(name, `${w}.woff2`)})`, { weight: String(w) }).load())) : []),
+		...(a.kind === 'icon' ? [(() => { const i = new Image(); i.src = libraryUrl(name); return i.decode(); })()] : []),
+		...(a.kind === 'glsl' ? [fetch(libraryUrl(name)).then((r) => r.text()).then((t) => { library.glsl[name] = t; })] : []),
+	]));
 	await Promise.all(fonts.map(async (f) => document.fonts.add(await new FontFace(f.family, `url(${assetUrl(f.key)})`, { weight: f.weight }).load())));
 	// Warm the cache, so no frame waits for a first download.
 	const keys = new Set([tl.brand.logo, ...Object.values(tl.screens).flatMap((s) => [s.base, ...s.regions.map((r) => r.layer)])]);
