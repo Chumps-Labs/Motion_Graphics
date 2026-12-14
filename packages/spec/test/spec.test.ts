@@ -116,3 +116,9 @@ test('a film mixes 2D and 3D shot by shot: the device fits the screen, and the c
 	assert.deepEqual(problems(() => parseVideo({ ...mixed, shots: [{ id: 'p', type: 'device', beats: 6, screen: 'app', move: 'open' }] }, all)).map((x) => x.path), ['shots[0].move']);
 	assert.deepEqual(problems(() => parseVideo({ ...mixed, shots: [{ id: 'e', type: 'end-card', beats: 8, cta: 'Go', look: '3d', gather: 'home' }] }, all)).map((x) => x.path), ['shots[0].look']);
 });
+
+test('a number never shows rounded: 3.5 needs a decimal', () => {
+	const shots = [{ id: 'm', type: 'metric', beats: 8, value: 3.5, from: 72, label: 'hours to close a month' }];
+	assert.deepEqual(problems(() => parseVideo({ ...raw, shots }, screens)).map((p) => [p.path, p.fix]), [['shots[0].value', 'set decimals to 1']]);
+	assert.doesNotThrow(() => parseVideo({ ...raw, shots: [{ ...shots[0], decimals: 1 }] }, screens));
+});

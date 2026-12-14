@@ -202,7 +202,7 @@ COMMANDS.splice(COMMANDS.findIndex((c) => c.name === 'storyboard'), 0, command({
 		const r = await plan(resolve(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
 		const left = r.rounds.at(-1)?.problems ?? [];
 		const shots = r.video ? r.video.shots.map((s) => `  ${s.id.padEnd(14)} ${s.type.padEnd(10)} ${s.beats} beats`).join('\n') : '';
-		return { data: { ok: !left.length && !!r.video, ...r }, text: [`${r.model}, ${r.rounds.length} round${r.rounds.length > 1 ? 's' : ''}, ${r.seconds} s`, shots, r.written ? `wrote ${r.written}${r.backup ? ` (the file before: ${r.backup})` : ''}` : r.video ? 'not written (--dry-run)' : 'nothing usable came back', ...(left.length ? ['still found:', ...left.map((p) => `  ${p}`)] : ['No problems found. Next: mgs storyboard, then mgs render.'])].filter(Boolean).join('\n'), code: left.length || !r.video ? 1 : 0 };
+		return { data: { ok: !left.length && !!r.video, ...r }, text: [`${r.model}, ${r.rounds.length} round${r.rounds.length > 1 ? 's' : ''}, ${r.seconds} s`, shots, ...r.rounds.flatMap((x) => x.repaired).map((x) => `repaired: ${x}`), r.written ? `wrote ${r.written}${r.backup ? ` (the file before: ${r.backup})` : ''}` : r.video ? 'not written (--dry-run)' : 'nothing usable came back', ...(left.length ? ['still found:', ...left.map((p) => `  ${p}`)] : ['No problems found. Next: mgs storyboard, then mgs render.'])].filter(Boolean).join('\n'), code: left.length || !r.video ? 1 : 0 };
 	},
 }));
 

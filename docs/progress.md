@@ -3,6 +3,23 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-13 — M4: any agent can drive it
+
+- **One command layer:** every command is defined once in `packages/studio/src/api.ts`, with its input as a schema. The CLI,
+  the MCP server and the HTTP API are made from that list, so they say and take the same things.
+- **New commands:** `init` (a starter that renders as it is), `brand` (shows and checks the kit, or takes it from a page),
+  `brief`, `plan`, `storyboard` (one real frame per shot), `preview` (a player page on 5101, with sound), `export` (YouTube,
+  X, LinkedIn, Reels and TikTok, Product Hunt, App Store, web hero loop, each checked against the platform's limits), `guide`.
+- **`mgs guide`:** what an agent needs with no other docs. The commands, the file reference and the craft, 3D and scene
+  chapters are built from the code and `docs/scenes.md`, so they can't go stale.
+- **`mgs plan`:** brief to video.json through any OpenAI-compatible model, the local Qwen by default. The answer is held to the
+  video schema; what the checks find goes back to the model, and what needs no judgement (formats, a number's decimals) the
+  planner repairs itself. On the Tallyport brief, Qwen planned a valid film in about four minutes.
+- **MCP and HTTP:** `mgs mcp` (stdio; the guide is its instructions) and `mgs serve` (127.0.0.1:5110; long commands as jobs;
+  auth and billing switched off).
+- **Found on the way:** emphasis ending mid-word ("is *slow*.") put a space before the full stop; the 3D end card misplaced
+  its tile in a scaled player; a number like 3.5 with no decimals showed as "4" (now refused by the check).
+
 ## 2026-12-13 — The owner's verdict: mixed 2D and 3D is better; M4 starts
 
 - **The mixed Tallyport beat the 2D original,** in the owner's words: "The mixed one is better." 3D in the right shots stays.

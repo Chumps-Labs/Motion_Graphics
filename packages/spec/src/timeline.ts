@@ -1,7 +1,7 @@
 // compile(): spec + brand + screens + format -> timeline. The timeline has exact times (seconds, snapped to frames),
 // camera moves and sound cues. The renderer, the sound mixer and the checker all read this one object.
 import { frameFor, frameRegion, HOME, moveSeconds, phoneRect, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
-import type { Brand, CueKind, Format, Shot, Video } from './schema.ts';
+import type { Action, Brand, CueKind, Format, Shot, Video } from './schema.ts';
 
 // ---------------------------------------------------------------- captured screens
 export interface Region { name: string; /** regions that belong together, like the rows of a list; usable as a target */ group?: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
@@ -243,8 +243,14 @@ function compileUi(shot: Extract<Shot, { type: 'ui' }>, base: Base, f: Frame, sc
 
 	// The window arrives and settles first; the remaining beats are shared between the actions.
 	const n = shot.actions.length;
-	const fixed = shot.actions.reduce((s, a) => s + (a.beats ?? 0), 0);
 	const open = shot.actions.filter((a) => !a.beats).length;
+	// The opening caption is read before the first click: give it 4 beats, and if the actions' own beats leave less, shrink them
+	// to fit the shot rather than run past its end.
+	const asked = shot.actions.reduce((s, a) => s + (a.beats ?? 0), 0);
+	const room = shot.beats - (shot.caption ? 4 : 2) - open * 2;
+	const squeeze = asked > room && asked ? Math.max(0, room) / asked : 1;
+	const beatsOf = (a: Action) => (a.beats ? Math.max(2, Math.round(a.beats * squeeze)) : 0);
+	const fixed = shot.actions.reduce((s, a) => s + beatsOf(a), 0);
 	const lead = !n ? shot.beats : open ? Math.max(2, Math.min(4, shot.beats - fixed - open * 3)) : Math.max(2, shot.beats - fixed);
 	const share = open ? Math.max(2, Math.floor((shot.beats - lead - fixed) / open)) : 0;
 	const settle = snap(intro + 0.95);
@@ -263,7 +269,7 @@ function compileUi(shot: Extract<Shot, { type: 'ui' }>, base: Base, f: Frame, sc
 	};
 	for (const a of shot.actions) {
 		const t = b(at);
-		const beats = a.beats ?? share;
+		const beats = a.beats ? beatsOf(a) : share;
 		if (a.caption) captions.push({ at: snap(t + 0.1), runs: runs(a.caption) });
 		if ('click' in a) {
 			const r = rectOf(a.click);

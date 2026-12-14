@@ -66,6 +66,11 @@ export function checkReferences(video: Video, screens: ScreenMap): Problem[] {
 		seen.add(shot.id);
 		if (shot.type === 'ui-layers') screenAt(`${at}.screen`, shot.screen);
 		if (shot.type === 'end-card' && shot.gather) screenAt(`${at}.gather`, shot.gather);
+		if (shot.type === 'metric') {
+			// A number that would show rounded says something the brief didn't: 3.5 hours with no decimals reads "4".
+			const places = (n: number) => (String(n).split('.')[1] ?? '').length;
+			for (const key of ['value', 'from'] as const) if (places(shot[key]) > shot.decimals) out.push({ path: `${at}.${key}`, problem: `${shot[key]} shows as ${shot[key].toFixed(shot.decimals)} with ${shot.decimals} decimals`, fix: `set decimals to ${places(shot[key])}` });
+		}
 		if (shot.type === 'end-card' && shot.gather && shot.look === '3d') out.push({ path: `${at}.look`, problem: 'a 3D end card can\'t gather a screen into the logo', fix: 'drop `gather`, or use look "2d"' });
 		if (shot.type === 'device') {
 			const s = screenAt(`${at}.screen`, shot.screen);

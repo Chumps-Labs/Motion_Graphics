@@ -19,7 +19,7 @@ export interface PlanOpts {
 	key?: string;
 	onRound?: (n: number, problems: string[]) => void;
 }
-export interface PlanResult { written: string | null; backup: string | null; rounds: { problems: string[] }[]; video: Video | null; model: string; seconds: number }
+export interface PlanResult { written: string | null; backup: string | null; rounds: { problems: string[]; repaired: string[] }[]; video: Video | null; model: string; seconds: number }
 
 const LOCAL = 'http://127.0.0.1:8081/v1';
 
@@ -54,6 +54,23 @@ function jsonIn(text: string): unknown {
 	const [a, b] = [body.indexOf('{'), body.lastIndexOf('}')];
 	if (a < 0 || b < a) throw new Error('no JSON in the answer');
 	return JSON.parse(body.slice(a, b + 1));
+}
+
+/**
+ * Repairs that need no judgement, made here rather than asked of the model: small models are poor at small exact edits. The
+ * formats are the request's; a number gets the decimals it has, so 3.5 never shows as 4.
+ */
+function repair(raw: unknown): string[] {
+	if (!raw || typeof raw !== 'object') return [];
+	const v = raw as Record<string, unknown>;
+	const done: string[] = [];
+	if (!('formats' in v)) { v.formats = ['16:9', '9:16']; done.push('formats set to 16:9 and 9:16, as asked'); }
+	for (const s of Array.isArray(v.shots) ? (v.shots as Record<string, unknown>[]) : []) {
+		if (s?.type !== 'metric') continue;
+		const places = Math.min(2, Math.max(...[s.value, s.from].filter((n) => typeof n === 'number').map((n) => (String(n).split('.')[1] ?? '').length), 0));
+		if (places > (typeof s.decimals === 'number' ? s.decimals : 0)) { s.decimals = places; done.push(`shot "${s.id}": decimals set to ${places}, so ${s.value} shows as it is`); }
+	}
+	return done;
 }
 
 /** Every problem with a planned video: the schema, the names it uses, and the checks that need no browser. */
@@ -110,15 +127,17 @@ export async function plan(dir: string, o: PlanOpts = {}): Promise<PlanResult> {
 			answer = await chat(url, key, model, messages, schema);
 		}
 		let raw: unknown;
+		let repaired: string[] = [];
 		let found: { video: Video | null; problems: string[] };
 		try {
 			raw = jsonIn(answer);
+			repaired = repair(raw);
 			found = problemsWith(raw, brand, screens);
 		} catch (e) {
 			raw = null;
 			found = { video: null, problems: [`the answer was not one JSON object: ${(e as Error).message}`] };
 		}
-		rounds.push({ problems: found.problems });
+		rounds.push({ problems: found.problems, repaired });
 		o.onRound?.(n + 1, found.problems);
 		if (found.video && (!best.video || found.problems.length <= best.problems.length)) best = { ...found, raw };
 		if (!found.problems.length) break;
