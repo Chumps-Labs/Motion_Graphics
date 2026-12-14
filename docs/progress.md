@@ -3,6 +3,16 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-14 — M5, step 1: projects, versions and a job queue
+
+- **Projects** live in the mgs home folder's `projects/` (`mgs new "<name>"`, `mgs projects`). Commands take a project's name
+  there, or any folder.
+- **Every edit can be undone:** a command that changes a project first keeps its files (video, brand, brief, screens) as a
+  version in `history/`. `mgs history` lists them, `mgs restore` brings one back (keeping what was there), and `mgs save`
+  writes one file after checking it: how the web app's editor will save.
+- **A job queue** in SQLite (built into Node): plans, renders and exports wait their turn, one at a time, and survive a
+  restart. The HTTP API's jobs now go through it.
+
 ## 2026-12-14 — M4 passed; M5 starts
 
 - **The owner on the agent-test films** (the fresh Claude agent's Recap, the local model's Recap and Tallyport): "Perfect."

@@ -13,6 +13,7 @@ import { fix } from './fix.ts';
 import { guide, TOPICS } from './guide.ts';
 import { plan } from './plan.ts';
 import { brandReport, exportFor, init, PRESETS, preview, storyboard } from './make.ts';
+import { keep, KEPT, newId, projectDir, projects, PROJECTS, restore, save, versions } from './store.ts';
 
 export interface Result { data: unknown; text: string; /** 0 done, 1 the project has problems */ code: 0 | 1 }
 export interface Context { progress?: (line: string) => void }
@@ -31,10 +32,19 @@ export interface Command<S extends z.ZodObject = z.ZodObject> {
 	serves?: boolean;
 	run: (input: z.output<S>, ctx: Context) => Promise<Result>;
 }
-const command = <S extends z.ZodObject>(c: Command<S>) => c as unknown as Command;
+/** A command. One that edits keeps the project's version before it changes anything, so every edit can be undone. */
+const command = <S extends z.ZodObject>(c: Command<S>) => {
+	if (!c.edits) return c as unknown as Command;
+	const run = c.run;
+	return { ...c, run: (i, ctx) => {
+		const v = i as { project?: string; dryRun?: boolean; file?: string };
+		if (v.project && !v.dryRun && existsSync(projectDir(v.project))) keep(projectDir(v.project), `before ${c.name}${v.file ? ` ${v.file}` : ''}`);
+		return run(i, ctx);
+	} } as Command<S> as unknown as Command;
+};
 
 // ---------------------------------------------------------------- shared fields
-const project = z.string().min(1).describe('the project folder: video.json, brand.json, and screens.json for product shots');
+const project = z.string().min(1).describe('the project: its folder, or its name in the projects folder (mgs projects lists them)');
 const formats = z.array(Format).min(1).optional().describe('only these formats; the default is every format in video.json');
 const format = Format.optional().describe('the format to draw; the default is the first in video.json');
 const software = z.boolean().optional().describe('draw without the GPU: slower, and the same on every machine');
@@ -49,7 +59,7 @@ export const COMMANDS: Command[] = [
 		name: 'init', summary: 'a starter project: a brief to fill in, a brand kit, a logo and a short video that renders as it is', args: ['project'], edits: true,
 		input: z.strictObject({ project, name: z.string().min(1).max(40).optional().describe('the product\'s name'), dryRun }),
 		run: async (i) => {
-			const r = init(resolve(i.project), { name: i.name, dryRun: i.dryRun });
+			const r = init(projectDir(i.project), { name: i.name, dryRun: i.dryRun });
 			return { data: r, text: [`${i.dryRun ? 'would write' : 'wrote'}: ${r.written.join(', ') || 'nothing'}`, r.kept.length ? `kept, as they were already there: ${r.kept.join(', ')}` : '', 'Next: write the brief (mgs brief), then the video (mgs guide spec, or mgs plan).'].filter(Boolean).join('\n'), code: 0 };
 		},
 	}),
@@ -57,7 +67,7 @@ export const COMMANDS: Command[] = [
 		name: 'brand', summary: 'show and check the brand kit; --from a public page captures it', args: ['project'], edits: true,
 		input: z.strictObject({ project, from: z.url().optional().describe('a public page to take the name, colours and logo from'), allowLocal: z.boolean().optional().describe('allow local addresses (for tests only)'), dryRun }),
 		run: async (i) => {
-			const dir = resolve(i.project);
+			const dir = projectDir(i.project);
 			const notes: string[] = [];
 			if (i.from && !i.dryRun) notes.push(...(await captureUrl(i.from, dir, { allowLocal: i.allowLocal })).notes);
 			else if (i.from) notes.push(`would capture ${i.from} into ${dir}`);
@@ -71,7 +81,7 @@ export const COMMANDS: Command[] = [
 		name: 'brief', summary: 'write the brief, or show it: what the product is, who it is for, the facts a video may use', args: ['project'], edits: true,
 		input: z.strictObject({ project, text: z.string().min(20).optional().describe('the brief, as plain text or Markdown; without it, the brief is shown'), dryRun }),
 		run: async (i) => {
-			const file = join(resolve(i.project), 'brief.md');
+			const file = join(projectDir(i.project), 'brief.md');
 			if (i.text) { if (!i.dryRun) writeFileSync(file, `${i.text.trim()}\n`); return { data: { file, written: !i.dryRun }, text: `${i.dryRun ? 'would write' : 'wrote'} ${file}`, code: 0 }; }
 			if (!existsSync(file)) return { data: { file, brief: null }, text: 'no brief yet: mgs brief <project> --text "..."', code: 1 };
 			const brief = readFileSync(file, 'utf8');
@@ -82,7 +92,7 @@ export const COMMANDS: Command[] = [
 		name: 'storyboard', summary: 'one real frame per shot, and a sheet of them all: approve the plan before rendering', args: ['project'],
 		input: z.strictObject({ project, format, out: z.string().optional().describe('folder for the frames; the default is storyboard/ in the project'), software }),
 		run: async (i) => {
-			const r = await storyboard(resolve(i.project), { format: i.format, out: i.out, gl: glOf(i.software) });
+			const r = await storyboard(projectDir(i.project), { format: i.format, out: i.out, gl: glOf(i.software) });
 			return { data: r, text: [r.sheet, ...r.shots.map((s, n) => `  ${String(n + 1).padStart(2)}  ${s.id.padEnd(14)} ${s.type.padEnd(10)} ${s.look.padEnd(4)} at ${s.at.toFixed(2)} s`)].join('\n'), code: 0 };
 		},
 	}),
@@ -90,7 +100,7 @@ export const COMMANDS: Command[] = [
 		name: 'preview', summary: 'a player page on a local port: the film plays live, with sound, as it will render', args: ['project'], serves: true,
 		input: z.strictObject({ project, format, port: z.int().min(5101).max(5119).optional().describe('the port; the default is the first free one from 5101') }),
 		run: async (i) => {
-			const r = await preview(resolve(i.project), { format: i.format, port: i.port });
+			const r = await preview(projectDir(i.project), { format: i.format, port: i.port });
 			return { data: { url: r.url, format: r.format, seconds: r.seconds }, text: `${r.url}\n  ${r.format}, ${r.seconds.toFixed(1)} s. Open it in a browser; space plays and pauses. Stop with Ctrl+C.`, code: 0 };
 		},
 	}),
@@ -102,7 +112,7 @@ export const COMMANDS: Command[] = [
 			force: z.boolean().optional().describe('export even if the check finds errors or the length is outside the platform\'s limits'),
 		}),
 		run: async (i) => {
-			const r = await exportFor(resolve(i.project), i.preset, { out: i.out, gl: glOf(i.software), force: i.force });
+			const r = await exportFor(projectDir(i.project), i.preset, { out: i.out, gl: glOf(i.software), force: i.force });
 			return { data: { ok: r.files.length > 0, ...r }, text: [listFindings(r.findings), ...r.files, ...r.notes.map((n) => `note: ${n}`), r.files.length ? '' : 'Not exported: fix the errors above, or use --force.'].filter(Boolean).join('\n'), code: failed(r.findings) ? 1 : 0 };
 		},
 	}),
@@ -110,7 +120,7 @@ export const COMMANDS: Command[] = [
 		name: 'check', summary: 'find problems before rendering: reading time, contrast, safe areas, timing, sound', args: ['project'],
 		input: z.strictObject({ project, format: formats, software }),
 		run: async (i) => {
-			const findings = await checkProject(resolve(i.project), i.format, glOf(i.software));
+			const findings = await checkProject(projectDir(i.project), i.format, glOf(i.software));
 			return { data: { ok: !failed(findings), findings }, text: findings.length ? listFindings(findings) : 'No problems found.', code: failed(findings) ? 1 : 0 };
 		},
 	}),
@@ -118,7 +128,7 @@ export const COMMANDS: Command[] = [
 		name: 'fix', summary: 'repair the check\'s errors where it is safe (reading time, contrast) and reveals off the downbeat; other warnings are left to you', args: ['project'], edits: true,
 		input: z.strictObject({ project, dryRun, software }),
 		run: async (i) => {
-			const r = await fix(resolve(i.project), { dryRun: i.dryRun, gl: glOf(i.software) });
+			const r = await fix(projectDir(i.project), { dryRun: i.dryRun, gl: glOf(i.software) });
 			const edits = r.rounds.flatMap((x, n) => x.edits.map((e) => `round ${n + 1}: ${e.shot}: ${e.op} ${e.from} -> ${e.to}, because ${e.why}`));
 			return { data: r, text: [edits.length ? edits.join('\n') : 'Nothing to repair.', r.backup ? `the file before: ${r.backup}` : '', r.left.length ? `still found:\n${listFindings(r.left)}` : 'No problems left.'].filter(Boolean).join('\n'), code: failed(r.left) ? 1 : 0 };
 		},
@@ -134,7 +144,7 @@ export const COMMANDS: Command[] = [
 			force: z.boolean().optional().describe('render even if the check finds errors'),
 		}),
 		run: async (i, ctx) => {
-			const r = await render(resolve(i.project), {
+			const r = await render(projectDir(i.project), {
 				formats: i.format, gl: glOf(i.software), quality: i.draft ? 'draft' : 'final', out: i.out && resolve(i.out), workers: i.workers, cache: !i.noCache, force: i.force,
 				onProgress: (f, d, t) => ctx.progress?.(`${f}  ${d}/${t} chunks`),
 			});
@@ -146,7 +156,7 @@ export const COMMANDS: Command[] = [
 		name: 'still', summary: 'one frame as a picture', args: ['project'],
 		input: z.strictObject({ project, at: z.number().min(0).default(0).describe('seconds into the video'), out: z.string().describe('the picture to write, .jpg'), format, software }),
 		run: async (i) => {
-			const r = await still(resolve(i.project), i.at, { format: i.format, out: resolve(i.out), gl: glOf(i.software) });
+			const r = await still(projectDir(i.project), i.at, { format: i.format, out: resolve(i.out), gl: glOf(i.software) });
 			return { data: r, text: `${r.out} (shot "${r.shot}" at ${r.at.toFixed(2)} s)`, code: 0 };
 		},
 	}),
@@ -159,7 +169,7 @@ export const COMMANDS: Command[] = [
 			cuts: z.boolean().optional().describe('one row per cut, from just before it to just after'),
 		}),
 		run: async (i) => {
-			const r = await sheet(resolve(i.project), { ...i, out: resolve(i.out), gl: glOf(i.software) });
+			const r = await sheet(projectDir(i.project), { ...i, out: resolve(i.out), gl: glOf(i.software) });
 			return { data: r, text: [r.out, ...r.rows.map((x, n) => `  row ${n + 1}  ${x.at.map((t) => t.toFixed(2)).join('  ')}  ${x.shot}`)].join('\n'), code: 0 };
 		},
 	}),
@@ -171,7 +181,7 @@ export const COMMANDS: Command[] = [
 			allowLocal: z.boolean().optional().describe('allow local addresses (for tests only)'),
 		}),
 		run: async (i) => {
-			const r = await captureUrl(i.url, resolve(i.project), { name: i.name, allowLocal: i.allowLocal });
+			const r = await captureUrl(i.url, projectDir(i.project), { name: i.name, allowLocal: i.allowLocal });
 			return { data: r, text: [`captured ${i.url} as screen "${r.screen}" in ${r.folder}`, `regions: ${r.regions.join(', ') || 'none'}`, `brand: ${r.brand.name}, ${Object.entries(r.brand.colours).map(([k, v]) => `${k} ${v}`).join(', ')}`, ...r.notes.map((n) => `note: ${n}`)].join('\n'), code: 0 };
 		},
 	}),
@@ -179,7 +189,7 @@ export const COMMANDS: Command[] = [
 		name: 'inspect', summary: 'the shots, and the screens and region names a spec can use', args: ['project'],
 		input: z.strictObject({ project }),
 		run: async (i) => {
-			const r = await inspect(resolve(i.project));
+			const r = await inspect(projectDir(i.project));
 			return { data: r, text: [`${r.title}: ${r.seconds} s at ${r.bpm} BPM, ${r.formats.join(' and ')}`, ...r.shots.map((s) => `  ${s.start.toFixed(2).padStart(6)} - ${s.end.toFixed(2).padStart(6)} s  ${s.type.padEnd(10)} ${s.id}`), ...Object.entries(r.screens).map(([n, s]) => `screen "${n}" (${s.size}): ${s.regions.join(', ')}`)].join('\n'), code: 0 };
 		},
 	}),
@@ -199,7 +209,7 @@ COMMANDS.splice(COMMANDS.findIndex((c) => c.name === 'storyboard'), 0, command({
 		rounds: z.int().min(1).max(6).optional().describe('how many times problems go back to the model; the default is 3'),
 	}),
 	run: async (i, ctx) => {
-		const r = await plan(resolve(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
+		const r = await plan(projectDir(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
 		const left = r.rounds.at(-1)?.problems ?? [];
 		const shots = r.video ? r.video.shots.map((s) => `  ${s.id.padEnd(14)} ${s.type.padEnd(10)} ${s.beats} beats`).join('\n') : '';
 		return { data: { ok: !left.length && !!r.video, ...r }, text: [`${r.model}, ${r.rounds.length} round${r.rounds.length > 1 ? 's' : ''}, ${r.seconds} s`, shots, ...r.rounds.flatMap((x) => x.repaired).map((x) => `repaired: ${x}`), r.written ? `wrote ${r.written}${r.backup ? ` (the file before: ${r.backup})` : ''}` : r.video ? 'not written (--dry-run)' : 'nothing usable came back', ...(left.length ? ['still found:', ...left.map((p) => `  ${p}`)] : ['No problems found. Next: mgs storyboard, then mgs render.'])].filter(Boolean).join('\n'), code: left.length || !r.video ? 1 : 0 };
@@ -211,6 +221,40 @@ COMMANDS.unshift(command({
 	input: z.strictObject({ topic: z.enum(TOPICS).optional().describe('one chapter; without it, the overview') }),
 	run: async (i) => { const text = guide(i.topic); return { data: { topic: i.topic ?? 'overview', markdown: text }, text, code: 0 }; },
 }));
+
+COMMANDS.splice(1, 0,
+	command({
+		name: 'projects', summary: 'the projects in the projects folder, most recently changed first',
+		input: z.strictObject({}),
+		run: async () => { const ps = projects(); return { data: { folder: PROJECTS, projects: ps }, text: ps.length ? ps.map((x) => `${x.id.padEnd(24)} ${x.title} (${x.shots} shots, ${x.versions} versions, changed ${x.updated.slice(0, 16).replace('T', ' ')})`).join('\n') : `no projects yet in ${PROJECTS}: mgs new "<name>"`, code: 0 }; },
+	}),
+	command({
+		name: 'new', summary: 'a new project in the projects folder, started like init', args: ['name'],
+		input: z.strictObject({ name: z.string().min(1).max(40).describe('the product\'s name') }),
+		run: async (i) => {
+			const id = newId(i.name);
+			const r = init(join(PROJECTS, id), { name: i.name });
+			return { data: { id, ...r }, text: `${id}: ${r.dir}\nNext: mgs brief ${id} --text "..."`, code: 0 };
+		},
+	}),
+);
+COMMANDS.push(
+	command({
+		name: 'history', summary: 'every version of a project\'s files, newest first: each edit keeps the one before', args: ['project'],
+		input: z.strictObject({ project }),
+		run: async (i) => { const vs = versions(projectDir(i.project)); return { data: { versions: vs }, text: vs.length ? vs.map((v) => `${v.id}  ${v.at.slice(0, 19).replace('T', ' ')}  ${v.what}  (${v.files.join(', ')})`).join('\n') : 'no versions yet: they are kept before each edit', code: 0 }; },
+	}),
+	command({
+		name: 'restore', summary: 'bring back a version of the project\'s files (what is there now is kept first)', args: ['project', 'version'],
+		input: z.strictObject({ project, version: z.string().regex(/^\d{4}$/).describe('the version, as mgs history lists it') }),
+		run: async (i) => { const r = restore(projectDir(i.project), i.version); return { data: r, text: `brought back version ${r.restored.id} (${r.restored.what}); what was there is version ${r.kept?.id ?? 'none'}`, code: 0 }; },
+	}),
+	command({
+		name: 'save', summary: 'write one of the project\'s files after checking it: video.json, brand.json, brief.md or screens.json', args: ['project'], edits: true,
+		input: z.strictObject({ project, file: z.enum(KEPT).describe('which file'), text: z.string().min(1).describe('its whole new content'), dryRun }),
+		run: async (i) => { const r = save(projectDir(i.project), i.file, i.text, { dryRun: i.dryRun }); return { data: r, text: `${i.dryRun ? 'would write' : 'wrote'} ${r.file}`, code: 0 }; },
+	}),
+);
 
 export const commandNamed = (name: string) => COMMANDS.find((c) => c.name === name);
 

@@ -1,8 +1,7 @@
 // `mgs serve`: the same commands over HTTP, on 127.0.0.1:5110, for the web app and other programs. Long commands (render,
 // export, plan) run as jobs. Auth and billing are interfaces here, switched off until the owner approves them.
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { randomUUID } from 'node:crypto';
-import { COMMANDS, commandNamed, guide, TOPICS, type Topic } from '@mgs/studio';
+import { COMMANDS, commandNamed, guide, Queue, TOPICS, type Topic } from '@mgs/studio';
 import { runCommand, schemaOf, type Outcome } from './run.ts';
 
 /** Who may call. Off: anyone on this machine (the server only listens on 127.0.0.1). */
@@ -12,8 +11,9 @@ export const AUTH: Auth = { enabled: false, allows: () => true };
 export interface Billing { enabled: boolean; charge: (command: string) => void }
 export const BILLING: Billing = { enabled: false, charge: () => {} };
 
-interface Job { id: string; command: string; status: 'running' | 'finished'; progress?: string; started: string; outcome?: Outcome }
-const jobs = new Map<string, Job>();
+/** Long commands wait their turn in the queue, which keeps them in SQLite across restarts. */
+let queue: Queue | undefined;
+const jobs = () => (queue ??= new Queue((name, input, progress) => runCommand(commandNamed(name)!, input, { progress })));
 
 const HTTP: Record<Outcome['status'], number> = { done: 200, problems: 422, usage: 400, broke: 500 };
 const send = (res: ServerResponse, status: number, body: unknown) => res.writeHead(status, { 'content-type': typeof body === 'string' ? 'text/markdown; charset=utf-8' : 'application/json' }).end(typeof body === 'string' ? body : JSON.stringify(body, null, 1));
@@ -34,7 +34,8 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
 		return send(res, 200, guide(topic as Topic | undefined));
 	}
 	if (req.method === 'GET' && name === 'jobs') {
-		const job = id ? jobs.get(id) : undefined;
+		if (!id) return send(res, 200, { jobs: jobs().list() });
+		const job = jobs().get(id);
 		return job ? send(res, 200, job) : send(res, 404, { error: 'no such job' });
 	}
 	const c = name ? commandNamed(name) : undefined;
@@ -46,10 +47,10 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
 		const o = await runCommand(c, input);
 		return send(res, HTTP[o.status], o);
 	}
-	// Minutes of work: answer at once with a job to follow.
-	const job: Job = { id: randomUUID(), command: c.name, status: 'running', started: new Date().toISOString() };
-	jobs.set(job.id, job);
-	void runCommand(c, input, { progress: (line) => { job.progress = line; } }).then((o) => { job.outcome = o; job.status = 'finished'; });
+	// Minutes of work: check the input now, then answer at once with a job to follow.
+	const ok = c.input.safeParse(input ?? {});
+	if (!ok.success) return send(res, 400, await runCommand(c, input));
+	const job = jobs().add(c.name, input);
 	return send(res, 202, { job: job.id, follow: `/v1/jobs/${job.id}` });
 }
 
