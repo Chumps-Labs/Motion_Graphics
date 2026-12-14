@@ -1,6 +1,6 @@
-# Handoff: M3 stopped, paused before M4
+# Handoff: M4 built, its exit test waits for the owner
 
-Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
+Updated 2026-12-14. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
 `KICKOFF.md` wins on scope and ground rules.
 
 ## Status
@@ -14,9 +14,16 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
   `mgs capture <url>`, `mgs fix`, phone and code shots, and the demos. Tallyport: the owner prefers the previous version
   (`examples/tallyport`, built-in shot types) to the custom-scene rebuild (`examples/tallyport-film`); only the rebuild's zipper
   effect was better.
-- **Paused.** M4 (agents) starts only when the owner says so.
+- **M3 reopened for 3D** (2026-12-13): `mgs/3d`, the `device` shot, a 3D end card, and 2D and 3D mixed shot by shot. The owner:
+  "The mixed one is better." M3 closed.
+- **M4 built** (2026-12-13/14): one command layer (`packages/studio/src/api.ts`) behind the CLI, MCP (`mgs mcp`) and HTTP
+  (`mgs serve`); new commands `init`, `brand`, `brief`, `plan`, `storyboard`, `preview`, `export`, `guide`. The exit test ran:
+  a fresh Claude agent with only `mgs guide` made a Recap film, and the local model planned Recap and Tallyport through
+  `mgs plan`. The films are for the owner to judge; M4 passes only on their word.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
-- **Not done:** the remaining shot types (chart, features, before-after, quote), MCP, REST, the web app, pricing.
+- **Not done:** the remaining shot types (chart, features, before-after, quote), the web app (M5), the release check (M6),
+  pricing. Known weak spots: `mgs fix` only adds beats, so it can push a film past its length; a desktop screen in a 9:16 `ui`
+  shot leaves the lower third empty.
 
 ## Read in this order
 
@@ -28,8 +35,8 @@ Updated 2026-12-13. Read this, then [`progress.md`](progress.md) (top entry) and
 
 ## Commands
 
-`mgs check`, `mgs fix` (safe repairs), `mgs render`, `mgs still`, `mgs sheet` (`--cuts`, `--format 9:16`), `mgs capture <url>`,
-`mgs inspect`, `mgs schema`. Projects: `examples/tallyport` (shot types), `examples/tallyport-film`, `examples/lastgood` and `examples/even` (custom scenes,
+`mgs guide` explains them all (`mgs --help` lists them). In short: `init`, `brief`, `brand`, `capture`, `plan`, `inspect`,
+`check`, `fix`, `storyboard`, `preview`, `still`, `sheet`, `render`, `export`, `schema`, plus `mcp` and `serve`. Projects: `examples/tallyport` (shot types), `examples/tallyport-film`, `examples/lastgood` and `examples/even` (custom scenes,
 both formats).
 
 ## Open questions after M2

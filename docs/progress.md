@@ -17,6 +17,11 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
   planner repairs itself. On the Tallyport brief, Qwen planned a valid film in about four minutes.
 - **MCP and HTTP:** `mgs mcp` (stdio; the guide is its instructions) and `mgs serve` (127.0.0.1:5110; long commands as jobs;
   auth and billing switched off).
+- **The exit test ran** on a new brief, Recap (a meeting-notes app): a fresh Claude agent with only `mgs guide` made the whole
+  film (brand, app screen, story, a custom scene, 3D where the rules say), and the local model planned Recap and Tallyport
+  through `mgs plan`. The agent's notes fixed real gaps: capture now skips what a page's state hides, nested regions give a
+  clear error, and the guide explains ui timing, zoom lists and the custom-scene toolkit. **The films wait for the owner.**
+- **Checks:** 52 of 52 tests pass.
 - **Found on the way:** emphasis ending mid-word ("is *slow*.") put a space before the full stop; the 3D end card misplaced
   its tile in a scaled player; a number like 3.5 with no decimals showed as "4" (now refused by the check).
 

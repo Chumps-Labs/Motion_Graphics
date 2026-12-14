@@ -306,6 +306,11 @@ Any AI agent, and our own planner, can make a video end to end. In order:
 6. **The exit test:** a fresh Claude agent with only `mgs guide` and a one-paragraph brief for a new fictional product makes a
    video with the CLI; then the local model makes one from the same brief through `mgs plan`. The owner judges both.
 
+**Where M4 stands (2026-12-14):** all six steps are built. The exit test ran on a new brief (Recap, a meeting-notes app): the
+Claude agent made a complete film with a custom scene, its own app screen and 3D where the rules put it; the local model
+planned the same brief, and Tallyport, with the built-in shot types. What the agent found missing went into the tools and the
+guide. The films wait for the owner's verdict.
+
 ## 11. What "top-notch" means, in numbers
 
 | Measure | Target | Today |
