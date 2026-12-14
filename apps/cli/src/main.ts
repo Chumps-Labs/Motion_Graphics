@@ -17,7 +17,7 @@ function help(c?: Command): string {
 			'Exit codes: 0 done, 1 the project has problems, 2 wrong usage, 3 something broke.'].join('\n');
 	}
 	const flags = fieldsOf(c).filter((f) => !(c.args ?? []).includes(f.name));
-	const flag = (f: Field) => `--${kebab(f.name)}${f.kind === 'boolean' ? '' : f.kind === 'list' ? ' a,b' : f.kind === 'number' ? ' <n>' : ` <${f.choices?.join('|') ?? 'text'}>`}`;
+	const flag = (f: Field) => `${f.name === 'out' ? '-o, ' : ''}--${kebab(f.name)}${f.kind === 'boolean' ? '' : f.kind === 'list' ? ' a,b' : f.kind === 'number' ? ' <n>' : ` <${f.choices?.join('|') ?? 'text'}>`}`;
 	const width = Math.max(0, ...flags.map((f) => flag(f).length));
 	return [usage(c), `  ${c.summary}`, '', ...fieldsOf(c).filter((f) => (c.args ?? []).includes(f.name)).map((f) => `  <${f.name}>  ${f.description}`), ...(flags.length ? ['', 'Options', ...flags.map((f) => `  ${flag(f).padEnd(width)}   ${f.description}${f.choices ? ` (${f.choices.join(', ')})` : ''}${f.required ? ' (required)' : ''}`)] : []), '  --json   one JSON document on stdout'].join('\n');
 }

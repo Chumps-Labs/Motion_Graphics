@@ -115,7 +115,7 @@ export const COMMANDS: Command[] = [
 		},
 	}),
 	command({
-		name: 'fix', summary: 'repair what the check finds, where it is safe: reading time, beats, contrast (at most three rounds)', args: ['project'], edits: true,
+		name: 'fix', summary: 'repair the check\'s errors where it is safe (reading time, contrast) and reveals off the downbeat; other warnings are left to you', args: ['project'], edits: true,
 		input: z.strictObject({ project, dryRun, software }),
 		run: async (i) => {
 			const r = await fix(resolve(i.project), { dryRun: i.dryRun, gl: glOf(i.software) });
@@ -127,7 +127,7 @@ export const COMMANDS: Command[] = [
 		name: 'render', summary: 'check, then render every format to MP4 with music and sound', args: ['project'], long: true,
 		input: z.strictObject({
 			project, format: formats, software,
-			out: z.string().optional().describe('output folder; the default is the renders folder'),
+			out: z.string().optional().describe('output folder; the default is renders/<title> in the mgs home folder (MGS_HOME), not the project'),
 			draft: z.boolean().optional().describe('faster and rougher: no motion blur'),
 			workers: z.int().min(1).max(12).optional().describe('number of browsers to draw with'),
 			noCache: z.boolean().optional().describe('draw everything again'),

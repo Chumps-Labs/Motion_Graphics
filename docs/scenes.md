@@ -78,7 +78,15 @@ but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover
 | `t`, `now` | seconds since the shot began; `now` holds still for a whole frame |
 | `b(n)` | the second of beat n in this shot; `len` is its length |
 | `f`, `wide` | the canvas: `f.w`, `f.h`, `f.safe`, `f.minText`; `wide` is true in 16:9 |
-| `c`, `brand`, `screens` | brand colours, the brand, and the captured product screens |
+| `c`, `brand`, `screens` | brand colours (`c.primary`, `c.accent`, `c.ink`, `c.paper`), the brand, and the captured product screens |
+
+A scene is `scene({ draw, cues?, music? })`. `cues` returns sounds: `{ kind, at, gain?, x?, step? }` (`x` 0 left to 1 right).
+`music` returns `{ energy?: [at, level][], hush?: [from, to][], home?: at, final?: at }`. Times are seconds into the shot.
+
+`Title` takes `lines` (a string, or a list of lines, with `*stars*` for emphasis), a box (`x`, `y`, `w`, `h`), `size` (the
+largest it may be; it shrinks to fit), `t`, `at` (when it arrives, or one time per line), `out` (when it leaves), `enter` (`rise`,
+`blur`, `ink`, `waterfall` or `slam`), `by` (`word` or `letter`), `align`, `valign`, `color`, `em` (the emphasis colour), and
+`weight`. Text is checked against the safe area at the size it ends up, so give the box room in 9:16.
 
 ## The toolkit
 

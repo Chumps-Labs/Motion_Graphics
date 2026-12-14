@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { createServer } from 'node:http';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { CACHE, FONT_FILES, launch, quit, sha, tempDir, type Assets, type Page } from '@mgs/engine';
-import type { Screen, ScreenMap, Screens } from '@mgs/spec';
+import { SpecError, type Screen, type ScreenMap, type Screens } from '@mgs/spec';
 
 const SCALE = 3;
 const PAD = 8; // room for a region's own border and shadow
@@ -18,12 +18,12 @@ export async function captureScreens(dir: string, screens: Screens): Promise<{ s
 		if ('capture' in s) {
 			// A capture of a live page, kept in the project: the video stays the same when the site changes.
 			const folder = join(dir, s.capture);
-			if (!existsSync(join(folder, 'screen.json'))) throw new Error(`screen "${name}": no capture in ${s.capture}; run mgs capture again`);
+			if (!existsSync(join(folder, 'screen.json'))) throw new SpecError([{ path: `screens.json: ${name}`, problem: `no capture in ${s.capture}`, fix: 'run mgs capture again' }]);
 			load(name, folder);
 			continue;
 		}
 		const file = join(dir, s.html);
-		if (!existsSync(file)) throw new Error(`screen "${name}": ${s.html} not found in ${dir}`);
+		if (!existsSync(file)) throw new SpecError([{ path: `screens.json: ${name}`, problem: `${s.html} not found in ${dir}` }]);
 		const store = join(CACHE, 'screens', sha(readFileSync(file), JSON.stringify(s), readFileSync(import.meta.filename)));
 		if (!existsSync(store)) missing.push({ name, store });
 		else load(name, store);
@@ -77,13 +77,15 @@ export async function photograph(page: Page, name: string, dir: string, s: { wid
 	const part = dir;
 	const found = (await page.evaluate(() => {
 		const rect = (r: DOMRect) => ({ x: r.x, y: r.y, w: r.width, h: r.height });
-		const regions = [...document.querySelectorAll<HTMLElement>('[data-region]')].map((el) => ({ name: el.dataset.region!, group: el.dataset.group, rect: rect(el.getBoundingClientRect()), nested: !!el.parentElement?.closest('[data-region]') }));
+		// What isn't drawn (display:none, or hidden) belongs to another state of the page: it's no region and no text of this one.
+		const shown = (el: Element) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+		const regions = [...document.querySelectorAll<HTMLElement>('[data-region]')].filter(shown).map((el) => ({ name: el.dataset.region!, group: el.dataset.group, rect: rect(el.getBoundingClientRect()), nested: !!el.parentElement?.closest('[data-region]') }));
 		const texts: Screen['texts'] = [];
 		const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 		while (walk.nextNode()) {
 			const el = walk.currentNode.parentElement!;
 			const text = walk.currentNode.textContent!.trim();
-			if (!text || ['SCRIPT', 'STYLE'].includes(el.tagName)) continue;
+			if (!text || ['SCRIPT', 'STYLE'].includes(el.tagName) || !shown(el)) continue;
 			const r = document.createRange();
 			r.selectNodeContents(walk.currentNode);
 			const s = getComputedStyle(el);
@@ -95,7 +97,7 @@ export async function photograph(page: Page, name: string, dir: string, s: { wid
 		return { regions, texts };
 	})) as { regions: { name: string; group?: string; rect: Screen['regions'][number]['rect']; nested: boolean }[]; texts: Screen['texts'] };
 	const bad = found.regions.find((r) => r.nested) ?? found.regions.find((r, i) => found.regions.findIndex((q) => q.name === r.name) !== i);
-	if (bad) throw new Error(`screen "${name}": region "${bad.name}" is ${bad.nested ? 'inside another region' : 'used twice'}. Regions must be separate and have their own names`);
+	if (bad) throw new SpecError([{ path: `screens.json: ${name}`, problem: `region "${bad.name}" is ${bad.nested ? 'inside another region' : 'used twice'}`, fix: bad.nested ? 'make regions siblings, each placed on its own (a card and the rows on it are two regions side by side, not one inside the other); use data-group to join them' : 'give every region its own name; use data-group for regions that belong together' }]);
 
 	const save = async (clip: { x: number; y: number; width: number; height: number }, transparent: boolean) => {
 		const png = Buffer.from(await page.screenshot({ clip, omitBackground: transparent, type: 'png' }));

@@ -20,13 +20,13 @@ export const Action = z.union([
 	z.strictObject({
 		click: name('region to click, by name'),
 		to: name('screen that the click leads to').optional(),
-		caption: copy(60, 'headline shown from this action on').optional(),
-		beats: z.int().min(2).optional(),
-	}).describe('the cursor travels to a region and clicks it; with `to`, the UI changes to another captured screen'),
+		caption: copy(60, 'headline shown from this action on; without one, the caption before it stays').optional(),
+		beats: z.int().min(2).optional().describe('how long this action lasts; actions without beats share what the others leave'),
+	}).describe('the cursor travels to a region and clicks it, and the camera moves in on it, so put a button near what it changes; with `to`, the UI changes to another captured screen'),
 	z.strictObject({
-		zoom: z.union([name('region or group'), z.array(name('region or group')).min(2).max(4)]).describe('region or group to zoom into, several to frame together, or "out" for the whole screen'),
-		caption: copy(60, 'headline shown from this action on').optional(),
-		beats: z.int().min(2).optional(),
+		zoom: z.union([name('region or group'), z.array(name('region or group')).min(2).max(4)]).describe('region or group to zoom into, or "out" for the whole screen. With a list, the camera frames them all and lights only them, so name every region to light (a group is easier), not the two ends of a range'),
+		caption: copy(60, 'headline shown from this action on; without one, the caption before it stays').optional(),
+		beats: z.int().min(2).optional().describe('how long this action lasts; actions without beats share what the others leave'),
 	}).describe('the camera moves to a region and everything else dims'),
 ]);
 export type Action = z.infer<typeof Action>;
@@ -44,7 +44,7 @@ export const Ui = z.strictObject({
 	enter: z.enum(['tilt', 'rise']).default('tilt').describe('how the window arrives'),
 	device: z.enum(['window', 'phone']).default('window').describe('a desktop window, or a phone for a mobile app\'s screens'),
 	actions: z.array(Action).max(6).default([]),
-}).describe('the real product UI in a window, with a cursor, clicks and zooms');
+}).describe('the real product UI in a window, with a cursor, clicks and zooms. The window arrives with the opening caption (it gets at least 4 beats), then the actions play in turn; if their beats ask for more than the shot has, they shrink to fit');
 
 export const UiLayers = z.strictObject({
 	id, type: z.literal('ui-layers'), beats, backdrop, transition,

@@ -92,7 +92,7 @@ export function DeviceShot({ tl, shot, t }: Props<TDevice>) {
 				</EffectComposer>
 			</Three>
 			{lines && (beside
-				? <Title lines={shot.lines.map((l) => markup(l.runs))} x={110} y={f.h * 0.3} w={f.w * 0.4} h={f.h * 0.4} size={128} valign="middle" t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />
+				? <Title lines={shot.lines.map((l) => markup(l.runs))} x={110} y={f.h * 0.3} w={Math.min(f.w * 0.4, (at.x - fill.w / 2 - 0.04) * f.w - 110)} h={f.h * 0.4} size={128} valign="middle" t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />
 				: <Title lines={shot.lines.map((l) => markup(l.runs))} x={f.safe.x + 10} y={f.safe.y + 20} w={f.safe.w - 20} h={f.h * 0.2} size={112} t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />)}
 		</>
 	);
