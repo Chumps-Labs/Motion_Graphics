@@ -247,7 +247,8 @@ Quality risk first, web app last. Each milestone ends with its test passing.
 | **M3 Full library** | see "M3, as replanned" below | the owner approves all three demos (20–45 s, 16:9 and 9:16) |
 | **M4 Agents** | full CLI, `guide`, MCP, REST | **a fresh agent with only `guide` makes a valid video that the owner would accept**; repeated with the small local model |
 | **M5 Web app** | projects to export in the browser; auth, billing and queue present but off | a non-editor path from brief to download works end to end |
-| **M6 Release check** | one command: types, tests, golden frames, licence audit | it passes on a clean machine |
+| **M5.5 Taste** | the harness as the art director: measured grammar, blueprints, a director pass, style packs, studio-grade motion, 3D art direction, taste checks, every model tier | **the owner is satisfied** with films from the weakest and the strongest models |
+| **M6 Release check** (on hold until M5.5 passes) | one command: types, tests, golden frames, licence audit | it passes on a clean machine |
 
 ### M3, as replanned after M2 (2026-12-13)
 
@@ -371,6 +372,75 @@ For founders and marketers who aren't editors: from a brief to a downloaded vide
 6. **The exit test:** the owner, as someone who isn't an editor, goes from a brief to a downloaded video in the browser.
    This waits for the owner.
 
+### M5.5: Taste, the harness as the art director (added by the owner, 2026-12-15; M6 on hold until the owner is satisfied)
+
+**The goal, in the owner's words:** videos that look made by top artists in Blender, After Effects, DaVinci Resolve and
+Premiere Pro, whichever model drives the harness: the weakest local model or the best agent (Claude Code, Codex,
+Antigravity, OpenCode and others). Models lack taste: how things should move, what effects to use, which 3D assets and how,
+timing, the flow of a film.
+
+**What goes wrong today, with evidence:**
+- **Models make too many taste decisions.** The spec hands them structure, shot types, lengths, transitions, entrances,
+  backdrops and moves. A weak model falls back to the easiest choice: the local model's Ledgerly plan (2026-12-15) was 7
+  statement shots out of 9, all about 6 beats, with no product, no 3D, no style and no music choice: a slideshow of text. A
+  strong model freelances instead: its abstract custom scenes lost to the directed shot types (Tallyport, 2026-12-13).
+- **Craft lives in prose.** The guide's rules must be read, remembered and applied. Weak models can't.
+- **The checks catch errors, not taste.** Reading time, contrast and safe areas are checked; rhythm, variety, continuity,
+  energy and flow are not.
+- **Our motion is correct but plain.** The primitives follow the research's medians, without what studio work adds:
+  anticipation, overlap, follow-through, arcs, secondary motion, depth, light.
+
+**The principle: taste moves from the model into the harness.** A model answers only what it alone can answer: what the
+product is, what to say, what matters most, which screen shows it. The harness decides how it looks, moves, times and flows.
+The weaker the model, the smaller its menu; a strong agent gets the same defaults and room to go further, inside the same
+guard rails. The owner is the only judge: every taste default becomes a default only after the owner picks it side by side.
+
+In order:
+
+1. **Measure the masters (T1).** The 75 reference films already in `D:\MotionSaaS\research` (research only, never shipped),
+   measured frame by frame: cuts and shot lengths, holds, camera moves and their speed curves (optical flow), the easing shape
+   of entrances and exits, staggers and overlaps, how long text stays and how big it is, colours per frame, 2D and 3D shares,
+   the energy curve and where the peak falls, sound hits against picture. Output: `docs/research/grammar.md` and a numbers
+   file that become defaults and checks. This closes craft.md's gap "frame-count real studio work".
+2. **Film blueprints (T2).** About eight structures taken from the corpus's arcs (problem to solution, one flow demo,
+   feature montage, before and after, teaser, prompt then result, manifesto, list), each a timed skeleton: slots with a role,
+   a length in bars, the shot families that fit, an energy level, where the hush and the peak go, and the music's sections. The
+   planner picks a blueprint and fills its slots from the brief. A weak model fills in a form instead of facing a blank page.
+3. **The director (T3).** A pass after planning, with no model, that rewrites the plan for rhythm and flow and says why for
+   each change: lengths on musical phrases with long and short shots mixed, an energy curve, no more than two shots of a kind
+   in a row, the product on screen for most of the film (the research's strongest link to hype), one hero 3D moment,
+   backdrops that alternate with purpose, transitions chosen from the shots on both sides (match cuts, direction kept across a
+   cut), entrances that vary, the hush before the payoff, a proper end. It turns a slideshow like Ledgerly's into a film.
+4. **Style packs (T4).** Four to six whole-film looks, one field in video.json: for example studio calm, dark glow, gradient
+   pop, editorial type, playful, 3D product studio. Each sets the type scale and pairing, the easing family and overshoot, the
+   transitions, the camera language, the light and materials, texture (grain, glow, blur), colour treatment, music mood and
+   sound palette. Nothing in a film can then disagree with the rest of it.
+5. **Studio-grade motion (T5).** Every shot type and primitive rebuilt with what animators do: anticipation, overlapping
+   action and stagger, follow-through and settle, motion on arcs, secondary motion (parallax, light sweeps, shadows that react),
+   a camera with weight (dolly, rack focus), depth (focus, atmosphere), and typography set by size. The shot types this plan
+   listed but never built: `chart`, `features`, `before-after`, `quote`; and new ones the corpus asks for (3D type, product
+   macro). Each variant gets a gallery for the owner.
+6. **3D art direction (T6).** A map from ideas to assets (security to a lock, growth to bars or a rocket, speed to motion
+   trails) over the prop templates and the library; light rigs per style; a vocabulary of camera moves; material rules (two or
+   three per frame, tinted by the brand); compositions (hero on a plinth, a floating array, an exploded view). A model says
+   "show speed"; the harness picks the prop, the light and the move.
+7. **Taste checks and readouts (T7), measured, never judged by a model.** From T1's numbers: linear motion, everything
+   starting at once, equal shot lengths, nothing changing for 3 s, too many words, colours or fonts, everything centred, no
+   product, entrances repeated. Readouts a model can read: speed curves per element, the rhythm against the music, the energy
+   against the blueprint. `mgs check` reports them with fixes; the director makes the safe ones.
+8. **One harness, every model (T8).** Tiny local models: the plan asked as many small, schema-held questions (pick one of six
+   blueprints; three lines for the "problem" slot; which screen shows "sorted"), with examples from good films. Mid models:
+   one plan against the blueprint and style. Agents: a packaged playbook (AGENTS.md, CLAUDE.md, a skill, MCP) with a staged
+   workflow and stops to look (`mgs direct`: brief, blueprint, style, fill, storyboard, look, check, render); custom scenes built
+   from directed parts (`Reveal`, `Stagger`, `CameraRig`, `Light`) so free code inherits the taste too.
+9. **Rounds for the owner (T9).** Five fixed briefs (a SaaS dashboard, a mobile app, a developer tool, fintech, a consumer
+   device), each made by the local model and by a top agent, on one page without labels. Round 0 before any of this, as the
+   baseline; then after T3, after T4 and T5, and after T6 to T8. The owner's picks become defaults, recorded in a taste log.
+   **Done when the owner is satisfied**; the aim is that the local model's film stands beside the agent's.
+
+**Pace, estimated:** T1 one session; T2 and T3 one to two; T4 and T5 three to four; T6, T7 and T8 one each; rounds throughout.
+About eight to ten sessions **EST**.
+
 ## 11. What "top-notch" means, in numbers
 
 | Measure | Target | Today |
@@ -409,8 +479,9 @@ fails the build if a GPL or unknown licence enters the product.
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **Now:** M5 is built up to its exit test (2026-12-15), which needs the owner: go from a brief to a downloaded video in the
-   browser (`pnpm mgs web`, then http://127.0.0.1:5100). M4.5, the asset library and props made to order, is done.
-2. **Music:** decided for now: our own generated music, with recorded drums. CC0 tracks remain an option per video.
-3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
-4. **Name, pricing, and anything public:** after M3, when there is something to show.
+1. **Now:** M5.5, taste (planned 2026-12-15); M6 is on hold until the owner is satisfied. M5 is built up to its exit test,
+   which needs the owner (`pnpm mgs web`, then http://127.0.0.1:5100).
+2. **Each M5.5 round:** the owner picks between films side by side; those picks become the defaults.
+3. **Music:** decided for now: our own generated music, with recorded drums. CC0 tracks remain an option per video.
+4. **A paid model key** for the planner, only if the local model isn't good enough (M4).
+5. **Name, pricing, and anything public:** after M3, when there is something to show.
