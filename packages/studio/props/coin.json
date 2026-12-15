@@ -1,0 +1,66 @@
+{
+ "about": "A gold coin with a ridged rim and a raised star: money, rewards, credits, savings.",
+ "parts": [
+  {
+   "name": "body",
+   "kind": "cylinder",
+   "radius": 1,
+   "height": 0.18,
+   "round": 0.35,
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "material": "gold"
+  },
+  {
+   "name": "ridges",
+   "kind": "box",
+   "size": [
+    0.04,
+    0.05,
+    0.16
+   ],
+   "round": 0.2,
+   "around": {
+    "count": 72,
+    "radius": 0.995,
+    "axis": "z"
+   },
+   "material": "gold"
+  },
+  {
+   "name": "rim",
+   "kind": "torus",
+   "radius": 0.82,
+   "tube": 0.03,
+   "at": [
+    0,
+    0,
+    0.09
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "material": "gold"
+  },
+  {
+   "name": "star",
+   "kind": "shape",
+   "shape": "star",
+   "points": 5,
+   "size": 0.95,
+   "depth": 0.05,
+   "bevel": 0.5,
+   "at": [
+    0,
+    0,
+    0.1
+   ],
+   "material": "gold"
+  }
+ ]
+}

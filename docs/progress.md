@@ -3,6 +3,32 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-15 — M5 steps 2-5: the web app
+
+- **`pnpm mgs web`** serves the app and the API on 127.0.0.1:5100: uploads, the project's files with byte ranges, and one
+  preview per project. `mgs serve` stays on 5110 for programs.
+- **The app** (`apps/web`, React built by esbuild when the server starts): projects, the brief, the brand from a website or a
+  logo and colours with contrast notes, screens from a website or uploaded screenshots, the plan, the storyboard with editable
+  words, reorder, remove, 2D or 3D, longer or shorter, check and repair, a live preview, render and platform exports with
+  downloads, and the history.
+- **Screenshots as screens:** the local vision model finds the regions, and the user corrects them by drawing. Agents do the
+  same with `mgs screenshot <project> <image>` (or give the regions as JSON, and no model is asked).
+- **Auth, billing and a hosted queue** are interfaces in `apps/server/src/rest.ts` (`AUTH`, `BILLING`, `HOSTED` with a
+  `JobQueue`), all switched off until the owner approves. Jobs use the local SQLite queue.
+- **`brand --from`** now replaces the starter brand, rather than keeping it.
+- **Next:** step 6, the owner's test in the browser: from a brief to a downloaded video.
+
+## 2026-12-15 — M4.5 part 2: 3D props made to order
+
+- **19 templates** of everyday launch-video objects. `mgs props` lists them; `mgs prop <project> <name> --from <template>`
+  copies one; `mgs make <project> <name> --about "..."` asks a model for one; `mgs look` shows a prop from eight sides.
+- **In films:** the `prop` shot type, with turn, spin, rise, float or drop, and `<Prop>` in any 3D scene.
+- **`mgs guide props`:** the way to work, rules, recipes, and a reference of every part and material generated from the schema.
+- **Proof:** from one sentence and no template, the local Qwen made a cup and a plant in one round each (about 160 s), and
+  headphones in two (290 s). The gallery is at D:\MotionSaaS\m46, for the owner.
+- **Learned:** a model answer that wasn't streamed and took longer than five minutes hit Node's fetch header timeout, so model
+  answers now stream.
+
 ## 2026-12-14 — M4.5: the asset library
 
 - **`mgs library <words> [--kind]`** searches free assets on the internet, live: 3D models (glTF; Poly Haven also keeps the

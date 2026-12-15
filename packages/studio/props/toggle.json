@@ -1,0 +1,34 @@
+{
+ "about": "A switch turned on: enable, automate, opt in, a feature turned on.",
+ "parts": [
+  {
+   "name": "track",
+   "kind": "box",
+   "size": [
+    1.9,
+    0.95,
+    0.42
+   ],
+   "round": 0.5,
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "knob",
+   "kind": "sphere",
+   "radius": 0.38,
+   "at": [
+    0.47,
+    0,
+    0.12
+   ],
+   "scale": [
+    1,
+    1,
+    0.8
+   ],
+   "material": "glossy",
+   "colour": "paper"
+  }
+ ]
+}

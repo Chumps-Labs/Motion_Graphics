@@ -1,7 +1,7 @@
 // `mgs serve`: the same commands over HTTP, on 127.0.0.1:5110, for the web app and other programs. Long commands (render,
-// export, plan) run as jobs. Auth and billing are interfaces here, switched off until the owner approves them.
+// export, plan) run as jobs. Auth, billing and a hosted queue are interfaces here, switched off until the owner approves them.
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { COMMANDS, commandNamed, guide, Queue, TOPICS, type Topic } from '@mgs/studio';
+import { COMMANDS, commandNamed, guide, Queue, TOPICS, type Job, type Topic } from '@mgs/studio';
 import { runCommand, schemaOf, type Outcome } from './run.ts';
 
 /** Who may call. Off: anyone on this machine (the server only listens on 127.0.0.1). */
@@ -11,18 +11,25 @@ export const AUTH: Auth = { enabled: false, allows: () => true };
 export interface Billing { enabled: boolean; charge: (command: string) => void }
 export const BILLING: Billing = { enabled: false, charge: () => {} };
 
-/** Long commands wait their turn in the queue, which keeps them in SQLite across restarts. */
+/** Where long commands wait their turn: what the local Queue does, so a hosted one can take its place. */
+export interface JobQueue { add: (command: string, input: unknown) => Job; get: (id: string) => Job | null; list: (limit?: number) => Job[] }
+/** A hosted queue, switched off until the owner approves. Off: jobs run on this machine. */
+export interface Hosted { enabled: boolean; queue?: JobQueue }
+export const HOSTED: Hosted = { enabled: false };
+
+/** Long commands wait their turn in the queue: the local one keeps them in SQLite across restarts. */
 let queue: Queue | undefined;
-const jobs = () => (queue ??= new Queue((name, input, progress) => runCommand(commandNamed(name)!, input, { progress })));
+const jobs = (): JobQueue => (HOSTED.enabled && HOSTED.queue ? HOSTED.queue : (queue ??= new Queue((name, input, progress) => runCommand(commandNamed(name)!, input, { progress }))));
 
 const HTTP: Record<Outcome['status'], number> = { done: 200, problems: 422, usage: 400, broke: 500 };
-const send = (res: ServerResponse, status: number, body: unknown) => res.writeHead(status, { 'content-type': typeof body === 'string' ? 'text/markdown; charset=utf-8' : 'application/json' }).end(typeof body === 'string' ? body : JSON.stringify(body, null, 1));
+export const send = (res: ServerResponse, status: number, body: unknown) => res.writeHead(status, { 'content-type': typeof body === 'string' ? 'text/markdown; charset=utf-8' : 'application/json' }).end(typeof body === 'string' ? body : JSON.stringify(body, null, 1));
 const read = (req: IncomingMessage) => new Promise<unknown>((ok, bad) => {
 	let s = '';
 	req.on('data', (d) => { s += d; if (s.length > 1e6) bad(new Error('too big')); }).on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch { bad(new Error('the body is not JSON')); } }).on('error', bad);
 });
 
-async function handle(req: IncomingMessage, res: ServerResponse) {
+/** Answers a call under /v1. The web app's server sends its /v1 calls here too. */
+export async function handleApi(req: IncomingMessage, res: ServerResponse) {
 	if (AUTH.enabled && !AUTH.allows(req)) return send(res, 401, { error: 'not allowed' });
 	const url = new URL(req.url ?? '/', 'http://127.0.0.1');
 	const [, v1, name, id] = url.pathname.split('/');
@@ -56,7 +63,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
 
 /** Serves the API on 127.0.0.1 only. */
 export function serveRest(port = 5110): Promise<{ url: string; close: () => void }> {
-	const server = createServer((req, res) => { handle(req, res).catch((e) => send(res, 500, { error: (e as Error).message })); });
+	const server = createServer((req, res) => { handleApi(req, res).catch((e) => send(res, 500, { error: (e as Error).message })); });
 	return new Promise((ok, bad) => {
 		server.once('error', bad);
 		server.listen(port, '127.0.0.1', () => ok({ url: `http://127.0.0.1:${port}/v1`, close: () => server.close() }));

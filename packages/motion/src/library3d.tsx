@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { library, libraryUrl, track } from './assets.tsx';
+import type { Brand, Prop as PropSpec } from '@mgs/spec';
+import { buildProp } from './props3d.tsx';
 import { memo } from './three.tsx';
 
 type V3 = [number, number, number];
@@ -81,5 +83,27 @@ export function Material({ name, repeat = 1, color, roughness = 1, metalness, ch
 		<meshStandardMaterial map={tex('color')} normalMap={tex('normal')} roughnessMap={tex('roughness')} metalnessMap={tex('metalness')} aoMap={tex('ao')} color={color} roughness={roughness} metalness={metalness ?? (maps.metalness ? 1 : 0)}>
 			{children}
 		</meshStandardMaterial>
+	);
+}
+
+// ---------------------------------------------------------------- props
+const props: { specs: Record<string, PropSpec>; brand?: Brand } = { specs: {} };
+/** The project's props and its brand, for building props in its colours and fonts. The 3D script calls this as it starts. */
+export function setProps(specs: Record<string, PropSpec>, brand: Brand): void { props.specs = specs; props.brand = brand; }
+
+/** A prop the project made (props/<name>.json), sized like a Model: `<Prop name="trophy" size={2} stand />`. */
+export function Prop({ name, size, stand = false, copy = 0, position, rotation, scale = 1 }: { name: string; size?: number; stand?: boolean; copy?: number; position?: V3; rotation?: V3; scale?: number }) {
+	const spec = props.specs[name];
+	if (!spec || !props.brand) throw new Error(`no prop called "${name}" in props/; make one with mgs prop`);
+	const src = buildProp(name, spec, { colours: props.brand.colours, fonts: props.brand.fonts, model: (m) => models.get(m) });
+	const object = memo(`prop object ${name} ${copy}`, () => src.clone(true));
+	const box = memo(`prop box ${name}`, () => new THREE.Box3().setFromObject(src));
+	const dims = box.getSize(new THREE.Vector3());
+	const k = (size ? size / Math.max(dims.x, dims.y, dims.z, 1e-6) : 1) * scale;
+	const c = box.getCenter(new THREE.Vector3());
+	return (
+		<group position={position} rotation={rotation} scale={k}>
+			<primitive object={object} position={[-c.x, stand ? -box.min.y : -c.y, -c.z]} />
+		</group>
 	);
 }

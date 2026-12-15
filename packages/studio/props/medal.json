@@ -1,0 +1,108 @@
+{
+ "about": "A gold medal with a raised star and a two-colour ribbon: an achievement, a badge, a reward.",
+ "parts": [
+  {
+   "name": "ribbon left",
+   "kind": "box",
+   "size": [
+    0.42,
+    1.3,
+    0.04
+   ],
+   "round": 0.1,
+   "at": [
+    -0.28,
+    1.05,
+    -0.08
+   ],
+   "turn": [
+    0,
+    0,
+    18
+   ],
+   "material": "soft",
+   "colour": "primary"
+  },
+  {
+   "name": "ribbon right",
+   "kind": "box",
+   "size": [
+    0.42,
+    1.3,
+    0.04
+   ],
+   "round": 0.1,
+   "at": [
+    0.28,
+    1.05,
+    -0.08
+   ],
+   "turn": [
+    0,
+    0,
+    -18
+   ],
+   "material": "soft",
+   "colour": "accent"
+  },
+  {
+   "name": "ring",
+   "kind": "torus",
+   "radius": 0.13,
+   "tube": 0.035,
+   "at": [
+    0,
+    0.82,
+    0
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "material": "gold"
+  },
+  {
+   "name": "disc",
+   "kind": "shape",
+   "shape": "circle",
+   "size": 1.5,
+   "depth": 0.16,
+   "bevel": 0.4,
+   "material": "gold"
+  },
+  {
+   "name": "inner rim",
+   "kind": "torus",
+   "radius": 0.6,
+   "tube": 0.025,
+   "at": [
+    0,
+    0,
+    0.1
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "material": "gold"
+  },
+  {
+   "name": "star",
+   "kind": "shape",
+   "shape": "star",
+   "points": 5,
+   "size": 0.78,
+   "depth": 0.08,
+   "bevel": 0.5,
+   "at": [
+    0,
+    0,
+    0.11
+   ],
+   "material": "glossy",
+   "colour": "primary"
+  }
+ ]
+}

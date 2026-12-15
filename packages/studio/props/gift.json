@@ -1,0 +1,131 @@
+{
+ "about": "A wrapped gift box with a ribbon and a bow: a reward, a bonus, a free trial, a surprise.",
+ "parts": [
+  {
+   "name": "box",
+   "kind": "box",
+   "size": [
+    1.6,
+    1.2,
+    1.6
+   ],
+   "round": 0.05,
+   "at": [
+    0,
+    0.6,
+    0
+   ],
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "lid",
+   "kind": "box",
+   "size": [
+    1.72,
+    0.32,
+    1.72
+   ],
+   "round": 0.12,
+   "at": [
+    0,
+    1.3,
+    0
+   ],
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "ribbon front",
+   "kind": "box",
+   "size": [
+    0.26,
+    1.48,
+    1.76
+   ],
+   "round": 0.05,
+   "at": [
+    0,
+    0.74,
+    0
+   ],
+   "material": "soft",
+   "colour": "accent"
+  },
+  {
+   "name": "ribbon side",
+   "kind": "box",
+   "size": [
+    1.76,
+    1.48,
+    0.26
+   ],
+   "round": 0.05,
+   "at": [
+    0,
+    0.74,
+    0
+   ],
+   "material": "soft",
+   "colour": "accent"
+  },
+  {
+   "name": "bow loop left",
+   "kind": "torus",
+   "radius": 0.3,
+   "tube": 0.1,
+   "at": [
+    -0.28,
+    1.6,
+    0
+   ],
+   "turn": [
+    90,
+    0,
+    35
+   ],
+   "scale": [
+    1,
+    1,
+    0.75
+   ],
+   "material": "soft",
+   "colour": "accent"
+  },
+  {
+   "name": "bow loop right",
+   "kind": "torus",
+   "radius": 0.3,
+   "tube": 0.1,
+   "at": [
+    0.28,
+    1.6,
+    0
+   ],
+   "turn": [
+    90,
+    0,
+    -35
+   ],
+   "scale": [
+    1,
+    1,
+    0.75
+   ],
+   "material": "soft",
+   "colour": "accent"
+  },
+  {
+   "name": "knot",
+   "kind": "sphere",
+   "radius": 0.14,
+   "at": [
+    0,
+    1.52,
+    0
+   ],
+   "material": "soft",
+   "colour": "accent"
+  }
+ ]
+}

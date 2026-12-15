@@ -44,7 +44,7 @@ export interface UrlCaptureResult { screen: string; folder: string; regions: str
  * Captures `url` into the project at `project`, as the screen `name`. Writes captures/<name>/, adds the screen to screens.json,
  * and writes brand.json and the logo if the project has no brand yet. `allowLocal` is for tests and your own dev server.
  */
-export async function captureUrl(url: string, project: string, o: { name?: string; width?: number; height?: number; allowLocal?: boolean } = {}): Promise<UrlCaptureResult> {
+export async function captureUrl(url: string, project: string, o: { name?: string; width?: number; height?: number; allowLocal?: boolean; /** take the brand from the page even if the project has one */ replaceBrand?: boolean } = {}): Promise<UrlCaptureResult> {
 	const dir = resolve(project);
 	const name = o.name ?? 'home';
 	if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new Error(`"${name}" can't be a screen name: use lowercase letters, digits and dashes`);
@@ -75,7 +75,8 @@ export async function captureUrl(url: string, project: string, o: { name?: strin
 		rmSync(out, { recursive: true, force: true });
 		mkdirSync(out, { recursive: true });
 		// The logo first, while nothing is hidden yet.
-		if (found.logo && !existsSync(join(dir, 'brand.json'))) {
+		const takeBrand = o.replaceBrand || !existsSync(join(dir, 'brand.json'));
+		if (found.logo && takeBrand) {
 			const png = Buffer.from(await page.screenshot({ clip: { x: found.logo.x, y: found.logo.y, width: found.logo.w, height: found.logo.h }, omitBackground: true, type: 'png' }));
 			writeFileSync(join(dir, 'logo.png'), png);
 			found.brand.logo = 'logo.png';
@@ -86,7 +87,7 @@ export async function captureUrl(url: string, project: string, o: { name?: strin
 		const screens = existsSync(screensFile) ? JSON.parse(readFileSync(screensFile, 'utf8')) : {};
 		screens[name] = { capture: folder.replace(/\\/g, '/') };
 		writeFileSync(screensFile, `${JSON.stringify(screens, null, 2)}\n`);
-		if (!existsSync(join(dir, 'brand.json'))) {
+		if (takeBrand) {
 			const { colours } = found.brand;
 			writeFileSync(join(dir, 'brand.json'), `${JSON.stringify({ name: found.brand.name, logo: found.brand.logo ?? 'logo.svg', colours, fonts: { display: 'Instrument Sans', body: 'Inter' } }, null, 2)}\n`);
 			notes.push(`brand.json written from the page; its fonts (${found.brand.fonts.heading}, ${found.brand.fonts.body}) map to Instrument Sans and Inter until you hold a licence for them`);

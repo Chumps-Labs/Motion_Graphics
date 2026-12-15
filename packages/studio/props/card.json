@@ -1,0 +1,63 @@
+{
+ "about": "A payment card with a chip: payments, checkout, billing, fintech.",
+ "parts": [
+  {
+   "name": "card",
+   "kind": "box",
+   "size": [
+    2.2,
+    1.4,
+    0.05
+   ],
+   "round": 0.5,
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "stripe",
+   "kind": "box",
+   "size": [
+    2.2,
+    0.26,
+    0.052
+   ],
+   "round": 0.1,
+   "at": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "matte",
+   "colour": "ink"
+  },
+  {
+   "name": "chip",
+   "kind": "box",
+   "size": [
+    0.34,
+    0.26,
+    0.02
+   ],
+   "round": 0.25,
+   "at": [
+    -0.62,
+    -0.1,
+    0.03
+   ],
+   "material": "gold"
+  },
+  {
+   "name": "number",
+   "kind": "label",
+   "text": "4821  0000  0000  1906",
+   "size": 0.08,
+   "at": [
+    0.12,
+    -0.38,
+    0.03
+   ],
+   "font": "body",
+   "colour": "paper"
+  }
+ ]
+}

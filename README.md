@@ -9,8 +9,8 @@ Two front doors:
    storyboard → render → check → export).
 2. **Subscription web app**: for founders and marketers who aren't editors.
 
-> **Status:** the engine works: one JSON file becomes a finished launch video with sound, in four formats (milestone M1).
-> Next is the quality gate, M2. See [`docs/plan.md`](docs/plan.md) and [`docs/progress.md`](docs/progress.md).
+> **Status:** one JSON file becomes a finished launch video with sound, in 2D and 3D; any agent can drive it (M4), and the web
+> app is built up to its exit test, which waits for the owner (M5, 2026-12-15). See [`docs/plan.md`](docs/plan.md) and [`docs/progress.md`](docs/progress.md).
 
 ## Try it
 
@@ -38,6 +38,12 @@ the shot types. Tallyport is a fictional product.
 
 ![Frames from the example video](docs/assets/m1-tallyport.jpg)
 
+## The web app
+
+`pnpm mgs web`, then open http://127.0.0.1:5100: from a brief to a downloaded video in the browser, with the brand, the
+product's screens (from a website or uploaded screenshots), the plan, an editable storyboard, a live preview, renders and
+platform exports, and every version of the project kept.
+
 ## For AI agents
 
 `pnpm mgs guide` is everything an agent needs, with topics for the files, 3D, custom scenes, craft and the checks. Every
@@ -48,8 +54,15 @@ command takes `--json`, and edits take `--dry-run`. The same commands are offere
 - **HTTP:** `pnpm mgs serve` answers on `http://127.0.0.1:5110/v1` (GET it for the commands; `POST /v1/<command>` with a JSON
   body runs one; renders become jobs at `/v1/jobs/<id>`).
 
+The product's screens come from a public page (`pnpm mgs capture <url> <project>`) or from a screenshot
+(`pnpm mgs screenshot <project> <image>`: a local model that can see finds the parts worth showing, or you give them as JSON).
+
 `pnpm mgs library "office chair"` searches free models, HDRIs, materials, icons, fonts and shader code on the internet;
 `pnpm mgs use <project> <ref> --as <name>` adds one, fetched when first used and checked for a licence that allows selling.
+
+When nothing in the library fits, make a 3D prop: `pnpm mgs props` lists templates (trophy, gift, lock, rocket, chart...),
+`pnpm mgs prop <project> <name> --from <template>` starts one, `pnpm mgs make <project> <name> --about "a coffee cup"` asks a
+model for one, and `pnpm mgs look <project> <name>` shows it from eight sides. `pnpm mgs guide props` is how to make them well.
 
 `pnpm mgs plan <project>` writes `video.json` from `brief.md` with a model: by default a local one at
 `http://127.0.0.1:8081/v1`, or any OpenAI-compatible endpoint in `MGS_MODEL_URL` (a key, if it needs one, in `MGS_MODEL_KEY`).

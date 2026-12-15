@@ -1,0 +1,66 @@
+{
+ "about": "A machined gear with teeth and a hub: settings, automation, integrations, engineering.",
+ "parts": [
+  {
+   "name": "wheel",
+   "kind": "cylinder",
+   "radius": 0.82,
+   "height": 0.32,
+   "round": 0.2,
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "material": "metal",
+   "colour": "#C3C8D2"
+  },
+  {
+   "name": "teeth",
+   "kind": "box",
+   "size": [
+    0.3,
+    0.32,
+    0.3
+   ],
+   "round": 0.25,
+   "around": {
+    "count": 12,
+    "radius": 0.9,
+    "axis": "z"
+   },
+   "material": "metal",
+   "colour": "#C3C8D2"
+  },
+  {
+   "name": "hub",
+   "kind": "cylinder",
+   "radius": 0.3,
+   "height": 0.4,
+   "round": 0.25,
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "bolts",
+   "kind": "sphere",
+   "radius": 0.05,
+   "around": {
+    "count": 6,
+    "radius": 0.55,
+    "axis": "z"
+   },
+   "at": [
+    0,
+    0,
+    0.16
+   ],
+   "material": "chrome"
+  }
+ ]
+}

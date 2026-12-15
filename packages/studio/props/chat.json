@@ -1,0 +1,41 @@
+{
+ "about": "A speech bubble with three dots: a message, a chat, a reply, support, a comment.",
+ "parts": [
+  {
+   "name": "bubble",
+   "kind": "shape",
+   "shape": "path",
+   "path": "M22 10 H78 A14 14 0 0 1 92 24 V58 A14 14 0 0 1 78 72 H44 L24 90 L28 72 H22 A14 14 0 0 1 8 58 V24 A14 14 0 0 1 22 10 Z",
+   "size": 2,
+   "depth": 0.42,
+   "bevel": 0.3,
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "dots",
+   "kind": "sphere",
+   "radius": 0.14,
+   "at": [
+    -0.42,
+    0.18,
+    0.36
+   ],
+   "repeat": {
+    "count": 3,
+    "step": [
+     0.4,
+     0,
+     0
+    ]
+   },
+   "scale": [
+    1,
+    1,
+    0.6
+   ],
+   "material": "glossy",
+   "colour": "paper"
+  }
+ ]
+}

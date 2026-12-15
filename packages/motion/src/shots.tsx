@@ -1,7 +1,7 @@
 // The shot types. Each is a pure function of the timeline and the time since the shot began.
 import type { CSSProperties, ReactNode } from 'react';
 import type * as Kit3d from './kit3d.tsx';
-import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TDevice, type TEnd, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
+import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TDevice, type TEnd, type TProp, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
 import { assetUrl, Pic } from './assets.tsx';
 import { inks, tint } from './backdrop.tsx';
 import { Base, box, Cursor, fill, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
@@ -19,6 +19,7 @@ export function Shot({ tl, shot, t }: Props<Exclude<TShot, TCustom>>): ReactNode
 		case 'code': return <Code tl={tl} shot={shot} t={t} />;
 		case 'end-card': return <EndCard tl={tl} shot={shot} t={t} />;
 		case 'device': { const K = kit3d(); return K && <K.DeviceShot tl={tl} shot={shot as TDevice} t={t} />; }
+		case 'prop': { const K = kit3d(); return K && <K.PropShot tl={tl} shot={shot as TProp} t={t} />; }
 	}
 }
 

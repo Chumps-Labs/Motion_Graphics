@@ -1,0 +1,167 @@
+{
+ "about": "A small rocket with fins, a porthole and a flame: a launch, growth, speed, going live.",
+ "parts": [
+  {
+   "name": "body",
+   "kind": "lathe",
+   "profile": [
+    [
+     0.0,
+     -1.05
+    ],
+    [
+     0.3,
+     -1.0
+    ],
+    [
+     0.4,
+     -0.6
+    ],
+    [
+     0.43,
+     0.0
+    ],
+    [
+     0.38,
+     0.55
+    ],
+    [
+     0.22,
+     1.05
+    ],
+    [
+     0.0,
+     1.3
+    ]
+   ],
+   "material": "glossy",
+   "colour": "paper"
+  },
+  {
+   "name": "nose",
+   "kind": "lathe",
+   "profile": [
+    [
+     0.0,
+     0.78
+    ],
+    [
+     0.33,
+     0.8
+    ],
+    [
+     0.24,
+     1.06
+    ],
+    [
+     0.12,
+     1.22
+    ],
+    [
+     0.0,
+     1.3
+    ]
+   ],
+   "scale": 1.01,
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "porthole rim",
+   "kind": "torus",
+   "radius": 0.17,
+   "tube": 0.04,
+   "at": [
+    0,
+    0.3,
+    0.39
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "material": "chrome"
+  },
+  {
+   "name": "porthole",
+   "kind": "sphere",
+   "radius": 0.15,
+   "scale": [
+    1,
+    1,
+    0.35
+   ],
+   "at": [
+    0,
+    0.3,
+    0.38
+   ],
+   "material": "glass",
+   "colour": "accent"
+  },
+  {
+   "name": "fins",
+   "kind": "shape",
+   "shape": "path",
+   "path": "M10 10 L60 50 L60 95 L10 95 Z",
+   "size": 0.55,
+   "depth": 0.07,
+   "bevel": 0.3,
+   "at": [
+    0,
+    -0.72,
+    0
+   ],
+   "turn": [
+    0,
+    -90,
+    0
+   ],
+   "around": {
+    "count": 3,
+    "radius": 0.5,
+    "axis": "y"
+   },
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "nozzle",
+   "kind": "cone",
+   "radius": 0.26,
+   "top": 0.18,
+   "height": 0.2,
+   "at": [
+    0,
+    -1.12,
+    0
+   ],
+   "turn": [
+    180,
+    0,
+    0
+   ],
+   "material": "metal",
+   "colour": "ink"
+  },
+  {
+   "name": "flame",
+   "kind": "cone",
+   "radius": 0.17,
+   "height": 0.55,
+   "at": [
+    0,
+    -1.48,
+    0
+   ],
+   "turn": [
+    180,
+    0,
+    0
+   ],
+   "material": "glow",
+   "colour": "accent"
+  }
+ ]
+}

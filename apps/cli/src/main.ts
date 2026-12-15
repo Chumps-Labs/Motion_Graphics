@@ -12,7 +12,7 @@ function help(c?: Command): string {
 	if (!c) {
 		const width = Math.max(...COMMANDS.map((x) => usage(x).length));
 		return ['mgs: launch videos, motion graphics in 2D and 3D, from a JSON file', '', ...COMMANDS.map((x) => `  ${usage(x).padEnd(width)}   ${x.summary}`),
-			`  ${'mgs mcp'.padEnd(width)}   every command as a tool for MCP clients, over stdio`, `  ${'mgs serve [--port 5110]'.padEnd(width)}   every command over HTTP on 127.0.0.1, for the web app and other programs`, '',
+			`  ${'mgs mcp'.padEnd(width)}   every command as a tool for MCP clients, over stdio`, `  ${'mgs serve [--port 5110]'.padEnd(width)}   every command over HTTP on 127.0.0.1, for programs`, `  ${'mgs web [--port 5100]'.padEnd(width)}   the web app, from a brief to a downloaded video, on 127.0.0.1`, '',
 			'Every command takes --json (one JSON document on stdout) and --help. Start with: mgs guide',
 			'Exit codes: 0 done, 1 the project has problems, 2 wrong usage, 3 something broke.'].join('\n');
 	}
@@ -37,6 +37,14 @@ async function main(): Promise<number | 'serving'> {
 		if (!(port >= 5100 && port <= 5199)) throw new Usage('--port: a port from 5100 to 5199');
 		const { serveRest } = await import('@mgs/server/rest');
 		process.stdout.write(`${(await serveRest(port)).url}\n  GET it for the commands; POST /v1/<command> to run one. Stop with Ctrl+C.\n`);
+		return 'serving';
+	}
+	if (name === 'web') {
+		const at = rest.indexOf('--port');
+		const port = at >= 0 ? Number(rest[at + 1]) : 5100;
+		if (!(port >= 5100 && port <= 5199)) throw new Usage('--port: a port from 5100 to 5199');
+		const { serveWeb } = await import('@mgs/server/web');
+		process.stdout.write(`${(await serveWeb(port)).url}\n  The web app: open it in a browser. Its API is under /v1, as with mgs serve. Stop with Ctrl+C.\n`);
 		return 'serving';
 	}
 	if (!c) throw new Usage(`Unknown command "${name}"`);

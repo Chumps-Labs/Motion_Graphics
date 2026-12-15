@@ -1,6 +1,6 @@
-# Handoff: M4 passed, M5 (the web app) under way
+# Handoff: M4.5 done, M5 (the web app) built up to its exit test
 
-Updated 2026-12-14. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
+Updated 2026-12-15. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
 `KICKOFF.md` wins on scope and ground rules.
 
 ## Status
@@ -21,8 +21,15 @@ Updated 2026-12-14. Read this, then [`progress.md`](progress.md) (top entry) and
   a fresh Claude agent with only `mgs guide` made a Recap film, and the local model planned Recap and Tallyport through
   `mgs plan`. The owner: "Perfect." **M4 is passed.**
 - **M5, the web app, started 2026-12-14** on the owner's word: see the plan's "M5" section.
+- **M4.5 done** (2026-12-14/15, added by the owner before M5): the asset library (`mgs library`, `mgs use`, `mgs assets`) and
+  3D props made to order (19 templates, `mgs props`, `mgs prop --from`, `mgs make --about`, `mgs look`, the `prop` shot type,
+  `<Prop>` in scenes, `mgs guide props`). The props gallery for the owner is at `D:\MotionSaaS\m46`.
+- **M5 built up to its exit test** (2026-12-15): steps 1-5 (projects and history, the browser API, the web app, screenshots as
+  screens, auth, billing and a hosted queue as interfaces, all off). Step 6, the exit test, needs the owner: from a brief to a
+  downloaded video in the browser.
+- **To run the web app:** `pnpm mgs web`, then open http://127.0.0.1:5100. Its API is under `/v1`, as with `mgs serve`.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
-- **Not done:** the remaining shot types (chart, features, before-after, quote), the web app (M5), the release check (M6),
+- **Not done:** the remaining shot types (chart, features, before-after, quote), M5's exit test, the release check (M6),
   pricing. Known weak spots: `mgs fix` only adds beats, so it can push a film past its length; a desktop screen in a 9:16 `ui`
   shot leaves the lower third empty.
 
@@ -37,7 +44,8 @@ Updated 2026-12-14. Read this, then [`progress.md`](progress.md) (top entry) and
 ## Commands
 
 `mgs guide` explains them all (`mgs --help` lists them). In short: `init`, `brief`, `brand`, `capture`, `plan`, `inspect`,
-`check`, `fix`, `storyboard`, `preview`, `still`, `sheet`, `render`, `export`, `schema`, plus `mcp` and `serve`. Projects: `examples/tallyport` (shot types), `examples/tallyport-film`, `examples/lastgood` and `examples/even` (custom scenes,
+`check`, `fix`, `storyboard`, `preview`, `still`, `sheet`, `render`, `export`, `schema`, `screenshot`, `projects`, `new`,
+`history`, `restore`, `save`, `library`, `use`, `assets`, `props`, `prop`, `make`, `look`, plus `mcp`, `serve` and `web`. Projects: `examples/tallyport` (shot types), `examples/tallyport-film`, `examples/lastgood` and `examples/even` (custom scenes,
 both formats).
 
 ## Open questions after M2

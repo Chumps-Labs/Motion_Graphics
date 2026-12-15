@@ -1,0 +1,90 @@
+{
+ "about": "A small 3D bar chart rising to a highlighted last bar: growth, results, analytics, revenue.",
+ "parts": [
+  {
+   "name": "plate",
+   "kind": "box",
+   "size": [
+    2.6,
+    0.14,
+    1.0
+   ],
+   "round": 0.3,
+   "at": [
+    0,
+    -0.07,
+    0
+   ],
+   "material": "soft",
+   "colour": "paper"
+  },
+  {
+   "name": "bar 1",
+   "kind": "box",
+   "size": [
+    0.4,
+    0.6,
+    0.4
+   ],
+   "round": 0.18,
+   "at": [
+    -0.9,
+    0.3,
+    0
+   ],
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "bar 2",
+   "kind": "box",
+   "size": [
+    0.4,
+    1.0,
+    0.4
+   ],
+   "round": 0.18,
+   "at": [
+    -0.3,
+    0.5,
+    0
+   ],
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "bar 3",
+   "kind": "box",
+   "size": [
+    0.4,
+    1.45,
+    0.4
+   ],
+   "round": 0.18,
+   "at": [
+    0.3,
+    0.725,
+    0
+   ],
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "bar 4",
+   "kind": "box",
+   "size": [
+    0.4,
+    2.1,
+    0.4
+   ],
+   "round": 0.18,
+   "at": [
+    0.9,
+    1.05,
+    0
+   ],
+   "material": "glossy",
+   "colour": "accent"
+  }
+ ]
+}

@@ -1,11 +1,12 @@
 // The built-in shots drawn in 3D. They live in the 3D script, which only films with 3D load, and reach the page's toolkit
 // through window.mgsKit.
 import type { ReactNode } from 'react';
-import type { TDevice, TEnd, Timeline } from '@mgs/spec';
+import type { TDevice, TEnd, TProp, Timeline } from '@mgs/spec';
 import * as THREE from 'three';
 import { clamp, ease, inks, lerp, prog, spring, tint, Title } from './scene.tsx';
 import { Bloom, DepthOfField, EffectComposer, gradient, PerspectiveCamera, Three, TONE, ToneMapping, Vignette } from './three.tsx';
 import { Laptop, laptopSize, LogoTile, Phone, phoneSize, Studio } from './devices3d.tsx';
+import { Prop } from './library3d.tsx';
 
 interface Props<T> { tl: Timeline; shot: T; t: number }
 const markup = (runs: { text: string; em: boolean }[]) => runs.map((r) => (r.em ? `*${r.text}*` : r.text)).join('');
@@ -142,6 +143,62 @@ function Placed({ id, logo, w, h, H, land, turn }: { id: string; logo: string; w
 			<group position={[x, y + (1 - land) * -2.6, (1 - land) * -4]} rotation={[(1 - land) * 1.1, (1 - land) * -1.5 + turn, (1 - land) * 0.3]}>
 				<LogoTile logo={logo} size={size} />
 			</group>
+		</>
+	);
+}
+
+/**
+ * 3D: one of the project's props in the studio. It turns, rises, floats or drops into place; a light runs over it; the type, if
+ * any, sits beside it (above it on a tall frame).
+ */
+export function PropShot({ tl, shot, t }: Props<TProp>) {
+	const f = tl.frame;
+	const len = shot.end - shot.start;
+	const beside = f.w / f.h > 1.2;
+	const lines = shot.lines.length > 0;
+	const { text, em } = inks(tl.brand, shot.backdrop);
+	const g = ground(tl, shot.backdrop);
+	const at = beside ? { x: lines ? 0.66 : 0.5, y: 0.52 } : { x: 0.5, y: lines ? 0.62 : 0.52 };
+	const size = 2;
+	const fill = beside ? 0.6 : lines ? 0.42 : 0.5; // share of the frame's height the prop takes
+	const fov = beside ? 30 : 36;
+	const tan = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+	const far = size / fill / (2 * tan);
+	const [H, W] = [far * tan, far * tan * (f.w / f.h)];
+	const target = new THREE.Vector3(-(at.x - 0.5) * 2 * W, (at.y - 0.5) * 2 * H, 0);
+	const arrive = spring(t - 0.05, 0.8, 9);
+	const drop = spring(t - 0.05, 0.45, 11); // bounces as it lands
+	const p = { turn: 0, y: 0, tilt: 0.12 };
+	if (shot.move === 'turn') p.turn = lerp(-0.9, 0.9, prog(t, 0, len, ease.move));
+	if (shot.move === 'spin') p.turn = (t / len) * Math.PI * 2;
+	if (shot.move === 'rise') { p.y = lerp(-2.6, 0, arrive); p.turn = lerp(-1.2, -0.25, spring(t, 0.85, 7)) + 0.06 * t; }
+	if (shot.move === 'float') { p.y = 0.08 * Math.sin(t * 1.9); p.turn = -0.35 + 0.18 * Math.sin(t * 0.9); p.tilt = 0.12 + 0.05 * Math.sin(t * 1.3); }
+	if (shot.move === 'drop') { p.y = lerp(3.2, 0, drop); p.turn = -0.4 + 0.05 * t; }
+	const sweep = lerp(-1.4, 1.4, prog(t, Math.min(len - 1.5, 1.4), 1.4, ease.camera));
+	const camera: [number, number, number] = [target.x, target.y + 0.35, far * lerp(1.06, 1, prog(t, 0, len, ease.move))];
+	return (
+		<>
+			<Three f={f} t={t}>
+				<color attach="background" args={[g.base]} />
+				<PerspectiveCamera makeDefault position={camera} fov={fov} onUpdate={(c) => c.lookAt(target)} />
+				<Studio sweep={sweep} />
+				<mesh position={[0, 0, -7]} scale={[60, 60, 1]}>
+					<planeGeometry />
+					<meshBasicMaterial map={g.wall} toneMapped={false} />
+				</mesh>
+				<group position={[0, p.y, 0]} rotation={[p.tilt, p.turn, 0]}>
+					<Prop name={shot.prop} size={size} />
+				</group>
+				<EffectComposer multisampling={4}>
+					<DepthOfField worldFocusDistance={far} worldFocusRange={2.5} bokehScale={2.5} />
+					<Bloom luminanceThreshold={1} intensity={0.45} mipmapBlur />
+					<ToneMapping mode={TONE.neutral} />
+					<Vignette offset={0.25} darkness={g.dark ? 0.5 : 0.25} />
+				</EffectComposer>
+			</Three>
+			{lines && (beside
+				? <Title lines={shot.lines.map((l) => markup(l.runs))} x={110} y={f.h * 0.3} w={Math.min(f.w * 0.4, (at.x - 0.2 - 0.04) * f.w - 110)} h={f.h * 0.4} size={128} valign="middle" t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />
+				: <Title lines={shot.lines.map((l) => markup(l.runs))} x={f.safe.x + 10} y={f.safe.y + 20} w={f.safe.w - 20} h={f.h * 0.2} size={112} t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />)}
 		</>
 	);
 }

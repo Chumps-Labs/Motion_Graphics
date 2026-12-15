@@ -329,6 +329,21 @@ can be made again exactly and its licences audited.
 - **In scenes:** `<Model>`, `<Hdri>` and `<Material>` in `mgs/3d`; `Icon` and any open font in `mgs`; `glsl()` for shader code.
 - **The guide** gets an `assets` chapter, so any agent knows how to look for and use them.
 
+**Part 2, made to order (added by the owner, 2026-12-14):** when no model fits, any AI model, even a weak one, can make a 3D
+prop that looks finished and suits the film. A prop is JSON, not code: a list of simple parts (rounded boxes, cylinders,
+lathes, extruded shapes, tubes, tori, labels, library models, groups), each with a material preset (glossy, matte, soft,
+metal, chrome, gold, glass, glow...) and a brand colour role. Soft edges, physical materials and the studio light come built
+in, so numbers are the only thing a model can get wrong, and the schema checks every one.
+
+- **Templates:** about twenty everyday objects of launch videos (trophy, medal, coin, gift, envelope, chat bubble, lock,
+  rocket, bulb, gear, toggle, chart, heart, stars, folder, cloud, magnifier, calendar, card), made with care, to copy and change.
+- **Commands:** `mgs props` (the templates), `mgs prop <project> <name> --from <template>`, `mgs make <project> <name> --about`
+  (a model makes one from a sentence, held to the schema for a few rounds) and `mgs look <project> <name>` (eight views, one
+  whole turn, in the brand's colours: look before use).
+- **Use:** a `prop` shot (the prop in the studio, with turn, spin, rise, float or drop) or `<Prop name size/>` in any 3D scene.
+- **The guide** gets a `props` chapter: the way to work, eight rules for a prop that looks made by a studio, recipes, and a
+  reference of every part and material generated from the schema.
+
 ### M5: the web app (planned 2026-12-14; after M4.5, on the owner's word)
 
 For founders and marketers who aren't editors: from a brief to a downloaded video, in the browser. In order:
@@ -338,14 +353,23 @@ For founders and marketers who aren't editors: from a brief to a downloaded vide
    stored in SQLite (built into Node), so they survive a restart and run one at a time.
 2. **The API for a browser:** uploads (a logo, screenshots, recordings) into a project, the project's pictures and videos back
    out, and job progress. `mgs web` serves the app and the API from one port, 5100; `mgs serve` stays on 5110 for programs.
+   **Built 2026-12-15:** `mgs web` on 127.0.0.1:5100 serves the app and the API, uploads, the project's files with byte ranges,
+   and one preview per project.
 3. **The web app** (`apps/web`, React, built with esbuild like the rest): a list of projects and "New video"; a short form for
    the brief; the brand from a website or from a logo and colours, with the contrast notes; the product's screens from a website
    or uploaded screenshots; "Plan my video", then the storyboard: one real frame per shot, its words editable, shots reordered,
    removed, made 2D or 3D, longer or shorter; a live preview; render and download, with the platform presets; the history.
+   **Built 2026-12-15:** `apps/web`, React built by esbuild when the server starts: projects, the brief, the brand from a
+   website or a logo and colours with contrast notes, screens from a website or uploaded screenshots, the plan, the storyboard
+   with editable words, reorder, remove, 2D or 3D, longer or shorter, check and repair, a live preview, render and platform
+   exports with downloads, and the history.
 4. **Screenshots as screens:** an uploaded screenshot becomes a screen whose regions the local vision model finds (the user can
-   correct them), so `ui` shots can click and zoom on it.
+   correct them), so `ui` shots can click and zoom on it. **Built 2026-12-15:** the local vision model finds the regions and the
+   user corrects them by drawing; agents do the same with `mgs screenshot`.
 5. **Auth, billing and a hosted queue:** interfaces with a local version, all switched off until the owner approves.
+   **Built 2026-12-15:** `AUTH`, `BILLING` and `HOSTED` (a `JobQueue` like the local one) in `apps/server/src/rest.ts`, all off.
 6. **The exit test:** the owner, as someone who isn't an editor, goes from a brief to a downloaded video in the browser.
+   This waits for the owner.
 
 ## 11. What "top-notch" means, in numbers
 
@@ -385,7 +409,8 @@ fails the build if a GPL or unknown licence enters the product.
 ## 14. What needs the owner
 
 Nothing blocks M1. Coming up:
-1. **Now:** M4.5, the asset library (since 2026-12-14). M5 follows.
+1. **Now:** M5 is built up to its exit test (2026-12-15), which needs the owner: go from a brief to a downloaded video in the
+   browser (`pnpm mgs web`, then http://127.0.0.1:5100). M4.5, the asset library and props made to order, is done.
 2. **Music:** decided for now: our own generated music, with recorded drums. CC0 tracks remain an option per video.
 3. **A paid model key** for the planner, only if the local model isn't good enough (M4).
 4. **Name, pricing, and anything public:** after M3, when there is something to show.

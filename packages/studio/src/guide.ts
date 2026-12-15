@@ -2,24 +2,26 @@
 // command list, the file reference from the schemas' own descriptions, and the craft, 3D and scene chapters from docs/scenes.md.
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { Brand, Screens, Shot, Video } from '@mgs/spec';
+import { Brand, Prop, PROP_KINDS, PropMaterial, Screens, Shot, Video } from '@mgs/spec';
 import { COMMANDS } from './api.ts';
+import { templates } from './props.ts';
 
-export const TOPICS = ['spec', '3d', 'scenes', 'assets', 'craft', 'checks', 'all'] as const;
+export const TOPICS = ['spec', '3d', 'scenes', 'assets', 'props', 'craft', 'checks', 'all'] as const;
 export type Topic = (typeof TOPICS)[number];
 
 // ---------------------------------------------------------------- from the schemas
-type Json = { type?: string | string[]; enum?: unknown[]; const?: unknown; description?: string; default?: unknown; minimum?: number; maximum?: number; minLength?: number; maxLength?: number; minItems?: number; maxItems?: number; items?: Json; properties?: Record<string, Json>; required?: string[]; anyOf?: Json[]; oneOf?: Json[]; pattern?: string; format?: string; additionalProperties?: Json | boolean };
+type Json = { prefixItems?: Json[]; type?: string | string[]; enum?: unknown[]; const?: unknown; description?: string; default?: unknown; minimum?: number; maximum?: number; minLength?: number; maxLength?: number; minItems?: number; maxItems?: number; items?: Json; properties?: Record<string, Json>; required?: string[]; anyOf?: Json[]; oneOf?: Json[]; pattern?: string; format?: string; additionalProperties?: Json | boolean };
 
 /** One line on what a field takes. */
 function kind(j: Json): string {
 	if (j.const !== undefined) return JSON.stringify(j.const);
 	if (j.enum) return j.enum.map((e) => JSON.stringify(e)).join(' | ');
+	if (j.prefixItems) { const ks = j.prefixItems.map(kind); return ks.every((x) => x === ks[0]) ? `${ks.length} numbers, each ${ks[0].replace(/^number /, '')}` : `[${ks.join(', ')}]`; }
 	const alt = j.anyOf ?? j.oneOf;
 	if (alt) return alt.map(kind).join(' or ');
 	const t = Array.isArray(j.type) ? j.type[0] : j.type;
 	const real = (n?: number) => (n !== undefined && Math.abs(n) < 1e12 ? n : undefined); // not the bounds of a safe integer
-	const range = (a?: number, b?: number) => { const [lo, hi] = [real(a), real(b)]; return lo !== undefined && hi !== undefined ? ` ${lo}-${hi}` : lo !== undefined ? ` ≥ ${lo}` : hi !== undefined ? ` ≤ ${hi}` : ''; };
+	const range = (a?: number, b?: number) => { const [lo, hi] = [real(a), real(b)]; return lo !== undefined && hi !== undefined ? (lo < 0 ? ` ${lo} to ${hi}` : ` ${lo}-${hi}`) : lo !== undefined ? ` ≥ ${lo}` : hi !== undefined ? ` ≤ ${hi}` : ''; };
 	if (t === 'string') return j.format === 'uri' ? 'URL' : j.maxLength ? `text, up to ${j.maxLength} characters` : 'text';
 	if (t === 'integer') return `whole number${range(j.minimum, j.maximum)}`;
 	if (t === 'number') return `number${range(j.minimum, j.maximum)}`;
@@ -183,9 +185,21 @@ function overview(): string {
 		'## More',
 		'',
 		'`mgs guide spec` (the files, every shot type), `mgs guide 3d` (when and how to use 3D), `mgs guide scenes` (custom shots',
-		'in code), `mgs guide assets` (free models, HDRIs, materials, icons, fonts and shaders from the internet), `mgs guide craft`',
+		'in code), `mgs guide assets` (free models, HDRIs, materials, icons, fonts and shaders from the internet), `mgs guide props`',
+		'(making 3D objects of your own), `mgs guide craft`',
 		'(what makes it look made by a studio), `mgs guide checks` (what each check means), `mgs guide all`.',
 	].join('\n');
+}
+
+/** How to make a prop: the rules and recipes from docs/scenes.md, then every kind of part, the materials and the templates. */
+function props(): string {
+	const t = readFileSync(new URL('../props/trophy.json', import.meta.url), 'utf8');
+	return [chapters('Making 3D props'), '', '## The parts', '', 'Every part takes `at`, `turn`, `scale`, `material`, `colour`, and optionally `repeat` or `around`. A `group` holds',
+		'`parts` that move together.', '',
+		...Object.entries(PROP_KINDS).flatMap(([k, s]) => [`### \`${k}\``, '', `${(s.description ?? '')[0]?.toUpperCase()}${(s.description ?? '').slice(1)}.`, '', ...fields(s, ['kind', 'name', 'at', 'turn', 'scale', 'material', 'colour', 'repeat', 'around']), '']),
+		'## Shared fields', '', ...fields(PROP_KINDS.box, ['kind', 'size', 'round']).filter((l) => /`(at|turn|scale|material|colour|repeat|around)`/.test(l)), '',
+		'## Templates', '', ...templates().map((x) => `- \`${x.name}\`: ${x.about}`), '', '## A whole prop: the trophy template', '', '```json', t.trim(), '```',
+		'', `File: ${fields(Prop, ['parts']).join(' ')} \`parts\`: 1 to 80 parts.`, `Materials: ${PropMaterial.description}.`].join('\n');
 }
 
 /** The guide, or one topic of it, as Markdown. */
@@ -195,9 +209,10 @@ export function guide(topic?: Topic): string {
 		case 'spec': return spec();
 		case '3d': return chapters('2D or 3D', '3D');
 		case 'assets': return chapters('The asset library');
+		case 'props': return props();
 		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
 		case 'craft': return chapters('Start with the story', 'Craft rules', 'Every format');
 		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
-		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('assets'), guide('craft'), guide('checks')].join('\n\n');
+		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
 	}
 }

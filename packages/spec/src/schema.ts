@@ -85,6 +85,13 @@ export const Device = z.strictObject({
 	lines: z.array(copy(40, 'one line of type beside the device, 1-5 words')).max(3).default([]),
 }).describe('3D: the real product on a 3D phone or laptop in a lit studio, with reflections and depth of field. For the hero look at the product, once or twice a film. To show clicks and zooms, use `ui`');
 
+export const PropShot = z.strictObject({
+	id, type: z.literal('prop'), beats, backdrop, transition,
+	prop: name('a prop in the project\'s props folder, by name'),
+	move: z.enum(['turn', 'spin', 'rise', 'float', 'drop']).default('turn').describe('turn: it turns slowly to show its shape. spin: one whole turn. rise: it rises into the light. float: it bobs gently. drop: it falls into place and settles'),
+	lines: z.array(copy(40, 'one line of type beside the prop, 1-5 words')).max(3).default([]),
+}).describe('3D: one prop the project made (props/<name>.json) in a lit studio, with type beside it. For an object that stands for the idea: a reward, a lock, a gift, a key, the product itself');
+
 export const EndCard = z.strictObject({
 	id, type: z.literal('end-card'), beats, backdrop, transition,
 	cta: copy(50, 'the one next step, e.g. "Try it free at acme.com"'),
@@ -100,7 +107,7 @@ export const Custom = z.strictObject({
 	shows: z.string().min(1).max(240).describe('what the viewer sees and what it tells them, in a sentence or two'),
 }).describe('a picture made for this one video, drawn by code in the project folder, in 2D, or in 3D with `mgs/3d`. Use it when the idea needs something the other shots can\'t show');
 
-export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, Code, Device, EndCard, Custom]);
+export const Shot = z.discriminatedUnion('type', [Statement, Ui, UiLayers, Metric, Clip, Code, Device, PropShot, EndCard, Custom]);
 export type Shot = z.infer<typeof Shot>;
 export type ShotType = Shot['type'];
 

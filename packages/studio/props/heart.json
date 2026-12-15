@@ -1,0 +1,15 @@
+{
+ "about": "A plump glossy heart: likes, love, favourites, wellbeing.",
+ "parts": [
+  {
+   "name": "heart",
+   "kind": "shape",
+   "shape": "heart",
+   "size": 1.8,
+   "depth": 0.55,
+   "bevel": 0.48,
+   "material": "glossy",
+   "colour": "primary"
+  }
+ ]
+}

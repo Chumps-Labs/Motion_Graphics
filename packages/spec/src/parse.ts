@@ -48,7 +48,7 @@ const suggest = (got: string, known: string[]) => {
 };
 
 /** Checks names that the schema can't: screens, regions and shot ids. */
-export function checkReferences(video: Video, screens: ScreenMap): Problem[] {
+export function checkReferences(video: Video, screens: ScreenMap, props?: string[]): Problem[] {
 	const out: Problem[] = [];
 	const seen = new Set<string>();
 	const screenAt = (path: string, n: string) => {
@@ -72,6 +72,7 @@ export function checkReferences(video: Video, screens: ScreenMap): Problem[] {
 			for (const key of ['value', 'from'] as const) if (places(shot[key]) > shot.decimals) out.push({ path: `${at}.${key}`, problem: `${shot[key]} shows as ${shot[key].toFixed(shot.decimals)} with ${shot.decimals} decimals`, fix: `set decimals to ${places(shot[key])}` });
 		}
 		if (shot.type === 'end-card' && shot.gather && shot.look === '3d') out.push({ path: `${at}.look`, problem: 'a 3D end card can\'t gather a screen into the logo', fix: 'drop `gather`, or use look "2d"' });
+		if (shot.type === 'prop' && props && !props.includes(shot.prop)) out.push({ path: `${at}.prop`, problem: `no prop called "${shot.prop}"`, fix: props.length ? suggest(shot.prop, props) : 'make one: mgs prop <project> <name> --from <template>' });
 		if (shot.type === 'device') {
 			const s = screenAt(`${at}.screen`, shot.screen);
 			if (s && shot.move === 'open' && deviceFor(shot.device, s) === 'phone') out.push({ path: `${at}.move`, problem: 'a phone doesn\'t open', fix: 'use move "rise" or "orbit", or device "laptop"' });

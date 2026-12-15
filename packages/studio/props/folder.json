@@ -1,0 +1,78 @@
+{
+ "about": "A folder with papers in it: files, documents, organisation, a workspace.",
+ "parts": [
+  {
+   "name": "back",
+   "kind": "box",
+   "size": [
+    2.0,
+    1.4,
+    0.08
+   ],
+   "round": 0.25,
+   "material": "glossy",
+   "colour": "accent"
+  },
+  {
+   "name": "tab",
+   "kind": "box",
+   "size": [
+    0.75,
+    0.3,
+    0.08
+   ],
+   "round": 0.25,
+   "at": [
+    -0.6,
+    0.76,
+    0
+   ],
+   "material": "glossy",
+   "colour": "accent"
+  },
+  {
+   "name": "paper",
+   "kind": "box",
+   "size": [
+    1.8,
+    1.25,
+    0.03
+   ],
+   "round": 0.2,
+   "at": [
+    0.04,
+    0.12,
+    0.07
+   ],
+   "turn": [
+    0,
+    0,
+    -2
+   ],
+   "material": "matte",
+   "colour": "white"
+  },
+  {
+   "name": "front",
+   "kind": "box",
+   "size": [
+    2.0,
+    1.18,
+    0.08
+   ],
+   "round": 0.25,
+   "at": [
+    0,
+    -0.11,
+    0.14
+   ],
+   "turn": [
+    -10,
+    0,
+    0
+   ],
+   "material": "glossy",
+   "colour": "primary"
+  }
+ ]
+}

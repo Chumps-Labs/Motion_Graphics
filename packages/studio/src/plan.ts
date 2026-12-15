@@ -1,9 +1,10 @@
 // `mgs plan`: from the brief to video.json, by any OpenAI-compatible model: the local one by default, a paid one only if the
 // owner approves. The model gets the guide, the brief, the brand and the real screen and region names; what the schema, the
 // references and the checker find goes back to it, at most a few rounds. A small model uses the built-in shot types only.
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { z } from 'zod';
 import { join } from 'node:path';
-import { Brand, compile, parseWith, Screens, SpecError, Video, checkReferences, videoJsonSchema, type ScreenMap } from '@mgs/spec';
+import { Brand, compile, parseWith, Prop, Screens, SpecError, Video, checkReferences, videoJsonSchema, type ScreenMap } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 import { checkTimeline } from './check.ts';
 import { guide } from './guide.ts';
@@ -21,7 +22,8 @@ export interface PlanOpts {
 }
 export interface PlanResult { written: string | null; backup: string | null; rounds: { problems: string[]; repaired: string[] }[]; video: Video | null; model: string; seconds: number }
 
-const LOCAL = 'http://127.0.0.1:8081/v1';
+/** The local model's endpoint, the default for every command that asks a model. */
+export const LOCAL = 'http://127.0.0.1:8081/v1';
 
 /** What the model is told: how to make a video (the guide, without code), and what to answer with. */
 function system(): string {
@@ -49,7 +51,8 @@ function ask(brief: string, brand: Brand, screens: ScreenMap): string {
 }
 
 /** The first JSON object in an answer, without fences or reasoning around it. */
-function jsonIn(text: string): unknown {
+/** The JSON object in a model's answer, past any thinking and code fences. */
+export function jsonIn(text: string): unknown {
 	const body = text.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/```(?:json)?/g, '');
 	const [a, b] = [body.indexOf('{'), body.lastIndexOf('}')];
 	if (a < 0 || b < a) throw new Error('no JSON in the answer');
@@ -89,12 +92,28 @@ function problemsWith(raw: unknown, brand: Brand, screens: ScreenMap): { video: 
 	return { video, problems: [...new Set(found.filter((x) => x.level === 'error').map((x) => `${x.shot ? `shot "${x.shot}": ` : ''}${x.problem} (fix: ${x.fix})`))] };
 }
 
-async function chat(url: string, key: string | undefined, model: string, messages: { role: string; content: string }[], schema: boolean): Promise<string> {
-	const body = { model, messages, temperature: 0.4, ...(schema ? { response_format: { type: 'json_object', schema: videoJsonSchema() } } : {}) };
+/** One answer from an OpenAI-compatible model. `schema` holds it to video.json's schema; `other` to another. Content may include pictures. */
+export async function chat(url: string, key: string | undefined, model: string, messages: { role: string; content: unknown }[], schema: boolean, other?: unknown): Promise<string> {
+	// Streamed: a long answer from a slow local model can take more than the five minutes Node's fetch waits for headers.
+	const body = { model, messages, temperature: 0.4, stream: true, ...(schema || other ? { response_format: { type: 'json_object', schema: other ?? videoJsonSchema() } } : {}) };
 	const r = await fetch(`${url}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) }, body: JSON.stringify(body), signal: AbortSignal.timeout(20 * 60_000) });
-	if (!r.ok) throw new Error(`the model answered ${r.status}: ${(await r.text()).slice(0, 300)}`);
-	const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
-	return j.choices?.[0]?.message?.content ?? '';
+	if (!r.ok || !r.body) throw new Error(`the model answered ${r.status}: ${(await r.text()).slice(0, 300)}`);
+	let text = '';
+	let rest = '';
+	const take = (line: string) => {
+		const data = line.trim().replace(/^data:\s*/, '');
+		if (!line.trim().startsWith('data:') || data === '[DONE]') return;
+		const j = JSON.parse(data) as { choices?: { delta?: { content?: string }; message?: { content?: string } }[] };
+		text += j.choices?.[0]?.delta?.content ?? j.choices?.[0]?.message?.content ?? '';
+	};
+	const decoder = new TextDecoder();
+	for await (const chunk of r.body as AsyncIterable<Uint8Array>) {
+		const lines = (rest + decoder.decode(chunk, { stream: true })).split('\n');
+		rest = lines.pop() ?? '';
+		lines.forEach(take);
+	}
+	take(rest);
+	return text;
 }
 
 /** Plans video.json from brief.md. Writes it only once nothing is left to fix (or with what's left, listed, after the last round). */
@@ -152,4 +171,62 @@ export async function plan(dir: string, o: PlanOpts = {}): Promise<PlanResult> {
 		written = file;
 	}
 	return { written, backup, rounds, video: best.video, model, seconds: Math.round((performance.now() - t0) / 100) / 10 };
+}
+
+/**
+ * Makes a prop with a model: from a line about what it should be, the props guide and the templates, to props/<name>.json,
+ * held to the prop schema, with what's wrong sent back for a few rounds. Then look at it.
+ */
+export async function makeProp(dir: string, name: string, about: string, o: PlanOpts = {}): Promise<{ written: string | null; rounds: { problems: string[] }[]; model: string; seconds: number }> {
+	const t0 = performance.now();
+	const url = (o.url ?? process.env.MGS_MODEL_URL ?? LOCAL).replace(/\/$/, '');
+	const key = o.key ?? process.env.MGS_MODEL_KEY;
+	const brand = parseWith(Brand, JSON.parse(readFileSync(join(dir, 'brand.json'), 'utf8')));
+	let model = o.model ?? '';
+	if (!model) {
+		const r = await fetch(`${url}/models`, { headers: key ? { authorization: `Bearer ${key}` } : {}, signal: AbortSignal.timeout(10_000) }).catch(() => null);
+		if (!r?.ok) throw new Error(`no model answers at ${url}. Start the local one, or set MGS_MODEL_URL`);
+		model = ((await r.json()) as { data?: { id: string }[] }).data?.[0]?.id ?? 'default';
+	}
+	const messages = [
+		{ role: 'system', content: ['You make 3D props for mgs. Answer with the JSON of one prop file and nothing else: no prose, no code fences.', 'Follow the rules and recipes below. Start from the closest template and change it; keep parts touching, edges soft, two or three brand colours.', '', guide('props')].join('\n') },
+		{ role: 'user', content: `Make a prop: ${about}\nThe brand: ${brand.name}; colours ${Object.entries(brand.colours).map(([k, v]) => `${k} ${v}`).join(', ')}. Use colour roles.` },
+	];
+	const rounds: { problems: string[] }[] = [];
+	let good: unknown = null;
+	for (let n = 0; n < (o.rounds ?? 3); n++) {
+		let answer: string;
+		try { answer = await chat(url, key, model, messages, false, z.toJSONSchema(Prop, { io: 'input' })); } catch { answer = await chat(url, key, model, messages, false); }
+		let problems: string[] = [];
+		try {
+			const raw = jsonIn(answer);
+			parseWith(Prop, raw);
+			good = raw;
+		} catch (e) {
+			problems = e instanceof SpecError ? e.problems.map((p) => `${p.path}: ${p.problem}`) : [`the answer was not one JSON object: ${(e as Error).message}`];
+		}
+		rounds.push({ problems });
+		o.onRound?.(n + 1, problems);
+		if (!problems.length) break;
+		messages.push({ role: 'assistant', content: answer }, { role: 'user', content: `The prop has these problems:\n${problems.map((p) => `- ${p}`).join('\n')}\n\nAnswer with the whole corrected prop, and nothing else.` });
+	}
+	let written: string | null = null;
+	if (good && !o.dryRun) {
+		mkdirSync(join(dir, 'props'), { recursive: true });
+		written = join(dir, 'props', `${name}.json`);
+		writeFileSync(written, `${JSON.stringify(good, null, 1)}\n`);
+	}
+	return { written, rounds, model, seconds: Math.round((performance.now() - t0) / 100) / 10 };
+}
+
+/** The endpoint and model to ask: the given one, else MGS_MODEL_URL, else the local model; and whether it can see pictures. */
+export async function modelAt(o: { url?: string; key?: string; model?: string } = {}): Promise<{ url: string; key?: string; model: string; vision: boolean }> {
+	const url = (o.url ?? process.env.MGS_MODEL_URL ?? LOCAL).replace(/\/$/, '');
+	const key = o.key ?? process.env.MGS_MODEL_KEY;
+	const r = await fetch(`${url}/models`, { headers: key ? { authorization: `Bearer ${key}` } : {}, signal: AbortSignal.timeout(10_000) }).catch(() => null);
+	if (!r?.ok) throw new Error(`no model answers at ${url}. Start the local one, or set MGS_MODEL_URL`);
+	const j = (await r.json()) as { data?: { id: string }[]; models?: { capabilities?: string[] }[] };
+	// llama.cpp says what it can do; other servers don't, and a picture is then simply tried.
+	const vision = j.models ? j.models.some((m) => m.capabilities?.includes('multimodal')) : true;
+	return { url, key, model: o.model ?? j.data?.[0]?.id ?? 'default', vision };
 }

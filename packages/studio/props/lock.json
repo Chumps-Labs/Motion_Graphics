@@ -1,0 +1,76 @@
+{
+ "about": "A padlock with a chrome shackle and a keyhole: security, privacy, protected data.",
+ "parts": [
+  {
+   "name": "shackle",
+   "kind": "tube",
+   "points": [
+    [
+     -0.42,
+     0.45,
+     0
+    ],
+    [
+     -0.42,
+     1.05,
+     0
+    ],
+    [
+     -0.3,
+     1.32,
+     0
+    ],
+    [
+     0,
+     1.42,
+     0
+    ],
+    [
+     0.3,
+     1.32,
+     0
+    ],
+    [
+     0.42,
+     1.05,
+     0
+    ],
+    [
+     0.42,
+     0.45,
+     0
+    ]
+   ],
+   "radius": 0.11,
+   "material": "chrome"
+  },
+  {
+   "name": "body",
+   "kind": "box",
+   "size": [
+    1.4,
+    1.1,
+    0.52
+   ],
+   "round": 0.2,
+   "material": "glossy",
+   "colour": "primary"
+  },
+  {
+   "name": "keyhole",
+   "kind": "shape",
+   "shape": "path",
+   "path": "M50 10 A14 14 0 0 1 58 36 L62 72 H38 L42 36 A14 14 0 0 1 50 10 Z",
+   "size": 0.24,
+   "depth": 0.03,
+   "bevel": 0.2,
+   "at": [
+    0,
+    -0.02,
+    0.265
+   ],
+   "material": "matte",
+   "colour": "ink"
+  }
+ ]
+}

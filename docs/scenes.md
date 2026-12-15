@@ -161,6 +161,7 @@ samples, Iconify, Fontsource and webgl-noise.
    - `mgs/3d`: `<Model name="chair" size={1.5} stand />` (fits its longest side to `size`, stands on the floor),
      `<Hdri name="studio" />` (light and reflections; `background` to see it), and a material inside a mesh:
      `<mesh><boxGeometry /><Material name="wood" repeat={2} /></mesh>`.
+     A prop the project made (see "Making 3D props") goes in the same way: `<Prop name="trophy" size={2} stand />`.
    - `mgs`: `<Icon name="rocket" size={96} color={c.accent} />`, any added font by its family (`<Title font="Space Grotesk">`),
      and `glsl('noise')`, the source of shader functions to put in a `ShaderMaterial` (webgl-noise gives `snoise(vec3)`).
 4. `mgs assets <project>` lists what a project uses and the credits a video owes; put those in the post's description.
@@ -168,6 +169,51 @@ samples, Iconify, Fontsource and webgl-noise.
 **Look before you use:** a free licence covers copyright, not trademarks. Some models copy real products (a camera may carry
 its maker's name), and the films must show no real brands, so look at a model in a still before keeping it. A model that has
 no glTF, or a source that is down, gives a clear error: pick another.
+
+## Making 3D props
+
+When the library has no model of what a film needs (the product as an object, a symbol of the idea, an icon in 3D), make a
+prop: `props/<name>.json`, a list of simple parts with soft edges, each with a material preset and a brand colour. You fill
+in numbers; every number is checked, and the result always looks finished.
+
+**The way to work**
+
+1. `mgs library <words> --kind model` first: a real model may already exist.
+2. `mgs props` lists the templates. Pick the closest: `mgs prop <project> <name> --from <template>`.
+3. Change it: colours (brand roles), text, sizes; add or remove parts. Keep its proportions unless you have a reason.
+4. Or ask a model: `mgs make <project> <name> --about "..."` writes a prop from one sentence. Any model works: weak ones get
+   the guide and the schema, and a few rounds to fix what the checks find. Always follow it with `mgs look`.
+5. `mgs look <project> <name>` and open the picture: eight views, one whole turn. Check every view. Fix, and look again.
+6. Use it: a `prop` shot in video.json (`"move"`: turn, spin, rise, float or drop), or `<Prop name="..." size={2} />` in a scene.
+
+**What makes a prop look made by a studio**
+
+1. **Soft edges everywhere.** `round` 0.1 to 0.3 on boxes and cylinders, `bevel` 0.3 to 0.5 on shapes. Nothing sharp.
+2. **Two or three colours.** The brand's primary for the body, the accent for one detail, then white, ink, chrome or gold.
+   Use roles (`primary`, `accent`, `ink`, `paper`), not hex, so the prop follows the brand.
+3. **One main material and one contrast.** A glossy body with a chrome or gold detail; soft or clay for a calm look; glass and
+   glow sparingly.
+4. **Chunky and simple.** Thick shapes (depth at least a sixth of the size), rounded and short: toy-like reads better at video
+   size than realistic thinness.
+5. **A few small details.** A rim, ridges around an edge (`around`), a row of dots or bolts (`repeat`), a label. Between 3 and
+   30 parts.
+6. **Parts touch.** Nothing floats, nothing is buried: let neighbours overlap by about 0.02. An `around` ring is centred on
+   the part's `at`: put `at` at the centre of the surface the copies sit on, and its radius on that surface.
+7. **Built around the middle.** y is up, the front faces +z (labels go on +z faces, 0.01 in front), the whole prop about 2
+   units across, positions within ±2.
+8. **Labels only on flat faces**, and only words the film needs: never the brand's name unless asked. On a round thing (a cup,
+   a pot, a bottle), put a thin flat `box` plate on its front first and the label on the plate, or leave the label out.
+
+**Recipes**
+
+- Round things (cups, bottles, bulbs, vases, buttons, nose cones): `lathe`, 5 to 9 `[radius, height]` points from the bottom
+  to the top. Start and end at radius 0 to close it; go up the outside and back down the inside for a rim with thickness.
+- Flat icons (badges, coins, hearts, stars, logo marks): `shape` with depth and bevel; put a smaller shape in front of it
+  (z = half the depth) for an emblem. Any outline is a `path` (SVG, about 100 wide, y down).
+- Handles, cables, arches, shackles: `tube` through 3 to 7 points.
+- Rings, rims, wheels, portholes: `torus`; `turn: [90, 0, 0]` stands it up facing the front.
+- Rows (stars, bars, keys): `repeat`. Circles of details (gear teeth, coin ridges, bolts, fins): `around`.
+- Writing on a thing: `label` on its front face.
 
 ## Recorded sounds
 

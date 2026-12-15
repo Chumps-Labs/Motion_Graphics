@@ -2,3 +2,4 @@ export * from './schema.ts';
 export * from './parse.ts';
 export * from './layout.ts';
 export * from './timeline.ts';
+export * from './prop.ts';

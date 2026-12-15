@@ -2,20 +2,22 @@
 // A command has a name, a line on what it does, its input as a schema (whose descriptions are the help), and a handler that
 // returns JSON for machines and text for people.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { z } from 'zod';
-import { Format } from '@mgs/spec';
+import { Format, SpecError } from '@mgs/spec';
 import type { Gl } from '@mgs/engine';
 import { captureUrl } from './capture-url.ts';
 import type { Finding } from './check.ts';
 import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
 import { fix } from './fix.ts';
 import { guide, TOPICS } from './guide.ts';
-import { plan } from './plan.ts';
+import { makeProp, plan } from './plan.ts';
 import { brandReport, exportFor, init, PRESETS, preview, storyboard } from './make.ts';
 import { keep, KEPT, newId, projectDir, projects, PROJECTS, restore, save, versions } from './store.ts';
 import { KINDS, search as searchLibrary } from './library.ts';
 import { assetReport, useAsset } from './assets.ts';
+import { look, propFrom, templates } from './props.ts';
+import { findRegions, importScreenshot, screenFromShot, type ShotRegion } from './screenshot.ts';
 
 export interface Result { data: unknown; text: string; /** 0 done, 1 the project has problems */ code: 0 | 1 }
 export interface Context { progress?: (line: string) => void }
@@ -53,6 +55,17 @@ const software = z.boolean().optional().describe('draw without the GPU: slower, 
 const dryRun = z.boolean().optional().describe('say what would change, and change nothing');
 const glOf = (s?: boolean): Gl | undefined => (s ? 'software' : undefined);
 
+/** Regions given as JSON text, checked: a list of {name, group?, x, y, w, h} in the picture's pixels. */
+const Region = z.strictObject({ name: z.string().min(1), group: z.string().min(1).optional(), x: z.number().min(0), y: z.number().min(0), w: z.number().positive(), h: z.number().positive() });
+function regionsFrom(text: string): ShotRegion[] {
+	const fix = 'give a JSON list such as [{"name":"new-button","x":40,"y":20,"w":160,"h":48}], in the picture\'s pixels';
+	let raw: unknown;
+	try { raw = JSON.parse(text); } catch { throw new SpecError([{ path: 'regions', problem: 'is not JSON', fix }]); }
+	const r = z.array(Region).min(1).safeParse(raw);
+	if (!r.success) throw new SpecError(r.error.issues.map((x) => ({ path: ['regions', ...x.path].join('.'), problem: x.message, fix })));
+	return r.data;
+}
+
 const failed = (fs: Finding[]) => fs.some((f) => f.level === 'error');
 export const listFindings = (fs: Finding[]) => fs.map((f) => `${f.level === 'error' ? 'ERROR  ' : 'warning'} ${f.format}  ${f.shot ? `${f.shot}${f.at !== undefined ? ` at ${f.at.toFixed(1)} s` : ''}: ` : ''}${f.problem}\n        fix: ${f.fix}`).join('\n');
 
@@ -71,7 +84,7 @@ export const COMMANDS: Command[] = [
 		run: async (i) => {
 			const dir = projectDir(i.project);
 			const notes: string[] = [];
-			if (i.from && !i.dryRun) notes.push(...(await captureUrl(i.from, dir, { allowLocal: i.allowLocal })).notes);
+			if (i.from && !i.dryRun) notes.push(...(await captureUrl(i.from, dir, { allowLocal: i.allowLocal, replaceBrand: true })).notes);
 			else if (i.from) notes.push(`would capture ${i.from} into ${dir}`);
 			if (!existsSync(join(dir, 'brand.json'))) return { data: { ok: false, notes }, text: [...notes, 'no brand.json yet: run mgs init, or mgs brand --from <url>'].join('\n'), code: 1 };
 			const r = brandReport(dir);
@@ -188,6 +201,29 @@ export const COMMANDS: Command[] = [
 		},
 	}),
 	command({
+		name: 'screenshot', summary: 'a screenshot of the product becomes a screen; a model that can see finds its regions, or you give them', args: ['project', 'image'], edits: true, long: true,
+		input: z.strictObject({
+			project, image: z.string().min(1).describe('a PNG, JPEG or WebP screenshot of the product'),
+			name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).optional().describe('name for the screen; the default comes from the file\'s name'),
+			regions: z.string().optional().describe('the regions as a JSON list of {name, group?, x, y, w, h} in the picture\'s pixels; when given, no model is asked'),
+			url: z.url().optional().describe('an OpenAI-compatible endpoint whose model can see pictures; the default is MGS_MODEL_URL, else the local model'),
+			model: z.string().optional().describe('the model\'s name, for servers that serve several'),
+			dryRun,
+		}),
+		run: async (i) => {
+			const dir = projectDir(i.project);
+			const image = resolve(i.image);
+			if (!existsSync(image)) throw new SpecError([{ path: 'image', problem: `${image} not found`, fix: 'give the path to a PNG, JPEG or WebP screenshot' }]);
+			const given = i.regions === undefined ? undefined : regionsFrom(i.regions);
+			if (i.dryRun) return { data: { ok: true, image, regions: given ?? null, written: false }, text: `would make a screen from ${image}${given ? ` with ${given.length} regions` : ', its regions found by a model that can see'}`, code: 0 };
+			const shot = await importScreenshot(dir, readFileSync(image), basename(image), { name: i.name });
+			const found = given ? undefined : await findRegions(dir, shot.path, { url: i.url, model: i.model });
+			const r = screenFromShot(dir, { name: shot.name, upload: shot.path, regions: given ?? found!.regions });
+			const notes = [...(found?.notes ?? []), ...r.notes];
+			return { data: { ok: true, ...r, upload: shot.path, model: found?.model ?? null, notes }, text: [`screen "${r.screen}" (${r.width}x${r.height}) from ${image}${found ? `, regions found by ${found.model}` : ''}`, `regions: ${r.regions.join(', ') || 'none'}`, ...notes.map((n) => `note: ${n}`), `Next: mgs inspect ${i.project}`].join('\n'), code: 0 };
+		},
+	}),
+	command({
 		name: 'inspect', summary: 'the shots, and the screens and region names a spec can use', args: ['project'],
 		input: z.strictObject({ project }),
 		run: async (i) => {
@@ -219,7 +255,7 @@ COMMANDS.splice(COMMANDS.findIndex((c) => c.name === 'storyboard'), 0, command({
 }));
 
 COMMANDS.unshift(command({
-	name: 'guide', summary: 'how to make a video with mgs: start here (topics: spec, 3d, scenes, assets, craft, checks, all)', args: ['topic'],
+	name: 'guide', summary: 'how to make a video with mgs: start here (topics: spec, 3d, scenes, assets, props, craft, checks, all)', args: ['topic'],
 	input: z.strictObject({ topic: z.enum(TOPICS).optional().describe('one chapter; without it, the overview') }),
 	run: async (i) => { const text = guide(i.topic); return { data: { topic: i.topic ?? 'overview', markdown: text }, text, code: 0 }; },
 }));
@@ -265,6 +301,30 @@ COMMANDS.push(
 			const r = assetReport(projectDir(i.project));
 			return { data: r, text: [...(r.assets.length ? r.assets.map((a) => `${a.name.padEnd(16)} ${a.ref}  [${a.source ?? '?'}, ${a.licence}]`) : ['no library assets: mgs library <words>, then mgs use']), ...(r.credits.length ? ['', 'Credits the video owes (put them in the post or the description):', ...r.credits.map((x) => `  ${x}`)] : [])].join('\n'), code: 0 };
 		},
+	}),
+	command({
+		name: 'props', summary: 'the prop templates: everyday 3D objects to start from (trophy, gift, lock, rocket, chart...)',
+		input: z.strictObject({}),
+		run: async () => { const ts = templates(); return { data: { templates: ts }, text: [...ts.map((t) => `${t.name.padEnd(12)} ${t.about}`), '', 'Copy one: mgs prop <project> <name> --from <template>; then change its colours, text and sizes, and mgs look at it.'].join('\n'), code: 0 }; },
+	}),
+	command({
+		name: 'prop', summary: 'start a 3D prop in the project from a template (props/<name>.json)', args: ['project', 'name'], edits: true,
+		input: z.strictObject({ project, name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe('the prop\'s name, used by prop shots and <Prop name>'), from: z.string().describe('a template, as mgs props lists them'), force: z.boolean().optional().describe('replace a prop of that name'), dryRun }),
+		run: async (i) => { const r = propFrom(projectDir(i.project), i.name, i.from, { dryRun: i.dryRun, force: i.force }); return { data: r, text: `${i.dryRun ? 'would write' : 'wrote'} ${r.file}\nNext: edit it (mgs guide props), then mgs look ${i.project} ${i.name}`, code: 0 }; },
+	}),
+	command({
+		name: 'make', summary: 'make a 3D prop with a model from a line about what it should be (the local one, or any OpenAI-compatible endpoint)', args: ['project', 'name'], edits: true, long: true,
+		input: z.strictObject({ project, name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe('the prop\'s name'), about: z.string().min(3).max(300).describe('what it should be, such as "a steaming coffee cup"'), url: z.url().optional().describe('an OpenAI-compatible endpoint; the default is MGS_MODEL_URL, else the local model'), model: z.string().optional(), rounds: z.int().min(1).max(6).optional(), dryRun }),
+		run: async (i, ctx) => {
+			const r = await makeProp(projectDir(i.project), i.name, i.about, { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
+			const left = r.rounds.at(-1)?.problems ?? [];
+			return { data: { ok: !!r.written && !left.length, ...r }, text: [`${r.model}, ${r.rounds.length} round${r.rounds.length > 1 ? 's' : ''}, ${r.seconds} s`, r.written ? `wrote ${r.written}\nNext: mgs look ${i.project} ${i.name}` : 'nothing usable came back', ...left.map((p) => `  ${p}`)].join('\n'), code: r.written ? 0 : 1 };
+		},
+	}),
+	command({
+		name: 'look', summary: 'see a prop from eight sides in the studio, in the brand\'s colours: look before you use it', args: ['project', 'name'],
+		input: z.strictObject({ project, name: z.string().describe('the prop'), out: z.string().optional().describe('the picture to write; the default is props/<name>-look.jpg'), backdrop: z.enum(['brand', 'paper', 'ink']).optional().describe('the studio wall; the default is paper'), software }),
+		run: async (i) => { const r = await look(projectDir(i.project), i.name, { out: i.out && resolve(i.out), backdrop: i.backdrop, gl: glOf(i.software) }); return { data: r, text: `${r.sheet}\n  ${r.views} views, one whole turn. Open it and check: parts that float or cut into each other, sizes, colours, anything that reads wrong.`, code: 0 }; },
 	}),
 	command({
 		name: 'history', summary: 'every version of a project\'s files, newest first: each edit keeps the one before', args: ['project'],

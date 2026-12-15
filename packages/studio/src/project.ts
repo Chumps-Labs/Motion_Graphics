@@ -1,13 +1,13 @@
 // A project is a folder: video.json, brand.json, screens.json, the files they name, scenes/*.tsx for custom shots, and
 // sounds/manifest.json for recordings.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { buildScenes, fileHash, prepareClip, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
-import { Brand, checkReferences, type LibraryAsset, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
+import { Brand, checkReferences, Prop, type LibraryAsset, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 import { libraryOf } from './assets.ts';
 
-export interface Project { library: Record<string, LibraryAsset>; dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; sounds: SoundFile[]; track?: Track; /** recordings the manifest names that aren't there */ missingSounds: string[]; assets: Assets }
+export interface Project { props: Record<string, Prop>; library: Record<string, LibraryAsset>; dir: string; video: Video; brand: Brand; screens: ScreenMap; clips: Record<string, ClipInfo>; scenes?: SceneCode; sounds: SoundFile[]; track?: Track; /** recordings the manifest names that aren't there */ missingSounds: string[]; assets: Assets }
 
 function json(dir: string, name: string, fallback?: unknown): unknown {
 	const path = join(dir, name);
@@ -31,6 +31,13 @@ const inFile = <T>(name: string, f: () => T): T => {
 	}
 };
 
+/** The project's props: props/<name>.json, each checked. */
+export function propsOf(dir: string): Record<string, Prop> {
+	const folder = join(dir, 'props');
+	if (!existsSync(folder)) return {};
+	return Object.fromEntries(readdirSync(folder).filter((f) => /^[a-z0-9][a-z0-9-]*\.json$/.test(f)).map((f) => [f.slice(0, -5), inFile(`props/${f}`, () => parseWith(Prop, json(folder, f)))]));
+}
+
 /** Reads and validates everything, captures the screens and prepares the recordings. Results are cached by content. */
 export async function openProject(path: string): Promise<Project> {
 	const dir = resolve(path);
@@ -42,7 +49,8 @@ export async function openProject(path: string): Promise<Project> {
 	if (!existsSync(logo)) throw new SpecError([{ path: 'brand.json: logo', problem: `${brand.logo} not found in ${dir}` }]);
 	const key = `logo-${await fileHash(logo)}${extname(logo)}`;
 	const { screens, assets } = await captureScreens(dir, wanted);
-	const problems = checkReferences(video, screens);
+	const props = propsOf(dir);
+	const problems = checkReferences(video, screens, Object.keys(props));
 	if (problems.length) throw new SpecError(problems.map((p) => ({ ...p, path: `video.json: ${p.path}` })));
 
 	const clips: Project['clips'] = {};
@@ -70,12 +78,12 @@ export async function openProject(path: string): Promise<Project> {
 	const lib = await libraryOf(dir);
 	const used = [...new Set(video.shots.flatMap((s) => (s.type === 'custom' ? [s.scene] : [])))];
 	const custom = used.length ? await buildScenes(dir, used) : undefined;
-	return { dir, video, brand: { ...brand, logo: key }, screens, clips, sounds, track, missingSounds, scenes: custom?.scenes, library: lib.library, assets: { ...assets, ...custom?.assets, ...lib.assets, [key]: logo } };
+	return { dir, video, brand: { ...brand, logo: key }, screens, clips, sounds, track, missingSounds, scenes: custom?.scenes, library: lib.library, props, assets: { ...assets, ...custom?.assets, ...lib.assets, [key]: logo } };
 }
 
 /** The exact times of everything. Custom scenes know their own sounds, so a browser asks them first. */
 export async function timelineOf(p: Project, format: Format): Promise<Timeline> {
-	const src = { brand: p.brand, screens: p.screens, clips: p.clips, scenes: p.scenes, library: p.library };
+	const src = { brand: p.brand, screens: p.screens, clips: p.clips, scenes: p.scenes, library: p.library, props: p.props };
 	const plan = compile(p.video, format, src);
 	if (!p.scenes) return plan;
 	const told = await withStage(plan, p.assets, 'software', async (s) => (await s.page.evaluate('mgsTell()')) as Record<string, Told>);

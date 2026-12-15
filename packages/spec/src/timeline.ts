@@ -2,6 +2,7 @@
 // camera moves and sound cues. The renderer, the sound mixer and the checker all read this one object.
 import { frameFor, frameRegion, HOME, moveSeconds, phoneRect, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
 import type { Action, Brand, CueKind, Format, Shot, Video } from './schema.ts';
+import type { Prop } from './prop.ts';
 
 // ---------------------------------------------------------------- captured screens
 export interface Region { name: string; /** regions that belong together, like the rows of a list; usable as a target */ group?: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
@@ -52,11 +53,13 @@ export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; gather
 /** 3D: a captured screen on a 3D device. `ready` is when the device has arrived (and a laptop has opened). */
 export type TDevice = Base & { type: 'device'; screen: string; device: 'phone' | 'laptop'; move: 'rise' | 'orbit' | 'open'; ready: number; sweep: number; lines: { at: number; runs: Run[] }[] };
 export type TCustom = Omit<Base, 'backdrop'> & { type: 'custom'; /** the scene paints its own */ backdrop: 'none'; scene: string; /** hash of the scene's code, so an edit redraws only its own shots */ code: string; music: MusicMarks };
-export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TCode | TDevice | TEnd | TCustom;
+/** 3D: a prop of the project's own. */
+export type TProp = Base & { type: 'prop'; prop: string; move: 'turn' | 'spin' | 'rise' | 'float' | 'drop'; ready: number; lines: { at: number; runs: Run[] }[] };
+export type TShot = TStatement | TUi | TLayers | TMetric | TClip | TCode | TDevice | TProp | TEnd | TCustom;
 /** The device a `device` shot shows: auto picks a phone for a screen narrower than a tablet. */
 export const deviceFor = (d: 'auto' | 'phone' | 'laptop', s: Screen): 'phone' | 'laptop' => (d === 'auto' ? (s.width < 700 ? 'phone' : 'laptop') : d);
 /** Shots drawn with the 3D kit, which the page then loads. */
-export const is3d = (s: TShot) => s.type === 'device' || (s.type === 'end-card' && s.look === '3d');
+export const is3d = (s: TShot) => s.type === 'device' || s.type === 'prop' || (s.type === 'end-card' && s.look === '3d');
 
 /** What a custom scene asks of the music. Times are seconds into the shot. */
 export interface MusicMarks {
@@ -86,12 +89,14 @@ export interface Timeline {
 	code?: string;
 	/** the project's assets from the library, by name */
 	library?: Record<string, LibraryAsset>;
+	/** the project's props, by name */
+	props?: Record<string, Prop>;
 }
 
 export interface SceneCode { /** asset key of the script with all scenes */ key: string; /** scene name -> hash of its code */ hashes: Record<string, string> }
 /** An asset from the library, as the page loads it: `/asset/<key>/<main>`, and for a material its maps, for a font its weights. */
 export interface LibraryAsset { key: string; kind: 'model' | 'hdri' | 'material' | 'icon' | 'font' | 'glsl'; main: string; maps?: Record<string, string>; family?: string; weights?: number[] }
-export interface Sources { brand: Brand; screens: ScreenMap; /** by shot id */ clips?: Record<string, ClipInfo>; scenes?: SceneCode; /** by shot id */ told?: Record<string, Told>; /** the project's assets from the library, by name */ library?: Record<string, LibraryAsset> }
+export interface Sources { brand: Brand; screens: ScreenMap; /** by shot id */ clips?: Record<string, ClipInfo>; scenes?: SceneCode; /** by shot id */ told?: Record<string, Told>; /** the project's assets from the library, by name */ library?: Record<string, LibraryAsset>; /** the project's props, by name */ props?: Record<string, Prop> }
 
 /** "Close *faster*" -> runs. */
 export function runs(text: string): Run[] {
@@ -99,7 +104,7 @@ export function runs(text: string): Run[] {
 }
 export const plain = (r: Run[]) => r.map((x) => x.text).join('');
 
-const BACKDROP: Record<Shot['type'], Base['backdrop']> = { custom: 'ink', code: 'ink', statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', device: 'brand', 'end-card': 'brand' };
+const BACKDROP: Record<Shot['type'], Base['backdrop']> = { custom: 'ink', code: 'ink', statement: 'brand', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', device: 'brand', prop: 'brand', 'end-card': 'brand' };
 
 /** Seconds for one clip frame range: how many composition frames a clip shot needs. */
 export const clipFrames = (video: Video, shot: Shot) => Math.ceil(((shot.beats * 60) / video.music.bpm + 1) * video.fps);
@@ -190,6 +195,15 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 				shots.push({ ...base, type: 'end-card', cta: runs(shot.cta), tagline: runs(shot.tagline ?? ''), gather: shot.gather, look: shot.look, logoAt, nameAt: snap(logoAt + (shot.gather ? 0.12 : intro + 0.1)), ctaAt });
 				break;
 			}
+			case 'prop': {
+				const ready = b(shot.move === 'drop' ? 1 : 1.5);
+				cue(0.12, shot.move === 'drop' ? 'whoosh' : 'swish', 0.8, f.w * 0.65);
+				if (shot.move === 'drop') cue(ready, 'impact', 0.8);
+				const lines = shot.lines.map((l, n) => ({ at: snap(Math.max(intro, 0) + b(1) + n * 0.5 * beat), runs: runs(l) }));
+				lines.forEach((l) => cue(l.at + 0.12, l.runs.some((r) => r.em) ? 'bloom' : 'swish', 0.5));
+				shots.push({ ...base, type: 'prop', prop: shot.prop, move: shot.move, ready, lines });
+				break;
+			}
 			case 'device': {
 				const device = deviceFor(shot.device, src.screens[shot.screen]);
 				const move = device === 'phone' && shot.move === 'open' ? 'rise' : shot.move;
@@ -214,7 +228,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		}
 	});
 	const frames = Math.round(beatAt * beat * fps);
-	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }), ...(src.library && Object.keys(src.library).length && { library: src.library }) };
+	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }), ...(src.library && Object.keys(src.library).length && { library: src.library }), ...(src.props && Object.keys(src.props).length && { props: src.props }) };
 }
 
 /** The lines of two versions of a text, as kept, removed and added (a longest-common-subsequence diff). */

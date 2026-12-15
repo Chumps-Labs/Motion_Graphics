@@ -1,0 +1,28 @@
+{
+ "about": "Five gold stars in a row: a rating, reviews, quality.",
+ "parts": [
+  {
+   "name": "stars",
+   "kind": "shape",
+   "shape": "star",
+   "points": 5,
+   "size": 0.9,
+   "depth": 0.26,
+   "bevel": 0.45,
+   "at": [
+    -2.0,
+    0,
+    0
+   ],
+   "repeat": {
+    "count": 5,
+    "step": [
+     1.0,
+     0,
+     0
+    ]
+   },
+   "material": "gold"
+  }
+ ]
+}
