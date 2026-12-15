@@ -6,6 +6,7 @@ import { basename, extname, join } from 'node:path';
 import { ffmpeg, tempDir } from '@mgs/engine';
 import { Screens, parseWith, SpecError } from '@mgs/spec';
 import { chat, jsonIn, modelAt } from './plan.ts';
+import { stash } from './store.ts';
 
 /** A region on a screenshot, in the picture's pixels. */
 export interface ShotRegion { name: string; group?: string; x: number; y: number; w: number; h: number }
@@ -91,7 +92,7 @@ export async function findRegions(dir: string, upload: string, o: { url?: string
 	const file = join(dir, upload);
 	const { width, height } = pngSize(readFileSync(file));
 	// A smaller copy is quicker to read and plenty to find buttons on.
-	const jpg = await ffmpeg(['-i', file, '-vf', `scale='min(1280,iw)':-2`, '-frames:v', '1', '-q:v', '4', '-f', 'mjpeg', '-']);
+	const jpg = await ffmpeg(['-i', file, '-vf', `scale=1280:-2`, '-frames:v', '1', '-q:v', '4', '-f', 'mjpeg', '-']);
 	const ask = [
 		'This is a screenshot of a software product. A launch video will show it: the camera clicks buttons, zooms into parts and lifts parts out.',
 		'Mark the parts worth showing: buttons, cards, charts, stat tiles, inputs, list or table rows, menus, panels, images.',
@@ -107,7 +108,8 @@ export async function findRegions(dir: string, upload: string, o: { url?: string
 	const raw = (jsonIn(answer) as { regions?: { name?: string; group?: string; box?: number[] }[] }).regions ?? [];
 	const boxes = raw.filter((r) => Array.isArray(r.box) && r.box.length === 4 && r.box.every(Number.isFinite));
 	// Some models answer in pixels of the picture they were sent, whatever they are asked.
-	const sent = { w: Math.min(1280, width), h: Math.round(Math.min(1280, width) * height / width) };
+	// Always 1280 wide, so an answer in pixels runs past 1000 for anything in the right fifth: few screens have nothing there.
+	const sent = { w: 1280, h: Math.round(1280 * height / width) };
 	const pixels = boxes.some((r) => r.box!.some((v) => v > 1000));
 	const sx = pixels ? width / sent.w : width / 1000, sy = pixels ? height / sent.h : height / 1000;
 	const found = boxes.map((r) => {
@@ -124,12 +126,16 @@ export async function findRegions(dir: string, upload: string, o: { url?: string
  * screens.json. Regions are in the picture's pixels; a picture wider than 2000 pixels is taken as a 2x (retina) screenshot, and
  * one taller than 2560 CSS pixels is cropped, its regions with it.
  */
-export function screenFromShot(dir: string, s: { name: string; upload: string; regions: ShotRegion[] }): { screen: string; file: string; width: number; height: number; regions: string[]; notes: string[] } {
+export function screenFromShot(dir: string, s: { name: string; upload: string; regions: ShotRegion[]; /** replace a screen of that name */ replace?: boolean }): { screen: string; file: string; width: number; height: number; regions: string[]; notes: string[] } {
 	const name = slug(String(s.name ?? ''));
 	const src = join(dir, s.upload);
 	if (!existsSync(src)) throw new SpecError([{ path: s.upload, problem: 'not found in the project' }]);
 	// A screen written by hand (an HTML page with no picture of the same name) is not replaced by a screenshot.
 	if (existsSync(join(dir, 'screens', `${name}.html`)) && !existsSync(join(dir, 'screens', `${name}.png`))) throw new SpecError([{ path: `screens/${name}.html`, problem: 'is a screen written by hand', fix: 'give the screenshot another name' }]);
+	// A screen of that name already in use is replaced only when asked, and its picture and page are kept in history/files/.
+	const taken = existsSync(join(dir, 'screens.json')) && (() => { try { return name in JSON.parse(readFileSync(join(dir, 'screens.json'), 'utf8')); } catch { return false; } })();
+	if (taken && !s.replace) throw new SpecError([{ path: `screens.json: ${name}`, problem: 'there is already a screen of that name', fix: 'give the screenshot another name, or replace it (--replace)' }]);
+	if (taken) for (const f of [`screens/${name}.png`, `screens/${name}.html`]) stash(dir, f);
 	const { width, height } = pngSize(readFileSync(src));
 	const notes: string[] = [];
 	const { dpr, W, H, cropped } = cssOf(width, height);

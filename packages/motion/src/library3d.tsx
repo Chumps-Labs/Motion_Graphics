@@ -92,7 +92,7 @@ const props: { specs: Record<string, PropSpec>; brand?: Brand } = { specs: {} };
 export function setProps(specs: Record<string, PropSpec>, brand: Brand): void { props.specs = specs; props.brand = brand; }
 
 /** A prop the project made (props/<name>.json), sized like a Model: `<Prop name="trophy" size={2} stand />`. */
-export function Prop({ name, size, stand = false, copy = 0, position, rotation, scale = 1 }: { name: string; size?: number; stand?: boolean; copy?: number; position?: V3; rotation?: V3; scale?: number }) {
+export function Prop({ name, size, stand = false, copy = 0, position, rotation, scale = 1 }: { name: string; size?: number; stand?: boolean; copy?: number | string; position?: V3; rotation?: V3; scale?: number }) {
 	const spec = props.specs[name];
 	if (!spec || !props.brand) throw new Error(`no prop called "${name}" in props/; make one with mgs prop`);
 	const src = buildProp(name, spec, { colours: props.brand.colours, fonts: props.brand.fonts, model: (m) => models.get(m) });

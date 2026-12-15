@@ -88,6 +88,7 @@ function outline(p: Extract<PropPart, { kind: 'shape' }>): THREE.Shape[] {
 	}
 	// An SVG path, made 1 wide and the right way up.
 	const shapes = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${(p.path ?? '').replace(/"/g, '')}"/></svg>`).paths.flatMap((x) => SVGLoader.createShapes(x));
+	if (!shapes.length) throw new Error(`prop part ${p.name ?? 'shape'}: its path draws nothing: ${(p.path ?? '').slice(0, 60)}`);
 	const box = new THREE.Box2();
 	for (const sh of shapes) for (const pt of sh.getPoints()) box.expandByPoint(pt);
 	const w = Math.max(box.max.x - box.min.x, box.max.y - box.min.y) || 1;

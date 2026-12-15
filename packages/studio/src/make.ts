@@ -1,5 +1,5 @@
 // The commands that start, describe and finish a project: init, brand, brief, storyboard, preview and export.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ffmpeg, HOME_DIR, mix, probe, serve, withStage, type Gl } from '@mgs/engine';
 import { Brand, is3d, parseWith, SpecError, type Format, type Timeline } from '@mgs/spec';
@@ -67,6 +67,8 @@ export async function storyboard(path: string, o: { format?: Format; out?: strin
 	const tl = await timelineOf(p, o.format ?? p.video.formats[0]);
 	const dir = o.out ? resolve(o.out) : join(p.dir, 'storyboard');
 	mkdirSync(dir, { recursive: true });
+	// Frames of an earlier order would be read as this one's.
+	for (const f of readdirSync(dir)) if (/^\d{2}-.+\.jpg$/.test(f)) rmSync(join(dir, f), { force: true });
 	const shots: { id: string; type: string; look: '2d' | '3d' | 'code'; at: number; picture: string }[] = [];
 	await withStage(tl, p.assets, o.gl ?? 'gpu', async (s) => {
 		for (const [i, shot] of tl.shots.entries()) {

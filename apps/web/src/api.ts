@@ -63,7 +63,7 @@ export const api = {
 	upload: (id: string, kind: 'logo' | 'screenshot' | 'clip', file: File, extra: Record<string, string> = {}) =>
 		web<{ path: string; name: string; width?: number; height?: number }>(`projects/${id}/upload?${new URLSearchParams({ kind, file: file.name, ...extra })}`, { method: 'POST', body: file, headers: { 'content-type': file.type || 'application/octet-stream' } }),
 	findRegions: (id: string, upload: string) => web<{ regions: Region[]; notes: string[] }>(`projects/${id}/regions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upload }) }),
-	saveScreen: (id: string, s: { name: string; upload: string; width: number; height: number; regions: Region[] }) =>
-		web<{ screen: string }>(`projects/${id}/screen`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(s) }),
+	saveScreen: (id: string, s: { name: string; upload: string; width: number; height: number; regions: Region[]; replace?: boolean }) =>
+		web<{ screen: string; regions: string[]; notes: string[] }>(`projects/${id}/screen`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(s) }),
 	preview: (id: string, format?: string) => web<{ url: string; format: string; seconds: number }>(`projects/${id}/preview`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ format }) }),
 };

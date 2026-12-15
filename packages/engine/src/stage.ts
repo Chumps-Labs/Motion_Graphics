@@ -67,7 +67,8 @@ export async function serve(timeline: Timeline, assets: Assets, extra: Extra = {
 	const files: Assets = { ...assets, ...Object.fromEntries(FONT_FILES.map((f) => [f.key, f.path])) };
 	const memory = new Map<string, Promise<Buffer>>(); // every worker loads the same pictures for every chunk
 	const server = createServer((req, res) => {
-		const path = decodeURIComponent(new URL(req.url!, 'http://x').pathname);
+		let path: string;
+		try { path = decodeURIComponent(new URL(req.url!, 'http://x').pathname); } catch { return void res.writeHead(400).end(); }
 		if (path === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end(html);
 		if (path === '/page.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(code);
 		if (path === '/three.js') return res.writeHead(200, { 'content-type': 'text/javascript' }).end(three);

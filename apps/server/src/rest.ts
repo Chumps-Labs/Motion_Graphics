@@ -28,8 +28,22 @@ const read = (req: IncomingMessage) => new Promise<unknown>((ok, bad) => {
 	req.on('data', (d) => { s += d; if (s.length > 1e6) bad(new Error('too big')); }).on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch { bad(new Error('the body is not JSON')); } }).on('error', bad);
 });
 
+/**
+ * Whether a request may come in: addressed to this server by its own name (a page on another site that rebinds its name to
+ * 127.0.0.1 still sends its own), and, from a browser, sent by a page of this server. Any page the user opens can make the
+ * browser POST to 127.0.0.1; without this it could run commands.
+ */
+export function fromHere(req: IncomingMessage): boolean {
+	const port = req.socket.localPort;
+	const ours = [`127.0.0.1:${port}`, `localhost:${port}`];
+	if (!ours.includes((req.headers.host ?? '').toLowerCase())) return false;
+	const origin = req.headers.origin;
+	return !origin || ours.some((h) => origin.toLowerCase() === `http://${h}`);
+}
+
 /** Answers a call under /v1. The web app's server sends its /v1 calls here too. */
 export async function handleApi(req: IncomingMessage, res: ServerResponse) {
+	if (!fromHere(req)) return send(res, 403, { error: 'only pages of this server, on this machine, may call it' });
 	if (AUTH.enabled && !AUTH.allows(req)) return send(res, 401, { error: 'not allowed' });
 	const url = new URL(req.url ?? '/', 'http://127.0.0.1');
 	const [, v1, name, id] = url.pathname.split('/');
@@ -47,6 +61,8 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse) {
 	}
 	const c = name ? commandNamed(name) : undefined;
 	if (req.method !== 'POST' || !c) return send(res, 404, { error: `POST /v1/<command>; the commands are ${COMMANDS.map((x) => x.name).join(', ')}` });
+	// A command that keeps serving (a preview) would outlive the call with nothing to stop it; the web app has its own preview.
+	if (c.serves) return send(res, 400, { error: `${c.name} keeps running, so it is not offered over HTTP: run mgs ${c.name}, or use the web app's preview` });
 	let input: unknown;
 	try { input = await read(req); } catch (e) { return send(res, 400, { error: (e as Error).message }); }
 	if (BILLING.enabled) BILLING.charge(c.name);

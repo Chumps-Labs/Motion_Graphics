@@ -149,7 +149,7 @@ function BrandStep({ s, reload, id }: StepProps) {
 			<h2>The brand</h2>
 			<div className="row" style={{ alignItems: 'end' }}>
 				<label className="f" style={{ flex: '1 1 220px' }}>Name<input className="t" value={b.name} onChange={(e) => setB({ ...b, name: e.target.value })} /></label>
-				<div className="stack" style={{ gap: 4 }}><span className="faint">Logo, SVG or PNG</span><div className="row">{s.logo ? <img className="logo" src={s.logo} alt="logo" /> : <span className="muted">none</span>}<Pick accept=".svg,.png,image/svg+xml,image/png" label="Upload" small disabled={t.busy} pick={logo} /></div></div>
+				<div className="stack" style={{ gap: 4 }}><span className="faint">Logo, SVG or PNG</span><div className="row">{s.logo ? <img className="logo" src={s.logo} alt="logo" /> : <span className="muted">none</span>}<Pick accept=".svg,.png,image/svg+xml,image/png" label={changed ? 'Save first' : 'Upload'} small disabled={t.busy || changed} pick={logo} /></div></div>
 			</div>
 			<div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
 				{(['primary', 'accent', 'ink', 'paper'] as const).map((k) => <div key={k} className="swatch">
@@ -191,7 +191,7 @@ function ScreensStep({ s, reload, id }: StepProps) {
 		const r = await api.upload(id, 'screenshot', f);
 		setUpload({ path: r.path, name: r.name, width: r.width!, height: r.height!, picture: `/files/${id}/${r.path}` });
 	});
-	if (upload) return <RegionEditor id={id} s={s} upload={upload} done={async () => { setUpload(null); await reload(); }} />;
+	if (upload) return <RegionEditor id={id} s={s} upload={upload} done={async (said) => { setUpload(null); await reload(); if (said) t.go('', async () => said); }} />;
 	return <>
 		<div className="panel">
 			<div className="stack" style={{ gap: 2 }}><h2>The product's screens</h2><p className="muted">Pictures of the product the video shows in a window or on a device. Named regions (buttons, cards, rows) are what the camera can click and zoom on.</p></div>
@@ -212,7 +212,7 @@ function ScreensStep({ s, reload, id }: StepProps) {
 }
 
 /** Marks the regions of an uploaded screenshot: found by the model, corrected by drawing, naming and removing boxes. */
-function RegionEditor({ id, s, upload, done }: { id: string; s: State; upload: { path: string; name: string; width: number; height: number; picture: string }; done: () => Promise<void> }) {
+function RegionEditor({ id, s, upload, done }: { id: string; s: State; upload: { path: string; name: string; width: number; height: number; picture: string }; done: (said?: string) => Promise<void> }) {
 	const [regions, setRegions] = useState<Region[]>([]);
 	const [on, setOn] = useState<number | null>(null);
 	const [name, setName] = useState(upload.name);
@@ -230,7 +230,7 @@ function RegionEditor({ id, s, upload, done }: { id: string; s: State; upload: {
 	const down = (e: React.PointerEvent) => { if ((e.target as HTMLElement).closest('.box')) return; start.current = at(e); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); };
 	const move = (e: React.PointerEvent) => { if (!start.current) return; const p = at(e), a = start.current; setDrag({ name: '', x: Math.min(a.x, p.x), y: Math.min(a.y, p.y), w: Math.abs(p.x - a.x), h: Math.abs(p.y - a.y) }); };
 	const up = () => {
-		if (drag && drag.w > 12 && drag.h > 12) { const n = regions.length; setRegions([...regions, { ...drag, name: `region-${n + 1}` }]); setOn(n); }
+		if (drag && drag.w >= 16 && drag.h >= 12) { const n = regions.length; setRegions([...regions, { ...drag, name: `region-${n + 1}` }]); setOn(n); }
 		start.current = null; setDrag(null);
 	};
 	const k = 100 / upload.width, kh = 100 / upload.height;
@@ -238,7 +238,9 @@ function RegionEditor({ id, s, upload, done }: { id: string; s: State; upload: {
 	const edit = (i: number, f: Partial<Region>) => setRegions(regions.map((r, n) => (n === i ? { ...r, ...f } : r)));
 	const names = regions.map((r) => r.name);
 	const clash = names.find((n, i) => names.indexOf(n) !== i);
-	const save = () => t.go('Saving the screen', async () => { await api.saveScreen(id, { name, upload: upload.path, width: upload.width, height: upload.height, regions }); await done(); });
+	const taken = s.screens.some((x) => x.name === name);
+	const [replace, setReplace] = useState(false);
+	const save = () => t.go('Saving the screen', async () => { const r = await api.saveScreen(id, { name, upload: upload.path, width: upload.width, height: upload.height, regions, replace }); await done([`Saved the screen "${r.screen}" with ${r.regions.length} regions.`, ...r.notes].join('\n')); });
 	return <div className="panel">
 		<div className="row"><h2>Mark the regions</h2><span className="grow" /><label className="f" style={{ width: 200 }}>Screen name<input className="t" value={name} onChange={(e) => setName(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'))} /></label></div>
 		<p className="muted">Regions are the parts the camera can click, zoom on or lift out: buttons, cards, charts, rows. Keep them side by side, never one inside another; rows of a list share a group.</p>
@@ -256,11 +258,11 @@ function RegionEditor({ id, s, upload, done }: { id: string; s: State; upload: {
 				</div> : <p className="faint">Drag on the picture to add a region. Click one to change it.</p>}
 				<hr />
 				<div className="faint">{regions.length} regions{clash ? ` · "${clash}" is used twice` : ''}</div>
-				<button className="b" disabled={t.busy || !s.model.up} onClick={find}>Find them again</button>
+				<button className="b" disabled={t.busy} onClick={find}>Find them again</button>
 			</div>
 		</div>
 		<Status t={t} />
-		<div className="row"><button className="b go" disabled={t.busy || !name || !!clash} onClick={save}>Save screen</button><button className="b quiet" onClick={() => void done()}>Cancel</button></div>
+		<div className="row"><button className="b go" disabled={t.busy || !name || !!clash || (taken && !replace)} onClick={save}>Save screen</button><button className="b quiet" onClick={() => void done()}>Cancel</button>{taken && <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={replace} onChange={() => setReplace(!replace)} />A screen called "{name}" exists: replace it (the old one is kept)</label>}</div>
 	</div>;
 }
 
@@ -290,37 +292,60 @@ function flip(x: Shot): Shot | null {
 	return null;
 }
 
+const REQUIRED: Record<string, string[]> = { 'end-card': ['cta'], metric: ['label'], custom: ['shows'], code: ['before', 'after'] };
+/** The draft as save sends it: empty lines and empty optional words dropped, required words checked, with the shot named. */
+function tidy(v: VideoJson): VideoJson {
+	return { ...v, shots: v.shots.map((x, n) => {
+		const y: Shot = { ...x };
+		for (const [k, val] of Object.entries(y)) {
+			if (Array.isArray(val) && val.every((l) => typeof l === 'string')) y[k] = val.map((l: string) => l.trim()).filter(Boolean);
+			else if (typeof val === 'string' && !val.trim() && !(REQUIRED[x.type] ?? []).includes(k)) delete y[k];
+		}
+		if (y.type === 'ui' && Array.isArray(y.actions)) y.actions = y.actions.map((a: any) => { const b = { ...a }; if (typeof b.caption === 'string' && !b.caption.trim()) delete b.caption; return b; });
+		for (const k of REQUIRED[x.type] ?? []) if (!String(y[k] ?? '').trim()) throw new Error(`Shot ${n + 1}: ${(WORDS[x.type] ?? []).find((f) => f.key === k)?.label ?? k} can't be empty.`);
+		if ((y.type === 'statement' || y.type === 'ui-layers') && !y.lines?.length) throw new Error(`Shot ${n + 1} needs at least one line.`);
+		return y;
+	}) };
+}
+
 function StoryboardStep({ s, reload, id }: StepProps) {
 	const [draft, setDraft] = useState<VideoJson | null>(s.video);
 	const [sure, setSure] = useState(false);
 	const t = useTask();
 	const [findings, setFindings] = useState<{ level: string; shot?: string; problem: string; fix: string; format: string }[] | null>(null);
-	useEffect(() => setDraft(s.video), [s.video]);
+	// The draft follows the saved video, unless it holds edits not saved yet: a reload never throws those away.
+	const basis = useRef(s.video);
+	useEffect(() => { setDraft((d) => (JSON.stringify(d) === JSON.stringify(basis.current) ? s.video : d)); basis.current = s.video; }, [s.video]);
 	const changed = JSON.stringify(draft) !== JSON.stringify(s.video);
 	const frames = () => run('storyboard', { project: id });
 	const plan = () => t.go('Planning the video', async (p) => {
-		const d = must(await run('plan', { project: id }, p));
-		p('drawing a frame of every shot');
-		must(await frames());
-		await reload();
-		return `Planned ${d.shots ?? ''} shots${d.rounds?.length > 1 ? ` in ${d.rounds.length} rounds` : ''}. Read it through and change anything below.`;
+		try {
+			const o = await run('plan', { project: id }, p);
+			// With problems left after its rounds the plan is still written, with them listed: draw it and say so.
+			if (o.status !== 'problems' || !o.data?.written) must(o);
+			p('drawing a frame of every shot');
+			const drawn = trouble(await frames());
+			const shots = (o as any).data?.video?.shots?.length;
+			return [`Planned${shots ? ` ${shots} shots` : ''}. Read it through and change anything below.`, o.status === 'problems' ? `Left to fix:\n${o.text}` : '', drawn ? `The frames could not be drawn: ${drawn}` : ''].filter(Boolean).join('\n');
+		} finally { await reload(); }
 	});
 	const saveAndDraw = () => t.go('Saving', async (p) => {
-		must(await run('save', { project: id, file: 'video.json', text: JSON.stringify(draft) }));
-		p('drawing the frames again');
-		must(await frames());
-		await reload();
-		return 'Saved, and the frames drawn again.';
+		try {
+			must(await run('save', { project: id, file: 'video.json', text: JSON.stringify(tidy(draft!)) }));
+			p('drawing the frames again');
+			must(await frames());
+			return 'Saved, and the frames drawn again.';
+		} finally { await reload(); }
 	});
 	const draw = () => t.go('Drawing a frame of every shot', async () => { must(await frames()); await reload(); return null; });
-	const check = () => t.go('Checking every shot', async () => { const o = await run('check', { project: id }); if (o.status === 'usage' || o.status === 'broke') must(o); setFindings((o as any).data.findings); return null; });
-	const repair = () => t.go('Repairing what is safe to repair', async () => { const o = await run('fix', { project: id }); if (o.status === 'usage' || o.status === 'broke') must(o); await reload(); const d = (o as any).data; setFindings(d.left); return d.rounds.flatMap((r: any) => r.edits).length ? 'Repaired. What is left is listed below.' : 'Nothing was safe to repair.'; });
+	const check = () => t.go('Checking every shot', async () => { const o = await run('check', { project: id }); if (!Array.isArray((o as any).data?.findings)) must({ ...o, status: o.status === 'done' ? 'problems' : o.status } as Outcome); setFindings((o as any).data.findings); return null; });
+	const repair = () => t.go('Repairing what is safe to repair', async () => { const o = await run('fix', { project: id }); if (!Array.isArray((o as any).data?.rounds)) must({ ...o, status: o.status === 'done' ? 'problems' : o.status } as Outcome); await reload(); const d = (o as any).data; setFindings(d.left); return d.rounds.flatMap((r: any) => r.edits).length ? 'Repaired. What is left is listed below.' : 'Nothing was safe to repair.'; });
 	if (!draft) return <div className="panel">
 		<h2>Plan the video</h2>
 		<p className="muted">The planner reads the brief, the brand and the screens, and writes a storyboard: which shots, what each says, and how long. It uses {s.model.up ? 'the local model' : 'a model at ' + s.model.url}.</p>
 		{!s.brief && <div className="note warn">Write the brief first.</div>}
 		{!s.model.up && <div className="note bad">No model answers at {s.model.url}. Start the local model, then try again.</div>}
-		<div className="row"><button className="b go" disabled={t.busy || !s.brief || !s.model.up} onClick={plan}>Plan my video</button></div>
+		<div className="row"><button className="b go" disabled={t.busy || !s.brief} onClick={plan}>Plan my video</button>{!s.model.up && <button className="b" disabled={t.busy} onClick={() => void reload()}>Look for the model again</button>}</div>
 		<Status t={t} />
 	</div>;
 	const bpm = draft.music?.bpm ?? 120;
@@ -337,11 +362,11 @@ function StoryboardStep({ s, reload, id }: StepProps) {
 			<div className="row"><span className="muted">{draft.shots.length} shots · {seconds.toFixed(1)} s at {bpm} BPM</span><span className="grow" />
 				<button className="b" disabled={t.busy || changed} onClick={draw}>Draw frames again</button>
 				<button className="b" disabled={t.busy || changed} onClick={check}>Check</button>
-				<button className={`b ${sure ? 'go' : ''}`} disabled={t.busy || !s.brief || !s.model.up} title="The version now is kept in History" onClick={() => { if (sure) { setSure(false); plan(); } else { setSure(true); setTimeout(() => setSure(false), 4000); } }}>{sure ? 'Click again to plan it all again' : 'Plan again'}</button>
+				<button className={`b ${sure ? 'go' : ''}`} disabled={t.busy || !s.brief || changed} title="The version now is kept in History" onClick={() => { if (sure) { setSure(false); plan(); } else { setSure(true); setTimeout(() => setSure(false), 4000); } }}>{sure ? 'Click again to plan it all again' : 'Plan again'}</button>
 			</div>
 			{changed && <div className="note info row" style={{ justifyContent: 'space-between' }}><span>You have changes that aren't saved.</span><span className="row"><button className="b small quiet" onClick={() => setDraft(s.video)}>Undo them</button><button className="b small go" disabled={t.busy} onClick={saveAndDraw}>Save and draw</button></span></div>}
 			<Status t={t} />
-			{findings && <Findings list={findings} repair={repair} busy={t.busy} close={() => setFindings(null)} />}
+			{findings && <Findings list={findings} repair={repair} busy={t.busy || changed} close={() => setFindings(null)} />}
 		</div>
 		<div className="shots">{draft.shots.map((x, i) => <ShotCard key={`${x.id}-${i}`} x={x} n={i} count={draft.shots.length} bpm={bpm} frame={s.frames[x.id]} tall={tall(formats[0])} changed={JSON.stringify(x) !== JSON.stringify(s.video?.shots.find((y) => y.id === x.id))}
 			set={(y) => setShot(i, y)} move={(d) => moveShot(i, d)} remove={() => setDraft({ ...draft, shots: draft.shots.filter((_, n) => n !== i) })} />)}</div>
@@ -370,7 +395,7 @@ function ShotCard({ x, n, count, bpm, frame, tall: isTall, changed, set, move, r
 			</div>;
 		}
 		if (f.kind === 'number') return <label key={f.key} className="f" style={{ flex: '1 1 110px' }}>{f.label}<input className="t" type="number" value={x[f.key] ?? 0} onChange={(e) => set({ ...x, [f.key]: Number(e.target.value) })} /></label>;
-		return <label key={f.key} className="f" style={{ flex: f.max && f.max < 10 ? '0 1 90px' : '1 1 240px' }}>{f.label}<input className="t" maxLength={f.max} value={x[f.key] ?? ''} onChange={(e) => { const v = e.target.value; const y = { ...x }; if (v) y[f.key] = v; else delete y[f.key]; set(y); }} /></label>;
+		return <label key={f.key} className="f" style={{ flex: f.max && f.max < 10 ? '0 1 90px' : '1 1 240px' }}>{f.label}<input className="t" maxLength={f.max} value={x[f.key] ?? ''} onChange={(e) => set({ ...x, [f.key]: e.target.value })} /></label>;
 	};
 	const actions: { caption?: string; click?: string; zoom?: string | string[] }[] = x.type === 'ui' ? x.actions ?? [] : [];
 	return <div className={`shot ${isTall ? 'tall' : ''}`}>
@@ -383,7 +408,7 @@ function ShotCard({ x, n, count, bpm, frame, tall: isTall, changed, set, move, r
 				<b>{n + 1}</b><span className="badge">{KIND[x.type] ?? x.type}</span>{IS3D(x) && <span className="badge d3">3D</span>}
 				{x.screen && <span className="faint">screen: {x.screen}</span>}{x.prop && <span className="faint">object: {x.prop}</span>}
 				<span className="grow" />
-				<span className="mini tools"><span className="mini"><button className="b small quiet" disabled={x.beats <= 2} onClick={() => set({ ...x, beats: Math.max(2, x.beats - 2) })}>−</button><span className="faint" style={{ minWidth: 92, textAlign: 'center' }}>{x.beats} beats · {(x.beats * 60 / bpm).toFixed(1)} s</span><button className="b small quiet" disabled={x.beats >= (x.type === 'custom' ? 96 : 48)} onClick={() => set({ ...x, beats: x.beats + 2 })}>+</button></span>
+				<span className="mini tools"><span className="mini"><button className="b small quiet" disabled={x.beats <= 2} onClick={() => set({ ...x, beats: Math.max(2, x.beats - 2) })}>−</button><span className="faint" style={{ minWidth: 92, textAlign: 'center' }}>{x.beats} beats · {(x.beats * 60 / bpm).toFixed(1)} s</span><button className="b small quiet" disabled={x.beats >= (x.type === 'custom' ? 96 : 48)} onClick={() => set({ ...x, beats: Math.min(x.type === 'custom' ? 96 : 48, x.beats + 2) })}>+</button></span>
 				{other && <button className="b small" title="The same shot, the other way" onClick={() => set(other)}>Make it {IS3D(x) ? '2D' : '3D'}</button>}
 				<button className="b small quiet" disabled={n === 0} onClick={() => move(-1)} title="Earlier">↑</button>
 				<button className="b small quiet" disabled={n === count - 1} onClick={() => move(1)} title="Later">↓</button>
@@ -423,22 +448,23 @@ function RenderStep({ s, reload, id }: StepProps) {
 	const [which, setWhich] = useState(formats);
 	const [draft, setDraft] = useState(false);
 	const [preset, setPreset] = useState(s.presets[0]?.name ?? 'youtube');
-	const [blocked, setBlocked] = useState<string | null>(null);
+	const [blocked, setBlocked] = useState<{ text: string; retry: 'render' | 'export' } | null>(null);
 	const t = useTask();
 	const render = (force = false) => t.go('Rendering', async (p) => {
 		setBlocked(null);
 		const o = await run('render', { project: id, format: which, draft, out: `${s.dir}/renders`, ...(force ? { force } : {}) }, p);
 		await reload();
-		if (o.status === 'problems' && !o.data?.videos?.length) { setBlocked(o.text); return null; }
-		must(o);
-		return `Rendered ${o.status === 'done' ? o.data.videos.map((v: any) => `${v.format} in ${v.seconds} s`).join(', ') : ''}.`;
+		if (o.status === 'problems' && !o.data?.videos?.length) { setBlocked({ text: o.text, retry: 'render' }); return null; }
+		if (o.status !== 'problems') must(o);
+		const d = (o as any).data;
+		return [`Rendered ${d.videos.map((v: any) => `${v.format} in ${v.seconds} s`).join(', ')}.`, o.status === 'problems' ? `With these problems:\n${o.text}` : ''].filter(Boolean).join('\n');
 	});
 	const exp = (force = false) => t.go(`Making the files for ${preset}`, async (p) => {
 		setBlocked(null);
 		const o = await run('export', { project: id, preset, out: `${s.dir}/exports`, ...(force ? { force } : {}) }, p);
 		await reload();
-		if (o.status === 'problems' && !o.data?.files?.length) { setBlocked(o.text); return null; }
-		must(o);
+		if (o.status === 'problems' && !o.data?.files?.length) { setBlocked({ text: o.text, retry: 'export' }); return null; }
+		if (o.status !== 'problems') must(o);
 		return ['Made:', ...(o as any).data.files.map((f: string) => f.split(/[\\/]/).pop()), ...((o as any).data.notes ?? [])].join('\n');
 	});
 	const latest = s.renders.find((f) => f.name.endsWith('.mp4'));
@@ -454,7 +480,7 @@ function RenderStep({ s, reload, id }: StepProps) {
 			<h2>Files for a platform</h2>
 			<div className="row"><select className="t" style={{ maxWidth: 460 }} value={preset} onChange={(e) => setPreset(e.target.value)}>{s.presets.map((p) => <option key={p.name} value={p.name}>{p.what}</option>)}</select><button className="b" disabled={t.busy} onClick={() => exp()}>Make the files</button></div>
 			<Status t={t} />
-			{blocked && <div className="stack"><div className="note bad">{blocked}</div><div className="row"><button className="b small" onClick={() => { location.hash = `#/p/${id}/storyboard`; }}>Go to the storyboard</button><button className="b small quiet" onClick={() => (blocked.includes('Not exported') ? exp(true) : render(true))}>Make it anyway</button></div></div>}
+			{blocked && <div className="stack"><div className="note bad">{blocked.text}</div><div className="row"><button className="b small" onClick={() => { location.hash = `#/p/${id}/storyboard`; }}>Go to the storyboard</button><button className="b small quiet" onClick={() => (blocked.retry === 'export' ? exp(true) : render(true))}>Make it anyway</button></div></div>}
 		</div>
 		{latest && <div className="panel"><h2>Latest render</h2><video src={latest.url} controls style={{ width: '100%', maxHeight: '70vh', borderRadius: 8, background: '#000' }} /></div>}
 		<div className="panel">

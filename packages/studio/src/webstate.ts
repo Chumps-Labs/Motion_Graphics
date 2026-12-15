@@ -6,7 +6,7 @@ import { Brand, FONTS, parseWith, SpecError } from '@mgs/spec';
 import { brandReport, PRESETS } from './make.ts';
 import { modelAt } from './plan.ts';
 import { shotOf } from './screenshot.ts';
-import { keep, projectDir, projects, versions, type Version } from './store.ts';
+import { keep, projectDir, projects, stash, versions, type Version } from './store.ts';
 
 export interface FileCard { name: string; url: string; size: number; at: string }
 export interface ScreenCard { name: string; kind: 'capture' | 'html' | 'upload'; picture: string | null; width: number | null; height: number | null; regions: { name: string; group?: string }[] }
@@ -68,7 +68,7 @@ function screensOf(id: string, dir: string): ScreenCard[] {
 let model: { at: number; value: ProjectState['model'] } | undefined;
 /** Whether a model answers, asked at most every half minute. */
 async function modelState(): Promise<ProjectState['model']> {
-	if (model && Date.now() - model.at < 30_000) return model.value;
+	if (model && Date.now() - model.at < (model.value.up ? 30_000 : 3_000)) return model.value; // a model that was down is looked for again soon
 	const url = (process.env.MGS_MODEL_URL ?? 'http://127.0.0.1:8081/v1').replace(/\/$/, '');
 	const value = await modelAt().then((m) => ({ url: m.url, up: true, vision: m.vision }), () => ({ url, up: false, vision: false }));
 	model = { at: Date.now(), value };
@@ -123,7 +123,7 @@ export function projectCards() {
 	});
 }
 
-/** Replaces the logo with an uploaded SVG or PNG, and points brand.json at it. The version before is kept. */
+/** Replaces the logo with an uploaded SVG or PNG, and points brand.json at it. brand.json's version before is kept, and the old picture goes to history/files/. */
 export function setLogo(dir: string, picture: Buffer, fileName: string): { logo: string; was: string } {
 	const ext = extname(fileName).toLowerCase();
 	// Told by what it is, not by its name: a PNG called logo.svg is a PNG.
@@ -135,6 +135,7 @@ export function setLogo(dir: string, picture: Buffer, fileName: string): { logo:
 	const brand = parseWith(Brand, JSON.parse(readFileSync(brandFile, 'utf8')));
 	keep(dir, 'before uploading a logo');
 	const logo = svg ? 'logo.svg' : 'logo.png';
+	stash(dir, logo); // the picture itself, which versions don't hold
 	writeFileSync(join(dir, logo), picture);
 	writeFileSync(brandFile, `${JSON.stringify({ ...JSON.parse(readFileSync(brandFile, 'utf8')), logo }, null, 2)}\n`);
 	return { logo, was: brand.logo };

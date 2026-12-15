@@ -208,6 +208,7 @@ export const COMMANDS: Command[] = [
 			regions: z.string().optional().describe('the regions as a JSON list of {name, group?, x, y, w, h} in the picture\'s pixels; when given, no model is asked'),
 			url: z.url().optional().describe('an OpenAI-compatible endpoint whose model can see pictures; the default is MGS_MODEL_URL, else the local model'),
 			model: z.string().optional().describe('the model\'s name, for servers that serve several'),
+			replace: z.boolean().optional().describe('replace a screen of that name (its picture and page are kept in history/files/)'),
 			dryRun,
 		}),
 		run: async (i) => {
@@ -218,7 +219,7 @@ export const COMMANDS: Command[] = [
 			if (i.dryRun) return { data: { ok: true, image, regions: given ?? null, written: false }, text: `would make a screen from ${image}${given ? ` with ${given.length} regions` : ', its regions found by a model that can see'}`, code: 0 };
 			const shot = await importScreenshot(dir, readFileSync(image), basename(image), { name: i.name });
 			const found = given ? undefined : await findRegions(dir, shot.path, { url: i.url, model: i.model });
-			const r = screenFromShot(dir, { name: shot.name, upload: shot.path, regions: given ?? found!.regions });
+			const r = screenFromShot(dir, { name: shot.name, upload: shot.path, regions: given ?? found!.regions, replace: i.replace });
 			const notes = [...(found?.notes ?? []), ...r.notes];
 			return { data: { ok: true, ...r, upload: shot.path, model: found?.model ?? null, notes }, text: [`screen "${r.screen}" (${r.width}x${r.height}) from ${image}${found ? `, regions found by ${found.model}` : ''}`, `regions: ${r.regions.join(', ') || 'none'}`, ...notes.map((n) => `note: ${n}`), `Next: mgs inspect ${i.project}`].join('\n'), code: 0 };
 		},
@@ -314,9 +315,9 @@ COMMANDS.push(
 	}),
 	command({
 		name: 'make', summary: 'make a 3D prop with a model from a line about what it should be (the local one, or any OpenAI-compatible endpoint)', args: ['project', 'name'], edits: true, long: true,
-		input: z.strictObject({ project, name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe('the prop\'s name'), about: z.string().min(3).max(300).describe('what it should be, such as "a steaming coffee cup"'), url: z.url().optional().describe('an OpenAI-compatible endpoint; the default is MGS_MODEL_URL, else the local model'), model: z.string().optional(), rounds: z.int().min(1).max(6).optional(), dryRun }),
+		input: z.strictObject({ project, name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe('the prop\'s name'), about: z.string().min(3).max(300).describe('what it should be, such as "a steaming coffee cup"'), url: z.url().optional().describe('an OpenAI-compatible endpoint; the default is MGS_MODEL_URL, else the local model'), model: z.string().optional(), rounds: z.int().min(1).max(6).optional(), force: z.boolean().optional().describe('replace a prop of that name (the old one is kept in history/files/)'), dryRun }),
 		run: async (i, ctx) => {
-			const r = await makeProp(projectDir(i.project), i.name, i.about, { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
+			const r = await makeProp(projectDir(i.project), i.name, i.about, { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, force: i.force, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
 			const left = r.rounds.at(-1)?.problems ?? [];
 			return { data: { ok: !!r.written && !left.length, ...r }, text: [`${r.model}, ${r.rounds.length} round${r.rounds.length > 1 ? 's' : ''}, ${r.seconds} s`, r.written ? `wrote ${r.written}\nNext: mgs look ${i.project} ${i.name}` : 'nothing usable came back', ...left.map((p) => `  ${p}`)].join('\n'), code: r.written ? 0 : 1 };
 		},

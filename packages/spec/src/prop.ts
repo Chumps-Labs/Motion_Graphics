@@ -58,8 +58,28 @@ export const PropPartSchema: z.ZodType<PropPart> = z.lazy(() => z.discriminatedU
 /** The kinds a part can be, for the guide. */
 export const PROP_KINDS = { box: Box, cylinder: Cylinder, cone: Cone, sphere: Sphere, capsule: Capsule, torus: Torus, lathe: Lathe, shape: Shape, tube: Tube, label: Label, model: Library } as const;
 
+/** How many meshes a list of parts makes, copies included, and how deep its groups go. */
+function weigh(parts: PropPart[], depth = 1): { meshes: number; depth: number } {
+	let meshes = 0, deepest = depth;
+	for (const p of parts) {
+		const copies = (p.repeat?.count ?? 1) * (p.around?.count ?? 1);
+		if (p.kind === 'group') { const w = weigh(p.parts, depth + 1); meshes += copies * w.meshes; deepest = Math.max(deepest, w.depth); } else meshes += copies;
+	}
+	return { meshes, depth: deepest };
+}
+export const MAX_MESHES = 3000;
+
 export const Prop = z.strictObject({
 	about: z.string().min(3).max(200).describe('what it is, in a sentence'),
 	parts: z.array(PropPartSchema).min(1).max(80),
+}).superRefine((p, ctx) => {
+	const w = weigh(p.parts);
+	if (w.depth > 4) ctx.addIssue({ code: 'custom', path: ['parts'], message: `groups go ${w.depth} deep: at most 4` });
+	if (w.meshes > MAX_MESHES) ctx.addIssue({ code: 'custom', path: ['parts'], message: `makes ${w.meshes} pieces with its copies: at most ${MAX_MESHES}; use fewer copies (repeat, around) inside groups that are copied` });
+	const paths = (ps: PropPart[], at: (string | number)[]): void => ps.forEach((x, i) => {
+		if (x.kind === 'shape' && x.shape === 'path' && !x.path?.trim()) ctx.addIssue({ code: 'custom', path: [...at, i, 'path'], message: 'a "path" shape needs its path: an SVG path such as "M10 10 L90 10 L50 90 Z"' });
+		if (x.kind === 'group') paths(x.parts, [...at, i, 'parts']);
+	});
+	paths(p.parts, ['parts']);
 }).describe('a 3D prop: parts with soft edges, materials and brand colours');
 export type Prop = z.infer<typeof Prop>;

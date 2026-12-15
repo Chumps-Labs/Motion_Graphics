@@ -2,7 +2,7 @@
 // agents get them as commands too.
 import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { HOME_DIR } from '@mgs/engine';
 import { Brand, parseWith, Screens, SpecError, Video } from '@mgs/spec';
@@ -30,6 +30,19 @@ export function keep(dir: string, what: string): Version | null {
 	const v: Version = { id: n, at: new Date().toISOString(), what, files: Object.keys(files) };
 	writeFileSync(join(history, `${n}.json`), JSON.stringify({ ...v, files }, null, 1));
 	return v;
+}
+
+/**
+ * Keeps a copy of a file that is about to be replaced and that versions don't hold (a logo, a screenshot, a prop), in
+ * history/files/, named by when. Returns where it went, or null if there was nothing to keep.
+ */
+export function stash(dir: string, file: string): string | null {
+	const from = join(dir, file);
+	if (!existsSync(from)) return null;
+	const to = join(dir, 'history', 'files', `${new Date().toISOString().replace(/[:.]/g, '-')}-${file.replace(/[\\/]/g, '_')}`);
+	mkdirSync(join(to, '..'), { recursive: true });
+	copyFileSync(from, to);
+	return to;
 }
 
 /** The project's versions, newest first. */
@@ -70,9 +83,11 @@ export interface ProjectCard { id: string; dir: string; title: string; updated: 
 /** The projects in the home folder, most recently changed first. */
 export function projects(): ProjectCard[] {
 	if (!existsSync(PROJECTS)) return [];
-	return readdirSync(PROJECTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => {
+	// Only folders whose names can be project ids; a broken video.json still lists the project, by its id.
+	return readdirSync(PROJECTS, { withFileTypes: true }).filter((d) => d.isDirectory() && /^[a-z0-9][a-z0-9-]*$/.test(d.name)).map((d) => {
 		const dir = join(PROJECTS, d.name);
-		const video = existsSync(join(dir, 'video.json')) ? (JSON.parse(readFileSync(join(dir, 'video.json'), 'utf8')) as { title?: string; shots?: unknown[] }) : {};
+		let video: { title?: string; shots?: unknown[] } = {};
+		try { if (existsSync(join(dir, 'video.json'))) video = JSON.parse(readFileSync(join(dir, 'video.json'), 'utf8')); } catch { /* listed, without a title */ }
 		const updated = Math.max(...KEPT.map((f) => join(dir, f)).filter(existsSync).map((f) => statSync(f).mtimeMs), statSync(dir).mtimeMs);
 		return { id: d.name, dir, title: video.title ?? d.name, updated: new Date(updated).toISOString(), shots: video.shots?.length ?? 0, versions: versions(dir).length };
 	}).sort((a, b) => b.updated.localeCompare(a.updated));
@@ -98,7 +113,12 @@ function openJobs(file: string): DatabaseSync {
 	mkdirSync(join(file, '..'), { recursive: true });
 	const db = new DatabaseSync(file);
 	db.exec(`create table if not exists jobs (id text primary key, command text not null, input text not null, status text not null, progress text, outcome text, created text not null, started text, finished text)`);
-	db.exec(`update jobs set status = 'queued', started = null, progress = null where status = 'running'`);
+	if (!(db.prepare('select name from pragma_table_info(?)').all('jobs') as { name: string }[]).some((c) => c.name === 'owner')) db.exec('alter table jobs add column owner integer');
+	// Jobs whose process is gone start again; one that another live server is running stays its own.
+	const alive = (pid: number | null) => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch (e) { return (e as NodeJS.ErrnoException).code === 'EPERM'; } };
+	for (const r of db.prepare(`select id, owner from jobs where status = 'running'`).all() as { id: string; owner: number | null }[]) {
+		if (r.owner !== process.pid && !alive(r.owner)) db.prepare(`update jobs set status = 'queued', started = null, progress = null, owner = null where id = ?`).run(r.id);
+	}
 	return db;
 }
 const asJob = (r: Row): Job => ({ ...r, input: JSON.parse(r.input), outcome: r.outcome === null ? null : JSON.parse(r.outcome) });
@@ -115,11 +135,12 @@ export class Queue {
 	constructor(run: (command: string, input: unknown, progress: (line: string) => void) => Promise<unknown>, file = join(HOME_DIR, 'mgs.db')) {
 		this.run = run;
 		this.db = openJobs(file);
+		void this.next(); // what the last server left queued
 	}
 
 	add(command: string, input: unknown): Job {
 		const row: Row = { id: randomUUID(), command, input: JSON.stringify(input ?? {}), status: 'queued', progress: null, outcome: null, created: new Date().toISOString(), started: null, finished: null };
-		this.db.prepare('insert into jobs values (:id, :command, :input, :status, :progress, :outcome, :created, :started, :finished)').run(row);
+		this.db.prepare('insert into jobs (id, command, input, status, progress, outcome, created, started, finished) values (:id, :command, :input, :status, :progress, :outcome, :created, :started, :finished)').run(row);
 		void this.next();
 		return asJob(row);
 	}
@@ -140,8 +161,9 @@ export class Queue {
 		const d = this.db;
 		const r = d.prepare(`select * from jobs where status = 'queued' order by created limit 1`).get() as Row | undefined;
 		if (!r) return;
+		// Taken only if still queued: another server sharing the database may have taken it first.
+		if (d.prepare(`update jobs set status = 'running', started = ?, owner = ? where id = ? and status = 'queued'`).run(new Date().toISOString(), process.pid, r.id).changes !== 1) return void this.next();
 		this.busy = true;
-		d.prepare(`update jobs set status = 'running', started = ? where id = ?`).run(new Date().toISOString(), r.id);
 		let outcome: unknown;
 		try {
 			outcome = await this.run(r.command, JSON.parse(r.input), (line) => d.prepare('update jobs set progress = ? where id = ?').run(line, r.id));

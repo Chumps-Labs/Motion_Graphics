@@ -167,7 +167,8 @@ export function PropShot({ tl, shot, t }: Props<TProp>) {
 	const [H, W] = [far * tan, far * tan * (f.w / f.h)];
 	const target = new THREE.Vector3(-(at.x - 0.5) * 2 * W, (at.y - 0.5) * 2 * H, 0);
 	const arrive = spring(t - 0.05, 0.8, 9);
-	const drop = spring(t - 0.05, 0.45, 11); // bounces as it lands
+	// It first touches down about 0.21 s into the spring: on `ready`, where the impact sound is.
+	const drop = spring(t - Math.max(0.05, shot.ready - 0.21), 0.45, 11); // bounces as it lands
 	const p = { turn: 0, y: 0, tilt: 0.12 };
 	if (shot.move === 'turn') p.turn = lerp(-0.9, 0.9, prog(t, 0, len, ease.move));
 	if (shot.move === 'spin') p.turn = (t / len) * Math.PI * 2;
@@ -187,7 +188,7 @@ export function PropShot({ tl, shot, t }: Props<TProp>) {
 					<meshBasicMaterial map={g.wall} toneMapped={false} />
 				</mesh>
 				<group position={[0, p.y, 0]} rotation={[p.tilt, p.turn, 0]}>
-					<Prop name={shot.prop} size={size} />
+					<Prop name={shot.prop} size={size} copy={`shot ${shot.id}`} />
 				</group>
 				<EffectComposer multisampling={4}>
 					<DepthOfField worldFocusDistance={far} worldFocusRange={2.5} bokehScale={2.5} />

@@ -8,6 +8,8 @@ import { Brand, compile, parseWith, Prop, Screens, SpecError, Video, checkRefere
 import { captureScreens } from './capture.ts';
 import { checkTimeline } from './check.ts';
 import { guide } from './guide.ts';
+import { propsOf } from './project.ts';
+import { stash } from './store.ts';
 
 export interface PlanOpts {
 	/** an OpenAI-compatible endpoint; the default is MGS_MODEL_URL, else the local model */
@@ -77,7 +79,7 @@ function repair(raw: unknown): string[] {
 }
 
 /** Every problem with a planned video: the schema, the names it uses, and the checks that need no browser. */
-function problemsWith(raw: unknown, brand: Brand, screens: ScreenMap): { video: Video | null; problems: string[] } {
+function problemsWith(raw: unknown, brand: Brand, screens: ScreenMap, props: string[] = []): { video: Video | null; problems: string[] } {
 	let video: Video;
 	try {
 		video = parseWith(Video, raw);
@@ -85,7 +87,7 @@ function problemsWith(raw: unknown, brand: Brand, screens: ScreenMap): { video: 
 		if (e instanceof SpecError) return { video: null, problems: e.problems.map((p) => `${p.path}: ${p.problem}${p.fix ? ` (fix: ${p.fix})` : ''}`) };
 		throw e;
 	}
-	const refs = checkReferences(video, screens);
+	const refs = checkReferences(video, screens, props); // a prop shot may name only a prop the project has
 	if (refs.length) return { video, problems: refs.map((p) => `${p.path}: ${p.problem}${p.fix ? ` (fix: ${p.fix})` : ''}`) };
 	if (video.shots.some((s) => s.type === 'custom' || s.type === 'clip')) return { video, problems: ['use only built-in shot types: no custom or clip shots'] };
 	const found = video.formats.flatMap((f) => checkTimeline(compile(video, f, { brand, screens })));
@@ -151,7 +153,7 @@ export async function plan(dir: string, o: PlanOpts = {}): Promise<PlanResult> {
 		try {
 			raw = jsonIn(answer);
 			repaired = repair(raw);
-			found = problemsWith(raw, brand, screens);
+			found = problemsWith(raw, brand, screens, Object.keys(propsOf(dir)));
 		} catch (e) {
 			raw = null;
 			found = { video: null, problems: [`the answer was not one JSON object: ${(e as Error).message}`] };
@@ -177,7 +179,8 @@ export async function plan(dir: string, o: PlanOpts = {}): Promise<PlanResult> {
  * Makes a prop with a model: from a line about what it should be, the props guide and the templates, to props/<name>.json,
  * held to the prop schema, with what's wrong sent back for a few rounds. Then look at it.
  */
-export async function makeProp(dir: string, name: string, about: string, o: PlanOpts = {}): Promise<{ written: string | null; rounds: { problems: string[] }[]; model: string; seconds: number }> {
+export async function makeProp(dir: string, name: string, about: string, o: PlanOpts & { force?: boolean } = {}): Promise<{ written: string | null; rounds: { problems: string[] }[]; model: string; seconds: number }> {
+	if (!o.force && existsSync(join(dir, 'props', `${name}.json`))) throw new SpecError([{ path: `props/${name}.json`, problem: 'is already there', fix: 'pick another name, or add --force to replace it (the old one is kept in history/files/)' }]);
 	const t0 = performance.now();
 	const url = (o.url ?? process.env.MGS_MODEL_URL ?? LOCAL).replace(/\/$/, '');
 	const key = o.key ?? process.env.MGS_MODEL_KEY;
@@ -213,6 +216,7 @@ export async function makeProp(dir: string, name: string, about: string, o: Plan
 	let written: string | null = null;
 	if (good && !o.dryRun) {
 		mkdirSync(join(dir, 'props'), { recursive: true });
+		stash(dir, `props/${name}.json`); // replaced only with --force, and kept
 		written = join(dir, 'props', `${name}.json`);
 		writeFileSync(written, `${JSON.stringify(good, null, 1)}\n`);
 	}

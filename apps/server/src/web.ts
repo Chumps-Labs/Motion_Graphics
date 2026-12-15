@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { SpecError, type Format } from '@mgs/spec';
 import { findRegions, importScreenshot, keep, preview, PROJECTS, projectCards, projectState, screenFromShot, setLogo, type ShotRegion } from '@mgs/studio';
-import { AUTH, handleApi, send } from './rest.ts';
+import { AUTH, fromHere, handleApi, send } from './rest.ts';
 
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.wav': 'audio/wav', '.md': 'text/markdown; charset=utf-8' };
 
@@ -20,6 +20,7 @@ const app = () => (script ??= build({ entryPoints: [fileURLToPath(import.meta.re
 
 /** One preview server per project; a new one replaces the old, so the preview ports (5101-5119) don't run out. */
 const previews = new Map<string, { url: string; close: () => void }>();
+const starting = new Map<string, Promise<void>>();
 
 /** An error with the HTTP status to answer with. */
 const httpError = (status: number, message: string) => Object.assign(new Error(message), { status });
@@ -93,21 +94,28 @@ async function handleWeb(req: IncomingMessage, res: ServerResponse, parts: strin
 		const s = await json(req) as { name: string; upload: string; regions: ShotRegion[] };
 		if (typeof s.name !== 'string' || !s.name.trim() || typeof s.upload !== 'string' || !/^uploads\/[a-z0-9-]+\.png$/.test(s.upload) || !Array.isArray(s.regions)) return send(res, 400, { error: 'name, upload (a picture in uploads/) and regions' });
 		keep(dir, `before adding the screen ${s.name}`);
-		return send(res, 200, screenFromShot(dir, s));
+		return send(res, 200, screenFromShot(dir, { ...s, replace: !!(s as { replace?: unknown }).replace }));
 	}
 	if (action === 'preview') {
 		const { format } = await json(req) as { format?: Format };
-		previews.get(id)?.close();
-		previews.delete(id);
-		// The first free preview port from 5101.
-		const p = await preview(dir, { format, port: 5101 });
-		previews.set(id, p);
+		// One at a time per project, so two quick clicks can't both start a server and leave one running.
+		const before = starting.get(id) ?? Promise.resolve();
+		const mine = before.then(async () => {
+			previews.get(id)?.close();
+			previews.delete(id);
+			const p = await preview(dir, { format, port: 5101 }); // the first free preview port from 5101
+			previews.set(id, p);
+			return p;
+		});
+		starting.set(id, mine.then(() => {}, () => {}));
+		const p = await mine;
 		return send(res, 200, { url: p.url, format: p.format, seconds: p.seconds });
 	}
 	return send(res, 404, { error: 'not found' });
 }
 
 async function handle(req: IncomingMessage, res: ServerResponse) {
+	if (!fromHere(req)) return send(res, 403, { error: 'only pages of this server, on this machine, may call it' });
 	if (AUTH.enabled && !AUTH.allows(req)) return send(res, 401, { error: 'not allowed' });
 	// A browser never sends ".." in a path; the URL parser would quietly climb out of /files/<project>/ with it.
 	if (/(^|[/\\])(\.|%2e){2}([/\\]|$)/i.test((req.url ?? '/').split('?')[0])) return send(res, 404, { error: 'not found' });

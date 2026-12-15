@@ -17,7 +17,7 @@ const base = `http://127.0.0.1:${PORT}`;
 
 /** A request sent as written: fetch would tidy away the "..". */
 const raw = (path: string, headers: Record<string, string | number> = {}, method = 'GET') => new Promise<{ status: number; headers: Record<string, unknown>; body: Buffer }>((ok, bad) => {
-	const req = request({ host: '127.0.0.1', port: PORT, path, method, headers }, (res) => {
+	const req = request({ host: '127.0.0.1', port: PORT, path, method, headers, agent: false }, (res) => {
 		const parts: Buffer[] = [];
 		res.on('data', (d: Buffer) => parts.push(d)).on('end', () => ok({ status: res.statusCode!, headers: res.headers, body: Buffer.concat(parts) })).on('error', bad);
 	});
@@ -123,4 +123,15 @@ test('the web server serves the app, its projects, uploads and files, and nothin
 		web.close();
 		rmSync(home, { recursive: true, force: true });
 	}
+});
+
+test('only pages of this server, addressed by its own name, may call it', async () => {
+	const web = await serveWeb(PORT);
+	try {
+		const other = await raw('/v1', { origin: 'https://evil.example' }, 'POST');
+		assert.equal(other.status, 403, 'a page on another site');
+		assert.equal((await raw('/web/projects', { host: 'rebound.example:5196' })).status, 403, 'a name rebound to this machine');
+		assert.equal((await raw('/web/projects', { origin: base })).status, 200, 'the app itself');
+		assert.equal((await raw('/web/projects')).status, 200, 'a program, which sends no Origin');
+	} finally { web.close(); }
 });

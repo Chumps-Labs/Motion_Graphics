@@ -49,3 +49,9 @@ test('a template is copied into a project, never over a prop already there unles
 		assert.throws(() => saveProp(dir, 'y', '{"about": "a test prop", "parts": []}'), SpecError);
 	} finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('a prop is held to a size a page can draw, and a path shape needs its path', () => {
+	const bomb = { about: 'too many copies', parts: [{ kind: 'group', around: { count: 60, radius: 1 }, parts: [{ kind: 'sphere', radius: 0.1, around: { count: 60, radius: 0.5 } }] }] };
+	assert.throws(() => parseWith(Prop, bomb), /pieces with its copies/);
+	assert.throws(() => parseWith(Prop, { about: 'an empty path', parts: [{ kind: 'shape', shape: 'path', size: 1 }] }), /needs its path/);
+});
