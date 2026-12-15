@@ -1,0 +1,390 @@
+[
+ {
+  "id": "treatment-first",
+  "trade": "story",
+  "when": [
+   "treatment",
+   "structure"
+  ],
+  "situation": "Before choosing any shot, with the brief in hand.",
+  "do": "Write the intent in four lines: the one feeling, the one thing the viewer must remember, the object, number or shape that travels through the film, and the hero moment. Judge every later choice against it.",
+  "why": "Pace, look, transitions and sound all need a direction to agree on; without one each shot is chosen on its own and the film becomes a list.",
+  "avoid": "A list of features in a row, each shot fine on its own, ending on a logo.",
+  "check": "The plan carries a treatment, and each shot says which line of it it serves.",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Start with the story\"",
+   "owner verdicts M2 and M3"
+  ]
+ },
+ {
+  "id": "one-thing-travels",
+  "trade": "story",
+  "when": [
+   "treatment",
+   "structure",
+   "transition"
+  ],
+  "situation": "Choosing what connects the shots.",
+  "do": "Pick one thing that is there at the start and means something else by the end: a number that grows, a shape that becomes the logo, a line that becomes a chart. Bring it back at least three times.",
+  "why": "A recurring element turns separate shots into one film and gives the ending a payoff the viewer has been carried toward.",
+  "avoid": "Shots that share nothing but the brand colours.",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Start with the story\"",
+   "owner: the Tallyport zipper (cells turning into teeth that lock) was the one move liked in the rebuild",
+   "docs/research/sheets/framer-framer-3-0-2026.md",
+   "docs/research/sheets/raycast-raycast-focus-2025.md"
+  ],
+  "examples": [
+   {
+    "film": "framer-framer-3-0-2026",
+    "at": "8.2 s",
+    "what": "a glowing bar that links the beats"
+   },
+   {
+    "film": "raycast-raycast-focus-2025",
+    "at": "11.9 and 26.2 s",
+    "what": "a red cursor motif that returns"
+   }
+  ]
+ },
+ {
+  "id": "arc-from-brief",
+  "trade": "story",
+  "when": [
+   "structure"
+  ],
+  "situation": "Choosing the film's shape.",
+  "do": "Pick a known arc from what the brief has: real screens suit a one-flow demo or a feature montage; a physical product suits a hero reveal; a product not yet out suits a teaser or a manifesto; a clear pain suits problem, turn, solution, proof, next step.",
+  "why": "Viewers read a familiar shape at once, so their attention goes to the product, not to working out what the film is doing.",
+  "avoid": "A shape that fights the material: a demo with no screens, a teaser that gives everything away.",
+  "harness": "planned: blueprints (M5.5 T3)",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/patterns.md arc tags",
+   "docs/research/sheets"
+  ]
+ },
+ {
+  "id": "show-the-product",
+  "trade": "story",
+  "when": [
+   "product",
+   "structure"
+  ],
+  "situation": "Deciding how much of the film shows the product itself.",
+  "do": "Show the real product early and often: working, close enough to read, doing the thing the brief promises. For software, the real screen; for objects, the object in light.",
+  "why": "In our research films, showing the product well was the strongest link to hype (rank correlation 0.57; 0.38 with channel size controlled), above the ending (0.41) and designed sound (0.45).",
+  "numbers": {
+   "hype correlation, product shown well": 0.57
+  },
+  "avoid": "A film of words about a product the viewer never sees.",
+  "check": "Share of the runtime with the product on screen.",
+  "evidence": "measured",
+  "sources": [
+   "docs/reports/phase-1-2-research.md finding 1",
+   "docs/research/hype-corpus.md"
+  ]
+ },
+ {
+  "id": "calm-not-fast",
+  "trade": "story",
+  "when": [
+   "pace"
+  ],
+  "situation": "Setting the overall pace.",
+  "do": "Hold shots about three seconds and let moments breathe; speed up only into the peak.",
+  "why": "Top films are calmer, not faster: longer shots and fewer cuts read as confidence; rapid cutting reads as a template.",
+  "numbers": {
+   "median shot s, top tier": 3.15,
+   "median shot s, bottom tier": 1.44,
+   "cuts per minute, top tier": 12.7,
+   "cuts per minute, bottom tier": 25.5
+  },
+  "examples": [
+   {
+    "film": "apple-airpods-pro-3-2025",
+    "what": "median shot 3.7 s, almost no speech"
+   },
+   {
+    "film": "notion-notion-3-0-agents-2025",
+    "what": "median shot 4.0 s, no speech"
+   },
+   {
+    "film": "teenage-engineering-op-1-field-2022",
+    "at": "15.4-21.9 s",
+    "what": "a six-and-a-half-second hero hold that lets the product speak"
+   }
+  ],
+  "avoid": "Frantic cutting from start to end, every shot under two seconds.",
+  "check": "Median shot length and cuts per minute against the top tier.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/craft.md section 0",
+   "docs/research/sheets/teenage-engineering-op-1-field-2022.md"
+  ]
+ },
+ {
+  "id": "hook-one-image",
+  "trade": "story",
+  "when": [
+   "hook"
+  ],
+  "situation": "The first three to five seconds.",
+  "do": "Open on one strong image that moves and develops (the product, a bold claim, the problem) and let it run before the first cut.",
+  "why": "The opening teaches the viewer how to watch; one confident image holds attention better than a burst of cuts.",
+  "numbers": {
+   "cuts in the first 5 s, top tier": 0,
+   "cuts in the first 5 s, middle and bottom": 1
+  },
+  "avoid": "A logo first, or a flurry of cuts before the viewer knows what the film is about.",
+  "check": "Time to the first cut.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/craft.md section 0",
+   "docs/research/sheets/the-browser-company-arc-1-0-2023.md",
+   "docs/research/sheets/framer-framer-3-0-2026.md",
+   "docs/research/sheets/apple-hello-macbook-neo-2026.md"
+  ],
+  "examples": [
+   {
+    "film": "the-browser-company-arc-1-0-2023",
+    "at": "0-3 s",
+    "what": "one continuous plane launch: motion in the first frame"
+   },
+   {
+    "film": "framer-framer-3-0-2026",
+    "at": "0-2.3 s",
+    "what": "a neon edge-light traces a UI panel out of a single line"
+   },
+   {
+    "film": "apple-hello-macbook-neo-2026",
+    "at": "0.38-1.0 s",
+    "what": "the laptop whips in, huge and blurred, and settles with its logo readable by about 0.67 s"
+   }
+  ]
+ },
+ {
+  "id": "peak-once",
+  "trade": "story",
+  "when": [
+   "peak",
+   "music"
+  ],
+  "situation": "Placing the biggest moment.",
+  "do": "Build to one peak, 60 to 80% of the way in, and put a short hush in picture and music just before it.",
+  "why": "Contrast makes the peak: a gap of near silence and stillness makes the hit land; a film at one energy has no moment anyone remembers.",
+  "numbers": {
+   "peak position share": [
+    0.6,
+    0.8
+   ],
+   "hush before the peak s": [
+    0.3,
+    0.75
+   ]
+  },
+  "avoid": "Every shot at the same energy, or the biggest moment in the first seconds.",
+  "harness": "music: hush and home in scene cues; planned: the director places them (T4)",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Craft rules\""
+  ]
+ },
+ {
+  "id": "rhythm-from-product",
+  "trade": "story",
+  "when": [
+   "pace",
+   "structure"
+  ],
+  "situation": "Deciding how many beats a section gets.",
+  "do": "Take the rhythm from the product: if it does eight checks, give each one a beat; if it has three features, three equal sections.",
+  "why": "Rhythm that comes from the subject feels inevitable; rhythm imposed from outside feels decorative.",
+  "avoid": "Arbitrary section lengths unrelated to what is shown.",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Start with the story\""
+  ]
+ },
+ {
+  "id": "end-resolves",
+  "trade": "story",
+  "when": [
+   "ending"
+  ],
+  "situation": "The last shots.",
+  "do": "Resolve: the logo settles from slightly small to full size, one next step in plain words, held long enough to read twice, the music landing on its home chord.",
+  "why": "The ending is what viewers act on; ending strength correlated 0.41 with hype in our films.",
+  "numbers": {
+   "logo scale start": [
+    0.88,
+    0.95
+   ],
+   "logo settle frames at 30 fps": [
+    10,
+    18
+   ],
+   "end card hold s, at least": 1.5
+  },
+  "avoid": "A cut to black, or a next step on screen too briefly to read.",
+  "harness": "end-card shot type",
+  "evidence": "measured",
+  "sources": [
+   "docs/reports/phase-1-2-research.md finding 1",
+   "craft.md T-10",
+   "docs/research/sheets/lovable-lovable-2-0-2025.md",
+   "docs/research/sheets/oura-ring-4-2024.md"
+  ],
+  "examples": [
+   {
+    "film": "lovable-lovable-2-0-2025",
+    "at": "76.5-77.5 s",
+    "what": "the heart becomes the wordmark"
+   },
+   {
+    "film": "oura-ring-4-2024",
+    "at": "26.1-27.6 s",
+    "what": "the ring settles as the tagline builds"
+   }
+  ]
+ },
+ {
+  "id": "show-the-invisible",
+  "trade": "story",
+  "when": [
+   "product",
+   "structure",
+   "treatment"
+  ],
+  "situation": "A feature that cannot be seen: noise cancellation, speed, an AI answer, security, heat.",
+  "do": "Give it a shape that acts: rings that seal a person off from noise, colour that shows heat leaving, a reply that comes into focus from a blur. One clear visual metaphor per feature, then show the real product with it.",
+  "why": "Viewers believe what they see happen; a stated benefit is forgotten, a visible one is understood in a second.",
+  "examples": [
+   {
+    "film": "apple-airpods-pro-3-2025",
+    "at": "9.7 s",
+    "what": "a dancer sealed in concentric rings: noise cancellation made visible"
+   },
+   {
+    "film": "apple-iphone-17-pro-2025",
+    "at": "17.6-19.2 s",
+    "what": "heat made visible"
+   },
+   {
+    "film": "linear-linear-agent-2026",
+    "at": "12.9-14.6 s",
+    "what": "the agent's reply resolves from blur to sharp"
+   }
+  ],
+  "avoid": "A feature named in words over an unrelated picture.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/apple-airpods-pro-3-2025.md",
+   "docs/research/sheets/apple-iphone-17-pro-2025.md",
+   "docs/research/sheets/linear-linear-agent-2026.md"
+  ]
+ },
+ {
+  "id": "prove-the-claim",
+  "trade": "story",
+  "when": [
+   "product",
+   "structure"
+  ],
+  "situation": "The brief makes a claim: faster, one place for everything, longer reach.",
+  "do": "Prove it in picture instead of stating it: run through the range, show the three sources in one panel, turn many choices into one card.",
+  "why": "A demonstration is evidence; a headline is an assertion. Top films let the picture make the claim and keep the words few.",
+  "examples": [
+   {
+    "film": "apple-iphone-17-pro-2025",
+    "at": "31.2-35.3 s",
+    "what": "a 13-200 mm zoom run proves the zoom claim"
+   },
+   {
+    "film": "notion-notion-3-0-agents-2025",
+    "at": "39.8-40.8 s",
+    "what": "the search panel shows work found across three sources"
+   },
+   {
+    "film": "openai-gpt-5-launch-2025",
+    "at": "0-3.7 s",
+    "what": "a model picker turns into one card: \"one model\" without ad copy"
+   }
+  ],
+  "avoid": "A claim in big type with nothing on screen to back it.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/apple-iphone-17-pro-2025.md",
+   "docs/research/sheets/notion-notion-3-0-agents-2025.md",
+   "docs/research/sheets/openai-gpt-5-launch-2025.md"
+  ]
+ },
+ {
+  "id": "bookend",
+  "trade": "story",
+  "when": [
+   "hook",
+   "ending",
+   "structure"
+  ],
+  "situation": "Deciding how the opening and the ending relate.",
+  "do": "Open and close on the same motif, changed by what happened in between: the same sound, shape or object.",
+  "why": "A return closes the loop and makes a short film feel complete and designed.",
+  "examples": [
+   {
+    "film": "apple-airpods-pro-3-2025",
+    "at": "0.1 and 40.8 s",
+    "what": "a heartbeat opens and closes the film"
+   },
+   {
+    "film": "the-browser-company-arc-1-0-2023",
+    "at": "0-3 and 21.2-25.2 s",
+    "what": "the plane returns for the version reveal"
+   }
+  ],
+  "avoid": "An ending unrelated to the opening.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/apple-airpods-pro-3-2025.md",
+   "docs/research/sheets/the-browser-company-arc-1-0-2023.md"
+  ]
+ },
+ {
+  "id": "hero-hold",
+  "trade": "story",
+  "when": [
+   "product",
+   "hold",
+   "peak"
+  ],
+  "situation": "The moment the product itself is shown at its best.",
+  "do": "Hold on it: a long, calm shot of the product, with only light or a slow camera moving, while the music carries.",
+  "why": "Confidence reads as quality; a product that has to keep moving to hold attention looks like it needs help.",
+  "numbers": {
+   "hero hold s": [
+    4,
+    7
+   ]
+  },
+  "examples": [
+   {
+    "film": "teenage-engineering-op-1-field-2022",
+    "at": "15.4-21.9 s",
+    "what": "a long hero hold that lets the product speak"
+   },
+   {
+    "film": "apple-hello-macbook-neo-2026",
+    "at": "6.7-8.3 s",
+    "what": "the hero hold after the lid opens"
+   }
+  ],
+  "avoid": "Cutting away from the product the moment it appears.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/teenage-engineering-op-1-field-2022.md",
+   "docs/research/sheets/apple-hello-macbook-neo-2026.md"
+  ]
+ }
+]

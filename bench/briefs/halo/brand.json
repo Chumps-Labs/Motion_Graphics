@@ -1,0 +1,14 @@
+{
+  "name": "Halo",
+  "logo": "logo.svg",
+  "colours": {
+    "primary": "#1F6F5C",
+    "accent": "#F2B544",
+    "ink": "#101614",
+    "paper": "#F5F1E8"
+  },
+  "fonts": {
+    "display": "Instrument Sans",
+    "body": "Inter"
+  }
+}

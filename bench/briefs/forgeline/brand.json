@@ -1,0 +1,14 @@
+{
+  "name": "Forgeline",
+  "logo": "logo.svg",
+  "colours": {
+    "primary": "#7C5CFF",
+    "accent": "#3DF5C4",
+    "ink": "#0B0B14",
+    "paper": "#F4F3FA"
+  },
+  "fonts": {
+    "display": "Instrument Sans",
+    "body": "JetBrains Mono"
+  }
+}

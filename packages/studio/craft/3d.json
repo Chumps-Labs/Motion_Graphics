@@ -1,0 +1,229 @@
+[
+ {
+  "id": "3d-where-it-earns",
+  "trade": "3d",
+  "when": [
+   "3d",
+   "product"
+  ],
+  "situation": "Deciding whether a moment is 3D.",
+  "do": "Use 3D for the hero look at a physical product or a device, or for an object that stands for the idea, once or twice a film; keep UI detail and type in 2D.",
+  "why": "The owner judged the mixed 2D and 3D film better than the all-2D one (2026-12-13); 3D everywhere loses its weight and slows the film.",
+  "avoid": "3D for its own sake, or 3D text where flat type reads better.",
+  "evidence": "owner",
+  "sources": [
+   "owner verdict 2026-12-13: \"The mixed one is better\"",
+   "docs/scenes.md \"2D or 3D\""
+  ]
+ },
+ {
+  "id": "three-point-light",
+  "trade": "3d",
+  "when": [
+   "light"
+  ],
+  "situation": "Lighting a product or prop.",
+  "do": "Key light from one side and above; a softer fill from the other side; a rim light behind to outline the edges against the background; an HDRI for reflections on glossy surfaces.",
+  "why": "Form reads from light and shadow; the rim separates the silhouette from the background, which is what makes renders look professional.",
+  "numbers": {
+   "fill strength share of key": [
+    0.3,
+    0.5
+   ]
+  },
+  "avoid": "Flat, even light from the front: the object looks like a cut-out.",
+  "harness": "device, prop and end-card 3D shots carry a studio rig",
+  "evidence": "practice",
+  "sources": [
+   "three-point lighting, standard practice in photography and 3D"
+  ]
+ },
+ {
+  "id": "light-sweep",
+  "trade": "3d",
+  "when": [
+   "light",
+   "hold"
+  ],
+  "situation": "Holding on a glossy product.",
+  "do": "Let a highlight travel slowly across the surface during the hold.",
+  "why": "A moving reflection proves the material is real and premium; it is the signature of product films.",
+  "avoid": "A static product in static light for seconds.",
+  "harness": "prop shot light sweep",
+  "evidence": "practice",
+  "sources": [
+   "product film practice"
+  ]
+ },
+ {
+  "id": "long-lens",
+  "trade": "3d",
+  "when": [
+   "camera",
+   "3d"
+  ],
+  "situation": "Choosing the 3D camera's field of view for a product.",
+  "do": "Frame products with a narrow field of view (a long lens), about 20 to 35 degrees; keep wide lenses for drama on purpose.",
+  "why": "Wide lenses distort close objects and make products look cheap; long lenses flatten and flatter.",
+  "numbers": {
+   "field of view degrees": [
+    20,
+    35
+   ]
+  },
+  "avoid": "A bulging, distorted product from a wide lens up close.",
+  "harness": "prop shot field of view 30 to 36 degrees",
+  "evidence": "practice",
+  "sources": [
+   "product photography practice"
+  ]
+ },
+ {
+  "id": "grounded",
+  "trade": "3d",
+  "when": [
+   "3d",
+   "light"
+  ],
+  "situation": "Placing an object in a scene.",
+  "do": "Ground it: a soft contact shadow, a plinth or a floor fading into a gradient wall.",
+  "why": "An object without a shadow floats and looks pasted in.",
+  "avoid": "Objects hanging in a flat colour with no shadow.",
+  "evidence": "practice",
+  "sources": [
+   "product rendering practice"
+  ]
+ },
+ {
+  "id": "few-materials",
+  "trade": "3d",
+  "when": [
+   "material"
+  ],
+  "situation": "Choosing materials for an object.",
+  "do": "Two or three materials an object, tinted by the brand, mixing glossy and matte so surfaces contrast.",
+  "why": "Contrast between surfaces describes the object; every surface shiny or every surface matte flattens it.",
+  "avoid": "Many materials fighting, or one material everywhere.",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Making 3D props\""
+  ]
+ },
+ {
+  "id": "depth-of-field",
+  "trade": "3d",
+  "when": [
+   "texture",
+   "camera"
+  ],
+  "situation": "Directing attention inside a 3D shot.",
+  "do": "Keep the subject sharp and let the background soften; pull focus to move attention.",
+  "why": "Focus is the camera's way of pointing.",
+  "avoid": "Everything equally sharp, or blur so strong the scene is mush.",
+  "harness": "3D shots use depth of field",
+  "evidence": "practice",
+  "sources": [
+   "cinematography practice",
+   "docs/research/sheets/apple-airpods-max-2-2026.md"
+  ],
+  "examples": [
+   {
+    "film": "apple-airpods-max-2-2026",
+    "at": "18.7-21.1 s",
+    "what": "the Crown macro: metal and mesh sharp, everything else soft"
+   }
+  ]
+ },
+ {
+  "id": "orbit-slowly",
+  "trade": "3d",
+  "when": [
+   "camera",
+   "3d"
+  ],
+  "situation": "Moving a 3D camera around an object.",
+  "do": "Orbit or dolly slowly with ease in and out, about 10 to 30 degrees over a shot.",
+  "why": "A slow move reveals form and feels expensive; fast spins look like a turntable test.",
+  "numbers": {
+   "orbit degrees over a shot": [
+    10,
+    30
+   ]
+  },
+  "avoid": "Full fast spins of a product.",
+  "evidence": "practice",
+  "sources": [
+   "product film practice",
+   "docs/research/sheets/apple-airpods-max-2-2026.md"
+  ],
+  "examples": [
+   {
+    "film": "apple-airpods-max-2-2026",
+    "at": "10.3-12.7 s and 18.7-21.1 s",
+    "what": "a quarter turn, then a slow orbit of the Crown with shallow depth of field"
+   }
+  ]
+ },
+ {
+  "id": "macro-detail",
+  "trade": "3d",
+  "when": [
+   "product",
+   "camera",
+   "3d",
+   "material"
+  ],
+  "situation": "Showing what a product is made of.",
+  "do": "Go in close: a macro of a key, a sensor, a material edge, with shallow focus and a slow drift.",
+  "why": "Detail is proof of quality; the close-up makes a viewer feel they could touch it.",
+  "examples": [
+   {
+    "film": "teenage-engineering-op-1-field-2022",
+    "at": "5.8-6.5 s",
+    "what": "macro of the icon keys with fine material rendering"
+   },
+   {
+    "film": "oura-ring-4-2024",
+    "at": "3.2-5.2 s",
+    "what": "the lit sensor macro"
+   },
+   {
+    "film": "nothing-phone-3-2025",
+    "at": "3.52 and 11.08 s",
+    "what": "crisp disc macros"
+   }
+  ],
+  "avoid": "Only ever showing the whole product from a distance.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/teenage-engineering-op-1-field-2022.md",
+   "docs/research/sheets/oura-ring-4-2024.md",
+   "docs/research/sheets/nothing-phone-3-2025.md",
+   "docs/research/sheets: 30 of 62 sheets show macros"
+  ]
+ },
+ {
+  "id": "raking-light",
+  "trade": "3d",
+  "when": [
+   "light",
+   "material"
+  ],
+  "situation": "Showing texture: brushed metal, wood grain, fabric, a matte finish.",
+  "do": "Light from a low angle across the surface so the texture throws tiny shadows; let the light travel.",
+  "why": "Front light flattens texture; light across the surface makes it read.",
+  "examples": [
+   {
+    "film": "nothing-phone-3-2025",
+    "at": "0.25-1.0 s",
+    "what": "a slide into a raking-light still life"
+   }
+  ],
+  "avoid": "Texture lit from the front, so it looks like a flat print.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/nothing-phone-3-2025.md",
+   "photography practice"
+  ]
+ }
+]

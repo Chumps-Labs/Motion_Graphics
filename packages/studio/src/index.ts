@@ -12,5 +12,6 @@ export * from './store.ts';
 export * from './library.ts';
 export * from './assets.ts';
 export * from './props.ts';
+export * from './craft.ts';
 export * from './screenshot.ts';
 export * from './webstate.ts';

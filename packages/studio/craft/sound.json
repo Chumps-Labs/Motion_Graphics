@@ -1,0 +1,62 @@
+[
+ {
+  "id": "sound-has-a-cause",
+  "trade": "sound",
+  "when": [
+   "sound"
+  ],
+  "situation": "Adding effects.",
+  "do": "Give every effect a visible cause; few and exact; recordings beat synthetic tones.",
+  "why": "Sound that matches what is seen makes the picture feel physical; sound without a cause is clutter.",
+  "avoid": "Whooshes on every cut whether anything moves or not.",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Craft rules\""
+  ]
+ },
+ {
+  "id": "beat-sync-is-polish",
+  "trade": "sound",
+  "when": [
+   "music",
+   "pace"
+  ],
+  "situation": "Locking cuts to the beat.",
+  "do": "Land reveals, the logo and the next step on downbeats, but do not cut everything to the beat.",
+  "why": "In our films beat-locked cutting did not separate the tiers (lift 1.07, 1.03, 0.95 against 1.0 for chance): it is polish, not what makes a film good.",
+  "numbers": {
+   "beat lock lift, top": 1.07,
+   "middle": 1.03,
+   "bottom": 0.95
+  },
+  "avoid": "A film that is only a beat-cut montage.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/craft.md section 0",
+   "craft.md B-3"
+  ]
+ },
+ {
+  "id": "loudness",
+  "trade": "sound",
+  "when": [
+   "music",
+   "sound"
+  ],
+  "situation": "Mixing levels.",
+  "do": "Deliver at -14 LUFS integrated, peaks at most -1 dBTP; our research films sat quieter, around -19.",
+  "why": "Platforms normalise loudness; a mix made for it sounds full without distortion.",
+  "numbers": {
+   "target LUFS": -14,
+   "true peak dBTP, at most": -1,
+   "research median LUFS": -19
+  },
+  "avoid": "Clipping, or a mix so quiet it seems broken.",
+  "harness": "the mix targets -14 LUFS",
+  "evidence": "official",
+  "sources": [
+   "craft.md B-7",
+   "docs/research/craft.md section 0"
+  ]
+ }
+]

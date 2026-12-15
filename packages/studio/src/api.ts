@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { z } from 'zod';
-import { Format, SpecError } from '@mgs/spec';
+import { DECISIONS, Format, SpecError, type Decision } from '@mgs/spec';
 import type { Gl } from '@mgs/engine';
 import { captureUrl } from './capture-url.ts';
 import type { Finding } from './check.ts';
@@ -17,6 +17,7 @@ import { keep, KEPT, newId, projectDir, projects, PROJECTS, restore, save, versi
 import { KINDS, search as searchLibrary } from './library.ts';
 import { assetReport, useAsset } from './assets.ts';
 import { look, propFrom, templates } from './props.ts';
+import { craftFor, craftGuide } from './craft.ts';
 import { findRegions, importScreenshot, screenFromShot, type ShotRegion } from './screenshot.ts';
 
 export interface Result { data: unknown; text: string; /** 0 done, 1 the project has problems */ code: 0 | 1 }
@@ -301,6 +302,18 @@ COMMANDS.push(
 		run: async (i) => {
 			const r = assetReport(projectDir(i.project));
 			return { data: r, text: [...(r.assets.length ? r.assets.map((a) => `${a.name.padEnd(16)} ${a.ref}  [${a.source ?? '?'}, ${a.licence}]`) : ['no library assets: mgs library <words>, then mgs use']), ...(r.credits.length ? ['', 'Credits the video owes (put them in the post or the description):', ...r.credits.map((x) => `  ${x}`)] : [])].join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'craft', summary: 'what top editors and motion designers do at one decision, and why: transition, pace, entrance, camera, light...', args: ['decisions'],
+		input: z.strictObject({ decisions: z.string().optional().describe(`one decision, or several joined by commas: ${Object.entries(DECISIONS).map(([k, v]) => `${k} (${v})`).join('; ')}`), sources: z.boolean().optional().describe('say where each entry comes from') }),
+		run: async (i) => {
+			const asked = (i.decisions ?? '').split(/[\s,]+/).filter(Boolean);
+			const unknown = asked.filter((d) => !(d in DECISIONS));
+			if (unknown.length) throw new SpecError([{ path: 'decisions', problem: `no decision called ${unknown.join(', ')}`, fix: `use: ${Object.keys(DECISIONS).join(', ')}` }]);
+			const decisions = (asked.length ? asked : Object.keys(DECISIONS)) as Decision[];
+			const entries = craftFor(...decisions);
+			return { data: { decisions, entries }, text: craftGuide(decisions, { sources: i.sources }), code: 0 };
 		},
 	}),
 	command({

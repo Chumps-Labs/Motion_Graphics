@@ -1,0 +1,258 @@
+[
+ {
+  "id": "cut-on-action",
+  "trade": "editing",
+  "when": [
+   "transition"
+  ],
+  "situation": "Where exactly to cut between two shots.",
+  "do": "Cut in the middle of a movement, with what leaves and what arrives moving the same way at the same speed: growing answered by growing, a move to the left continued to the left.",
+  "why": "Motion across the cut carries the eye over it, so the viewer feels one continuous flow instead of a reset.",
+  "avoid": "Cutting from a still frame to a still frame, or reversing direction at every cut.",
+  "check": "Speed and direction just before and just after each cut.",
+  "evidence": "practice",
+  "sources": [
+   "Walter Murch, In the Blink of an Eye (eye-trace and rhythm)",
+   "docs/scenes.md \"Craft rules\""
+  ]
+ },
+ {
+  "id": "match-cut",
+  "trade": "editing",
+  "when": [
+   "transition"
+  ],
+  "situation": "Two shots with a shape, position or colour in common.",
+  "do": "Make the cut on the shared element: a button grows into the next background; a number on the page becomes the giant number; a circle becomes the lens.",
+  "why": "The viewer's eye is already where the next shot needs it, so the change reads as a transformation rather than a new picture.",
+  "avoid": "Every shot starting from a fresh, unrelated layout.",
+  "evidence": "practice",
+  "sources": [
+   "Walter Murch, In the Blink of an Eye",
+   "docs/scenes.md \"Craft rules\"",
+   "docs/research/sheets/apple-iphone-17-pro-2025.md",
+   "docs/research/sheets/apple-airpods-pro-3-2025.md",
+   "docs/research/sheets/anthropic-keep-thinking-brand-2025.md"
+  ],
+  "examples": [
+   {
+    "film": "apple-iphone-17-pro-2025",
+    "at": "10.9-13.4 s",
+    "what": "durability told in match cuts; 9 match cuts in 60 s, six of them at 32.2-33.7 s"
+   },
+   {
+    "film": "apple-airpods-pro-3-2025",
+    "at": "6.7-7.5 s",
+    "what": "silhouette buds in a heart-like V snap to lit, cut on the shape"
+   },
+   {
+    "film": "anthropic-keep-thinking-brand-2025",
+    "at": "2.72 s and 71-76 s",
+    "what": "a letter-position match cut; the word \"Keep\" held in place across cuts"
+   }
+  ]
+ },
+ {
+  "id": "eye-trace",
+  "trade": "editing",
+  "when": [
+   "transition",
+   "camera"
+  ],
+  "situation": "Placing the point of interest in the next shot.",
+  "do": "Put the next shot's point of interest near where the last shot left the eye, or move it there in the first half second.",
+  "why": "Murch ranks a cut's qualities as emotion, story, rhythm, then eye-trace, then the picture plane and 3D space: after feeling and meaning, what matters most is where the eye is.",
+  "avoid": "Each shot's subject in a different corner, so the eye hunts after every cut.",
+  "evidence": "practice",
+  "sources": [
+   "Walter Murch, In the Blink of an Eye (the rule of six)"
+  ]
+ },
+ {
+  "id": "transition-by-energy",
+  "trade": "editing",
+  "when": [
+   "transition"
+  ],
+  "situation": "Choosing a transition type.",
+  "do": "Use the hard cut for most changes; a push or wipe to change chapter; a whip or zoom-through only at energy peaks, and rarely. Keep one transition family for the film.",
+  "why": "A transition is punctuation: used everywhere it stops meaning anything and the film looks like a template.",
+  "numbers": {
+   "mask wipe s": [
+    0.5,
+    0.9
+   ],
+   "push s": 0.33,
+   "whip or zoom-through s": [
+    0.25,
+    0.4
+   ]
+  },
+  "avoid": "A different flashy transition at every cut.",
+  "evidence": "practice",
+  "sources": [
+   "craft.md T-9",
+   "docs/research/sheets/apple-iphone-17-pro-2025.md",
+   "docs/research/sheets/cardboard-yc-w26-launch-2026.md"
+  ],
+  "examples": [
+   {
+    "film": "apple-iphone-17-pro-2025",
+    "at": "whole film",
+    "what": "34 hard cuts, 9 of them match cuts, 11 fades through black, no whips or zoom-throughs"
+   },
+   {
+    "film": "cardboard-yc-w26-launch-2026",
+    "at": "whole film",
+    "what": "34 hard cuts, 3 match cuts, no wipes or dissolves"
+   }
+  ]
+ },
+ {
+  "id": "vary-lengths",
+  "trade": "editing",
+  "when": [
+   "pace"
+  ],
+  "situation": "Setting each shot's length.",
+  "do": "Vary lengths on musical phrases: mostly 4 and 8 beats, 2 in a build, single beats only in the last run into the peak; follow a long shot with shorter ones and the reverse.",
+  "why": "Equal lengths make a metronome the viewer stops noticing; varied lengths make rhythm and tell the viewer what matters.",
+  "avoid": "Every shot the same length, such as nine shots of six beats.",
+  "check": "How many different lengths a film uses, and the longest run of equal lengths.",
+  "harness": "planned: the director (T4)",
+  "evidence": "practice",
+  "sources": [
+   "craft.md B-4"
+  ]
+ },
+ {
+  "id": "two-of-a-kind",
+  "trade": "editing",
+  "when": [
+   "structure",
+   "pace"
+  ],
+  "situation": "Choosing the next shot's kind.",
+  "do": "Allow at most two shots of the same kind in a row; alternate words, the product, numbers and 3D so each shot is a change.",
+  "why": "A change of kind is a change of picture; runs of the same kind become a slideshow however good each shot is.",
+  "avoid": "Seven statement shots out of nine, as the local model planned for Ledgerly on 2026-12-15.",
+  "check": "The longest run of one shot type.",
+  "harness": "planned: the director (T4)",
+  "evidence": "practice",
+  "sources": [
+   "bench round 0"
+  ]
+ },
+ {
+  "id": "first-motion-after-cut",
+  "trade": "editing",
+  "when": [
+   "transition",
+   "entrance"
+  ],
+  "situation": "The first moments of a new shot.",
+  "do": "Start motion within 0.1 to 0.3 s of the cut and have the hero element visible by 0.5 s.",
+  "why": "A pause after a cut reads as a mistake; quick motion confirms the cut was meant.",
+  "numbers": {
+   "first motion after a cut s": [
+    0.1,
+    0.3
+   ],
+   "hero visible by s": 0.5
+  },
+  "avoid": "A new shot that sits empty before anything happens.",
+  "evidence": "practice",
+  "sources": [
+   "craft.md T-4"
+  ]
+ },
+ {
+  "id": "sound-leads-picture",
+  "trade": "editing",
+  "when": [
+   "transition",
+   "sound"
+  ],
+  "situation": "Joining sound to a cut.",
+  "do": "Let the next shot's sound arrive a few frames before its picture (a J-cut), and peak a whoosh on the cut itself.",
+  "why": "Hearing the next moment first pulls the viewer across the cut.",
+  "numbers": {
+   "sound lead frames": [
+    2,
+    6
+   ]
+  },
+  "avoid": "Sound and picture changing on exactly the same frame, every time.",
+  "harness": "cue timing: whoosh peaks on the cut",
+  "evidence": "practice",
+  "sources": [
+   "craft.md B-5"
+  ]
+ },
+ {
+  "id": "carry-over",
+  "trade": "editing",
+  "when": [
+   "transition",
+   "structure"
+  ],
+  "situation": "Linking two beats that show different things.",
+  "do": "Carry one element across the cut and let it become part of the next shot: a pill becomes the chat box, a bar links the beats, a word stays put while the picture changes.",
+  "why": "The carried element is a thread the eye holds while everything else changes, so the film flows instead of restarting.",
+  "examples": [
+   {
+    "film": "lovable-lovable-2-0-2025",
+    "at": "23.9-28.9 s",
+    "what": "the pill carries over into the chat box"
+   },
+   {
+    "film": "anthropic-keep-thinking-brand-2025",
+    "at": "71-76 s",
+    "what": "\"Keep\" anchored across cuts"
+   }
+  ],
+  "avoid": "Every beat building its picture from nothing.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/lovable-lovable-2-0-2025.md",
+   "docs/research/sheets/anthropic-keep-thinking-brand-2025.md"
+  ]
+ },
+ {
+  "id": "contrast-turn",
+  "trade": "editing",
+  "when": [
+   "peak",
+   "colour",
+   "pace",
+   "structure"
+  ],
+  "situation": "The film turns: problem to solution, tension to release, the montage to the payoff.",
+  "do": "Mark the turn with a hard change in one dimension: dark to bright, white to colour, a storm of cuts to one slow reveal, noise to quiet.",
+  "why": "Change is what the eye and ear notice; a turn with no contrast is not felt.",
+  "examples": [
+   {
+    "film": "the-browser-company-arc-1-0-2023",
+    "at": "8.9, 14.2 and 25.2 s",
+    "what": "black \"everything\" and \"nothing\" cards, then a jump to bright colour and the real UI"
+   },
+   {
+    "film": "openai-gpt-5-launch-2025",
+    "at": "50.4-60 s",
+    "what": "the montage lands hard after all the white"
+   },
+   {
+    "film": "raycast-raycast-focus-2025",
+    "at": "28.8-44 s",
+    "what": "a storm of cuts, then a fade to dark and a slow light reveal as the release"
+   }
+  ],
+  "avoid": "A turn played at the same brightness, colour and pace as what came before.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/the-browser-company-arc-1-0-2023.md",
+   "docs/research/sheets/openai-gpt-5-launch-2025.md",
+   "docs/research/sheets/raycast-raycast-focus-2025.md"
+  ]
+ }
+]

@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { Brand, Prop, PROP_KINDS, PropMaterial, Screens, Shot, Video } from '@mgs/spec';
 import { COMMANDS } from './api.ts';
 import { templates } from './props.ts';
+import { craftGuide } from './craft.ts';
 
 export const TOPICS = ['spec', '3d', 'scenes', 'assets', 'props', 'craft', 'checks', 'all'] as const;
 export type Topic = (typeof TOPICS)[number];
@@ -211,7 +212,7 @@ export function guide(topic?: Topic): string {
 		case 'assets': return chapters('The asset library');
 		case 'props': return props();
 		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
-		case 'craft': return chapters('Start with the story', 'Craft rules', 'Every format');
+		case 'craft': return ['# The craft: what top editors and motion designers do, and why', '', 'Each entry is one decision: when it applies, what top artists do, why, the numbers, and the mistake to avoid. `mgs craft <decision>` gives only the entries for one decision.', '', craftGuide(), '', chapters('Every format')].join('\n');
 		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
 		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
 	}

@@ -1,0 +1,335 @@
+[
+ {
+  "id": "ease-arrive-and-leave",
+  "trade": "motion",
+  "when": [
+   "entrance",
+   "exit"
+  ],
+  "situation": "Any element arriving or leaving.",
+  "do": "Arrivals decelerate (fast in, gentle settle); exits accelerate away and are shorter than the entrance. Never move at constant speed.",
+  "why": "Real objects have mass: they slow down to stop and speed up to go. Linear motion looks mechanical at once.",
+  "numbers": {
+   "enter curve": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+   "exit curve": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+   "exit share of entrance": [
+    0.6,
+    0.8
+   ]
+  },
+  "avoid": "Linear moves, or exits as long as entrances.",
+  "check": "Speed curves per element: no flat (linear) segments in arrivals.",
+  "harness": "ease.enter, ease.exit in the toolkit; built into every shot type",
+  "evidence": "official",
+  "sources": [
+   "craft.md E-1, E-2, T-2",
+   "Material Design 3 motion tokens"
+  ]
+ },
+ {
+  "id": "entrance-duration",
+  "trade": "motion",
+  "when": [
+   "entrance"
+  ],
+  "situation": "How long an arrival takes.",
+  "do": "An element arrives in 0.3 to 0.6 s; urgent ones faster, premium ones slower; small UI feedback in about 0.1 s.",
+  "why": "Too fast and it is missed; too slow and the film drags.",
+  "numbers": {
+   "entrance s": [
+    0.3,
+    0.6
+   ],
+   "urgent s": [
+    0.15,
+    0.3
+   ],
+   "premium s": [
+    0.5,
+    0.8
+   ]
+  },
+  "avoid": "Every entrance one length regardless of what arrives.",
+  "evidence": "practice",
+  "sources": [
+   "craft.md T-1"
+  ]
+ },
+ {
+  "id": "stagger-never-together",
+  "trade": "motion",
+  "when": [
+   "entrance",
+   "text"
+  ],
+  "situation": "Several elements arriving together.",
+  "do": "Offset them: letters 15 to 25 ms apart, words 30 to 60 ms, list items 60 to 100 ms, the whole group within half a second; over nine items, one wipe.",
+  "why": "Overlapping action is how animators make a group feel alive and lead the eye in reading order; things starting on one frame look like a slide.",
+  "numbers": {
+   "letters ms": [
+    15,
+    25
+   ],
+   "words ms": [
+    30,
+    60
+   ],
+   "list items ms": [
+    60,
+    100
+   ],
+   "group total s, at most": 0.5
+  },
+  "avoid": "Everything popping on at once.",
+  "check": "Elements that start moving on the same frame.",
+  "evidence": "practice",
+  "sources": [
+   "craft.md T-6",
+   "Thomas and Johnston, The Illusion of Life: overlapping action"
+  ]
+ },
+ {
+  "id": "anticipation",
+  "trade": "motion",
+  "when": [
+   "entrance",
+   "camera"
+  ],
+  "situation": "Before a big or fast move.",
+  "do": "Add a small move the other way first: two to four frames, a few percent of the move.",
+  "why": "Anticipation tells the eye where to look before the move happens, so fast motion stays readable.",
+  "numbers": {
+   "anticipation frames": [
+    2,
+    4
+   ]
+  },
+  "avoid": "Big moves that start from nothing, too sudden to follow.",
+  "evidence": "practice",
+  "sources": [
+   "craft.md T-11",
+   "Thomas and Johnston, The Illusion of Life: anticipation"
+  ]
+ },
+ {
+  "id": "settle-by-tone",
+  "trade": "motion",
+  "when": [
+   "entrance",
+   "exit"
+  ],
+  "situation": "How a moving thing comes to rest.",
+  "do": "Let position and scale overshoot a little and settle, by tone: corporate at most 2%, SaaS 4 to 7%, playful up to 10%. Never overshoot opacity, numbers, bars or blocks of text.",
+  "why": "Follow-through gives weight; too much bounce looks cheap, none looks stiff.",
+  "numbers": {
+   "overshoot corporate": 0.02,
+   "overshoot saas": [
+    0.04,
+    0.07
+   ],
+   "overshoot playful": 0.1
+  },
+  "avoid": "Springs left at loose defaults that wobble 16%, or text that bounces.",
+  "evidence": "practice",
+  "sources": [
+   "craft.md S-1, S-2, S-3",
+   "Thomas and Johnston, The Illusion of Life: follow-through"
+  ]
+ },
+ {
+  "id": "move-on-arcs",
+  "trade": "motion",
+  "when": [
+   "entrance",
+   "camera",
+   "3d"
+  ],
+  "situation": "Paths of moving objects and cameras.",
+  "do": "Move along gentle arcs, not straight lines, especially for objects that travel far and for 3D cameras.",
+  "why": "Living things and thrown objects move in arcs; straight paths read as machine-made.",
+  "avoid": "Objects sliding in dead-straight lines across the frame.",
+  "evidence": "practice",
+  "sources": [
+   "Thomas and Johnston, The Illusion of Life: arcs"
+  ]
+ },
+ {
+  "id": "title-then-still",
+  "trade": "motion",
+  "when": [
+   "hold",
+   "text"
+  ],
+  "situation": "While a title is on screen.",
+  "do": "A title arrives, then stands still until it leaves; the motion moves on to something else (a picture behind it may push in slowly).",
+  "why": "Moving text is harder to read; stillness after arrival gives the eye time to take it in.",
+  "numbers": {
+   "push-in on pictures during a hold": [
+    1.04,
+    1.08
+   ]
+  },
+  "avoid": "Slowly zooming or drifting titles.",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Craft rules\"",
+   "craft.md T-8"
+  ]
+ },
+ {
+  "id": "secondary-motion",
+  "trade": "motion",
+  "when": [
+   "hold",
+   "camera",
+   "texture"
+  ],
+  "situation": "Giving a shot depth while its main thing moves.",
+  "do": "Let a second layer respond: a background moving slower (parallax), a shadow that follows, a highlight that sweeps; always quieter than the main move.",
+  "why": "Secondary motion makes a flat picture feel like a space and keeps holds alive without moving the text.",
+  "numbers": {
+   "background parallax speed share": [
+    0.2,
+    0.5
+   ]
+  },
+  "avoid": "Everything in one plane, or a background that moves as much as the subject.",
+  "evidence": "practice",
+  "sources": [
+   "Thomas and Johnston, The Illusion of Life: secondary action",
+   "docs/research/sheets/apple-airpods-max-2-2026.md"
+  ],
+  "examples": [
+   {
+    "film": "apple-airpods-max-2-2026",
+    "at": "6.6-9.1 s",
+    "what": "a macro drift of about 3% of the frame width under a held shot"
+   }
+  ]
+ },
+ {
+  "id": "one-focus",
+  "trade": "motion",
+  "when": [
+   "hold",
+   "camera",
+   "entrance"
+  ],
+  "situation": "How many things move at once.",
+  "do": "Give each moment one main motion; others are small, slow or still.",
+  "why": "The eye can follow one thing; competing motion makes the viewer miss the point.",
+  "avoid": "Several large moves at once in different directions.",
+  "check": "Number of large moves at the same time.",
+  "evidence": "practice",
+  "sources": [
+   "Walter Murch, In the Blink of an Eye (eye-trace)"
+  ]
+ },
+ {
+  "id": "camera-with-weight",
+  "trade": "motion",
+  "when": [
+   "camera"
+  ],
+  "situation": "Camera moves and UI zooms.",
+  "do": "Ease camera moves in and out; push in 4 to 8% over a hold; zoom into a UI region 1.5 to 2 times, at most 2.8, starting just before the action and holding at least 1.2 s.",
+  "why": "A camera has mass; easing both ends makes it feel operated, not jerked.",
+  "numbers": {
+   "ui zoom": [
+    1.5,
+    2
+   ],
+   "ui zoom at most": 2.8,
+   "zoom s": "0.6 + 0.55 ln(zoom)",
+   "hold after zoom s, at least": 1.2
+  },
+  "avoid": "Camera snaps, or slow zooms of a still screenshot passed off as the product working.",
+  "harness": "ui shot zooms",
+  "evidence": "practice",
+  "sources": [
+   "craft.md E-4, T-7, T-8"
+  ]
+ },
+ {
+  "id": "never-static",
+  "trade": "motion",
+  "when": [
+   "hold"
+  ],
+  "situation": "A shot with time left over.",
+  "do": "Nothing stays on screen over three seconds without a change; if a shot has time left, it needs more story, not a floating loop.",
+  "why": "Viewers decide in moments whether to keep watching; dead air loses them.",
+  "numbers": {
+   "longest still s": 3
+  },
+  "avoid": "A long hold on an unchanging frame, or a meaningless loop to fill time.",
+  "check": "Longest stretch with no change on screen.",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Craft rules\""
+  ]
+ },
+ {
+  "id": "vary-entrances",
+  "trade": "motion",
+  "when": [
+   "entrance"
+  ],
+  "situation": "Choosing how each title arrives.",
+  "do": "Vary entrances across the film (rise, blur, ink, waterfall, slam), keeping one family per style.",
+  "why": "The same entrance everywhere is the quickest sign a film was generated.",
+  "avoid": "Every title rising in the same way.",
+  "check": "The most used entrance's share.",
+  "evidence": "practice",
+  "sources": [
+   "docs/scenes.md \"Craft rules\""
+  ]
+ },
+ {
+  "id": "motion-blur",
+  "trade": "motion",
+  "when": [
+   "texture",
+   "camera"
+  ],
+  "situation": "Fast moves, whips and camera moves.",
+  "do": "Blur fast motion as a 180 degree shutter would, and leave still text and fades sharp.",
+  "why": "Our eyes expect blur on fast motion; without it fast moves strobe.",
+  "avoid": "Strobing fast moves, or blur on still text.",
+  "harness": "the engine adds motion blur automatically",
+  "evidence": "practice",
+  "sources": [
+   "craft.md F-3"
+  ]
+ },
+ {
+  "id": "pull-back-reveal",
+  "trade": "motion",
+  "when": [
+   "camera",
+   "peak",
+   "product"
+  ],
+  "situation": "After details, showing the whole or the scale.",
+  "do": "Pull the camera back to reveal the full picture: the whole app around the detail, a wall of agents, the product whole after its macros.",
+  "why": "Going from detail to whole gives the viewer the context in one move and feels like an arrival.",
+  "examples": [
+   {
+    "film": "notion-notion-3-0-agents-2025",
+    "at": "77-80 s",
+    "what": "a pull-back to a wall of agents"
+   },
+   {
+    "film": "linear-linear-agent-2026",
+    "at": "35.1 s",
+    "what": "a zoom out to the full app with its side panel"
+   }
+  ],
+  "avoid": "Staying close throughout, so the viewer never sees the whole.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/notion-notion-3-0-agents-2025.md",
+   "docs/research/sheets/linear-linear-agent-2026.md"
+  ]
+ }
+]

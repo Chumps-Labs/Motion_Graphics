@@ -1,0 +1,14 @@
+{
+  "name": "Tandem",
+  "logo": "logo.svg",
+  "colours": {
+    "primary": "#FF5A5F",
+    "accent": "#FFD166",
+    "ink": "#1B1230",
+    "paper": "#FFF6F0"
+  },
+  "fonts": {
+    "display": "Instrument Sans",
+    "body": "Inter"
+  }
+}

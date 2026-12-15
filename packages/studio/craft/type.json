@@ -1,0 +1,94 @@
+[
+ {
+  "id": "words-per-card",
+  "trade": "type",
+  "when": [
+   "text"
+  ],
+  "situation": "How many words a title shows.",
+  "do": "Three to seven words a card, at most six a line, one line at a time; no full stop; emphasise one word.",
+  "why": "A viewer reads a card in a glance; more words become reading, and reading loses the motion.",
+  "numbers": {
+   "words a card": [
+    3,
+    7
+   ],
+   "words a line, at most": 6
+  },
+  "avoid": "Sentences on screen.",
+  "check": "Words per line and per card.",
+  "evidence": "practice",
+  "sources": [
+   "craft.md Y-2",
+   "docs/scenes.md \"Craft rules\""
+  ]
+ },
+ {
+  "id": "reading-time",
+  "trade": "type",
+  "when": [
+   "text",
+   "pace"
+  ],
+  "situation": "How long words stay up.",
+  "do": "Hold text at least max(0.83 s, 0.343 s a word, characters / 20 s), plus its entrance.",
+  "why": "Text gone before it is read is worse than no text.",
+  "avoid": "Words cut away mid-read.",
+  "check": "Reading time per text (built in).",
+  "harness": "mgs check: reading time",
+  "evidence": "official",
+  "sources": [
+   "craft.md T-5 (BBC subtitle speeds, Netflix timed text)"
+  ]
+ },
+ {
+  "id": "type-size-by-format",
+  "trade": "type",
+  "when": [
+   "text"
+  ],
+  "situation": "How big headlines are.",
+  "do": "Headlines 8 to 12% of the frame height in 16:9 and square, 7 to 10% in 9:16; never under the minimum legible size.",
+  "why": "Big type reads on a phone in a feed; small type is noise.",
+  "numbers": {
+   "headline share of height 16:9": [
+    0.08,
+    0.12
+   ],
+   "headline share of height 9:16": [
+    0.07,
+    0.1
+   ],
+   "minimum px 16:9": 32,
+   "minimum px 9:16": 48
+  },
+  "avoid": "Desktop-sized type in a vertical video.",
+  "evidence": "practice",
+  "sources": [
+   "craft.md section 7"
+  ]
+ },
+ {
+  "id": "type-frames-product",
+  "trade": "type",
+  "when": [
+   "text",
+   "product"
+  ],
+  "situation": "Words and the product on screen together.",
+  "do": "Let the product hold the centre and the words frame it: a word each side, a short line beside or under it, never across it.",
+  "why": "The product stays the subject; the words label it rather than compete with it.",
+  "examples": [
+   {
+    "film": "apple-airpods-pro-3-2025",
+    "at": "28.2-32 s",
+    "what": "translation told by one word each side of the bud"
+   }
+  ],
+  "avoid": "A headline laid over the product, hiding it.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/apple-airpods-pro-3-2025.md"
+  ]
+ }
+]
