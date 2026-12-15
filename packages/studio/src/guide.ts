@@ -53,6 +53,7 @@ const EXAMPLES: Record<string, object> = {
 	code: { id: 'diff', type: 'code', beats: 8, file: 'deploy.yml', before: 'steps:\n  - run: npm test\n  - run: npm run deploy', after: 'steps:\n  - run: npm test\n  - run: lastgood check\n  - run: npm run deploy', caption: 'One line *guards it*' },
 	device: { id: 'hero', type: 'device', beats: 8, screen: 'closed', device: 'laptop', move: 'open', lines: ['Bank, bills,', 'ledger.', '*One place.*'] },
 	'end-card': { id: 'end', type: 'end-card', beats: 8, cta: 'Try it at tallyport.example', tagline: 'Month-end, minus the month', look: '3d' },
+	prop: { id: 'win', type: 'prop', beats: 8, prop: 'trophy', move: 'rise', lines: ['Month closed,', '*first try*'] },
 	custom: { id: 'zip', type: 'custom', beats: 10, scene: 'zip', shows: 'The list\'s rows turn into teeth and one click zips 214 pairs shut.' },
 };
 
@@ -212,7 +213,7 @@ export function guide(topic?: Topic): string {
 		case 'assets': return chapters('The asset library');
 		case 'props': return props();
 		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
-		case 'craft': return ['# The craft: what top editors and motion designers do, and why', '', 'Each entry is one decision: when it applies, what top artists do, why, the numbers, and the mistake to avoid. `mgs craft <decision>` gives only the entries for one decision.', '', craftGuide(), '', chapters('Every format')].join('\n');
+		case 'craft': return ['# The craft: what top editors and motion designers do, and why', '', 'Each entry is one decision: when it applies, what top artists do, why, the numbers, and the mistake to avoid. `mgs craft <decision>` gives only the entries for one decision.', '', craftGuide()].join('\n');
 		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
 		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
 	}

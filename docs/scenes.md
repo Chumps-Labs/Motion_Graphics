@@ -77,7 +77,7 @@ but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover
 |---|---|
 | `t`, `now` | seconds since the shot began; `now` holds still for a whole frame |
 | `b(n)` | the second of beat n in this shot; `len` is its length |
-| `f`, `wide` | the canvas: `f.w`, `f.h`, `f.safe`, `f.minText`; `wide` is true in 16:9 |
+| `f`, `wide` | the canvas: `f.w`, `f.h` (1920 x 1080 in 16:9, 1080 x 1920 in 9:16, 1080 x 1080 in 1:1, 1080 x 1350 in 4:5), `f.safe`, `f.minText`; `wide` is true in 16:9 |
 | `c`, `brand`, `screens` | brand colours (`c.primary`, `c.accent`, `c.ink`, `c.paper`), the brand, and the captured product screens |
 
 A scene is `scene({ draw, cues?, music? })`. `cues` returns sounds: `{ kind, at, gain?, x?, step? }` (`x` 0 left to 1 right).

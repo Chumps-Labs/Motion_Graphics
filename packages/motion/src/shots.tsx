@@ -292,7 +292,7 @@ function Metric({ tl: { frame: f, brand, tone, fps }, shot, t }: Props<TMetric>)
 	const p = prog(t, shot.countAt, shot.countDur, ease.move);
 	// Digits change, they don't move: one value per frame, or motion blur would smear two numbers into each other.
 	const v = lerp(shot.from, shot.value, prog(Math.round(t * fps) / fps, shot.countAt, shot.countDur, ease.move));
-	const show = (n: number) => `${shot.prefix}${n.toLocaleString('en-US', { minimumFractionDigits: shot.decimals, maximumFractionDigits: shot.decimals })}${shot.suffix}`;
+	const show = (n: number) => `${shot.prefix}${n.toLocaleString('en-US', { minimumFractionDigits: shot.decimals, maximumFractionDigits: shot.decimals, useGrouping: shot.grouping !== false })}${shot.suffix}`;
 	// Size for the widest number on the way, so the count never changes the layout.
 	const widest = show(Math.abs(shot.from) > Math.abs(shot.value) ? shot.from : shot.value);
 	const W = wide ? 1500 : f.safe.w - 48;

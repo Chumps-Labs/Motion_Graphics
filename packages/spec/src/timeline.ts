@@ -46,7 +46,7 @@ export type TUi = Base & {
 	screens: { at: number; name: string; order: string[]; step: number }[]; captions: Caption[]; moves: CameraMove[]; presses: Press[];
 };
 export type TLayers = Base & { type: 'ui-layers'; screen: string; explode: number; lines: { at: number; runs: Run[] }[] };
-export type TMetric = Base & { type: 'metric'; value: number; from: number; decimals: number; prefix: string; suffix: string; label: Run[]; countAt: number; countDur: number };
+export type TMetric = Base & { type: 'metric'; value: number; from: number; decimals: number; prefix: string; suffix: string; grouping: boolean; label: Run[]; countAt: number; countDur: number };
 export type TClip = Base & { type: 'clip'; window: Rect; clip: ClipInfo; captions: Caption[] };
 export type TCode = Base & { type: 'code'; file?: string; lines: { text: string; kind: 'same' | 'del' | 'add' }[]; changeAt: number; captions: Caption[] };
 export type TEnd = Base & { type: 'end-card'; cta: Run[]; tagline: Run[]; gather?: string; look: '2d' | '3d'; logoAt: number; nameAt: number; ctaAt: number };
@@ -165,7 +165,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 				// Ticks slow down with the count (it eases out), then the number lands with a soft hit.
 				for (let n = 1; n <= 9; n++) cue(countAt + countDur * (1 - (1 - n / 10) ** 0.45), 'tick', 0.35 + n * 0.03);
 				cue(land, 'impact', 0.6);
-				shots.push({ ...base, type: 'metric', value: shot.value, from: shot.from, decimals: shot.decimals, prefix: shot.prefix, suffix: shot.suffix, label: runs(shot.label), countAt, countDur });
+				shots.push({ ...base, type: 'metric', value: shot.value, from: shot.from, decimals: shot.decimals, prefix: shot.prefix, suffix: shot.suffix, grouping: shot.grouping, label: runs(shot.label), countAt, countDur });
 				break;
 			}
 			case 'clip': {

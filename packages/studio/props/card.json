@@ -14,18 +14,18 @@
    "colour": "primary"
   },
   {
-   "name": "stripe",
+   "name": "stripe on the back",
    "kind": "box",
    "size": [
     2.2,
     0.26,
-    0.052
+    0.004
    ],
    "round": 0.1,
    "at": [
     0,
-    0.3,
-    0
+    0.36,
+    -0.027
    ],
    "material": "matte",
    "colour": "ink"
@@ -40,8 +40,8 @@
    ],
    "round": 0.25,
    "at": [
-    -0.62,
-    -0.1,
+    -0.66,
+    0.18,
     0.03
    ],
    "material": "gold"
@@ -50,10 +50,23 @@
    "name": "number",
    "kind": "label",
    "text": "4821  0000  0000  1906",
-   "size": 0.08,
+   "size": 0.1,
    "at": [
-    0.12,
-    -0.38,
+    0.0,
+    -0.16,
+    0.03
+   ],
+   "font": "body",
+   "colour": "paper"
+  },
+  {
+   "name": "holder",
+   "kind": "label",
+   "text": "A. MORGAN",
+   "size": 0.065,
+   "at": [
+    -0.62,
+    -0.45,
     0.03
    ],
    "font": "body",

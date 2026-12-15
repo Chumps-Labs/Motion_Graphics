@@ -123,8 +123,41 @@ def measure(folder):
     bounds = a['shots']['shot_bounds']
     rows = flow_rows(video, bounds)
     shots = [shot_stats(rows, s, e) for s, e in bounds]
-    out = {'id': a['id'], 'duration': a['video']['duration_s'], 'shots': shots}
+    # The raw samples too, by column, so the analysis can be refined later without the video (it is deleted after measuring).
+    samples = {k: [round(r[k], 4) for r in rows] for k in ('t', 'speed', 'pan', 'zoom', 'local', 'area', 'luma')}
+    out = {'id': a['id'], 'duration': a['video']['duration_s'], 'sample_fps': SAMPLE_FPS, 'shots': shots, 'samples': samples}
     json.dump(out, open(os.path.join(folder, 'motion.json'), 'w', encoding='utf-8'), indent=1)
+    return out
+
+
+def refined_events(film):
+    """Motion events from the raw samples: peaks found by prominence, each bounded where its speed falls back, at least
+    0.2 s long. Each event's speed curve between its bases is its easing; where it peaks says its shape."""
+    from scipy.signal import find_peaks, peak_widths
+    sm = film.get('samples')
+    if not sm:
+        return None
+    fps = film.get('sample_fps', 30)
+    t = np.array(sm['t']); v = np.array(sm['speed'])
+    out = []
+    for shot in film['shots']:
+        m = (t >= shot['start']) & (t < shot['end'])
+        x = v[m]
+        if len(x) < fps * 0.4:
+            continue
+        x = np.convolve(x, np.ones(5) / 5, mode='same')
+        peaks, props = find_peaks(x, prominence=max(EVENT * 0.7, 0.3 * x.max()), distance=max(2, int(fps * 0.15)))
+        if not len(peaks):
+            continue
+        w = peak_widths(x, peaks, rel_height=0.85)
+        for k, pk in enumerate(peaks):
+            a, b = int(w[2][k]), int(math.ceil(w[3][k]))
+            if (b - a) / fps < 0.2:
+                continue
+            seg = x[a:b + 1]
+            out.append({'length': round((b - a) / fps, 3), 'peak_at': round((pk - a) / max(1, b - a), 3), 'peak_speed': round(float(x[pk]), 4),
+                        'camera': bool(np.median(np.array(sm['pan'])[m][a:b + 1]) > 0.5 * np.median(np.array(sm['local'])[m][a:b + 1])),
+                        'profile': [round(y / seg.max(), 3) for y in resample(list(seg))]})
     return out
 
 
@@ -134,7 +167,9 @@ def q(v, ps=(10, 50, 90)):
 
 def summary(films, out_dir):
     shots = [s for f in films for s in f['shots'] if s.get('kind') not in (None, 'short')]
-    events = [e for s in shots for e in s.get('events', [])]
+    refined = [refined_events(f) for f in films]
+    events = [e for r in refined if r for e in r] or [e for s in shots for e in s.get('events', [])]
+    with_samples = sum(1 for r in refined if r is not None)
     kinds = {}
     for s in shots:
         kinds[s['kind']] = kinds.get(s['kind'], 0) + s['length']
@@ -144,6 +179,11 @@ def summary(films, out_dir):
     late = [e for e in events if e['peak_at'] > 0.6]
     s = {
         'films': [f['id'] for f in films],
+        'films with raw samples (refined events)': with_samples,
+        'events': len(events),
+        'shape shares: early peak (ease-out), middle (ease-in-out), late peak (ease-in)': [round(sum(1 for e in events if e['peak_at'] < 0.4) / max(1, len(events)), 3), round(sum(1 for e in events if 0.4 <= e['peak_at'] <= 0.6) / max(1, len(events)), 3), round(sum(1 for e in events if e['peak_at'] > 0.6) / max(1, len(events)), 3)],
+        'median speed curve by shape (early, middle, late)': [[round(y, 3) for y in np.median(np.array([e['profile'] for e in events if lo <= e['peak_at'] < hi]), axis=0).tolist()] if any(lo <= e['peak_at'] < hi for e in events) else [] for lo, hi in ((0, 0.4), (0.4, 0.6001), (0.6001, 1.01))],
+        'camera events share': round(sum(1 for e in events if e.get('camera')) / max(1, len(events)), 3),
         'shots': len(shots),
         'time share by shot kind': {k: round(v / total, 3) for k, v in sorted(kinds.items())},
         'motion event length s (p10, p50, p90)': q([e['length'] for e in events]),

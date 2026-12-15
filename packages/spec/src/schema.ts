@@ -58,7 +58,8 @@ export const Metric = z.strictObject({
 	from: z.number().default(0).describe('number the count starts at'),
 	decimals: z.int().min(0).max(2).default(0),
 	prefix: z.string().max(4).default(''),
-	suffix: z.string().max(8).default(''),
+	suffix: z.string().max(8).default('').describe('after the number, with its own space if it needs one: " h", "%", " K"'),
+	grouping: z.boolean().default(true).describe('thousands separators (12,000); turn off for years, kelvin or model numbers (2700 K)'),
 	label: copy(70, 'what the number means'),
 }).describe('one number counting to its value');
 
@@ -72,7 +73,7 @@ export const Clip = z.strictObject({
 export const Code = z.strictObject({
 	id, type: z.literal('code'), beats, backdrop, transition,
 	file: z.string().min(1).max(60).optional().describe('file name shown above the code'),
-	before: z.string().min(1).max(1500).describe('the code before, lines separated by newlines; keep it short, 3-12 lines'),
+	before: z.string().min(1).max(1500).describe('the code before, lines separated by newlines; keep it short, 3-12 lines. Change 1 to 3 lines between before and after: many lines opening at once overlap'),
 	after: z.string().min(1).max(1500).describe('the code after'),
 	caption: copy(60, 'headline above the code').optional(),
 }).describe('a change to code: removed lines turn red and close up, added lines open in green');

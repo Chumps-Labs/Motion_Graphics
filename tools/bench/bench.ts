@@ -13,7 +13,7 @@ import { join, relative } from 'node:path';
 const REPO = join(import.meta.dirname, '..', '..');
 const BRIEFS = join(REPO, 'bench', 'briefs');
 const ROOT = process.env.MGS_BENCH ?? 'D:/MotionSaaS/bench';
-export const AGENTS = ['qwen', 'antigravity'];
+export const AGENTS = ['qwen', 'sonnet'];
 const briefs = () => readdirSync(BRIEFS).filter((b) => statSync(join(BRIEFS, b)).isDirectory()).sort();
 const env = { ...process.env, TEMP: 'D:\\MotionSaaS\\tmp', TMP: 'D:\\MotionSaaS\\tmp' };
 const mgs = (args: string[]) => spawnSync(process.execPath, [join(REPO, 'apps', 'cli', 'src', 'main.ts'), ...args, '--json'], { env, encoding: 'utf8', maxBuffer: 64e6 });
@@ -82,7 +82,7 @@ function page(round: string) {
 		const plan = runs.filter((r) => r.step === 'plan').at(-1), rend = runs.filter((r) => r.step === 'render').at(-1);
 		return `<td>${video ? `<video src="${esc(relative(base, join(out, video)).replace(/\\/g, '/'))}" controls preload="metadata"></video>` : '<div class="none">no film yet</div>'}
 ${c ? `<p><b>${c.shots} shots, ${c.seconds} s</b> · ${Object.entries(c.types).map(([k, n]) => `${k} ${n}`).join(', ')} · 3D ${c.three} · custom ${c.custom} · ${c.lengths} different lengths</p><p class="list">${c.list.map(esc).join(' → ')}</p>` : ''}
-<p class="faint">${plan ? `planned in ${plan.seconds} s, ${plan.rounds ?? '?'} rounds; ` : ''}${rend ? `check: ${rend.errors ?? '?'} errors, ${rend.warnings ?? '?'} warnings` : ''}</p></td>`;
+<p class="faint">${plan ? `planned in ${plan.seconds} s, ${plan.rounds ?? '?'} rounds; ` : ''}${rend ? `check: ${rend.errors ?? '?'} errors, ${rend.warnings ?? '?'} warnings` : ''}${existsSync(join(dir, 'REPORT.md')) ? ` · <a href="${esc(relative(base, join(dir, 'REPORT.md')).replace(/\\/g, '/'))}">its report</a>` : ''}</p></td>`;
 	};
 	const html = `<!doctype html><meta charset="utf-8"><title>Taste bench, ${esc(round)}</title>
 <style>body{font:14px/1.5 system-ui,sans-serif;margin:24px;background:#f6f5f9;color:#17161c}table{border-collapse:separate;border-spacing:12px;width:100%}th{text-align:left;font-size:16px}td{background:#fff;border:1px solid #e6e4ec;border-radius:10px;padding:10px;vertical-align:top;width:${Math.floor(90 / Math.max(1, agents.length))}%}video{width:100%;border-radius:6px;background:#000}.none{aspect-ratio:16/9;display:grid;place-items:center;background:#ecebf1;color:#999;border-radius:6px}.list{font:12px ui-monospace,monospace;color:#555}.faint{color:#888;font-size:12px}h1{margin:0 0 4px}</style>
