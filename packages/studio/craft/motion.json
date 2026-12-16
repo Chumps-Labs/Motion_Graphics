@@ -15,7 +15,8 @@
    "exit share of entrance": [
     0.6,
     0.8
-   ]
+   ],
+   "measured shapes of moves: early peak, middle, late peak": "29%, 44%, 26%"
   },
   "avoid": "Linear moves, or exits as long as entrances.",
   "check": "Speed curves per element: no flat (linear) segments in arrivals.",
@@ -23,7 +24,8 @@
   "evidence": "official",
   "sources": [
    "craft.md E-1, E-2, T-2",
-   "Material Design 3 motion tokens"
+   "Material Design 3 motion tokens",
+   "docs/research/motion.md (32 craft films, measured 2026-12-16)"
   ]
  },
  {
@@ -34,7 +36,7 @@
   ],
   "situation": "How long an arrival takes.",
   "do": "An element arrives in 0.3 to 0.6 s; urgent ones faster, premium ones slower; small UI feedback in about 0.1 s.",
-  "why": "Too fast and it is missed; too slow and the film drags.",
+  "why": "Too fast and it is missed; too slow and the film drags. In 32 craft films the typical move lasts half a second; nine in ten last under 1.4 s.",
   "numbers": {
    "entrance s": [
     0.3,
@@ -47,12 +49,18 @@
    "premium s": [
     0.5,
     0.8
-   ]
+   ],
+   "measured move length s, 10th to 90th percentile": [
+    0.23,
+    1.33
+   ],
+   "measured move length s, median": 0.5
   },
   "avoid": "Every entrance one length regardless of what arrives.",
   "evidence": "practice",
   "sources": [
-   "craft.md T-1"
+   "craft.md T-1",
+   "docs/research/motion.md (32 craft films, measured 2026-12-16)"
   ]
  },
  {
@@ -217,13 +225,18 @@
   ],
   "situation": "How many things move at once.",
   "do": "Give each moment one main motion; others are small, slow or still.",
-  "why": "The eye can follow one thing; competing motion makes the viewer miss the point.",
+  "why": "The eye can follow one thing; competing motion makes the viewer miss the point. Measured in 32 craft films: a shot usually holds one main motion, rarely more than three.",
   "avoid": "Several large moves at once in different directions.",
   "check": "Number of large moves at the same time.",
   "evidence": "practice",
   "sources": [
-   "Walter Murch, In the Blink of an Eye (eye-trace)"
-  ]
+   "Walter Murch, In the Blink of an Eye (eye-trace)",
+   "docs/research/motion.md (32 craft films, measured 2026-12-16)"
+  ],
+  "numbers": {
+   "measured motions a shot, median": 1,
+   "measured motions a shot, 90th percentile": 3
+  }
  },
  {
   "id": "camera-with-weight",
@@ -233,7 +246,7 @@
   ],
   "situation": "Camera moves and UI zooms.",
   "do": "Ease camera moves in and out; push in 4 to 8% over a hold; zoom into a UI region 1.5 to 2 times, at most 2.8, starting just before the action and holding at least 1.2 s.",
-  "why": "A camera has mass; easing both ends makes it feel operated, not jerked.",
+  "why": "A camera has mass; easing both ends makes it feel operated, not jerked. Measured in 32 craft films: pushes are slow, about 1% of the frame a second, and pull-backs are about as common as fast pushes.",
   "numbers": {
    "ui zoom": [
     1.5,
@@ -241,13 +254,17 @@
    ],
    "ui zoom at most": 2.8,
    "zoom s": "0.6 + 0.55 ln(zoom)",
-   "hold after zoom s, at least": 1.2
+   "hold after zoom s, at least": 1.2,
+   "measured share of shot time pushing in or out": "11%",
+   "measured push-in rate, median, frame a second": "1%",
+   "measured push-in rate, 90th percentile": "7%"
   },
   "avoid": "Camera snaps, or slow zooms of a still screenshot passed off as the product working.",
   "harness": "ui shot zooms",
   "evidence": "practice",
   "sources": [
-   "craft.md E-4, T-7, T-8"
+   "craft.md E-4, T-7, T-8",
+   "docs/research/motion.md (32 craft films, measured 2026-12-16)"
   ]
  },
  {
@@ -258,15 +275,19 @@
   ],
   "situation": "A shot with time left over.",
   "do": "Nothing stays on screen over three seconds without a change; if a shot has time left, it needs more story, not a floating loop.",
-  "why": "Viewers decide in moments whether to keep watching; dead air loses them.",
+  "why": "Viewers decide in moments whether to keep watching; dead air loses them. Measured in 32 craft films: nine in ten still moments end within 1.5 s.",
   "numbers": {
-   "longest still s": 3
+   "longest still s": 3,
+   "measured still stretches s, median": 0.27,
+   "measured still stretches s, 90th percentile": 1.53,
+   "measured share of shot time fully still": "16%"
   },
   "avoid": "A long hold on an unchanging frame, or a meaningless loop to fill time.",
   "check": "Longest stretch with no change on screen.",
   "evidence": "practice",
   "sources": [
-   "docs/scenes.md \"Craft rules\""
+   "docs/scenes.md \"Craft rules\"",
+   "docs/research/motion.md (32 craft films, measured 2026-12-16)"
   ]
  },
  {
@@ -330,6 +351,39 @@
   "sources": [
    "docs/research/sheets/notion-notion-3-0-agents-2025.md",
    "docs/research/sheets/linear-linear-agent-2026.md"
+  ]
+ },
+ {
+  "id": "easing-by-role",
+  "trade": "motion",
+  "when": [
+   "entrance",
+   "exit",
+   "camera",
+   "transition"
+  ],
+  "situation": "Choosing the speed curve for one move.",
+  "do": "Pick the curve by what the move does: an arrival starts fast and settles long (speed peaks in the first fifth to third); a move across the frame or a camera move eases in and out (speed peaks in the middle); a move that carries into a cut or leaves starts slow and accelerates, stopping at the cut.",
+  "why": "Measured in 32 craft films: 29% of moves peak early, 44% in the middle, 26% late. Top editors do not use one curve: the curve says whether a thing is arriving, travelling or leaving, and a move that accelerates into a cut carries the eye across it.",
+  "numbers": {
+   "arrival: speed peaks at, share of the move": [
+    0.15,
+    0.3
+   ],
+   "travel or camera: peaks at": 0.5,
+   "into a cut or leaving: peaks at": [
+    0.7,
+    0.85
+   ],
+   "measured shares early, middle, late": "29%, 44%, 26%"
+  },
+  "avoid": "One curve for every move, or linear motion.",
+  "check": "Speed curve per element: arrivals peak early, travels in the middle, moves into cuts late.",
+  "harness": "ease.enter (arrive), ease.move and ease.camera (travel), ease.exit (leave) in the toolkit",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/motion.md (32 craft films, measured 2026-12-16)",
+   "craft.md E-1 to E-4"
   ]
  }
 ]

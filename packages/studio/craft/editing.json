@@ -116,14 +116,20 @@
   ],
   "situation": "Setting each shot's length.",
   "do": "Vary lengths on musical phrases: mostly 4 and 8 beats, 2 in a build, single beats only in the last run into the peak; follow a long shot with shorter ones and the reverse.",
-  "why": "Equal lengths make a metronome the viewer stops noticing; varied lengths make rhythm and tell the viewer what matters.",
+  "why": "Equal lengths make a metronome the viewer stops noticing; varied lengths make rhythm and tell the viewer what matters. Measured in 32 craft films: neighbouring shots usually differ by half again, and a typical film never runs more than two near-equal shots in a row.",
   "avoid": "Every shot the same length, such as nine shots of six beats.",
   "check": "How many different lengths a film uses, and the longest run of equal lengths.",
   "harness": "planned: the director (T4)",
   "evidence": "practice",
   "sources": [
-   "craft.md B-4"
-  ]
+   "craft.md B-4",
+   "docs/research/motion.md (32 craft films, measured 2026-12-16)"
+  ],
+  "numbers": {
+   "measured: neighbouring shots differ by, median": "1.5 times",
+   "measured: neighbouring shots within 10% of each other": "16%",
+   "measured: longest run of near-equal shots, median film": 2
+  }
  },
  {
   "id": "two-of-a-kind",
