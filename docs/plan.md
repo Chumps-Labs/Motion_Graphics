@@ -416,8 +416,9 @@ In order:
    Each entry is one decision: **the situation, what top editors do, why, how in numbers, an example from the corpus, the
    mistake to avoid, and how to check it.** Output: `docs/craft/` (readable) and a structured file the harness uses. It is the
    one source of taste for everything below.
-2. **Set the bar (T2).** A short list of bar films from the corpus that the owner confirms as "this level", the bar in numbers
-   (from T1), and the bar as a checklist in plain words. Round 0: five fixed briefs (a SaaS dashboard, a mobile app, a
+2. **Set the bar (T2).** **The owner, 2026-12-16: the bar is all 32 measured craft films** (`tools/research/fetch_motion_set.py`);
+   ours are not close to them yet. The bar in numbers comes from measuring those films (T1), and every bench film is measured
+   with the same tool, so the distance to the bar is a count anyone can re-run; and the bar as a checklist in plain words. Round 0: five fixed briefs (a SaaS dashboard, a mobile app, a
    developer tool, fintech, a consumer device) made today by the local model and by a top agent, shown next to the bar.
 3. **Feed it to the model where it decides (T3).** No more whole guide up front. The model first writes a **treatment**: the
    intent of the film (the feeling, the pace, the one thing that travels, the hero moment, what the viewer must remember),

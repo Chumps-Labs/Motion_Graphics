@@ -41,3 +41,31 @@ harness (`mgs guide`, the commands, the examples). Before any M5.5 change. The f
 - **Where taste lives in code, a weak model cannot follow.** Sonnet got its most designed moments by writing scenes; Qwen
   cannot. The ready-made parts of T5 (a product hero with a light sweep, objects that act out an idea) are how both get there.
 - **Small, certain fixes:** 4, 5, 6, 10, 12, 13 and 14 are guide and template fixes, done before round 1.
+
+## Measured against the bar (2026-12-16)
+
+The owner set the bar on 2026-12-16: **all 32 measured craft films**; ours are not close to them yet. Our ten films were
+measured with the same tool as the bar (`tools/bench/measure.py`; full table in `D:\MotionSaaS\bench\round-0\measured.md`).
+
+| Measure | Bar (32 films) | Qwen | Sonnet |
+|---|---|---|---|
+| Moves that speed up into their end (exits, into a cut) | 26% | 2% | 6% |
+| Still stretch, 90th percentile | 1.5 s | 2.8 s | 3.3 s |
+| Share of time fully still | 16% | 19% | 32% |
+| Median shot | 1.4 s | 4.0 s | 4.0 s |
+| Neighbouring shots within 10% of each other's length | 16% | 47% | 44% |
+| Picture speed, median (frame widths a second) | 0.028 | 0.013 | 0.024 |
+| A move's length, median | 0.5 s | 0.4 s | 0.47 s |
+
+**Both makers share every gap, so the gaps are in the engine, not the model:**
+
+1. **Nothing leaves with energy.** Our shots arrive, settle and wait for the cut; the bar's films carry motion out of a shot
+   and into the next one.
+2. **Holds are dead.** Stillness lasts twice as long as in the bar; the custom 3D and statement-heavy films are the stillest
+   (Sonnet's Halo 69% still, Forgeline 76%).
+3. **Shots are long and the same length.** Every film's median shot is 4.0 s; the shot types' beat counts make neighbours
+   equal.
+
+So the first work after round 0 is in the engine and the director, which every model gets for free: exits that accelerate
+and carry into the next shot, holds that stay alive (a slow push of about 1% a second, parallax, light), and lengths that vary
+on the music. Guidance for the model (T3) comes after: no prompt can make a model fix motion the engine doesn't make.
