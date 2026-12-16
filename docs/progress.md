@@ -3,6 +3,26 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-16 — M5.5: the craft codex, bench round 0, and a faster way to look
+
+- **The codex (T1):** 60 entries of what top editors, motion designers, 3D artists and colourists do, each as a decision
+  (when, what, why, numbers, examples from the research films with times, the mistake to avoid, sources), in
+  `packages/studio/craft/`. `mgs craft <decision>` hands a model only the entries for the decision in front of it. See
+  [`craft/README.md`](craft/README.md).
+- **Motion measured** in 32 short craft films, fetched again with the owner's OK and deleted after: a move lasts about half a
+  second (0.23 to 1.33 s); 29% of moves peak early, 44% in the middle, 26% late; a shot holds one main motion; nine in ten
+  still moments end within 1.5 s; neighbouring shots differ in length by about half again. See
+  [`research/motion.md`](research/motion.md).
+- **Bench round 0:** five briefs, each made by the local Qwen and by a Sonnet agent at medium reasoning (the owner dropped
+  Antigravity for this). Where the brief has screens, both build similar films; without screens, Qwen falls back to plain
+  statements and leaves check errors, while Sonnet writes custom 2D and 3D scenes. Findings:
+  [`../bench/rounds/round-0.md`](../bench/rounds/round-0.md); films on `D:\MotionSaaS\bench\round-0\index.html`.
+- **Seeing comes first:** no agent watched its own motion. `mgs check --quick` reads the plan without a browser (2 s instead
+  of about a minute); `mgs storyboard --strip 5` shows frames across every shot, a row a shot, and `--shots` redraws only
+  the ones changed. The guide says how long commands take and what to look for in a strip.
+- **Fixes from round 0:** a working `prop` example; canvas sizes stated; `metric` can drop thousands separators; advice on
+  code diffs; the card template shows a card's front.
+
 ## 2026-12-15 — M5 steps 2-5: the web app
 
 - **`pnpm mgs web`** serves the app and the API on 127.0.0.1:5100: uploads, the project's files with byte ranges, and one

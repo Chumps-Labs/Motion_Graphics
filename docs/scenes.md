@@ -234,11 +234,22 @@ ask for less, silent in their pauses, fading at the end. Our effects are tuned t
 
 ## Look at it
 
+Look at the motion, not just one frame a shot: most faults are in how things move and in the half second between two shots.
+
 ```bash
-pnpm mgs sheet my-project -o sheet.jpg                              # the whole film
-pnpm mgs sheet my-project --from 4 --to 5 --every 0.07 -o fast.jpg  # one fast moment
-pnpm mgs sheet my-project --cuts -o cuts.jpg                        # every cut, 0.2 s either side
-pnpm mgs check my-project                                           # reading time, safe area, size, overlap, contrast
+pnpm mgs check my-project --quick                          # 2 s, no browser: timing, reading time, structure. While writing
+pnpm mgs storyboard my-project --strip 5                   # five frames across every shot, one row a shot: its motion
+pnpm mgs storyboard my-project --strip 5 --shots demo,end  # only the shots you changed
+pnpm mgs sheet my-project --cuts -o cuts.jpg               # every cut, 0.2 s either side
+pnpm mgs sheet my-project --from 4 --to 5 --every 0.07 -o fast.jpg  # one fast moment, frame by frame
+pnpm mgs check my-project                                  # the full check, before you finish: contrast, safe areas, clutter too
 ```
 
-Look at every transition closely. Most faults are in the half second between two shots.
+**How long things take.** Commands that draw frames start a browser: about 25 s on a quiet machine, more when the machine is
+busy, and the first run in a project also photographs its screens, which can take a minute or two. `check --quick` draws
+nothing and takes seconds. If your tool stops commands after two minutes, run the slow ones in the background and wait for
+them. Never pipe them through `tail`, which hides everything until they end.
+
+**What to look for in a strip:** does each shot arrive, hold and leave, or sit still for its last seconds (nothing should stay
+unchanged for over 3 s)? Is the product big enough to read? Does the motion at the end of one row continue at the start of the
+next (`mgs craft transition`)?

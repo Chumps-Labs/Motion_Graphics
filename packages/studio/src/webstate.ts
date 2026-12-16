@@ -90,7 +90,7 @@ export async function projectState(id: string): Promise<ProjectState> {
 	const frames: ProjectState['frames'] = {};
 	const board = join(dir, 'storyboard');
 	if (existsSync(board)) for (const f of readdirSync(board)) {
-		const m = /^\d{2}-(.+)\.jpg$/.exec(f);
+		const m = /^\d{2}-(.+)\.jpg$/.exec(f.replace(/-strip\.jpg$/, '.strip'));
 		if (m) frames[m[1]] = { url: fileUrl(id, dir, join(board, f)), stale: mtime(join(board, f)) < sources };
 	}
 	const sheet = existsSync(join(board, 'storyboard.jpg')) ? fileUrl(id, dir, join(board, 'storyboard.jpg')) : null;

@@ -61,28 +61,56 @@ export function brandReport(dir: string): { brand: Brand; notes: string[] } {
 /** The moment that shows a shot best: once its type and pictures have landed. */
 const keyMoment = (s: Timeline['shots'][number]) => s.start + (s.end - s.start) * (s.type === 'end-card' ? 0.85 : s.type === 'device' ? 0.6 : 0.7);
 
-/** One real frame per shot, and all of them on one sheet: what to approve before rendering. */
-export async function storyboard(path: string, o: { format?: Format; out?: string; gl?: Gl }) {
+/**
+ * One real frame per shot, and all of them on one sheet: what to approve before rendering. With `strip`, several frames across
+ * each shot, a row a shot, to see its motion; with `shots`, only those shots are drawn again (the others keep their frames).
+ */
+export async function storyboard(path: string, o: { format?: Format; out?: string; gl?: Gl; strip?: number; shots?: string[] }) {
 	const p = await openProject(path);
 	const tl = await timelineOf(p, o.format ?? p.video.formats[0]);
+	const unknown = (o.shots ?? []).filter((id) => !tl.shots.some((s) => s.id === id));
+	if (unknown.length) throw new SpecError([{ path: 'shots', problem: `no shot called ${unknown.join(', ')}`, fix: `the shots are: ${tl.shots.map((s) => s.id).join(', ')}` }]);
 	const dir = o.out ? resolve(o.out) : join(p.dir, 'storyboard');
 	mkdirSync(dir, { recursive: true });
-	// Frames of an earlier order would be read as this one's.
-	for (const f of readdirSync(dir)) if (/^\d{2}-.+\.jpg$/.test(f)) rmSync(join(dir, f), { force: true });
-	const shots: { id: string; type: string; look: '2d' | '3d' | 'code'; at: number; picture: string }[] = [];
+	const name = (i: number, id: string) => `${String(i + 1).padStart(2, '0')}-${id}`;
+	const wanted = (id: string) => !o.shots?.length || o.shots.includes(id);
+	// Frames of an earlier order would be read as this one's: all go when every shot is drawn, only the redrawn ones otherwise.
+	for (const f of readdirSync(dir)) {
+		const m = /^\d{2}-(.+?)(-strip)?\.jpg$/.exec(f);
+		if (m && (!o.shots?.length || o.shots.includes(m[1]))) rmSync(join(dir, f), { force: true });
+	}
+	const n = o.strip ?? 1;
+	// Across a shot: just after it lands to just before it hands over, avoiding the transitions at either end.
+	const momentsOf = (s: Timeline['shots'][number]) => n === 1 ? [keyMoment(s)] : Array.from({ length: n }, (_, k) => s.start + (s.end - s.start) * (0.1 + (0.8 * k) / (n - 1)));
+	const shots: { index: number; id: string; type: string; look: '2d' | '3d' | 'code'; at: number; picture: string; strip?: { at: number[]; picture: string } }[] = [];
 	await withStage(tl, p.assets, o.gl ?? 'gpu', async (s) => {
 		for (const [i, shot] of tl.shots.entries()) {
-			const at = Math.round(keyMoment(shot) * tl.fps) / tl.fps;
-			await s.seek(at);
-			const picture = join(dir, `${String(i + 1).padStart(2, '0')}-${shot.id}.jpg`);
-			writeFileSync(picture, await s.shoot());
-			shots.push({ id: shot.id, type: shot.type, look: shot.type === 'custom' ? 'code' : is3d(shot) ? '3d' : '2d', at, picture });
+			const picture = join(dir, `${name(i, shot.id)}.jpg`);
+			const look = shot.type === 'custom' ? 'code' : is3d(shot) ? '3d' : '2d';
+			if (!wanted(shot.id)) { if (existsSync(picture)) shots.push({ index: i + 1, id: shot.id, type: shot.type, look, at: keyMoment(shot), picture }); continue; }
+			const at = momentsOf(shot).map((t) => Math.round(t * tl.fps) / tl.fps);
+			const frames: Buffer[] = [];
+			for (const t of at) { await s.seek(t); frames.push(await s.shoot()); }
+			const main = n === 1 ? 0 : Math.round((n - 1) * 0.75); // the settled frame stands for the shot
+			writeFileSync(picture, frames[main]);
+			let strip: { at: number[]; picture: string } | undefined;
+			if (n > 1) {
+				strip = { at, picture: join(dir, `${name(i, shot.id)}-strip.jpg`) };
+				await ffmpeg(['-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${tl.frame.w > tl.frame.h ? 480 : 270}:-2,tile=${n}x1:padding=6:color=gray`, '-frames:v', '1', '-q:v', '3', strip.picture], frames);
+			}
+			shots.push({ index: i + 1, id: shot.id, type: shot.type, look, at: at[main], picture, strip });
 		}
 	});
-	const columns = Math.min(tl.frame.w > tl.frame.h ? 4 : 6, shots.length);
 	const sheet = join(dir, 'storyboard.jpg');
-	const width = Math.round(1800 / columns / 2) * 2;
-	await ffmpeg(['-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${width}:-2,tile=${columns}x${Math.ceil(shots.length / columns)}:padding=8:color=gray`, '-frames:v', '1', '-q:v', '3', sheet], shots.map((x) => readFileSync(x.picture)));
+	const strips = shots.filter((x) => x.strip);
+	if (n > 1 && strips.length) {
+		// One row a shot, entrance to exit, left to right.
+		await ffmpeg(['-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=1800:-2,tile=1x${strips.length}:padding=8:color=gray`, '-frames:v', '1', '-q:v', '3', sheet], strips.map((x) => readFileSync(x.strip!.picture)));
+	} else {
+		const columns = Math.min(tl.frame.w > tl.frame.h ? 4 : 6, shots.length);
+		const width = Math.round(1800 / columns / 2) * 2;
+		await ffmpeg(['-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${width}:-2,tile=${columns}x${Math.ceil(shots.length / columns)}:padding=8:color=gray`, '-frames:v', '1', '-q:v', '3', sheet], shots.map((x) => readFileSync(x.picture)));
+	}
 	return { format: tl.frame.format, sheet, shots };
 }
 

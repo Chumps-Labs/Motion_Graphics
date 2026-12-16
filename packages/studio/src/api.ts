@@ -106,10 +106,14 @@ export const COMMANDS: Command[] = [
 	}),
 	command({
 		name: 'storyboard', summary: 'one real frame per shot, and a sheet of them all: approve the plan before rendering', args: ['project'],
-		input: z.strictObject({ project, format, out: z.string().optional().describe('folder for the frames; the default is storyboard/ in the project'), software }),
+		input: z.strictObject({
+			project, format, out: z.string().optional().describe('folder for the frames; the default is storyboard/ in the project'), software,
+			strip: z.int().min(2).max(8).optional().describe('several frames across each shot, one row per shot, to see its motion: entrance, hold and exit'),
+			shots: z.string().optional().describe('only these shots, by id, joined by commas: quicker after changing one or two'),
+		}),
 		run: async (i) => {
-			const r = await storyboard(projectDir(i.project), { format: i.format, out: i.out, gl: glOf(i.software) });
-			return { data: r, text: [r.sheet, ...r.shots.map((s, n) => `  ${String(n + 1).padStart(2)}  ${s.id.padEnd(14)} ${s.type.padEnd(10)} ${s.look.padEnd(4)} at ${s.at.toFixed(2)} s`)].join('\n'), code: 0 };
+			const r = await storyboard(projectDir(i.project), { format: i.format, out: i.out, gl: glOf(i.software), strip: i.strip, shots: i.shots?.split(/[\s,]+/).filter(Boolean) });
+			return { data: r, text: [r.sheet, ...r.shots.map((s) => `  ${String(s.index).padStart(2)}  ${s.id.padEnd(14)} ${s.type.padEnd(10)} ${s.look.padEnd(4)} ${s.strip ? `${s.strip.at.map((t) => t.toFixed(2)).join(' ')} s  ${s.strip.picture}` : `at ${s.at.toFixed(2)} s`}`)].join('\n'), code: 0 };
 		},
 	}),
 	command({
@@ -134,10 +138,11 @@ export const COMMANDS: Command[] = [
 	}),
 	command({
 		name: 'check', summary: 'find problems before rendering: reading time, contrast, safe areas, timing, sound', args: ['project'],
-		input: z.strictObject({ project, format: formats, software }),
+		input: z.strictObject({ project, format: formats, software, quick: z.boolean().optional().describe('seconds instead of a minute, while you write: timing, reading time and structure only, read from the plan; contrast, safe areas, clutter and the words in custom scenes need the full check, before you finish') }),
 		run: async (i) => {
-			const findings = await checkProject(projectDir(i.project), i.format, glOf(i.software));
-			return { data: { ok: !failed(findings), findings }, text: findings.length ? listFindings(findings) : 'No problems found.', code: failed(findings) ? 1 : 0 };
+			const findings = await checkProject(projectDir(i.project), i.format, glOf(i.software), { quick: i.quick });
+			const note = i.quick ? 'Quick check: timing, reading time and structure only. Run the full check (without --quick) before you finish: it also looks at contrast, safe areas, clutter and the words in custom scenes.' : '';
+			return { data: { ok: !failed(findings), quick: !!i.quick, findings }, text: [findings.length ? listFindings(findings) : 'No problems found.', note].filter(Boolean).join('\n'), code: failed(findings) ? 1 : 0 };
 		},
 	}),
 	command({
