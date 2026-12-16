@@ -4,9 +4,10 @@
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Gl } from '@mgs/engine';
-import { parseWith, Video, type Brand } from '@mgs/spec';
+import { COLOUR, parseWith, Video, type Brand } from '@mgs/spec';
 import { check, type Finding } from './check.ts';
 import { openProject } from './project.ts';
+import { groundOf } from './direct.ts';
 
 export type Edit =
 	| { op: 'beats'; shot: string; from: number; to: number; why: string }
@@ -27,6 +28,19 @@ function plan(video: Video, findings: Finding[], brand: Brand): Edit[] {
 	const edits: Edit[] = [];
 	const done = new Set<string>();
 	const shot = (id?: string) => video.shots.find((s) => s.id === id);
+	// Colour floods the frame: brand-colour grounds move to paper or ink (the end card keeps it) until they fit the budget.
+	if (findings.some((f) => f.rule === 'colour-flood')) {
+		const rest = video.shots.filter((s) => s.type !== 'end-card');
+		const total = rest.reduce((n, s) => n + s.beats, 0);
+		let brand = rest.reduce((n, s) => n + (groundOf(s as { type: string; backdrop?: string }) === 'brand' ? s.beats : 0), 0);
+		video.shots.forEach((s, i) => {
+			if (brand / total <= COLOUR.floodTime || s.type === 'end-card' || s.type === 'custom' || groundOf(s as { type: string; backdrop?: string }) !== 'brand') return;
+			const before = i ? groundOf(video.shots[i - 1] as { type: string; backdrop?: string }) : 'ink';
+			edits.push({ op: 'backdrop', shot: s.id, from: 'brand', to: before === 'paper' ? 'ink' : 'paper', why: 'vivid colour floods the frame for too much of the film: grounds go neutral, the brand colour stays an accent' });
+			done.add(s.id);
+			brand -= s.beats;
+		});
+	}
 	for (const f of findings) {
 		const s = shot(f.shot);
 		if (!s || s.type === 'custom' || done.has(s.id)) continue;

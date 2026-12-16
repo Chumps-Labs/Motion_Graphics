@@ -1,32 +1,12 @@
 [
  {
-  "id": "palette-60-30-10",
-  "trade": "colour",
-  "when": [
-   "colour"
-  ],
-  "situation": "Spending the brand colours.",
-  "do": "About 60% a dominant neutral, 30% a secondary colour, 10% the accent; one accent per frame.",
-  "why": "A clear hierarchy of colour tells the eye where to look; equal amounts of everything is noise.",
-  "numbers": {
-   "dominant": 0.6,
-   "secondary": 0.3,
-   "accent": 0.1
-  },
-  "avoid": "Every brand colour at full strength in every frame.",
-  "evidence": "practice",
-  "sources": [
-   "craft.md C-2"
-  ]
- },
- {
   "id": "bright-by-default",
   "trade": "colour",
   "when": [
    "colour"
   ],
   "situation": "Choosing light or dark backdrops.",
-  "do": "Do not default to dark; top films are brighter. Use dark for drama and the peak.",
+  "do": "Do not default to dark: top films are bright or pure black-and-white worlds. Use a neutral paper ground by default, ink for drama and the peak.",
   "why": "In our films the top tier's median frame brightness was 0.53 against 0.30 to 0.32 for the rest.",
   "numbers": {
    "median frame brightness, top tier": 0.53,
@@ -40,23 +20,8 @@
   "evidence": "measured",
   "sources": [
    "docs/research/craft.md section 0",
-   "craft.md C-2"
-  ]
- },
- {
-  "id": "backdrops-with-purpose",
-  "trade": "colour",
-  "when": [
-   "colour",
-   "pace"
-  ],
-  "situation": "Choosing each shot's backdrop.",
-  "do": "Change backdrops for a reason: light for product clarity, the brand colour for statements, dark for drama and the peak; let the change mark a new section.",
-  "why": "A backdrop change is a cut the viewer feels; at random it is noise, with purpose it is structure.",
-  "avoid": "Backdrops flipping at random, or one backdrop for the whole film.",
-  "evidence": "practice",
-  "sources": [
-   "docs/research/craft.md section 0"
+   "craft.md C-2",
+   "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
   ]
  },
  {
@@ -77,32 +42,112 @@
   ]
  },
  {
+  "id": "neutral-world",
+  "trade": "colour",
+  "when": [
+   "colour",
+   "treatment"
+  ],
+  "situation": "Deciding how much of a frame has colour.",
+  "do": "Build a neutral world: near-white, near-black or grey for almost all of the frame, and spend colour in small accents: one word, a button, the product, the logo.",
+  "why": "Measured in 32 craft films: about 90% of a typical frame has almost no colour, vivid colour covers nothing in the typical frame and at most 6% of it nine times in ten. Colour reads as meaning only when it is rare.",
+  "numbers": {
+   "neutral share of a frame, median": "90%",
+   "vivid share of a frame, median": "0%",
+   "vivid share, 90th percentile": "6%"
+  },
+  "avoid": "A frame flooded with the brand colour, or colour everywhere so nothing stands out.",
+  "check": "mgs check: vivid colour filling more than 40% of the frame for over a fifth of the film is an error.",
+  "harness": "paper and ink grounds are neutral; the check refuses films flooded with colour",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+  ]
+ },
+ {
+  "id": "flat-grounds",
+  "trade": "colour",
+  "when": [
+   "colour",
+   "texture"
+  ],
+  "situation": "Choosing what is behind the subject.",
+  "do": "Use a flat ground: paper, ink, or (once, for the end card) the brand colour. Let it vary only in lightness: a soft pool of light, a vignette, in its own hue.",
+  "why": "Measured: nine frames in ten have a near-neutral ground, and only 5% of frames have a coloured one. A flat ground lets the product and the words carry the frame.",
+  "numbers": {
+   "frames with a coloured ground": "5%",
+   "ground chroma, median (OKLab)": 0.006,
+   "ground chroma, 90th percentile": 0.049
+  },
+  "avoid": "Glowing colour fields, aurora backgrounds, a different colour behind every shot.",
+  "harness": "backdrops are flat grounds; statements, devices and props default to paper, metrics and code to ink, the end card to the brand colour",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+  ]
+ },
+ {
+  "id": "no-colour-gradients",
+  "trade": "colour",
+  "when": [
+   "colour",
+   "texture"
+  ],
+  "situation": "Any gradient: a background, a shape, a word, a glow.",
+  "do": "Never run a gradient through several hues. If a surface needs depth, move it from light to dark in one hue (a brand colour mixed with ink or paper).",
+  "why": "Measured: smooth colour that sweeps through hues appears in 3% of frames, and never far (at most 21 degrees of hue). Purple-to-pink and blue-to-cyan gradients are the signature of templates, not of top films.",
+  "numbers": {
+   "frames with a colour gradient": "3%",
+   "hue sweep in smooth colour, 90th percentile, degrees": 21.5
+  },
+  "avoid": "linear-gradient(135deg, violet, pink), aurora meshes, rainbow glows, gradient text.",
+  "check": "mgs check: a CSS gradient through more than 25 degrees of hue in scene code, or a frame whose smooth colour sweeps that far, is an error.",
+  "harness": "the checks refuse multi-hue gradients in scene code and in frames",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+  ]
+ },
+ {
+  "id": "one-brand-hue",
+  "trade": "colour",
+  "when": [
+   "colour"
+  ],
+  "situation": "Choosing the brand colours a film uses.",
+  "do": "One brand hue, with lighter and darker shades of it; neutral ink and paper. A second loud colour only if the brand truly owns one, and then only for tiny details.",
+  "why": "Top films show at most one or two vivid hues in a frame (90th percentile: 2) and usually none. Two loud colours of opposite hues, like electric violet with neon lime, read as generated.",
+  "numbers": {
+   "vivid hues a frame, median": 0,
+   "vivid hues a frame, 90th percentile": 2
+  },
+  "avoid": "Electric violet with neon lime, mint or pink: the palette of a thousand AI products.",
+  "check": "mgs brand and mgs check: the violet-and-neon pair, or a coloured ink or paper, is an error unless brand.json says \"owned\": true.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+  ]
+ },
+ {
   "id": "texture-sparingly",
   "trade": "colour",
   "when": [
    "texture"
   ],
-  "situation": "Glow, grain and blur.",
-  "do": "Glows blurred wide and faint, grain at 1 to 3%; dither before 8-bit so gradients do not band.",
-  "why": "Texture makes a digital picture feel made; too much makes it murky.",
+  "situation": "Grain, glow and blur.",
+  "do": "Grain at 1 to 3% so gradients of light never band; glow only as light in the same hue, wide and faint; blur for depth and motion, not decoration.",
+  "why": "Texture makes a digital picture feel photographed; heavy glow and colour haze are what make it look generated.",
   "numbers": {
-   "glow blur px": [
-    120,
-    300
-   ],
-   "glow opacity": [
-    0.15,
-    0.4
-   ],
    "grain": [
     0.01,
     0.03
    ]
   },
-  "avoid": "Heavy glows and grain on everything.",
+  "avoid": "Coloured glows and haze over everything.",
   "evidence": "practice",
   "sources": [
-   "craft.md C-3"
+   "craft.md C-3",
+   "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
   ]
  }
 ]

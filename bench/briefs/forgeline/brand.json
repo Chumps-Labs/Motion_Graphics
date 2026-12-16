@@ -3,9 +3,9 @@
   "logo": "logo.svg",
   "colours": {
     "primary": "#7C5CFF",
-    "accent": "#3DF5C4",
-    "ink": "#0B0B14",
-    "paper": "#F4F3FA"
+    "accent": "#C9BEFF",
+    "ink": "#0B0B10",
+    "paper": "#F5F5F3"
   },
   "fonts": {
     "display": "Instrument Sans",

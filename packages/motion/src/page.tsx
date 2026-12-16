@@ -7,6 +7,7 @@
 // and for the checker: mgsTexts() lists the text on screen, mgsLooks(id) and
 // mgsStand(id) describe a shot, mgsInk(false) hides the letters but keeps what's behind them.
 import * as React from 'react';
+import type { CSSProperties } from 'react';
 import * as jsx from 'react/jsx-runtime';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
@@ -16,6 +17,7 @@ import { Backdrop, paint, tint } from './backdrop.tsx';
 import * as toolkit from './scene.tsx';
 import { Shot } from './shots.tsx';
 import { ease, prog } from './time.ts';
+import { arrive, leave } from './moves.ts';
 
 const { timeline: tl, fonts } = JSON.parse(document.getElementById('data')!.textContent!) as { timeline: Timeline; fonts: { family: string; weight: string; key: string }[] };
 const { w, h } = tl.frame;
@@ -40,6 +42,29 @@ const sceneOf = (shot: TCustom) => {
 // The engine watches everything in here for movement and text, so a scene needs no markers of its own.
 const Custom = ({ shot, t }: { shot: TCustom; t: number }) => <div data-free="" style={{ position: 'absolute', inset: 0 }}>{sceneOf(shot).draw({ ...setting(shot), t, now: Math.round(t * tl.fps) / tl.fps })}</div>;
 
+/**
+ * At a cut, the shot's content (not its backdrop) carries motion across: it leaves along the seam in its last third of a second,
+ * speeding up, and the next shot's content arrives the same way. A custom scene that moves its own content across the cut
+ * (with leave and arrive) is left alone.
+ */
+function seamStyle(shot: TShot, local: number): CSSProperties {
+	const len = shot.end - shot.start;
+	// A held 2D shot keeps breathing: the camera pushes in slowly, as in top films (measured: about 1% of the frame a second).
+	// Shots with a camera of their own (ui, devices, props, 3D, custom scenes) are left to it.
+	const flat = shot.type === 'statement' || shot.type === 'metric' || shot.type === 'code' || (shot.type === 'end-card' && shot.look !== '3d');
+	// It grows to its laid-out size, never past it, so text stays inside the safe area.
+	const push = flat ? `scale(${(1 - PUSH * len * (1 - ease.camera(Math.min(1, local / len)))).toFixed(5)})` : '';
+	let s: CSSProperties = {};
+	if (!(shot.type === 'custom' && sceneOf(shot).seams === 'own')) {
+		if (shot.seam?.out && local > len - 0.33) s = leave(local, len, shot.seam.out, true);
+		else if (shot.seam?.in && local < 0.45) s = arrive(local, 0, shot.seam.in, true);
+	}
+	const transform = [s.transform, push].filter(Boolean).join(' ');
+	return { ...s, ...(transform ? { transform, transformOrigin: '50% 50%' } : {}) };
+}
+/** The slow push on a held flat shot, in scale a second. */
+const PUSH = 0.012;
+
 /** One shot on its own full-screen panel. The next shot's transition decides how it leaves. */
 function Panel({ shot, next, t }: { shot: TShot; next?: TShot; t: number }) {
 	const local = t - shot.start;
@@ -54,7 +79,9 @@ function Panel({ shot, next, t }: { shot: TShot; next?: TShot; t: number }) {
 			clipPath: kind === 'wipe' && p < 1 ? `inset(${(1 - p) * 100}% 0 0 0)` : undefined,
 		}}>
 			{shot.backdrop !== 'none' && <Backdrop frame={tl.frame} brand={tl.brand} kind={shot.backdrop} t={t} fps={tl.fps} />}
-			{shot.type === 'custom' ? <Custom shot={shot} t={local} /> : <Shot tl={tl} shot={shot} t={local} />}
+			<div style={{ position: 'absolute', inset: 0, ...seamStyle(shot, local) }}>
+				{shot.type === 'custom' ? <Custom shot={shot} t={local} /> : <Shot tl={tl} shot={shot} t={local} />}
+			</div>
 			{gone > 0 && <div style={{ position: 'absolute', inset: 0, background: tl.brand.colours.ink, opacity: gone * 0.45 }} />}
 		</div>
 	);

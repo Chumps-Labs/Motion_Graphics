@@ -15,3 +15,5 @@ export * from './props.ts';
 export * from './craft.ts';
 export * from './screenshot.ts';
 export * from './webstate.ts';
+export * from './direct.ts';
+export * from './guided.ts';

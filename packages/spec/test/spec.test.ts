@@ -90,7 +90,7 @@ test('a custom shot brings its own sounds and music, at the right time, and any 
 	const tl = compile(v, '16:9', { brand, screens, scenes: { key: 'scenes-x.js', hashes: { own: 'abc' } }, told: { own: { cues: [{ kind: 'drop', at: 0.5, x: 1 }], music: { hush: [[0, 1]] } } } });
 	const own = tl.shots[1];
 	assert.ok(own.type === 'custom' && own.code === 'abc' && own.music.hush?.length === 1);
-	assert.deepEqual([own.transition, tl.shots[2].transition.kind], [{ kind: 'cut', dur: 0 }, 'push']);
+	assert.deepEqual([own.transition, tl.shots[2].transition.kind], [{ kind: 'cut', dur: 0 }, 'cut']);
 	const drop = tl.cues.find((c) => c.kind === 'drop')!;
 	assert.equal(drop.t, own.start + 0.5);
 	assert.equal(drop.pan, 0.4);

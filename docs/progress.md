@@ -3,6 +3,27 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-17 — M5.5: the engine first, colour held to the bar, and the guided plan
+
+- **The bar** is all 32 measured craft films (the owner, 2026-12-16). Round 0 measured against it with the same tool: our films
+  almost never speed up out of a shot (2-6% of moves against 26%), hold still twice as long, use shots three times as long and
+  flood the frame with colour (vivid colour over 93% of the most colourful frames against 6%; coloured grounds in 17-34% of
+  frames against 5%). Both makers shared every gap, so the engine came first.
+- **Cuts on motion:** at every cut the last shot's content leaves along a seam, speeding up, and the next arrives the same way;
+  `cut` is now the default transition. **Holds stay alive:** held statements, metrics, code and flat end cards push in slowly
+  (1.2% a second, never past their layout).
+- **The director** (`mgs direct`): edits a plan's lengths as top editors would (tight flat shots, heroes held 4-7 s, no three
+  equal lengths in a row, the end given room) and moves flooded brand grounds to paper or ink; each change cites the codex.
+- **Colour, measured in the 32 films** ([research/colour.md](research/colour.md)) and enforced: grounds are flat (paper and ink
+  made neutral, lightness the only variation), statements, devices and props default to paper, the brand colour is kept for
+  the end card; `mgs check` refuses vivid colour flooding the film, gradients through several hues (in frames and in scene
+  code) and slop palettes (the electric-violet-and-neon pair, coloured inks), unless brand.json says `"owned": true`.
+- **The guided plan** (`mgs plan --guided`): a model is led through treatment, shot list, the film and a look at its own
+  storyboard, each stage with only the codex entries it needs. Numbers a metric shows must come from the brief; text on a
+  screen is not a fact for the film.
+- **Showcase:** a Chumps Motion teaser made by Qwen through the guided plan (`D:\MotionSaaS\showcase\qwen`); a second by an
+  Opus agent is in progress.
+
 ## 2026-12-16 — M5.5: the craft codex, bench round 0, and a faster way to look
 
 - **The codex (T1):** 60 entries of what top editors, motion designers, 3D artists and colourists do, each as a decision

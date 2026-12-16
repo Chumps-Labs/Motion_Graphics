@@ -1,7 +1,9 @@
 // Finds what a viewer would notice: text that can't be read in time, is too small, runs out of the safe area, sits on
 // clutter or lacks contrast. Most rules read the timeline; the rest look at real frames. Every finding says how to fix it.
 import { ffmpeg, loudness, probe, withStage, type Gl, type Stage } from '@mgs/engine';
-import { frameRegion, is3d, plain, toStage, union, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
+import { chroma, COLOUR, frameRegion, hue, hueGradients, hueSpread, is3d, oklab, paletteProblems, plain, toStage, union, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { timelineOf, type Project } from './project.ts';
 
 export interface Finding {
@@ -146,6 +148,9 @@ async function watch(tl: Timeline, stage: Stage): Promise<{ watched: Watched; fi
 }
 
 /** Looks at real frames: once each piece of copy has arrived, and again just before it leaves. */
+/** How long before its end a shot is last at rest: a shot that leaves along a seam is moving in its last third of a second. */
+const before = (s: TShot) => (s.seam?.out ? 0.4 : 0.1);
+
 async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promise<Finding[]> {
 	const { w, h, safe, minText, format } = tl.frame;
 	const out = new Map<string, Finding>();
@@ -154,9 +159,9 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 		for (const l of copyOf(s, watched)) {
 			const settled = l.rest ?? l.from + 1.15;
 			if (settled < l.to && (s.type !== 'custom' || l.rest !== undefined)) times.add(Math.round(settled * tl.fps) / tl.fps);
-			if (s.type !== 'custom') times.add(Math.round((l.to - 0.1) * tl.fps) / tl.fps);
+			if (s.type !== 'custom') times.add(Math.round((l.to - before(s)) * tl.fps) / tl.fps);
 		}
-		if (s.type === 'metric') times.add(s.end - 0.1);
+		if (s.type === 'metric') times.add(s.end - before(s));
 	}
 	// The first frame is the thumbnail.
 	await stage.seek(0);
@@ -203,14 +208,69 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 	return [...out.values()];
 }
 
+/**
+ * Colour rules that need no browser (measured in 32 craft films, docs/research/colour.md): ink and paper are neutral, and no
+ * custom scene draws a gradient through several hues. Errors: top films don't do these, so a film that does is not rendered.
+ */
+export function colourRules(p: Project): Finding[] {
+	const format = p.video.formats[0];
+	const out: Finding[] = paletteProblems(p.brand.colours, p.brand.owned).map((x) => ({ level: x.level, rule: 'palette', format, problem: `brand.json: ${x.colour}: ${x.problem}`, fix: x.fix }));
+	const scenes = join(p.dir, 'scenes');
+	if (existsSync(scenes)) for (const f of readdirSync(scenes).filter((x) => /\.(tsx|ts|jsx|js|css)$/.test(x))) {
+		for (const g of hueGradients(readFileSync(join(scenes, f), 'utf8'))) out.push({ level: 'error', rule: 'gradient', format, problem: `scenes/${f}: ${g.gradient} runs through ${g.spread} degrees of hue: a multi-colour gradient`, fix: 'a flat colour, or one hue from light to dark (mix a brand colour with c.ink or c.paper); top films use flat grounds and spend colour in small accents' });
+	}
+	return out;
+}
+
+/**
+ * How the film spends colour, read from real frames twice a second: vivid colour must not flood the frame for long, and no
+ * smooth area may sweep through several hues (a multi-colour gradient). The bar: 32 craft films, 977 frames.
+ */
+async function checkColour(tl: Timeline, stage: Stage): Promise<Finding[]> {
+	const { format } = tl.frame;
+	const end = tl.shots.at(-1)?.end ?? 0;
+	const times: number[] = [];
+	for (let t = 0.25; t < end; t += 0.5) times.push(Math.round(t * tl.fps) / tl.fps);
+	const shots: Buffer[] = [];
+	for (const t of times) { await stage.seek(t); shots.push(await stage.shoot()); }
+	const [W, H] = [96, 54];
+	const raw = await ffmpeg(['-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${W}:${H}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], shots);
+	const out: Finding[] = [];
+	let flooded = 0, counted = 0;
+	const shotAt = (t: number) => tl.shots.find((s) => t >= s.start && t < s.end)?.id;
+	const gradients = new Map<string, number>();
+	times.forEach((t, k) => {
+		const px = raw.subarray(k * W * H * 3, (k + 1) * W * H * 3);
+		const L: number[] = [], C: number[] = [], Hh: number[] = [];
+		for (let i = 0; i < W * H; i++) { const lab = oklab([px[i * 3], px[i * 3 + 1], px[i * 3 + 2]]); L.push(lab.L); C.push(chroma(lab)); Hh.push(hue(lab)); }
+		// The end card is the film's one brand moment: its ground is the brand colour, and it doesn't count against the budget.
+		const endCard = tl.shots.find((s) => t >= s.start && t < s.end)?.type === 'end-card';
+		if (!endCard) { counted++; if (C.filter((c) => c > COLOUR.vivid).length / C.length > COLOUR.flood) flooded++; }
+		// Smooth, coloured pixels: where a gradient would be.
+		const hs: number[] = [], ws: number[] = [];
+		for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+			const i = y * W + x;
+			const g = Math.hypot(L[i + 1] - L[i - 1], L[i + W] - L[i - W]) / 2;
+			if (g < 0.016 && C[i] > 0.04) { hs.push(Hh[i]); ws.push(C[i]); }
+		}
+		if (hs.length > 0.2 * W * H && hueSpread(hs, ws) > COLOUR.sweep) { const id = shotAt(t) ?? ''; if (!gradients.has(id)) gradients.set(id, t); }
+	});
+	for (const [shot, at] of gradients) out.push({ level: 'error', rule: 'gradient', format, shot, at, problem: 'a gradient through several colours fills the frame', fix: 'a flat ground (paper or ink), or one hue from light to dark; top films do this in 3% of frames, and never through several hues' });
+	const share = counted ? flooded / counted : 0;
+	if (share > COLOUR.floodTime) out.push({ level: 'error', rule: 'colour-flood', format, problem: `vivid colour fills the frame for ${Math.round(share * 100)}% of the film, outside the end card`, fix: 'use paper or ink grounds and spend the brand colour on small accents (a word, a button, the logo) and one end card; in top films vivid colour covers at most 6% of a frame nine times in ten' });
+	return out;
+}
+
 export async function check(p: Project, formats: Format[] = p.video.formats, gl: Gl = 'gpu'): Promise<Finding[]> {
 	const all = await Promise.all(formats.map(async (f) => {
 		const tl = await timelineOf(p, f);
 		return withStage(tl, p.assets, gl, async (s) => {
 			const { watched, findings } = await watch(tl, s);
-			return [...checkTimeline(tl, watched), ...findings, ...(await checkFrames(tl, s, watched))];
+			// Colour is the same in every format: read it once, in the first.
+			return [...checkTimeline(tl, watched), ...findings, ...(await checkFrames(tl, s, watched)), ...(f === formats[0] ? await checkColour(tl, s) : [])];
 		});
 	}));
+	all.push(colourRules(p));
 	if (p.missingSounds.length) all.push([{ level: 'warning', rule: 'sound-missing', format: formats[0], problem: `not in the sounds folder: ${p.missingSounds.join(', ')}. Our own effects play instead`, fix: 'get the files from the sources in sounds/manifest.json, or remove them from it' }]);
 	// The same timing problem in every format is one problem.
 	const seen = new Set<string>();

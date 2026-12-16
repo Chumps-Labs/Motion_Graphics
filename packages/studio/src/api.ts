@@ -12,12 +12,14 @@ import { checkProject, inspect, render, schemas, sheet, still } from './commands
 import { fix } from './fix.ts';
 import { guide, TOPICS } from './guide.ts';
 import { makeProp, plan } from './plan.ts';
+import { guidedPlan } from './guided.ts';
 import { brandReport, exportFor, init, PRESETS, preview, storyboard } from './make.ts';
 import { keep, KEPT, newId, projectDir, projects, PROJECTS, restore, save, versions } from './store.ts';
 import { KINDS, search as searchLibrary } from './library.ts';
 import { assetReport, useAsset } from './assets.ts';
 import { look, propFrom, templates } from './props.ts';
 import { craftFor, craftGuide } from './craft.ts';
+import { directProject } from './direct.ts';
 import { findRegions, importScreenshot, screenFromShot, type ShotRegion } from './screenshot.ts';
 
 export interface Result { data: unknown; text: string; /** 0 done, 1 the project has problems */ code: 0 | 1 }
@@ -141,7 +143,7 @@ export const COMMANDS: Command[] = [
 		input: z.strictObject({ project, format: formats, software, quick: z.boolean().optional().describe('seconds instead of a minute, while you write: timing, reading time and structure only, read from the plan; contrast, safe areas, clutter and the words in custom scenes need the full check, before you finish') }),
 		run: async (i) => {
 			const findings = await checkProject(projectDir(i.project), i.format, glOf(i.software), { quick: i.quick });
-			const note = i.quick ? 'Quick check: timing, reading time and structure only. Run the full check (without --quick) before you finish: it also looks at contrast, safe areas, clutter and the words in custom scenes.' : '';
+			const note = i.quick ? 'Quick check: timing, reading time, structure, the palette and gradients in scene code only. Run the full check (without --quick) before you finish: it also looks at contrast, safe areas, clutter, the words in custom scenes, and how the frames spend colour.' : '';
 			return { data: { ok: !failed(findings), quick: !!i.quick, findings }, text: [findings.length ? listFindings(findings) : 'No problems found.', note].filter(Boolean).join('\n'), code: failed(findings) ? 1 : 0 };
 		},
 	}),
@@ -252,8 +254,13 @@ COMMANDS.splice(COMMANDS.findIndex((c) => c.name === 'storyboard'), 0, command({
 		url: z.url().optional().describe('an OpenAI-compatible endpoint, such as http://127.0.0.1:8081/v1; the default is MGS_MODEL_URL, else the local model. A key, if needed, comes from MGS_MODEL_KEY'),
 		model: z.string().optional().describe('the model\'s name, for servers that serve several'),
 		rounds: z.int().min(1).max(6).optional().describe('how many times problems go back to the model; the default is 3'),
+		guided: z.boolean().optional().describe('lead the model through the film in stages (treatment, shot list, the film, a look at its storyboard), each with only the craft it needs: best for small models'),
 	}),
 	run: async (i, ctx) => {
+		if (i.guided) {
+			const g = await guidedPlan(projectDir(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onStage: (n, l) => ctx.progress?.(`${n}: ${l}`) });
+			return { data: { ok: !!g.written, ...g }, text: [`${g.model}, guided`, ...g.stages.map((st) => `${st.name} (${st.seconds} s)${st.notes.length ? `: ${st.notes.join('; ')}` : ''}`), g.written ? `wrote ${g.written}` : 'nothing written'].join('\n'), code: g.written ? 0 : 1 };
+		}
 		const r = await plan(projectDir(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
 		const left = r.rounds.at(-1)?.problems ?? [];
 		const shots = r.video ? r.video.shots.map((s) => `  ${s.id.padEnd(14)} ${s.type.padEnd(10)} ${s.beats} beats`).join('\n') : '';
@@ -307,6 +314,16 @@ COMMANDS.push(
 		run: async (i) => {
 			const r = assetReport(projectDir(i.project));
 			return { data: r, text: [...(r.assets.length ? r.assets.map((a) => `${a.name.padEnd(16)} ${a.ref}  [${a.source ?? '?'}, ${a.licence}]`) : ['no library assets: mgs library <words>, then mgs use']), ...(r.credits.length ? ['', 'Credits the video owes (put them in the post or the description):', ...r.credits.map((x) => `  ${x}`)] : [])].join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'direct', summary: 'the director: edits the plan\'s timing as top editors would (lengths that vary, no dead holds, heroes held, the end resolved) and says why', args: ['project'], edits: true,
+		input: z.strictObject({ project, dryRun }),
+		run: async (i) => {
+			const dir = projectDir(i.project);
+			const r = await directProject(dir, { dryRun: i.dryRun });
+			const lines = [...r.changes.map((c) => `${c.shot}: ${c.from} -> ${c.to} beats: ${c.why} (craft: ${c.craft})`), ...r.grounds.map((g) => `${g.shot}: ground ${g.from} -> ${g.to}: ${g.why} (craft: ${g.craft})`)];
+			return { data: r, text: lines.length ? [...lines, i.dryRun ? '(nothing written: --dry-run)' : `wrote ${r.file}`].join('\n') : 'Nothing to change.', code: 0 };
 		},
 	}),
 	command({

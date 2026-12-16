@@ -44,6 +44,8 @@ export interface Scene {
 	cues?: (s: Setting) => Cue[];
 	/** what the music does under this shot */
 	music?: (s: Setting) => MusicMarks;
+	/** 'own' when the scene moves its content across its cuts itself (with leave and arrive); otherwise the engine does it */
+	seams?: 'own';
 }
 /** Declares a scene; use it as the file's default export. */
 export const scene = (s: Scene): Scene => s;

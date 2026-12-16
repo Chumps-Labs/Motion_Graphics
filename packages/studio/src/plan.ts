@@ -39,10 +39,10 @@ function system(): string {
 }
 
 /** The brief, the brand and the screens, as the model sees them. */
-function ask(brief: string, brand: Brand, screens: ScreenMap): string {
+export function ask(brief: string, brand: Brand, screens: ScreenMap): string {
 	const list = Object.values(screens).map((s) => {
 		const groups = [...new Set(s.regions.flatMap((r) => r.group ?? []))];
-		return `- "${s.name}" (${s.width}x${s.height}${s.width < 700 ? ', a phone screen' : ''}): regions ${s.regions.filter((r) => !r.group).map((r) => `"${r.name}"`).join(', ') || 'none'}${groups.length ? `; groups ${groups.map((g) => `"${g}"`).join(', ')}` : ''}; text on it: ${s.texts.slice(0, 12).map((t) => `"${t.text}"`).join(', ')}`;
+		return `- "${s.name}" (${s.width}x${s.height}${s.width < 700 ? ', a phone screen' : ''}): regions ${s.regions.filter((r) => !r.group).map((r) => `"${r.name}"`).join(', ') || 'none'}${groups.length ? `; groups ${groups.map((g) => `"${g}"`).join(', ')}` : ''}; text visible on it (what the screen shows, NOT facts or words for the film): ${s.texts.slice(0, 12).map((t) => `"${t.text}"`).join(', ')}`;
 	});
 	return [
 		'## The brief', '', brief.trim(), '',
@@ -65,7 +65,7 @@ export function jsonIn(text: string): unknown {
  * Repairs that need no judgement, made here rather than asked of the model: small models are poor at small exact edits. The
  * formats are the request's; a number gets the decimals it has, so 3.5 never shows as 4.
  */
-function repair(raw: unknown): string[] {
+export function repair(raw: unknown): string[] {
 	if (!raw || typeof raw !== 'object') return [];
 	const v = raw as Record<string, unknown>;
 	const done: string[] = [];
@@ -79,13 +79,19 @@ function repair(raw: unknown): string[] {
 }
 
 /** Every problem with a planned video: the schema, the names it uses, and the checks that need no browser. */
-function problemsWith(raw: unknown, brand: Brand, screens: ScreenMap, props: string[] = []): { video: Video | null; problems: string[] } {
+export function problemsWith(raw: unknown, brand: Brand, screens: ScreenMap, props: string[] = [], brief?: string): { video: Video | null; problems: string[] } {
 	let video: Video;
 	try {
 		video = parseWith(Video, raw);
 	} catch (e) {
 		if (e instanceof SpecError) return { video: null, problems: e.problems.map((p) => `${p.path}: ${p.problem}${p.fix ? ` (fix: ${p.fix})` : ''}`) };
 		throw e;
+	}
+	// Numbers are facts: a metric's numbers must come from the brief, or the film invents them.
+	if (brief) {
+		const inBrief = new Set((brief.replace(/(\d),(\d)/g, '$1$2').match(/\d+(\.\d+)?/g) ?? []).map(Number));
+		const made = video.shots.flatMap((s, i) => (s.type === 'metric' ? [[i, s.value], [i, s.from]] as [number, number][] : [])).filter(([, n]) => n !== 0 && !inBrief.has(n));
+		if (made.length) return { video, problems: made.map(([i, n]) => `shots[${i}]: the number ${n} is not in the brief: use only numbers the brief gives, or tell this with a statement instead of a metric`) };
 	}
 	const refs = checkReferences(video, screens, props); // a prop shot may name only a prop the project has
 	if (refs.length) return { video, problems: refs.map((p) => `${p.path}: ${p.problem}${p.fix ? ` (fix: ${p.fix})` : ''}`) };
@@ -153,7 +159,7 @@ export async function plan(dir: string, o: PlanOpts = {}): Promise<PlanResult> {
 		try {
 			raw = jsonIn(answer);
 			repaired = repair(raw);
-			found = problemsWith(raw, brand, screens, Object.keys(propsOf(dir)));
+			found = problemsWith(raw, brand, screens, Object.keys(propsOf(dir)), readFileSync(briefFile, 'utf8'));
 		} catch (e) {
 			raw = null;
 			found = { video: null, problems: [`the answer was not one JSON object: ${(e as Error).message}`] };

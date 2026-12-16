@@ -356,8 +356,8 @@ function EndCard({ tl, shot, t }: Props<TEnd>) {
 					<Pic src={assetUrl(brand.logo)} style={{ width: icon * 0.62, height: icon * 0.62, objectFit: 'contain' }} />
 				</div>}
 				{/* The name's place is kept from the start, or the logo would jump aside when it appears. */}
-				<div style={{ width: nameWidth(name, font), height: name.size * name.leading }}>
-					<Kinetic fitted={name} font={font} weight={700} t={t} at={[shot.nameAt]} by="letter" color={text} em={text} />
+				<div style={{ width: nameWidth(name, font), height: name.size * name.leading * Math.max(1, name.lines.length) }}>
+					<Kinetic fitted={name} font={font} weight={700} t={t} at={[shot.nameAt]} by="letter" color={text} em={text} {...(wide ? {} : { align: 'center' as const })} />
 				</div>
 			</div>
 			<div style={{ marginTop: wide ? 34 : 40, minHeight: tag ? tag.lines.length * tag.size * 1.15 : 0 }}>

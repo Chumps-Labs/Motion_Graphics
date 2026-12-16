@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ffmpeg, HOME_DIR, mix, probe, serve, withStage, type Gl } from '@mgs/engine';
-import { Brand, is3d, parseWith, SpecError, type Format, type Timeline } from '@mgs/spec';
+import { Brand, is3d, paletteProblems, parseWith, SpecError, type Format, type Timeline } from '@mgs/spec';
 import { render } from './commands.ts';
 import { openProject, timelineOf } from './project.ts';
 
@@ -15,8 +15,8 @@ export function init(dir: string, o: { name?: string; dryRun?: boolean } = {}): 
 	const name = o.name ?? 'Acme';
 	const files: Record<string, string> = {
 		'brief.md': `# Brief: ${name}\n\nWhat ${name} is, who it's for, and the one thing it does better than anything else. The facts a video may use\n(numbers, names, claims), and what it must not say. The tone. Where the video will be posted.\n\n- **Make:** a launch video, 20 to 35 seconds, in 16:9 and 9:16, with music and sound effects, no voiceover.\n- **End with:** the logo and one next step, such as "Try it at ${slug(name)}.example".\n`,
-		'brand.json': `${JSON.stringify({ name, logo: 'logo.svg', colours: { primary: '#2440D8', accent: '#FFD84D', ink: '#111426', paper: '#F5F6FA' }, fonts: { display: 'Instrument Sans', body: 'Inter' } }, null, 2)}\n`,
-		'logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="400" height="400"><rect x="3" y="3" width="34" height="34" rx="9" fill="#2440D8"/><circle cx="20" cy="20" r="8" fill="#FFD84D"/></svg>\n',
+		'brand.json': `${JSON.stringify({ name, logo: 'logo.svg', colours: { primary: '#2440D8', accent: '#9DB0FF', ink: '#0F1115', paper: '#F6F6F4' }, fonts: { display: 'Instrument Sans', body: 'Inter' } }, null, 2)}\n`,
+		'logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="400" height="400"><rect x="3" y="3" width="34" height="34" rx="9" fill="#2440D8"/><circle cx="20" cy="20" r="8" fill="#F6F6F4"/></svg>\n',
 		'video.json': `${JSON.stringify({
 			spec: 1, title: `${name} launch`, formats: ['16:9', '9:16'], music: { bpm: 120, mood: 'bright' },
 			shots: [
@@ -48,6 +48,7 @@ export function brandReport(dir: string): { brand: Brand; notes: string[] } {
 	const { primary, accent, ink, paper } = brand.colours;
 	const notes: string[] = [];
 	if (!existsSync(join(dir, brand.logo))) notes.push(`the logo file ${brand.logo} is missing`);
+	for (const x of paletteProblems(brand.colours, brand.owned)) notes.push(`${x.colour}: ${x.problem}; ${x.fix}`);
 	if (!brand.logo.endsWith('.svg')) notes.push('the logo is a picture: a 3D end card prints it on the tile; an SVG logo would be raised in 3D');
 	const pairs: [string, string, string, number][] = [['ink text on paper', ink, paper, 7], ['white text on the primary colour', '#FFFFFF', primary, 3], ['the accent on the primary colour (emphasised words on brand backdrops, whose light corner needs headroom)', accent, primary, 3.5], ['the primary colour on paper', primary, paper, 3]];
 	for (const [what, a, b, need] of pairs) {

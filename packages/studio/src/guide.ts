@@ -167,6 +167,7 @@ function overview(): string {
 		'   At each decision, ask what top editors do: `mgs craft transition` (or pace, entrance, camera, light, `mgs craft --help`).',
 		'6. While writing, `mgs check <project> --quick` (2 s, no browser). Before you finish, the full `mgs check <project>` (about',
 		'   a minute: it draws frames), then `mgs fix <project>` for what can be repaired safely; fix the rest by hand.',
+		'   `mgs direct <project>` edits the timing as top editors would (lengths that vary, no dead holds) and says why.',
 		'7. Look at the motion: `mgs storyboard <project> --strip 5` (frames across every shot; `--shots a,b` for the ones you',
 		'   changed), `mgs sheet --cuts` (every cut), or `mgs preview <project>` to watch it play. Look at every picture you make.',
 		'8. `mgs render <project>`, then `mgs export <project> --preset <where>` for each place it will be posted.',
@@ -214,7 +215,7 @@ export function guide(topic?: Topic): string {
 		case '3d': return chapters('2D or 3D', '3D');
 		case 'assets': return chapters('The asset library');
 		case 'props': return props();
-		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
+		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Colour', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
 		case 'craft': return ['# The craft: what top editors and motion designers do, and why', '', 'Each entry is one decision: when it applies, what top artists do, why, the numbers, and the mistake to avoid. `mgs craft <decision>` gives only the entries for one decision.', '', craftGuide()].join('\n');
 		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
 		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');

@@ -169,20 +169,23 @@
    "text"
   ],
   "situation": "While a title is on screen.",
-  "do": "A title arrives, then stands still until it leaves; the motion moves on to something else (a picture behind it may push in slowly).",
-  "why": "Moving text is harder to read; stillness after arrival gives the eye time to take it in.",
+  "do": "A title arrives, then holds its place until it leaves: no drift sideways, no wobble. The camera may push in slowly (about 1% of the frame a second), and the motion moves on to something else.",
+  "why": "Moving text is harder to read, so the words stay put; but top films are rarely still: nine in ten still moments end within 1.5 s, and a slow push keeps a held title alive without moving it relative to the frame.",
   "numbers": {
    "push-in on pictures during a hold": [
     1.04,
     1.08
-   ]
+   ],
+   "push-in a second": 0.012
   },
-  "avoid": "Slowly zooming or drifting titles.",
+  "avoid": "Titles that drift, float or wobble, or a frame that sits completely still for seconds.",
   "evidence": "practice",
   "sources": [
    "docs/scenes.md \"Craft rules\"",
-   "craft.md T-8"
-  ]
+   "craft.md T-8",
+   "docs/research/motion.md (32 craft films, measured 2026-12-16)"
+  ],
+  "harness": "the engine pushes held statements, metrics, code and flat end cards in at 1.2% a second"
  },
  {
   "id": "secondary-motion",

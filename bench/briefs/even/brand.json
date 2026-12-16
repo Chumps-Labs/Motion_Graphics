@@ -1,6 +1,14 @@
 {
   "name": "Even",
   "logo": "logo.svg",
-  "colours": { "primary": "#6B4EFF", "accent": "#C8F560", "ink": "#17132B", "paper": "#F5F3FF" },
-  "fonts": { "display": "Instrument Sans", "body": "Inter" }
+  "colours": {
+    "primary": "#6B4EFF",
+    "accent": "#C4B8FF",
+    "ink": "#121218",
+    "paper": "#F7F7F5"
+  },
+  "fonts": {
+    "display": "Instrument Sans",
+    "body": "Inter"
+  }
 }

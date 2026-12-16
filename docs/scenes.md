@@ -56,6 +56,22 @@ finished films. Break one on purpose, not by accident.
 - **Sounds have a cause on screen.** Few and exact. Recordings beat computer tones.
 - **Nothing on screen for over 3 s without a change.** If a shot has time left, it needs more story, not a floating loop.
 
+## Colour
+
+Measured in the 32 films the owner set as the bar ([research/colour.md](research/colour.md)): about 90% of a frame has almost
+no colour, vivid colour covers at most 6% of a frame nine times in ten, grounds are flat neutrals, and gradients through several
+hues are almost absent. `mgs check` holds every film to this, and these are **errors**, so the film is not rendered:
+
+- **Vivid colour filling the frame** (over 40% of it) for more than a fifth of the film. Spend colour on accents: a word, a
+  button, the product, the logo.
+- **A gradient through several hues**, in scene code (`linear-gradient(135deg, #7C3AED, #EC4899)`) or in any frame. For depth,
+  go from light to dark in one hue: mix a brand colour with `c.ink` or `c.paper` (`tint(c.primary, c.ink, 0.4)`).
+- **A slop palette:** electric violet with a neon accent, or an ink or paper that is a colour rather than a neutral. Unless
+  `brand.json` has `"owned": true` (the company's own published colours), which turns the palette rules into warnings.
+
+In a scene: draw on `c.paper` or `c.ink`, keep one brand hue and its shades, and put `c.accent` on one thing at a time. The
+built-in grounds already do this: paper and ink are neutral, the brand colour is flat and kept for the end card.
+
 ## Every format
 
 Scenes get `f` and `wide`. Keep one table of positions per format at the top of a scene and pick one with `wide`; draw the

@@ -76,7 +76,7 @@ test('text in a custom scene is measured as a viewer sees it', async () => {
 		small: draw(text('Too small', 'fontSize: 18')),
 		memory: draw(`<div>{(drawn++, '')}</div><div style={{ width: drawn }} />`, 'let drawn = 0;'),
 	});
-	assert.deepEqual(got.filter((r) => r.startsWith('error')).sort(), ['error:reading-time:rushed', 'error:repeatable:memory', 'error:text-size:small']);
+	assert.deepEqual(got.filter((r) => r.startsWith('error') && !r.includes('colour-flood')).sort(), ['error:reading-time:rushed', 'error:repeatable:memory', 'error:text-size:small']);
 });
 
 test('a creeping title, a long standstill, an empty first frame and a missing recording get warnings', async () => {

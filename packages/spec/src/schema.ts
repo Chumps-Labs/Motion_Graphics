@@ -14,7 +14,7 @@ const beats = z.int().min(2).max(48).describe('length in beats of the music; mul
 const copy = (max: number, what: string) => z.string().min(1).max(max).describe(`${what}. Put *stars* around words to emphasise them`);
 const name = (what: string) => z.string().min(1).describe(what);
 const backdrop = z.enum(['brand', 'paper', 'ink']).optional().describe('background: brand colour, light paper or dark ink. Each shot type has a default');
-const transition = z.enum(['push', 'wipe', 'cut']).optional().describe('how this shot takes over from the one before it. The default is style.transition');
+const transition = z.enum(['push', 'wipe', 'cut']).optional().describe('how this shot takes over from the one before it: cut (on motion, the default), or push or wipe for a new chapter. The default is style.transition');
 
 export const Action = z.union([
 	z.strictObject({
@@ -119,7 +119,7 @@ export const Video = z.strictObject({
 	fps: z.union([z.literal(24), z.literal(30), z.literal(60)]).default(30),
 	style: z.strictObject({
 		tone: z.enum(['corporate', 'saas', 'playful']).default('saas').describe('how much motion overshoots'),
-		transition: z.enum(['push', 'wipe', 'cut']).default('push').describe('how shots hand over'),
+		transition: z.enum(['push', 'wipe', 'cut']).default('cut').describe('how shots hand over. cut: a hard cut on motion, what leaves and what arrives moving the same way, as in top films (the default); push and wipe: the whole frame slides, for a change of chapter'),
 	}).prefault({}),
 	music: z.strictObject({
 		bpm: z.int().min(80).max(140).default(120),
@@ -144,6 +144,7 @@ export const Brand = z.strictObject({
 		ink: colour.describe('near-black for text and dark backdrops'),
 		paper: colour.describe('near-white for light backdrops'),
 	}),
+	owned: z.boolean().optional().describe('true when the colours are the company\'s own published brand colours: the palette rules then only warn. How colour is spent (no floods, no multi-colour gradients) is checked either way'),
 	fonts: z.strictObject({
 		display: z.enum(FONTS).default('Instrument Sans'),
 		body: z.enum(FONTS).default('Inter'),

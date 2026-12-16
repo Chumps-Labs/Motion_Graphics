@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ffmpeg, HOME_DIR, mix, render as renderVideo, withStage, type Gl, type RenderResult } from '@mgs/engine';
 import { brandJsonSchema, videoJsonSchema, type Format } from '@mgs/spec';
-import { check, checkTimeline, verifyFile, type Finding } from './check.ts';
+import { check, checkTimeline, colourRules, verifyFile, type Finding } from './check.ts';
 import { openProject, timelineOf } from './project.ts';
 
 export interface RenderOpts { formats?: Format[]; quality?: 'draft' | 'final'; out?: string; gl?: Gl; workers?: number; cache?: boolean; force?: boolean; onProgress?: (format: Format, done: number, total: number) => void }
@@ -34,7 +34,7 @@ export async function checkProject(path: string, formats?: Format[], gl?: Gl, o:
 	const p = await openProject(path);
 	if (!o.quick) return check(p, formats, gl);
 	// No browser: the rules that read the timeline (timing, reading time, structure). Seconds, not a minute.
-	const all = await Promise.all((formats ?? p.video.formats).map(async (f) => checkTimeline(await timelineOf(p, f))));
+	const all = [...await Promise.all((formats ?? p.video.formats).map(async (f) => checkTimeline(await timelineOf(p, f)))), colourRules(p)];
 	const seen = new Set<string>();
 	return all.flat().filter((x) => { const k = `${x.rule}|${x.shot}|${x.problem}`; return !seen.has(k) && seen.add(k); });
 }

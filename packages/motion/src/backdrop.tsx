@@ -1,6 +1,8 @@
-// Backgrounds: a slow field of light in the brand's colours, drawn in WebGL with grain so gradients never band.
+// Backgrounds: a flat ground, as in top films (measured: nine frames of ten have a near-neutral ground, and multi-colour
+// gradients are rare). Paper and ink are made neutral; the brand colour is used flat. The only variation is lightness in the
+// ground's own hue: a slow pool of light and a soft vignette, with grain so it never bands. No other hue is ever mixed in.
 import { useLayoutEffect, useRef } from 'react';
-import type { Brand, Frame } from '@mgs/spec';
+import { fromLab, grounds, hexRgb, oklab, type Brand, type Frame } from '@mgs/spec';
 
 type Rgb = [number, number, number];
 const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Rgb;
@@ -17,29 +19,36 @@ export function contrast(a: string, b: string): number {
 
 /** The text and emphasis colours to use on each kind of background. */
 export function inks(brand: Brand, kind: 'brand' | 'paper' | 'ink'): { text: string; em: string } {
-	const { primary, accent, ink, paper } = brand.colours;
-	const ground = { brand: primary, paper, ink }[kind];
-	const text = contrast('#FFFFFF', ground) >= contrast(ink, ground) ? '#FFFFFF' : ink;
+	const { primary, accent } = brand.colours;
+	const g = grounds(brand.colours);
+	const ground = g[kind];
+	const text = contrast('#FFFFFF', ground) >= contrast(g.ink, ground) ? '#FFFFFF' : g.ink;
 	const em = [accent, primary].find((c) => c !== ground && contrast(c, ground) >= 3) ?? text;
 	return { text, em };
+}
+
+/** A ground and its lighter and darker shades, in its own hue: lightness changes, the hue never does. 0-1 RGB for the shader. */
+export function shades(hex: string, kind: 'brand' | 'paper' | 'ink'): [Rgb, Rgb, Rgb] {
+	const g = oklab(hexRgb(hex));
+	const [up, down] = kind === 'paper' ? [0.025, 0.05] : kind === 'ink' ? [0.05, 0.035] : [0.045, 0.07];
+	const at = (dL: number) => fromLab({ L: Math.min(1, Math.max(0, g.L + dL)), a: g.a, b: g.b }).map((v) => v / 255) as Rgb;
+	return [at(0), at(up), at(-down)];
 }
 
 /** Set while only positions are being measured, to skip the drawing. */
 export const paint = { off: false };
 
+// a: the ground, b: a little lighter, c: a little darker, all in the ground's own hue.
 const FRAG = `precision highp float;uniform vec2 r;uniform float t;uniform float f;uniform vec3 a;uniform vec3 b;uniform vec3 c;
 float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
-void main(){vec2 u=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);
- vec2 q=p+.18*vec2(sin(p.y*2.3+t*.55),cos(p.x*2.1-t*.45));
- float d=length(q-vec2(-.55+.14*sin(t*.4),.42+.1*cos(t*.35)));
- float e=length(q-vec2(.75+.12*cos(t*.3),-.5+.12*sin(t*.45)));
- vec3 k=mix(a,b,smoothstep(1.15,.05,d));k=mix(k,c,smoothstep(1.05,.1,e)*.75);
- k+=(h(gl_FragCoord.xy+f*17.)-.5)*.018;gl_FragColor=vec4(k,1.);}`;
+void main(){vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);
+ float d=length(p-vec2(-.35+.12*sin(t*.23),.28+.08*cos(t*.19)));
+ vec3 k=mix(a,b,smoothstep(1.1,.0,d)*.85);
+ k=mix(k,c,smoothstep(.55,1.25,length(p*vec2(.9,1.15)))*.8);
+ k+=(h(gl_FragCoord.xy+f*17.)-.5)*.014;gl_FragColor=vec4(k,1.);}`;
 
 export function Backdrop({ frame, brand, kind, t, fps }: { frame: Frame; brand: Brand; kind: 'brand' | 'paper' | 'ink'; t: number; fps: number }) {
-	const { primary, ink, paper } = brand.colours;
-	const [P, I, L, W, K]: Rgb[] = [rgb(primary), rgb(ink), rgb(paper), [1, 1, 1], [0, 0, 0]];
-	const [a, b, c] = kind === 'brand' ? [P, mix(P, W, 0.2), mix(P, K, 0.42)] : kind === 'paper' ? [L, W, mix(L, P, 0.16)] : [mix(I, K, 0.15), mix(I, P, 0.36), I];
+	const [a, b, c] = shades(grounds(brand.colours)[kind], kind);
 	const ref = useRef<HTMLCanvasElement>(null);
 	const gl = useRef<{ g: WebGLRenderingContext; u: (n: string) => WebGLUniformLocation | null } | null>(null);
 	useLayoutEffect(() => {

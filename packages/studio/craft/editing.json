@@ -14,7 +14,8 @@
   "sources": [
    "Walter Murch, In the Blink of an Eye (eye-trace and rhythm)",
    "docs/scenes.md \"Craft rules\""
-  ]
+  ],
+  "harness": "at every cut the engine carries motion across: the last shot's content leaves along a seam, speeding up, and the next arrives the same way (sideways, up every third cut, towards the viewer into 3D and the end card)"
  },
  {
   "id": "match-cut",

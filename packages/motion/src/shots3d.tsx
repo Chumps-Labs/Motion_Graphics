@@ -1,7 +1,7 @@
 // The built-in shots drawn in 3D. They live in the 3D script, which only films with 3D load, and reach the page's toolkit
 // through window.mgsKit.
 import type { ReactNode } from 'react';
-import type { TDevice, TEnd, TProp, Timeline } from '@mgs/spec';
+import { grounds, type TDevice, type TEnd, type TProp, type Timeline } from '@mgs/spec';
 import * as THREE from 'three';
 import { clamp, ease, inks, lerp, prog, spring, tint, Title } from './scene.tsx';
 import { Bloom, DepthOfField, EffectComposer, gradient, PerspectiveCamera, Three, TONE, ToneMapping, Vignette } from './three.tsx';
@@ -13,11 +13,12 @@ const markup = (runs: { text: string; em: boolean }[]) => runs.map((r) => (r.em 
 
 /** The studio's back wall and rim light for a backdrop: lit in the middle, falling off to the edges. */
 function ground(tl: Timeline, backdrop: 'brand' | 'paper' | 'ink') {
-	const { primary, accent, ink, paper } = tl.brand.colours;
-	const base = { brand: primary, paper, ink }[backdrop];
+	const { accent } = tl.brand.colours;
+	// The wall is the film's ground: paper and ink made neutral, light to dark in their own hue, never tinted with another.
+	const base = grounds(tl.brand.colours)[backdrop];
 	const wall = backdrop === 'paper'
-		? gradient([[0, '#FFFFFF'], [0.5, paper], [1, tint(paper, primary, 0.14)]])
-		: gradient([[0, tint(base, '#FFFFFF', 0.2)], [0.4, base], [1, tint(base, '#000000', 0.5)]]);
+		? gradient([[0, '#FFFFFF'], [0.5, base], [1, tint(base, '#000000', 0.1)]])
+		: gradient([[0, tint(base, '#FFFFFF', 0.12)], [0.4, base], [1, tint(base, '#000000', 0.45)]]);
 	return { base, wall, accent, dark: backdrop !== 'paper' };
 }
 
