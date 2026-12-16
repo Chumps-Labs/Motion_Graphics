@@ -143,7 +143,8 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 			const way: Seam = deep ? 'push' : i % 3 === 2 ? 'up' : 'left';
 			prev.seam = { ...prev.seam, out: way };
 			base.seam = { in: way };
-			cue(-0.04, 'swish', 0.45);
+			// A custom scene brings its own sounds (and its own silences): no swish where one meets the cut.
+			if (shot.type !== 'custom' && prev.type !== 'custom') cue(-0.04, 'swish', 0.45);
 		}
 		const b = (n: number) => snap(start + n * beat) - start; // beat n of this shot
 		// Let a transition open the frame first. The very first shot is already moving at frame 0: it's also the thumbnail.

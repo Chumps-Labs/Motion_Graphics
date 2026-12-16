@@ -45,7 +45,8 @@ finished films. Break one on purpose, not by accident.
 - **A title arrives, then stands still** until it leaves. No slow zoom or drift. The motion moves on to something else.
 - **Vary the entrance** (`enter`: rise, blur, ink, waterfall, slam). The same one everywhere looks generated.
 - **The cut lands in mid-motion.** What leaves and what arrives move the same way at the same speed: `leave` before the cut,
-  `arrive` after it. Growing is answered by growing, shrinking by shrinking.
+  `arrive` after it. Growing is answered by growing, shrinking by shrinking. Built-in shots do this on their own at every cut; a scene
+  moves its own content (it paints its own ground), or says `seams: 'engine'` to have the engine move all of it.
 - **Every object becomes the next thing.** A button grows into a background; a number on the page becomes the giant number.
 - **The product works on screen,** close up: at least 1.6 times its real size, text 26 px or more. A camera moving over a still
   screenshot isn't the product doing something.

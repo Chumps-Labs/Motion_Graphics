@@ -55,7 +55,8 @@ function seamStyle(shot: TShot, local: number): CSSProperties {
 	// It grows to its laid-out size, never past it, so text stays inside the safe area.
 	const push = flat ? `scale(${(1 - PUSH * len * (1 - ease.camera(Math.min(1, local / len)))).toFixed(5)})` : '';
 	let s: CSSProperties = {};
-	if (!(shot.type === 'custom' && sceneOf(shot).seams === 'own')) {
+	// A custom scene paints its own ground and moves its own content; the engine carries it across a cut only if it asks.
+	if (shot.type !== 'custom' || sceneOf(shot).seams === 'engine') {
 		if (shot.seam?.out && local > len - 0.33) s = leave(local, len, shot.seam.out, true);
 		else if (shot.seam?.in && local < 0.45) s = arrive(local, 0, shot.seam.in, true);
 	}
