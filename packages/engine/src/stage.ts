@@ -23,13 +23,15 @@ const FONT_LIST: { family: string; weight: string; file: string; style?: 'italic
 	// wide heavy caps, condensed caps, dot matrix, rounded and a technical grotesk. All OFL.
 	{ family: 'Instrument Serif', weight: '400', file: '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2' },
 	{ family: 'Instrument Serif', weight: '400', style: 'italic', file: '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2' },
-	{ family: 'Fraunces', weight: '100 900', file: '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2' },
-	{ family: 'Fraunces', weight: '100 900', style: 'italic', file: '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2' },
+	// the full file: weight, optical size, and the soft and wonky axes the chumps wordmark uses
+	{ family: 'Fraunces', weight: '100 900', file: '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2' },
+	{ family: 'Fraunces', weight: '100 900', style: 'italic', file: '@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2' },
 	{ family: 'Archivo', weight: '100 900', stretch: '62% 125%', file: '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2' },
 	{ family: 'Anton', weight: '400', file: '@fontsource/anton/files/anton-latin-400-normal.woff2' },
 	{ family: 'Doto', weight: '100 900', file: '@fontsource-variable/doto/files/doto-latin-wght-normal.woff2' },
 	{ family: 'Nunito', weight: '200 1000', file: '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2' },
 	{ family: 'Space Grotesk', weight: '300 700', file: '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2' },
+	{ family: 'Unbounded', weight: '200 900', file: '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2' },
 ];
 export const FONT_FILES = FONT_LIST.map((f, i) => ({ ...f, key: `font-${i}.woff2`, path: require.resolve(f.file) }));
 

@@ -91,6 +91,13 @@ but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover
 - **Imports:** `mgs`, `react` (no state, no effects) and files in the project folder. SVG, PNG and JPG files can be imported too.
 - **No markers needed.** The engine finds everything that moves and adds motion blur. The checker finds every text.
 - **Text that's part of a picture** (a mock file, a chart label) goes into `<Scenery>`, so the reading checks skip it.
+- **Marks inside a word take `currentColor`.** To see what lies behind the letters, the check makes `color` transparent; a caret,
+  an icon or a pair of eyes standing in for letters vanishes with them only if its fill or background is `currentColor` (set
+  its colour with `color`). Anything else in the word's box counts as background.
+- **Measure text in the page, not on a canvas.** A canvas can't set a variable font's axes, so `measureText` is wrong for
+  Fraunces at its optical sizes (opsz 36 runs about a tenth wider than the canvas measures) and for any
+  `fontVariationSettings`. Measure a hidden span with the same style, once per text and size: the fonts are loaded before
+  the first frame.
 
 ## What `draw` gets
 

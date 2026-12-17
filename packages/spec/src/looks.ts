@@ -6,7 +6,7 @@
 // range of the films its look comes from, not to the average of all of them.
 import { fromLab, grounds, hexRgb, hue, oklab, rgbHex } from './colour.ts';
 
-export const FONTS = ['Instrument Sans', 'Inter', 'JetBrains Mono', 'Instrument Serif', 'Fraunces', 'Archivo', 'Anton', 'Doto', 'Nunito', 'Space Grotesk'] as const;
+export const FONTS = ['Instrument Sans', 'Inter', 'JetBrains Mono', 'Instrument Serif', 'Fraunces', 'Archivo', 'Anton', 'Doto', 'Nunito', 'Space Grotesk', 'Unbounded'] as const;
 export type FontName = typeof FONTS[number];
 
 type Ground = 'paper' | 'ink' | 'brand';

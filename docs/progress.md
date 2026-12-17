@@ -3,6 +3,15 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-18 — fonts for a brand film, and two rules for scene writers
+
+- **Fonts:** Fraunces now loads its full file (weight, optical size, and the soft and wonky axes), and Unbounded (OFL) joins
+  the type list. Both came from a 40-second brand film made with custom scenes, outside the repo.
+- **Learned from that film, now in [scenes.md](scenes.md):** marks that stand inside a word (a caret, a pair of eyes as its
+  "oo") take `currentColor`, or the contrast check counts them as background; and text is measured in the page, because a
+  canvas ignores variable axes (Fraunces at opsz 36 is about a tenth wider than a canvas measures, which pushed a line off
+  its card). The film's reading-time and contrast errors were all real or explained by these two.
+
 ## 2026-12-17 — M5.5: a style library instead of one look
 
 - **The owner's finding:** the Chumps Motion teasers (and the Tallyport films before them) copied one or two reference films

@@ -29,7 +29,7 @@ Studio (9 Dec 2026, read-only).
 
 | Item | Licence | In customers' videos? | Rule |
 |---|---|---|---|
-| Inter, Geist, Manrope, Space Grotesk, IBM Plex, Instrument Serif, JetBrains Mono | OFL 1.1 | yes | include the licence text when the font files ship; never sell the font by itself |
+| Inter, Geist, Manrope, Space Grotesk, IBM Plex, Instrument Serif, JetBrains Mono, Fraunces, Archivo, Anton, Doto, Nunito, Unbounded | OFL 1.1 | yes | include the licence text when the font files ship; never sell the font by itself |
 | A customer's brand font | theirs | only if they confirm they hold a licence | otherwise use the closest OFL font |
 | Sound effects (owner's 206 files) | CC0 or our own, per `catalog.json` | yes | keep source, author, URL and licence per file |
 | HyperFrames' bundled sounds | [Pixabay Content License](https://pixabay.com/service/license-summary/) (terms checked 2026-12-13) | yes, mixed into a film | the files may not be shared on their own, so they never go into git or the product. `examples/lastgood` lists them in `sounds/manifest.json`; without them our own effects play |
