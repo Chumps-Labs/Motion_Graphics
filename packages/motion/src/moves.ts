@@ -73,7 +73,7 @@ export function arrive(t: number, cut: number, how: Seam, full = false): CSSProp
 }
 
 /** How the words or letters of a title arrive. Vary them within a film. */
-export type Entrance = 'rise' | 'blur' | 'ink' | 'waterfall' | 'slam';
+export type Entrance = 'rise' | 'blur' | 'ink' | 'waterfall' | 'slam' | 'type' | 'swap';
 export interface Pace { /** seconds from the start to unit i of n */ when: (i: number, n: number) => number; dur: number; style: (p: number) => CSSProperties }
 export const ENTRANCES: Record<Exclude<Entrance, 'rise'>, Pace> = {
 	/** words come into focus where they stand */
@@ -84,7 +84,13 @@ export const ENTRANCES: Record<Exclude<Entrance, 'rise'>, Pace> = {
 	waterfall: { when: (i) => (0.062 * (1 - 0.84 ** i)) / 0.16, dur: 0.2, style: (p) => ({ opacity: p > 0 ? 1 : 0, transform: `translateY(${(1 - powOut(5)(p)) * 64}px)` }) },
 	/** the whole line lands from in front of the screen */
 	slam: { when: () => 0, dur: 0.24, style: (p) => ({ opacity: clamp(p * 4), transform: `scale(${1 + 0.5 * (1 - powOut(5)(p))})` }) },
+	/** typed out letter by letter behind a block cursor (Linear Releases, Pika, Notion: about 22 letters a second) */
+	type: { when: (i) => i * 0.045, dur: 0.001, style: (p) => ({ opacity: p > 0 ? 1 : 0 }) },
+	/** there at once, replacing what stood in its place (Attio, GPT-5, Lovable Growth) */
+	swap: { when: () => 0, dur: 0.001, style: (p) => ({ opacity: p > 0 ? 1 : 0 }) },
 };
+/** Entrances that leave as they came, at once, instead of blurring away. */
+export const INSTANT = new Set<Entrance>(['type', 'swap']);
 
 // ---------------------------------------------------------------- the pointer
 export interface Stop { x: number; y: number; /** when it gets there */ at: number; /** seconds on the way */ dur?: number }

@@ -1,27 +1,23 @@
 [
  {
-  "id": "bright-by-default",
+  "id": "light-of-the-world",
   "trade": "colour",
   "when": [
    "colour"
   ],
-  "situation": "Choosing light or dark backdrops.",
-  "do": "Do not default to dark: top films are bright or pure black-and-white worlds. Use a neutral paper ground by default, ink for drama and the peak.",
-  "why": "In our films the top tier's median frame brightness was 0.53 against 0.30 to 0.32 for the rest.",
+  "situation": "Choosing how light or dark the film's world is.",
+  "do": "Choose the light of the world on purpose and keep to it: of the 32 bar films 11 are bright worlds, 14 are dark and 7 sit between. A bright world suits calm, clear products; a dark one, drama, light and depth. Switch between them only to mark a chapter or the turn.",
+  "why": "A world that keeps its light reads as one film; a switch, when it comes, is felt as a change of chapter (Lovable 2.0 goes dark for the developer features, Attio turns dark once for its idea).",
   "numbers": {
-   "median frame brightness, top tier": 0.53,
-   "median frame brightness, others": [
-    0.3,
-    0.32
-   ]
+   "bright films of 32 (median ground lightness over 0.7)": 11,
+   "dark films of 32 (under 0.25)": 14
   },
-  "avoid": "A whole film on near-black because it looks techy.",
+  "avoid": "A film that drifts between light and dark shot by shot, so no shot feels like part of the same place.",
   "check": "Median frame brightness.",
   "evidence": "measured",
   "sources": [
-   "docs/research/craft.md section 0",
-   "craft.md C-2",
-   "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+   "docs/research/colour.json",
+   "docs/research/looks.md"
   ]
  },
  {
@@ -62,6 +58,16 @@
   "evidence": "measured",
   "sources": [
    "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+  ],
+  "looks": [
+   "gallery",
+   "night-ui",
+   "type-essay",
+   "hardware-night",
+   "manifesto",
+   "signal",
+   "burst",
+   "warm-material"
   ]
  },
  {
@@ -84,6 +90,18 @@
   "evidence": "measured",
   "sources": [
    "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+  ],
+  "looks": [
+   "gallery",
+   "night-ui",
+   "colour-block",
+   "manifesto",
+   "type-essay",
+   "hardware-night",
+   "warm-material",
+   "signal",
+   "playful",
+   "burst"
   ]
  },
  {
@@ -94,8 +112,8 @@
    "texture"
   ],
   "situation": "Any gradient: a background, a shape, a word, a glow.",
-  "do": "Never run a gradient through several hues. If a surface needs depth, move it from light to dark in one hue (a brand colour mixed with ink or paper).",
-  "why": "Measured: smooth colour that sweeps through hues appears in 3% of frames, and never far (at most 21 degrees of hue). Purple-to-pink and blue-to-cyan gradients are the signature of templates, not of top films.",
+  "do": "Never run a gradient through hues the brand doesn't own: no violet-to-cyan, no rainbow, no glassy multicolour blob from nowhere. Where the look has gradient fields (gradient pop, neon), the gradient is made of the brand's own colours and the hues between them; elsewhere a surface that needs depth goes from light to dark in one hue.",
+  "why": "A gradient in the brand's own colours is the brand (Lovable's pink-orange-blue, Framer's electric blue light); a gradient through borrowed hues is the default look of a thousand generated pages, and it says nothing about the product.",
   "numbers": {
    "frames with a colour gradient": "3%",
    "hue sweep in smooth colour, 90th percentile, degrees": 21.5
@@ -126,6 +144,18 @@
   "evidence": "measured",
   "sources": [
    "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+  ],
+  "looks": [
+   "gallery",
+   "night-ui",
+   "neon",
+   "colour-block",
+   "manifesto",
+   "type-essay",
+   "hardware-night",
+   "warm-material",
+   "signal",
+   "burst"
   ]
  },
  {
@@ -148,6 +178,15 @@
   "sources": [
    "craft.md C-3",
    "docs/research/colour.md (32 craft films, 977 frames, measured 2026-12-16)"
+  ],
+  "looks": [
+   "gallery",
+   "type-essay",
+   "playful",
+   "gradient-pop",
+   "colour-block",
+   "night-ui",
+   "neon"
   ]
  }
 ]

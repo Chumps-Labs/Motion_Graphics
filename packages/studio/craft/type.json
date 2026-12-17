@@ -48,8 +48,8 @@
    "text"
   ],
   "situation": "How big headlines are.",
-  "do": "Headlines 8 to 12% of the frame height in 16:9 and square, 7 to 10% in 9:16; never under the minimum legible size.",
-  "why": "Big type reads on a phone in a feed; small type is noise.",
+  "do": "Size headlines by the look: quiet type 3 to 6% of the frame height (AirPods, Attio, OP-1 go down to 2%), statements 8 to 12% in 16:9 and square (7 to 10% in 9:16), giant words and heavy caps 15 to 30% (Lovable Growth, iPhone 17 Pro). Never under the minimum legible size.",
+  "why": "Size is part of the look: quiet type lets the product be the hero, giant type makes the words the show; any size must still be read on a phone.",
   "numbers": {
    "headline share of height 16:9": [
     0.08,

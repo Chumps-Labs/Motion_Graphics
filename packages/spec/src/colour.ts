@@ -94,8 +94,8 @@ export function hueSpread(hues: number[], weights: number[]): number {
 }
 
 /** CSS gradients in a piece of code whose stops differ in hue: the gradient top films don't use. */
-export function hueGradients(code: string): { gradient: string; spread: number }[] {
-	const out: { gradient: string; spread: number }[] = [];
+export function hueGradients(code: string): { gradient: string; spread: number; hues: number[] }[] {
+	const out: { gradient: string; spread: number; hues: number[] }[] = [];
 	for (const m of code.matchAll(/(?:repeating-)?(?:linear|radial|conic)-gradient\(/g)) {
 		// The gradient's arguments, to its matching bracket: colour stops like rgba(...) have brackets of their own.
 		let depth = 1, i = m.index + m[0].length;
@@ -105,7 +105,7 @@ export function hueGradients(code: string): { gradient: string; spread: number }
 		const labs = stops.map(oklab).filter((l) => chroma(l) > 0.04);
 		if (labs.length < 2) continue;
 		const spread = Math.max(...labs.flatMap((x) => labs.map((y) => Math.abs(((hue(x) - hue(y) + 540) % 360) - 180))));
-		if (spread > COLOUR.sweep) out.push({ gradient: code.slice(m.index, i).slice(0, 120), spread: Math.round(spread) });
+		if (spread > COLOUR.sweep) out.push({ gradient: code.slice(m.index, i).slice(0, 120), spread: Math.round(spread), hues: labs.map(hue) });
 	}
 	return out;
 }

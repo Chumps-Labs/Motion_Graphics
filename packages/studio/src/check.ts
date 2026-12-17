@@ -1,7 +1,7 @@
 // Finds what a viewer would notice: text that can't be read in time, is too small, runs out of the safe area, sits on
 // clutter or lacks contrast. Most rules read the timeline; the rest look at real frames. Every finding says how to fix it.
 import { ffmpeg, loudness, probe, withStage, type Gl, type Stage } from '@mgs/engine';
-import { chroma, COLOUR, frameRegion, hue, hueGradients, hueSpread, is3d, oklab, paletteProblems, plain, toStage, union, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
+import { brandHues, chroma, COLOUR, frameRegion, hue, hueGradients, hueSpread, is3d, oklab, paletteProblems, plain, resolveLook, toStage, union, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { timelineOf, type Project } from './project.ts';
@@ -209,15 +209,22 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 }
 
 /**
- * Colour rules that need no browser (measured in 32 craft films, docs/research/colour.md): ink and paper are neutral, and no
- * custom scene draws a gradient through several hues. Errors: top films don't do these, so a film that does is not rendered.
+ * Colour rules that need no browser (docs/research/colour.md, docs/research/looks.md): the palette is not the violet-and-neon
+ * slop pair, ink and paper are neutral, and no custom scene draws a gradient through several hues, unless the film's look is
+ * one whose films spend colour that way (a gradient field, neon light), and then only through the brand's own hues.
  */
 export function colourRules(p: Project): Finding[] {
 	const format = p.video.formats[0];
+	const { world } = resolveLook(p.video.style);
 	const out: Finding[] = paletteProblems(p.brand.colours, p.brand.owned).map((x) => ({ level: x.level, rule: 'palette', format, problem: `brand.json: ${x.colour}: ${x.problem}`, fix: x.fix }));
+	if (!p.video.style.look) out.push({ level: 'warning', rule: 'no-look', format, problem: 'the film has no look, so it is made in the plain classic look', fix: 'choose one of the twelve looks for this brief (mgs looks) and set "style": {"look": "<id>"}; mix it with "mix" if you like' });
+	const own = brandHues(p.brand.colours);
 	const scenes = join(p.dir, 'scenes');
 	if (existsSync(scenes)) for (const f of readdirSync(scenes).filter((x) => /\.(tsx|ts|jsx|js|css)$/.test(x))) {
-		for (const g of hueGradients(readFileSync(join(scenes, f), 'utf8'))) out.push({ level: 'error', rule: 'gradient', format, problem: `scenes/${f}: ${g.gradient} runs through ${g.spread} degrees of hue: a multi-colour gradient`, fix: 'a flat colour, or one hue from light to dark (mix a brand colour with c.ink or c.paper); top films use flat grounds and spend colour in small accents' });
+		for (const g of hueGradients(readFileSync(join(scenes, f), 'utf8'))) {
+			if (world.gradients && g.hues.every(own)) continue;
+			out.push({ level: 'error', rule: 'gradient', format, problem: `scenes/${f}: ${g.gradient} runs through ${g.spread} degrees of hue: a multi-colour gradient${world.gradients ? ' through colours the brand does not own' : ''}`, fix: world.gradients ? 'keep the gradient to the brand\'s own colours (its primary and accent and the hues between them)' : 'a flat colour, or one hue from light to dark (mix a brand colour with c.ink or c.paper); in this look\'s films grounds are flat and colour is spent in small accents. Gradient fields belong to the gradient and neon worlds (mgs looks)' });
+		}
 	}
 	return out;
 }
@@ -238,6 +245,8 @@ async function checkColour(tl: Timeline, stage: Stage): Promise<Finding[]> {
 	const out: Finding[] = [];
 	let flooded = 0, counted = 0;
 	const shotAt = (t: number) => tl.shots.find((s) => t >= s.start && t < s.end)?.id;
+	const { world } = tl.look;
+	const own = brandHues(tl.brand.colours);
 	const gradients = new Map<string, number>();
 	times.forEach((t, k) => {
 		const px = raw.subarray(k * W * H * 3, (k + 1) * W * H * 3);
@@ -253,11 +262,13 @@ async function checkColour(tl: Timeline, stage: Stage): Promise<Finding[]> {
 			const g = Math.hypot(L[i + 1] - L[i - 1], L[i + W] - L[i - W]) / 2;
 			if (g < 0.016 && C[i] > 0.04) { hs.push(Hh[i]); ws.push(C[i]); }
 		}
-		if (hs.length > 0.2 * W * H && hueSpread(hs, ws) > COLOUR.sweep) { const id = shotAt(t) ?? ''; if (!gradients.has(id)) gradients.set(id, t); }
+		// A world with gradient fields may sweep through the brand's own hues, never through others.
+		const theirs = world.gradients ? hs.reduce((n, h, j) => n + (own(h) ? 0 : ws[j]), 0) / Math.max(1e-9, ws.reduce((a, b) => a + b, 0)) : 1;
+		if (hs.length > 0.2 * W * H && hueSpread(hs, ws) > COLOUR.sweep && theirs > 0.15) { const id = shotAt(t) ?? ''; if (!gradients.has(id)) gradients.set(id, t); }
 	});
-	for (const [shot, at] of gradients) out.push({ level: 'error', rule: 'gradient', format, shot, at, problem: 'a gradient through several colours fills the frame', fix: 'a flat ground (paper or ink), or one hue from light to dark; top films do this in 3% of frames, and never through several hues' });
+	for (const [shot, at] of gradients) out.push({ level: 'error', rule: 'gradient', format, shot, at, problem: world.gradients ? 'a gradient through colours the brand does not own fills the frame' : 'a gradient through several colours fills the frame', fix: world.gradients ? 'keep gradients to the brand\'s own colours and the hues between them' : `a flat ground, or one hue from light to dark; the ${world.name.toLowerCase()} world has flat grounds (gradient fields belong to the gradient and neon worlds)` });
 	const share = counted ? flooded / counted : 0;
-	if (share > COLOUR.floodTime) out.push({ level: 'error', rule: 'colour-flood', format, problem: `vivid colour fills the frame for ${Math.round(share * 100)}% of the film, outside the end card`, fix: 'use paper or ink grounds and spend the brand colour on small accents (a word, a button, the logo) and one end card; in top films vivid colour covers at most 6% of a frame nine times in ten' });
+	if (share > world.flood) out.push({ level: 'error', rule: 'colour-flood', format, problem: `vivid colour fills the frame for ${Math.round(share * 100)}% of the film, outside the end card; the ${world.name.toLowerCase()} world allows ${Math.round(world.flood * 100)}%`, fix: `move some brand-colour grounds to paper or ink and spend the colour on accents, or choose a look whose world spends colour boldly (colour block, gradient field)` });
 	return out;
 }
 

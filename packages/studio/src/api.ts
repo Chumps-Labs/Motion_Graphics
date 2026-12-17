@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { z } from 'zod';
-import { DECISIONS, Format, SpecError, type Decision } from '@mgs/spec';
+import { DECISIONS, Format, LOOKS, SpecError, type Decision, type LookId } from '@mgs/spec';
 import type { Gl } from '@mgs/engine';
 import { captureUrl } from './capture-url.ts';
 import type { Finding } from './check.ts';
@@ -18,7 +18,8 @@ import { keep, KEPT, newId, projectDir, projects, PROJECTS, restore, save, versi
 import { KINDS, search as searchLibrary } from './library.ts';
 import { assetReport, useAsset } from './assets.ts';
 import { look, propFrom, templates } from './props.ts';
-import { craftFor, craftGuide } from './craft.ts';
+import { craftFor, craftGuide, holdsFor } from './craft.ts';
+import { looksGuide, looksUsed } from './looks.ts';
 import { directProject } from './direct.ts';
 import { findRegions, importScreenshot, screenFromShot, type ShotRegion } from './screenshot.ts';
 
@@ -254,11 +255,12 @@ COMMANDS.splice(COMMANDS.findIndex((c) => c.name === 'storyboard'), 0, command({
 		url: z.url().optional().describe('an OpenAI-compatible endpoint, such as http://127.0.0.1:8081/v1; the default is MGS_MODEL_URL, else the local model. A key, if needed, comes from MGS_MODEL_KEY'),
 		model: z.string().optional().describe('the model\'s name, for servers that serve several'),
 		rounds: z.int().min(1).max(6).optional().describe('how many times problems go back to the model; the default is 3'),
-		guided: z.boolean().optional().describe('lead the model through the film in stages (treatment, shot list, the film, a look at its storyboard), each with only the craft it needs: best for small models'),
+		guided: z.boolean().optional().describe('lead the model through the film in stages (the look, treatment, shot list, the film, a look at its storyboard), each with only the craft it needs: best for small models'),
+		look: z.enum(Object.keys(LOOKS) as [LookId, ...LookId[]]).optional().describe('make the film in this look (mgs looks) instead of letting the model choose; with --guided'),
 	}),
 	run: async (i, ctx) => {
 		if (i.guided) {
-			const g = await guidedPlan(projectDir(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onStage: (n, l) => ctx.progress?.(`${n}: ${l}`) });
+			const g = await guidedPlan(projectDir(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, style: i.look, onStage: (n, l) => ctx.progress?.(`${n}: ${l}`) });
 			return { data: { ok: !!g.written, ...g }, text: [`${g.model}, guided`, ...g.stages.map((st) => `${st.name} (${st.seconds} s)${st.notes.length ? `: ${st.notes.join('; ')}` : ''}`), g.written ? `wrote ${g.written}` : 'nothing written'].join('\n'), code: g.written ? 0 : 1 };
 		}
 		const r = await plan(projectDir(i.project), { url: i.url, model: i.model, rounds: i.rounds, dryRun: i.dryRun, onRound: (n, ps) => ctx.progress?.(`round ${n}: ${ps.length} problems`) });
@@ -328,14 +330,23 @@ COMMANDS.push(
 	}),
 	command({
 		name: 'craft', summary: 'what top editors and motion designers do at one decision, and why: transition, pace, entrance, camera, light...', args: ['decisions'],
-		input: z.strictObject({ decisions: z.string().optional().describe(`one decision, or several joined by commas: ${Object.entries(DECISIONS).map(([k, v]) => `${k} (${v})`).join('; ')}`), sources: z.boolean().optional().describe('say where each entry comes from') }),
+		input: z.strictObject({ decisions: z.string().optional().describe(`one decision, or several joined by commas: ${Object.entries(DECISIONS).map(([k, v]) => `${k} (${v})`).join('; ')}`), sources: z.boolean().optional().describe('say where each entry comes from'), look: z.enum(Object.keys(LOOKS) as [LookId, ...LookId[]]).optional().describe('only what holds for a film in this look (mgs looks); some entries are true of some looks only') }),
 		run: async (i) => {
 			const asked = (i.decisions ?? '').split(/[\s,]+/).filter(Boolean);
 			const unknown = asked.filter((d) => !(d in DECISIONS));
 			if (unknown.length) throw new SpecError([{ path: 'decisions', problem: `no decision called ${unknown.join(', ')}`, fix: `use: ${Object.keys(DECISIONS).join(', ')}` }]);
 			const decisions = (asked.length ? asked : Object.keys(DECISIONS)) as Decision[];
-			const entries = craftFor(...decisions);
-			return { data: { decisions, entries }, text: craftGuide(decisions, { sources: i.sources }), code: 0 };
+			const entries = craftFor(...decisions).filter((e) => holdsFor(e, i.look));
+			return { data: { decisions, entries }, text: craftGuide(decisions, { sources: i.sources, look: i.look }), code: 0 };
+		},
+	}),
+	command({
+		name: 'looks', summary: 'the style library: twelve looks from 32 craft films, and the options to mix your own (world, type, pace, cut, camera, texture)',
+		input: z.strictObject({}),
+		run: async () => {
+			const used = looksUsed();
+			const text = [looksGuide(), '', used.length ? `Used lately: ${used.map((u) => u.look).join(', ')}. Choose for the brief, not by habit.` : '', 'Set it in video.json: "style": {"look": "<id>"}; mix with "mix": {"type": "serif", "pace": "burst"}.'].filter(Boolean).join('\n');
+			return { data: { looks: LOOKS, used }, text, code: 0 };
 		},
 	}),
 	command({

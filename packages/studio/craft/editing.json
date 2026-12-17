@@ -76,8 +76,8 @@
    "transition"
   ],
   "situation": "Choosing a transition type.",
-  "do": "Use the hard cut for most changes; a push or wipe to change chapter; a whip or zoom-through only at energy peaks, and rarely. Keep one transition family for the film.",
-  "why": "A transition is punctuation: used everywhere it stops meaning anything and the film looks like a template.",
+  "do": "Keep to one family of hand-overs, the look's: most changes one way and the chapter turns another. Hard cuts on motion (AirPods, iPhone), in-place swaps (Attio, GPT-5), a dip through black at the turns (Pika, Kroma, Arc 1.0), a defocus (Linear Agent), a glitch (Pika, Arc Max), a zoom-through (Lovable, Gemini).",
+  "why": "One family of transitions reads as a style; mixing every kind in one film reads as a template sampler.",
   "numbers": {
    "mask wipe s": [
     0.5,

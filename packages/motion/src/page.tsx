@@ -14,12 +14,13 @@ import { createRoot } from 'react-dom/client';
 import type { TCustom, Timeline, TShot } from '@mgs/spec';
 import { assetUrl, library, libraryUrl, settle, track } from './assets.tsx';
 import { Backdrop, paint, tint } from './backdrop.tsx';
+import { worldGrounds } from '@mgs/spec';
 import * as toolkit from './scene.tsx';
 import { Shot } from './shots.tsx';
 import { ease, prog } from './time.ts';
 import { arrive, leave } from './moves.ts';
 
-const { timeline: tl, fonts } = JSON.parse(document.getElementById('data')!.textContent!) as { timeline: Timeline; fonts: { family: string; weight: string; key: string }[] };
+const { timeline: tl, fonts } = JSON.parse(document.getElementById('data')!.textContent!) as { timeline: Timeline; fonts: { family: string; weight: string; key: string; style?: string; stretch?: string }[] };
 const { w, h } = tl.frame;
 
 // Custom scenes arrive in a script of their own, loaded after this one, and find the toolkit and React here.
@@ -32,7 +33,9 @@ Object.assign(window, {
 });
 function setting(shot: TCustom): toolkit.Setting {
 	const b = (n: number) => Math.round((shot.start + (n * 60) / tl.bpm) * tl.fps) / tl.fps - shot.start;
-	return { b, len: shot.end - shot.start, f: tl.frame, wide: tl.frame.format === '16:9', brand: tl.brand, c: tl.brand.colours, screens: tl.screens };
+	// A scene paints with the world's grounds: its paper and ink (a warm oat, a tinted navy...) and the brand's colours.
+	const g = worldGrounds(tl.brand.colours, tl.look.world);
+	return { b, len: shot.end - shot.start, f: tl.frame, wide: tl.frame.format === '16:9', brand: tl.brand, c: { ...tl.brand.colours, paper: g.paper, ink: g.ink }, screens: tl.screens };
 }
 const sceneOf = (shot: TCustom) => {
 	const s = scenes[shot.scene]?.default;
@@ -52,8 +55,14 @@ function seamStyle(shot: TShot, local: number): CSSProperties {
 	// A held 2D shot keeps breathing: the camera pushes in slowly, as in top films (measured: about 1% of the frame a second).
 	// Shots with a camera of their own (ui, devices, props, 3D, custom scenes) are left to it.
 	const flat = shot.type === 'statement' || shot.type === 'metric' || shot.type === 'code' || (shot.type === 'end-card' && shot.look !== '3d');
-	// It grows to its laid-out size, never past it, so text stays inside the safe area.
-	const push = flat ? `scale(${(1 - PUSH * len * (1 - ease.camera(Math.min(1, local / len)))).toFixed(5)})` : '';
+	// The look's camera (looks.ts): a slow push that grows to the laid-out size, never past it, so text stays inside the safe
+	// area; a slow drift sideways; a punch-in as the words land, then still; or the picture on a tilted plane, drifting.
+	const u = Math.min(1, local / len);
+	const camera = tl.look.camera.flat;
+	const push = !flat ? '' : camera === 'push' ? `scale(${(1 - PUSH * len * (1 - ease.camera(u))).toFixed(5)})`
+		: camera === 'drift' ? `translateX(${((0.5 - ease.camera(u)) * DRIFT * len * w).toFixed(2)}px) scale(0.985)`
+		: camera === 'punch' ? `scale(${(1.075 - 0.075 * ease.expo(Math.min(1, local / 0.32))).toFixed(5)})`
+		: `perspective(${w * 1.4}px) rotateX(${(14 - 5 * ease.camera(u)).toFixed(3)}deg) rotateY(${(-13 + 6 * ease.camera(u)).toFixed(3)}deg) rotateZ(${(3 - 1.5 * ease.camera(u)).toFixed(3)}deg) scale(0.86)`;
 	let s: CSSProperties = {};
 	// A custom scene paints its own ground and moves its own content; the engine carries it across a cut only if it asks.
 	if (shot.type !== 'custom' || sceneOf(shot).seams === 'engine') {
@@ -65,25 +74,69 @@ function seamStyle(shot: TShot, local: number): CSSProperties {
 }
 /** The slow push on a held flat shot, in scale a second. */
 const PUSH = 0.012;
+/** The slow drift on a held flat shot, in frame widths a second. */
+const DRIFT = 0.012;
+const DIP = 0.12;
+
+/** A frame of TV static, or the tear of a glitch: a field of noise seeded by the frame, never by time. */
+function Static({ t, strength }: { t: number; strength: number }) {
+	const seed = Math.round(t * tl.fps);
+	const rows = 48;
+	return (
+		<div data-scenery="" style={{ position: 'absolute', inset: 0, opacity: strength, pointerEvents: 'none', overflow: 'hidden' }}>
+			{Array.from({ length: rows }, (_, i) => {
+				const r = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453;
+				const v = r - Math.floor(r);
+				return <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: (i * h) / rows, height: h / rows + 1, background: `repeating-linear-gradient(90deg, rgb(${Math.round(v * 255)} ${Math.round(v * 255)} ${Math.round(v * 255)}) 0 ${2 + Math.round(v * 5)}px, rgb(${Math.round((1 - v) * 200)} ${Math.round((1 - v) * 200)} ${Math.round((1 - v) * 200)}) ${2 + Math.round(v * 5)}px ${5 + Math.round(v * 9)}px)`, transform: `translateX(${Math.round((v - 0.5) * 60)}px)` }} />;
+			})}
+		</div>
+	);
+}
+
+/** The look's texture on the ground: a faint dot grid, or ruler ticks and grid lines. */
+function Ground({ kind, ground }: { kind: 'dots' | 'lines'; ground: string }) {
+	const line = tint(ground, ground === '#FFFFFF' ? '#000000' : (parseInt(ground.slice(1, 3), 16) > 128 ? '#000000' : '#FFFFFF'), 0.09);
+	const background = kind === 'dots'
+		? `radial-gradient(circle, ${line} 1.6px, transparent 2px) 0 0 / 26px 26px`
+		: `repeating-linear-gradient(90deg, ${line} 0 1px, transparent 1px 120px), linear-gradient(0deg, transparent calc(100% - 40px), ${line} calc(100% - 40px) calc(100% - 39px), transparent calc(100% - 39px)), repeating-linear-gradient(90deg, ${line} 0 1px, transparent 1px 24px) 0 calc(100% - 52px) / 100% 12px no-repeat`;
+	return <div data-scenery="" style={{ position: 'absolute', inset: 0, background, pointerEvents: 'none' }} />;
+}
 
 /** One shot on its own full-screen panel. The next shot's transition decides how it leaves. */
 function Panel({ shot, next, t }: { shot: TShot; next?: TShot; t: number }) {
 	const local = t - shot.start;
 	const { kind, dur } = shot.transition;
 	const p = dur ? prog(t, shot.start, dur, ease.push) : 1;
-	const gone = next && next.transition.dur ? prog(t, next.start, next.transition.dur, ease.push) : 0;
+	const gone = next && next.transition.dur && next.transition.kind !== 'blur' ? prog(t, next.start, next.transition.dur, ease.push) : 0;
 	const pushed = next?.transition.kind === 'push' ? gone : 0;
+	// A dip: the shot before fades to black in its last instant, and this one comes up out of it.
+	const dark = Math.max(kind === 'dip' ? 1 - Math.min(1, local / DIP) : 0, next?.transition.kind === 'dip' ? Math.min(1, Math.max(0, (local - (shot.end - shot.start) + DIP) / DIP)) : 0);
+	// A blur: this one comes into focus over the last.
+	const focus = kind === 'blur' && p < 1 ? p : 1;
+	// A glitch: three frames of torn signal at the cut, the picture split into colour fringes.
+	const tear = kind === 'glitch' && local < 0.12 ? 1 - local / 0.12 : 0;
+	const jolt = tear ? Math.round(Math.sin(Math.round(t * tl.fps) * 91.7) * 40) : 0;
+	const { overlay } = tl.look.texture;
+	const ground = shot.backdrop === 'none' ? undefined : worldGrounds(tl.brand.colours, tl.look.world)[shot.backdrop];
+	const end = tl.shots.at(-1)!.end;
+	// TV static opens and closes a film whose texture is static, and tears through its glitches.
+	const fuzz = overlay === 'static' ? Math.max(t < 0.3 ? 1 - t / 0.3 : 0, t > end - 0.35 ? (t - end + 0.35) / 0.35 : 0, tear * 0.7) : tear * 0.5;
 	return (
 		<div data-m="" data-shot={shot.id} style={{
 			position: 'absolute', inset: 0, overflow: 'hidden',
-			transform: kind === 'push' && p < 1 ? `translateY(${(1 - p) * h}px)` : pushed ? `translateY(${pushed * -0.3 * h}px)` : undefined,
+			transform: kind === 'push' && p < 1 ? `translateY(${(1 - p) * h}px)` : pushed ? `translateY(${pushed * -0.3 * h}px)` : jolt ? `translateX(${jolt}px)` : undefined,
 			clipPath: kind === 'wipe' && p < 1 ? `inset(${(1 - p) * 100}% 0 0 0)` : undefined,
+			opacity: focus < 1 ? Math.min(1, focus * 1.6) : undefined,
+			filter: focus < 1 ? `blur(${((1 - focus) * 22).toFixed(2)}px)` : tear ? `drop-shadow(${8 * tear}px 0 0 rgb(255 40 80 / .8)) drop-shadow(${-8 * tear}px 0 0 rgb(0 230 255 / .8))` : undefined,
 		}}>
-			{shot.backdrop !== 'none' && <Backdrop frame={tl.frame} brand={tl.brand} kind={shot.backdrop} t={t} fps={tl.fps} />}
+			{shot.backdrop !== 'none' && <Backdrop frame={tl.frame} brand={tl.brand} kind={shot.backdrop} t={t} fps={tl.fps} look={tl.look} />}
+			{ground && (overlay === 'dots' || overlay === 'lines') && <Ground kind={overlay} ground={ground} />}
 			<div style={{ position: 'absolute', inset: 0, ...seamStyle(shot, local) }}>
 				{shot.type === 'custom' ? <Custom shot={shot} t={local} /> : <Shot tl={tl} shot={shot} t={local} />}
 			</div>
 			{gone > 0 && <div style={{ position: 'absolute', inset: 0, background: tl.brand.colours.ink, opacity: gone * 0.45 }} />}
+			{dark > 0 && <div data-scenery="" style={{ position: 'absolute', inset: 0, background: '#000', opacity: dark }} />}
+			{fuzz > 0 && <Static t={t} strength={fuzz} />}
 		</div>
 	);
 }
@@ -113,7 +166,7 @@ async function load() {
 		...(a.kind === 'icon' ? [(() => { const i = new Image(); i.src = libraryUrl(name); return i.decode(); })()] : []),
 		...(a.kind === 'glsl' ? [fetch(libraryUrl(name)).then((r) => r.text()).then((t) => { library.glsl[name] = t; })] : []),
 	]));
-	await Promise.all(fonts.map(async (f) => document.fonts.add(await new FontFace(f.family, `url(${assetUrl(f.key)})`, { weight: f.weight }).load())));
+	await Promise.all(fonts.map(async (f) => document.fonts.add(await new FontFace(f.family, `url(${assetUrl(f.key)})`, { weight: f.weight, ...(f.style && { style: f.style }), ...(f.stretch && { stretch: f.stretch }) }).load())));
 	// Warm the cache, so no frame waits for a first download.
 	const keys = new Set([tl.brand.logo, ...Object.values(tl.screens).flatMap((s) => [s.base, ...s.regions.map((r) => r.layer)])]);
 	await Promise.all([...keys].map((k) => { const i = new Image(); i.src = assetUrl(k); return i.decode(); }));

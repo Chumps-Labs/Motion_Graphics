@@ -1,12 +1,12 @@
 // The shot types. Each is a pure function of the timeline and the time since the shot began.
 import type { CSSProperties, ReactNode } from 'react';
 import type * as Kit3d from './kit3d.tsx';
-import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TDevice, type TEnd, type TProp, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
+import { HOME, mixCamera, type Run, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TDevice, type TEnd, type TProp, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
 import { assetUrl, Pic } from './assets.tsx';
 import { inks, tint } from './backdrop.tsx';
 import { Base, box, Cursor, fill, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
 import { clamp, ease, lerp, pop, prog } from './time.ts';
-import { Captions, fit, Kinetic, nameWidth, spoken } from './type.tsx';
+import { Captions, fit, Kinetic, nameWidth, spoken, type Typeset } from './type.tsx';
 
 interface Props<T extends TShot> { tl: Timeline; shot: T; t: number }
 export function Shot({ tl, shot, t }: Props<Exclude<TShot, TCustom>>): ReactNode {
@@ -26,21 +26,40 @@ export function Shot({ tl, shot, t }: Props<Exclude<TShot, TCustom>>): ReactNode
 /** The 3D script, which the page loads only for films with 3D. */
 const kit3d = () => (window as unknown as { mgs3d?: typeof Kit3d }).mgs3d;
 
+/** The film's type, from its look: face, weight, case, how it enters, how emphasis shows (looks.ts). */
+export function typeset(tl: Timeline): Typeset {
+	const ty = tl.look.type;
+	const font = ty.font === 'brand' ? tl.brand.fonts.display : ty.font;
+	const cased = (r: Run[]) => (ty.case === 'as-is' ? r : r.map((x) => ({ ...x, text: ty.case === 'upper' ? x.text.toUpperCase() : x.text.toLowerCase() })));
+	return { font, weight: ty.weight, face: { track: ty.track, ...(ty.stretch && { stretch: ty.stretch }) }, leading: ty.leading, enter: ty.enter, by: ty.by, emFont: ty.em === 'serif' ? 'Instrument Serif' : undefined, glow: tl.look.texture.bloom, align: ty.align, scale: ty.scale, cased, em: ty.em };
+}
+/** The text colour and the emphasis colour a look's type uses on a ground: greyed text with the emphasised words in full,
+ * the emphasis in the same colour as a serif, or the emphasis in the accent. */
+function typeInks(tl: Timeline, backdrop: 'brand' | 'paper' | 'ink'): { text: string; em: string } {
+	const k = inks(tl.brand, backdrop, tl.look.world);
+	const how = tl.look.type.em;
+	return how === 'grey' ? { text: k.grey, em: k.text } : how === 'serif' ? { text: k.text, em: k.text } : { text: k.text, em: k.em };
+}
+
 // ---------------------------------------------------------------- statement
-function Statement({ tl: { frame: f, brand, screens }, shot, t }: Props<TStatement>) {
-	const { text, em } = inks(brand, shot.backdrop);
+function Statement({ tl, shot, t }: Props<TStatement>) {
+	const { frame: f, brand, screens } = tl;
+	const ty = typeset(tl);
+	const { text, em } = typeInks(tl, shot.backdrop);
+	const centre = ty.align === 'center';
 	const wide = f.format === '16:9';
 	const { cards } = shot;
 	const area = wide ? { x: cards ? 110 : 150, y: 140, w: cards ? 1040 : 1620, h: 800 }
 		: f.portrait ? { x: 84, y: cards ? 310 : 330, w: 850, h: cards ? 620 : 850 }
 		: { x: 80, y: cards ? f.safe.y + 36 : 120 * f.u, w: 920, h: cards ? f.h * 0.48 : f.h - 240 };
 	const grow = 1.05; // slow push-in; the type is fitted at its largest, so it never leaves the safe area
-	const fitted = fit(shot.lines.map((l) => l.runs), { w: area.w / grow, h: area.h / grow }, wide ? (cards ? 168 : 196) : f.portrait ? 190 : 150, brand.fonts.display, 700, 1.02, wide ? 0.7 : 0);
+	const pushes = tl.look.camera.flat === 'push';
+	const fitted = fit(shot.lines.map((l) => ty.cased(l.runs)), { w: area.w / grow, h: area.h / grow }, (wide ? (cards ? 168 : 196) : f.portrait ? 190 : 150) * ty.scale, ty.font, ty.weight, ty.leading, wide && !centre ? 0.7 : 0, ty.face);
 	return (
 		<>
 			{cards && <Stream screen={screens[cards.screen]} regions={cards.regions} brand={brand} t={t} area={wide ? { x: 1120, y: -80, w: 800, h: f.h + 160 } : { x: 90, y: f.portrait ? 960 : f.h * 0.56, w: f.w - 180, h: f.h * 0.6 }} />}
-			<div style={{ ...box(area), display: 'flex', flexDirection: 'column', justifyContent: cards && !wide ? 'flex-start' : 'center', transform: `scale(${lerp(1, grow, t / (shot.end - shot.start))})`, transformOrigin: '0 50%' }}>
-				<Kinetic fitted={fitted} font={brand.fonts.display} weight={700} t={t} at={shot.lines.map((l) => l.at)} by="letter" color={text} em={em} />
+			<div style={{ ...box(area), display: 'flex', flexDirection: 'column', justifyContent: cards && !wide ? 'flex-start' : 'center', alignItems: centre ? 'center' : undefined, transform: pushes ? `scale(${lerp(1, grow, t / (shot.end - shot.start))})` : undefined, transformOrigin: centre ? '50% 50%' : '0 50%' }}>
+				<Kinetic fitted={fitted} font={ty.font} weight={ty.weight} t={t} at={shot.lines.map((l) => l.at)} by={ty.by} enter={ty.enter} face={ty.face} emFont={ty.emFont} glow={ty.glow} color={text} em={em} align={ty.align} />
 			</div>
 		</>
 	);
@@ -99,8 +118,10 @@ function cameraAt(shot: TUi, home: Camera, t: number): { cam: Camera; spots: Map
 	return { cam, spots, dim };
 }
 
-function Ui({ tl: { frame: f, brand, screens, tone }, shot, t }: Props<TUi>) {
-	const { text, em } = inks(brand, shot.backdrop);
+function Ui({ tl, shot, t }: Props<TUi>) {
+	const { frame: f, brand, screens, tone } = tl;
+	const ty = typeset(tl);
+	const { text, em } = typeInks(tl, shot.backdrop);
 	const { cam, spots, dim } = cameraAt(shot, HOME(f), t);
 	const p = prog(t, 0.05, 1.05, ease.expo);
 	const tilt = shot.enter === 'tilt' ? 1 - prog(t, 0.1, 1.15, ease.move) : 0;
@@ -162,7 +183,7 @@ function Ui({ tl: { frame: f, brand, screens, tone }, shot, t }: Props<TUi>) {
 					</div>
 				</div>
 			</div>
-			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={f.format === '16:9' ? 'center' : 'left'} />
+			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={f.format === '16:9' ? 'center' : 'left'} type={ty} />
 		</>
 	);
 }
@@ -194,8 +215,10 @@ const Touch = ({ w, press }: { w: number; press: number }) => {
 
 // ---------------------------------------------------------------- code
 const RED_LINE = '#F25F4C', GREEN_LINE = '#3DD68C';
-function Code({ tl: { frame: f, brand }, shot, t }: Props<TCode>) {
-	const { text, em } = inks(brand, shot.backdrop);
+function Code({ tl, shot, t }: Props<TCode>) {
+	const { frame: f, brand } = tl;
+	const ty = typeset(tl);
+	const { text, em } = typeInks(tl, shot.backdrop);
 	const wide = f.format === '16:9';
 	const top = shot.captions.length ? f.caption.y + f.caption.h + 40 * f.u : f.safe.y + 40 * f.u;
 	const panel = { x: f.safe.x + 10, y: top, w: f.safe.w - 20, h: Math.min(f.safe.y + f.safe.h, f.h * (wide ? 0.92 : 0.66)) - top };
@@ -235,14 +258,16 @@ function Code({ tl: { frame: f, brand }, shot, t }: Props<TCode>) {
 					})}
 				</div>
 			</div>
-			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={wide ? 'center' : 'left'} />
+			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={wide ? 'center' : 'left'} type={ty} />
 		</>
 	);
 }
 
 // ---------------------------------------------------------------- exploded layers
-function Layers({ tl: { frame: f, brand, screens }, shot, t }: Props<TLayers>) {
-	const { text, em } = inks(brand, shot.backdrop);
+function Layers({ tl, shot, t }: Props<TLayers>) {
+	const { frame: f, brand, screens } = tl;
+	const ty = typeset(tl);
+	const { text, em } = typeInks(tl, shot.backdrop);
 	const screen = screens[shot.screen];
 	const wide = f.format === '16:9';
 	const p = prog(t, shot.explode, 1.15, ease.camera);
@@ -253,7 +278,7 @@ function Layers({ tl: { frame: f, brand, screens }, shot, t }: Props<TLayers>) {
 	const home = { x: wide ? f.w / 2 : f.w / 2, y: wide ? f.h / 2 : f.portrait ? 900 : f.h * 0.6 };
 	const away = { x: wide ? 1310 : f.w / 2 + 10, y: wide ? 640 : f.portrait ? 1010 : f.h * 0.7 };
 	const area = wide ? { x: 110, y: 270, w: 640, h: 540 } : { x: f.caption.x, y: f.caption.y, w: f.caption.w, h: f.caption.h + (f.portrait ? 40 : 60) };
-	const fitted = fit(shot.lines.map((l) => l.runs), area, wide ? 112 : f.caption.size, brand.fonts.display, 700, 1.04);
+	const fitted = fit(shot.lines.map((l) => ty.cased(l.runs)), area, (wide ? 112 : f.caption.size) * Math.min(1.1, Math.max(0.75, ty.scale)), ty.font, ty.weight, ty.leading, 0, ty.face);
 	// Regions further from the viewer rise higher, so a lifted layer never hides the one behind it.
 	const depth = (r: Rect) => (r.y + r.h / 2) * 0.87 - (r.x + r.w / 2) * 0.5;
 	const card = (r: Screen['regions'][number]) => (r.group ? screen.regions.find((x) => x.group === r.group)! : r); // a group rises as one
@@ -279,15 +304,17 @@ function Layers({ tl: { frame: f, brand, screens }, shot, t }: Props<TLayers>) {
 				</div>
 			</div>
 			<div style={{ ...box(area), display: 'flex', flexDirection: 'column', justifyContent: wide ? 'center' : 'flex-start' }}>
-				<Kinetic fitted={fitted} font={brand.fonts.display} weight={700} t={t} at={shot.lines.map((l) => l.at)} by="letter" color={text} em={em} />
+				<Kinetic fitted={fitted} font={ty.font} weight={ty.weight} t={t} at={shot.lines.map((l) => l.at)} by={ty.by} enter={ty.enter} face={ty.face} emFont={ty.emFont} glow={ty.glow} color={text} em={em} />
 			</div>
 		</>
 	);
 }
 
 // ---------------------------------------------------------------- metric
-function Metric({ tl: { frame: f, brand, tone, fps }, shot, t }: Props<TMetric>) {
-	const { text, em } = inks(brand, shot.backdrop);
+function Metric({ tl, shot, t }: Props<TMetric>) {
+	const { frame: f, brand, tone, fps } = tl;
+	const ty = typeset(tl);
+	const { text, em } = inks(brand, shot.backdrop, tl.look.world);
 	const wide = f.format === '16:9';
 	const p = prog(t, shot.countAt, shot.countDur, ease.move);
 	// Digits change, they don't move: one value per frame, or motion blur would smear two numbers into each other.
@@ -297,8 +324,9 @@ function Metric({ tl: { frame: f, brand, tone, fps }, shot, t }: Props<TMetric>)
 	const widest = show(Math.abs(shot.from) > Math.abs(shot.value) ? shot.from : shot.value);
 	const W = wide ? 1500 : f.safe.w - 48;
 	const x = wide ? (f.w - W) / 2 : f.safe.x + 24;
-	const size = 0.91 * fit([[{ text: widest.replace(/ /g, '\u00a0'), em: false }]], { w: W, h: f.h }, wide ? 400 : f.portrait ? 330 : 300, brand.fonts.display, 700).size;
-	const label = fit([shot.label], { w: W / 1.04, h: wide ? 160 : 260 }, wide ? 76 : 84, brand.fonts.display, 560, 1.12);
+	const size = 0.91 * fit([[{ text: widest.replace(/ /g, '\u00a0'), em: false }]], { w: W, h: f.h }, wide ? 400 : f.portrait ? 330 : 300, ty.font, ty.weight, 1.06, 0, ty.face).size;
+	const labelWeight = Math.min(560, ty.weight);
+	const label = fit([ty.cased(shot.label)], { w: W / 1.04, h: wide ? 160 : 260 }, wide ? 76 : 84, ty.font, labelWeight, 1.12, 0, ty.face);
 	const land = shot.countAt + shot.countDur;
 	const hit = prog(t, land - 0.06, 0.1, ease.linear) - prog(t, land + 0.04, 0.5, pop(tone));
 	const inP = prog(t, 0.1, 0.6, ease.expo);
@@ -307,19 +335,21 @@ function Metric({ tl: { frame: f, brand, tone, fps }, shot, t }: Props<TMetric>)
 	return (
 		<div style={{ position: 'absolute', left: x, width: W, top: mid, transform: `translateY(-50%) scale(${lerp(1, 1.04, t / (shot.end - shot.start))})`, transformOrigin: wide ? '50% 50%' : '0 50%', textAlign: wide ? 'center' : 'left' }}>
 			<div style={{ overflow: 'hidden', margin: `0 0 ${size * 0.04}px` }}>
-				<div data-m="" data-text={show(shot.value)} data-size={size} style={{ fontFamily: `"${brand.fonts.display}"`, fontWeight: 700, fontSize: size, lineHeight: 1.04, letterSpacing: '-0.045em', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', color: p >= 1 ? em : text, transform: `translateY(${(1 - inP) * 105}%) scale(${1 + hit * 0.045})`, transformOrigin: wide ? '50% 60%' : '0 60%' }}>{show(v)}</div>
+				<div data-m="" data-text={show(shot.value)} data-size={size} style={{ fontFamily: `"${ty.font}"`, fontWeight: ty.weight, fontStretch: ty.face.stretch === 'expanded' ? '125%' : undefined, fontSize: size, lineHeight: 1.04, letterSpacing: `${ty.face.track ?? -0.045}em`, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', color: p >= 1 ? em : text, transform: `translateY(${(1 - inP) * 105}%) scale(${1 + hit * 0.045})`, transformOrigin: wide ? '50% 60%' : '0 60%' }}>{show(v)}</div>
 			</div>
 			<div style={{ height: 14, borderRadius: 9, background: tint(text, brand.colours[shot.backdrop === 'brand' ? 'primary' : shot.backdrop], 0.82), margin: `${size * 0.06}px 0 ${size * 0.15}px`, overflow: 'hidden', opacity: inP }}>
 				<div data-m="" style={{ height: '100%', width: `${(Math.abs(v) / max) * 100}%`, borderRadius: 9, background: em }} />
 			</div>
-			<Kinetic fitted={label} font={brand.fonts.display} weight={560} t={t} at={[shot.countAt + 0.15]} by="word" color={text} em={em} align={wide ? 'center' : 'left'} />
+			<Kinetic fitted={label} font={ty.font} weight={labelWeight} t={t} at={[shot.countAt + 0.15]} by="word" enter={ty.enter === 'slam' || ty.enter === 'type' ? 'blur' : ty.enter} face={ty.face} emFont={ty.emFont} color={text} em={em} align={wide ? 'center' : 'left'} />
 		</div>
 	);
 }
 
 // ---------------------------------------------------------------- recording
-function Clip({ tl: { frame: f, brand, fps }, shot, t }: Props<TClip>) {
-	const { text, em } = inks(brand, shot.backdrop);
+function Clip({ tl, shot, t }: Props<TClip>) {
+	const { frame: f, brand, fps } = tl;
+	const ty = typeset(tl);
+	const { text, em } = typeInks(tl, shot.backdrop);
 	const p = prog(t, 0.05, 1.0, ease.expo);
 	const n = Math.min(shot.clip.frames - 1, Math.max(0, Math.round(t * fps)));
 	return (
@@ -327,7 +357,7 @@ function Clip({ tl: { frame: f, brand, fps }, shot, t }: Props<TClip>) {
 			<div data-m="" data-window="" style={{ ...box(shot.window), ...windowStyle(brand), transform: `translateY(${(1 - p) * f.h * 0.5}px) scale(${lerp(0.94, 1, p)})` }}>
 				<Pic src={assetUrl(`${shot.clip.key}/${n}.jpg`)} style={{ width: '100%', height: '100%' }} />
 			</div>
-			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={f.format === '16:9' ? 'center' : 'left'} />
+			<Captions items={shot.captions} t={t} box={f.caption} max={f.caption.size} font={brand.fonts.display} color={text} em={em} align={f.format === '16:9' ? 'center' : 'left'} type={ty} />
 		</>
 	);
 }
@@ -335,13 +365,15 @@ function Clip({ tl: { frame: f, brand, fps }, shot, t }: Props<TClip>) {
 // ---------------------------------------------------------------- ending
 function EndCard({ tl, shot, t }: Props<TEnd>) {
 	const { frame: f, brand, tone, screens } = tl;
-	const { text } = inks(brand, shot.backdrop);
+	const ty = typeset(tl);
+	const { text } = inks(brand, shot.backdrop, tl.look.world);
 	const wide = f.format === '16:9';
-	const font = brand.fonts.display;
+	const font = ty.font;
 	const springy = pop(tone);
 	const icon = wide ? 190 : 210;
-	const name = fit([[{ text: brand.name, em: false }]], { w: wide ? 1200 : 860, h: 400 }, wide ? 210 : 176, font, 700);
-	const tag = shot.tagline.length ? fit([shot.tagline], { w: wide ? 1300 : 860, h: 180 }, wide ? 56 : 62, font, 520, 1.15) : null;
+	const name = fit([ty.cased([{ text: brand.name, em: false }])], { w: wide ? 1200 : 860, h: 400 }, wide ? 210 : 176, font, ty.weight, 1.06, 0, ty.face);
+	const tagWeight = Math.min(520, ty.weight);
+	const tag = shot.tagline.length ? fit([ty.cased(shot.tagline)], { w: wide ? 1300 : 860, h: 180 }, wide ? 56 : 62, font, tagWeight, 1.15, 0, ty.face) : null;
 	const cta = fit([shot.cta], { w: wide ? 1200 : 780, h: 170 }, wide ? 50 : 56, brand.fonts.body, 600, 1.2);
 	const l = prog(t, shot.gather ? shot.logoAt - 0.12 : 0.08, 0.75, springy); // overlaps the last of the pieces, so the frame is never empty
 	const ring = prog(t, shot.logoAt, 0.9, ease.enter);
@@ -356,12 +388,12 @@ function EndCard({ tl, shot, t }: Props<TEnd>) {
 					<Pic src={assetUrl(brand.logo)} style={{ width: icon * 0.62, height: icon * 0.62, objectFit: 'contain' }} />
 				</div>}
 				{/* The name's place is kept from the start, or the logo would jump aside when it appears. */}
-				<div style={{ width: nameWidth(name, font), height: name.size * name.leading * Math.max(1, name.lines.length) }}>
-					<Kinetic fitted={name} font={font} weight={700} t={t} at={[shot.nameAt]} by="letter" color={text} em={text} {...(wide ? {} : { align: 'center' as const })} />
+				<div style={{ width: nameWidth(name, font, ty.weight, ty.face), height: name.size * name.leading * Math.max(1, name.lines.length) }}>
+					<Kinetic fitted={name} font={font} weight={ty.weight} t={t} at={[shot.nameAt]} by="letter" enter={ty.enter === 'slam' || ty.enter === 'swap' ? 'rise' : ty.enter} face={ty.face} glow={ty.glow} color={text} em={text} {...(wide ? {} : { align: 'center' as const })} />
 				</div>
 			</div>
 			<div style={{ marginTop: wide ? 34 : 40, minHeight: tag ? tag.lines.length * tag.size * 1.15 : 0 }}>
-				{tag && <Kinetic fitted={tag} font={font} weight={520} t={t} at={[shot.nameAt + 0.35]} by="word" color={text} em={text} align="center" />}
+				{tag && <Kinetic fitted={tag} font={font} weight={tagWeight} t={t} at={[shot.nameAt + 0.35]} by="word" enter={ty.enter === 'type' ? 'type' : 'blur'} face={ty.face} emFont={ty.emFont} color={text} em={text} align="center" />}
 			</div>
 			<div data-m="" data-text={shot.cta.map((r) => r.text).join('')} data-size={cta.size} style={{ marginTop: wide ? 50 : 60, padding: '0.55em 1.15em', borderRadius: 999, background: brand.colours.accent, color: button, fontFamily: `"${brand.fonts.body}"`, fontWeight: 600, fontSize: cta.size, lineHeight: 1.2, letterSpacing: '-0.02em', textAlign: 'center', whiteSpace: 'pre', opacity: clamp(c * 2.5), transform: `translateY(${(1 - c) * 40}px) scale(${lerp(0.94, 1, c)})` }}>
 				{cta.lines.map(spoken).join('\n')}
@@ -372,7 +404,7 @@ function EndCard({ tl, shot, t }: Props<TEnd>) {
 	if (K) return <>{<K.EndIcon tl={tl} shot={shot} t={t} />}{body}</>;
 	if (!shot.gather) return body;
 	// Where the logo tile will stand: beside the name when wide, above it otherwise.
-	const tile = wide ? { x: f.w / 2 - (name.lines.length ? nameWidth(name, font) + 46 + icon : icon) / 2 + icon / 2, y: f.h / 2 - 108 } : { x: f.w / 2, y: (f.portrait ? 760 : f.h / 2) - 250 };
+	const tile = wide ? { x: f.w / 2 - (name.lines.length ? nameWidth(name, font, ty.weight, ty.face) + 46 + icon : icon) / 2 + icon / 2, y: f.h / 2 - 108 } : { x: f.w / 2, y: (f.portrait ? 760 : f.h / 2) - 250 };
 	return (
 		<>
 			<Gather screen={screens[shot.gather]} f={f} t={t} land={shot.logoAt} to={tile} />

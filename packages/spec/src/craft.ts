@@ -3,6 +3,7 @@
 // research films, the mistake to avoid, and how the harness checks it. The guide hands a model the entries for the decision
 // in front of it; the director and the checks are built from the same entries.
 import { z } from 'zod';
+import { LOOKS } from './looks.ts';
 
 /** The moments a film is decided at. A model planning a transition is handed the entries for `transition`, and so on. */
 export const DECISIONS = {
@@ -46,6 +47,7 @@ export const CraftEntry = z.strictObject({
 	harness: z.string().max(300).optional().describe('where the harness already does it, so a model need not'),
 	evidence: z.enum(['measured', 'practice', 'official', 'owner']).describe('measured: from our research films; practice: established craft; official: a published spec; owner: the owner\'s own pick'),
 	sources: z.array(z.string().min(2)).min(1).describe('where it comes from: research film ids, craft.md rule ids, books, pages'),
+	looks: z.array(z.enum(Object.keys(LOOKS) as [keyof typeof LOOKS, ...(keyof typeof LOOKS)[]])).min(1).optional().describe('only true of films in these looks (looks.ts); without it, true of every look'),
 });
 export type CraftEntry = z.infer<typeof CraftEntry>;
 export const Codex = z.array(CraftEntry).superRefine((es, ctx) => {

@@ -7,9 +7,16 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/doto": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource-variable/instrument-sans": "5.3.1",
     "@fontsource-variable/inter": "5.2.8",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@mgs/motion": "workspace:*",
     "@mgs/spec": "workspace:*",
     "@puppeteer/browsers": "3.3.2",

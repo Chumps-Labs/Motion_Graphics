@@ -3,6 +3,28 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-17 — M5.5: a style library instead of one look
+
+- **The owner's finding:** the Chumps Motion teasers (and the Tallyport films before them) copied one or two reference films
+  shot for shot, while 32 were researched. Why, in [research/looks.md](research/looks.md): the bar was the median of 32 very
+  different films enforced as a rule (it even failed three of them); the codex wrote one style's habits (neutral grounds,
+  calm pace, a travelling motif) as laws and cited 15 of the 32 films, Apple for a third; the engine had one look (three
+  fonts, three grounds, one statement layout, one cut, one camera); the guided plan demanded "the one thing that travels";
+  and my own briefs to agents repeated the averaged rules.
+- **The style library** (`packages/spec/src/looks.ts`, `mgs looks`): every one of the 32 films has a style card, and from
+  them twelve looks (gallery, night UI, neon edge, gradient pop, colour block, serif manifesto, type essay, hardware night,
+  warm material, signal, playful, burst) built from six dimensions that mix freely: world (nine), type (ten), pace (five),
+  cut (six), camera (four), texture (six). Every option comes from at least two films. `"style": {"look": "...", "mix": {...}}`.
+- **The engine draws each option:** seven new OFL fonts (Instrument Serif, Fraunces, Archivo with its width axis, Anton, Doto,
+  Nunito, Space Grotesk); each world's grounds (warm oat, tinted navy, black void with a spotlight, colour blocks, a gradient
+  field in the brand's own colours, neon light on black); type by look (case, weight, size, centred or left, serif
+  emphasis, greyed tails, typewriter with a block cursor, swaps in place, glow); cuts that dip, blur, glitch and zoom
+  through; cameras that push, drift, punch in or tilt; textures of grain, static, dots and ruler lines.
+- **The bar is per look:** the director times shots to the look's pace (one take to burst) and the colour check allows the
+  world's budget; gradients only in worlds that own them and only through the brand's hues; the slop palette stays an error
+  everywhere. The codex is tagged by look (16 new entries from the films never cited); the guided plan chooses the look
+  first, from all twelve in a shuffled order with the looks used lately named, and the through-line is one option of six.
+
 ## 2026-12-17 — M5.5: the engine first, colour held to the bar, and the guided plan
 
 - **The bar** is all 32 measured craft films (the owner, 2026-12-16). Round 0 measured against it with the same tool: our films

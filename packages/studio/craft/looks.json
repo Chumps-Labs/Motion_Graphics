@@ -1,0 +1,585 @@
+[
+ {
+  "id": "pace-by-look",
+  "trade": "editing",
+  "when": [
+   "pace",
+   "structure"
+  ],
+  "situation": "Setting how long shots are, across the whole film.",
+  "do": "Take the pace from the look and keep to it: one take, 0 to 4 cuts a minute (v0, Linear Releases, Attio); calm, 5 to 12 (AirPods Max 2, Notion, GPT-5); steady, 13 to 25 (AirPods Pro 3, Framer, Lovable); brisk, 26 to 40 (iPhone 17 Pro, Oura, Superlist); burst, over 40 (Keep Thinking, Pika, Arc Max, Raycast). Vary lengths within it.",
+  "why": "The 32 films run from no cuts at all to 64 a minute; each is consistent within itself. A pace held on purpose is a style; a pace that is the average of all styles is none.",
+  "numbers": {
+   "cuts a minute, slowest to fastest film": [
+    0,
+    64
+   ],
+   "median of the 32": 22
+  },
+  "avoid": "Every film cut at the same middling rate, whatever its look and product.",
+  "harness": "mgs direct times held shots and hero shots to the look's pace",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/looks.md",
+   "docs/research/sheets/"
+  ]
+ },
+ {
+  "id": "gradient-field",
+  "trade": "colour",
+  "when": [
+   "colour",
+   "texture",
+   "text"
+  ],
+  "looks": [
+   "gradient-pop",
+   "neon"
+  ],
+  "situation": "A gradient-pop or neon look: the brand owns bright colours and the words carry the film.",
+  "do": "Let soft fields of the brand's own colours fill the ground behind one to three giant words in white or ink; move the fields slowly; switch to a near-black chapter for technical features and back. Keep every hue in the field the brand's own.",
+  "why": "The field turns colour into atmosphere and the words into the show; the switch between light and dark chapters gives a long list a shape.",
+  "examples": [
+   {
+    "film": "lovable-lovable-2-0-2025",
+    "at": "0 to 20 s",
+    "what": "pink, orange and blue fields behind single words"
+   },
+   {
+    "film": "lovable-growth-tools-2026",
+    "what": "black with an iridescent edge glow of the same colours"
+   }
+  ],
+  "avoid": "A violet-to-cyan blob that is no brand's colour, or small text lost on a busy field.",
+  "harness": "the gradient world draws the field in the brand's primary, accent and a shade between; check allows gradients only through those hues",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/lovable-lovable-2-0-2025.md",
+   "docs/research/sheets/lovable-growth-tools-2026.md",
+   "docs/research/colour.json"
+  ]
+ },
+ {
+  "id": "sentence-across-cards",
+  "trade": "type",
+  "when": [
+   "text",
+   "structure",
+   "pace"
+  ],
+  "looks": [
+   "gradient-pop",
+   "colour-block",
+   "type-essay",
+   "warm-material",
+   "burst"
+  ],
+  "situation": "The copy is a list of features or one idea in several parts.",
+  "do": "Write one sentence and split it across the cards, one to three words a card, so the copy itself is the through-line: \"Today ... Lovable 2.0 ... Start building\"; \"Great things start with a list\"; \"Meet ... Oura Ring 4\".",
+  "why": "A sentence pulls the viewer from card to card to finish it, so a list of features reads as one thought.",
+  "examples": [
+   {
+    "film": "lovable-lovable-2-0-2025",
+    "what": "one sentence on 22 cards"
+   },
+   {
+    "film": "superlist-1-0",
+    "at": "0 to 6 s",
+    "what": "a thesis typed word by word"
+   },
+   {
+    "film": "oura-ring-4-2024",
+    "what": "one line that runs from shot to shot"
+   }
+  ],
+  "avoid": "Each card a separate slogan, so nothing pulls the viewer on.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/lovable-lovable-2-0-2025.md",
+   "docs/research/sheets/superlist-1-0.md",
+   "docs/research/sheets/oura-ring-4-2024.md"
+  ]
+ },
+ {
+  "id": "colour-block-cards",
+  "trade": "colour",
+  "when": [
+   "colour",
+   "structure",
+   "peak"
+  ],
+  "looks": [
+   "colour-block"
+  ],
+  "situation": "The brand has one strong colour and the film has a question, a turn or a tagline.",
+  "do": "Put the question or the turn on a flat card of the saturated brand colour, between neutral or dark shots: Superlist's coral \"What do you want to get done?\", Arc Max's electric-blue tagline cards. The colour marks the moment the film turns on.",
+  "why": "A flood of the brand colour is the loudest thing a film can do; spent on the turn, it tells the viewer this is the point.",
+  "examples": [
+   {
+    "film": "superlist-1-0",
+    "at": "15 to 18 s",
+    "what": "coral question cards between navy shots"
+   },
+   {
+    "film": "the-browser-company-arc-max-2023",
+    "at": "14.5 s",
+    "what": "flat electric-blue tagline cards after warm screens"
+   },
+   {
+    "film": "notion-notion-3-0-agents-2025",
+    "what": "windows on a flat blue ground"
+   }
+  ],
+  "avoid": "The brand colour behind every shot, so it marks nothing.",
+  "harness": "the colour-block world puts statements and numbers on the brand colour and allows it for up to 60% of the film",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/superlist-1-0.md",
+   "docs/research/sheets/the-browser-company-arc-max-2023.md"
+  ]
+ },
+ {
+  "id": "serif-thesis",
+  "trade": "type",
+  "when": [
+   "text",
+   "treatment",
+   "hook"
+  ],
+  "looks": [
+   "manifesto",
+   "warm-material"
+  ],
+  "situation": "A film that argues a stance rather than listing features.",
+  "do": "State the thesis in one or two serif words between runs of images (\"everything\", \"nothing\"), lowercase and centred, and withhold colour and the product until the payoff, then arrive on one flat colour.",
+  "why": "A serif reads as a voice, not a label; withholding the product makes its arrival the answer to the argument.",
+  "examples": [
+   {
+    "film": "the-browser-company-arc-1-0-2023",
+    "at": "9.1 and 14.5 s",
+    "what": "\"everything\" and \"nothing\" between archive cards"
+   },
+   {
+    "film": "anthropic-keep-thinking-brand-2025",
+    "at": "77 s",
+    "what": "\"Keep thinking.\" in a serif"
+   },
+   {
+    "film": "raycast-raycast-focus-2025",
+    "at": "46 s",
+    "what": "a serif end line over a typewriter"
+   }
+  ],
+  "avoid": "A manifesto set in the same bold grotesk as a feature list, so it sounds like an advert.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/the-browser-company-arc-1-0-2023.md",
+   "docs/research/sheets/anthropic-keep-thinking-brand-2025.md"
+  ]
+ },
+ {
+  "id": "burst-cuts",
+  "trade": "editing",
+  "when": [
+   "pace",
+   "peak",
+   "structure"
+  ],
+  "looks": [
+   "burst",
+   "manifesto",
+   "signal"
+  ],
+  "situation": "A teaser, a montage of uses, or a build into the peak.",
+  "do": "Cut a storm of short shots, half a second to one and a half, threaded by one repeated word or motif; then stop dead into a hush and the reveal. Keep one world so the cuts don't flash.",
+  "why": "Speed carries energy and abundance; the sudden quiet after it is the loudest moment of the film.",
+  "numbers": {
+   "shot length, s": [
+    0.48,
+    1.45
+   ],
+   "cuts a minute": [
+    40,
+    64
+   ]
+  },
+  "examples": [
+   {
+    "film": "anthropic-keep-thinking-brand-2025",
+    "what": "97 shots in 90 s, median 0.76 s"
+   },
+   {
+    "film": "raycast-raycast-focus-2025",
+    "at": "30 to 39 s",
+    "what": "cuts speeding up into darkness and silence"
+   },
+   {
+    "film": "pika-1-0-idea-to-video-2023",
+    "what": "45 cuts a minute of results"
+   }
+  ],
+  "avoid": "Fast cuts between grounds of very different brightness, which flash; or a burst that never stops, so nothing lands.",
+  "harness": "check refuses more than three flashes a second",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/anthropic-keep-thinking-brand-2025.md",
+   "docs/research/sheets/raycast-raycast-focus-2025.md",
+   "docs/research/sheets/pika-1-0-idea-to-video-2023.md"
+  ]
+ },
+ {
+  "id": "one-take",
+  "trade": "editing",
+  "when": [
+   "pace",
+   "camera",
+   "structure"
+  ],
+  "looks": [
+   "type-essay",
+   "night-ui",
+   "gallery"
+  ],
+  "situation": "A product whose story is one flow, or a film that should feel effortless.",
+  "do": "Make the film one continuous take: no cuts, the camera moving through the product from state to state, the changes happening in place (a prompt types, a result appears, the camera zooms to it).",
+  "why": "No cut means no seam: the product looks like it does it all in one go, which is the promise.",
+  "examples": [
+   {
+    "film": "vercel-v0-generative-ui-2023",
+    "what": "47 s, no hard cut"
+   },
+   {
+    "film": "linear-releases-2025",
+    "at": "0 to 9 s",
+    "what": "one continuous camera through a branching graph"
+   },
+   {
+    "film": "attio-ask-attio-2026",
+    "what": "three cuts in 47 s, lines swapped in place"
+   }
+  ],
+  "avoid": "A one-take film where nothing moves, so it is a still with a timer.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/vercel-v0-generative-ui-2023.md",
+   "docs/research/sheets/linear-releases-2025.md",
+   "docs/research/sheets/attio-ask-attio-2026.md"
+  ]
+ },
+ {
+  "id": "in-place-swap",
+  "trade": "type",
+  "when": [
+   "text",
+   "transition"
+  ],
+  "looks": [
+   "type-essay",
+   "gradient-pop",
+   "neon"
+  ],
+  "situation": "Words that change while the idea stays.",
+  "do": "Replace the line where it stands instead of cutting: swap the tail while the name stays (\"Ask Attio to draft a follow-up\" ... \"to qualify this lead\"), grey the words that change, type and erase.",
+  "why": "The fixed part anchors the eye and the changing part reads as variations of one idea: many uses in the time of one shot.",
+  "examples": [
+   {
+    "film": "attio-ask-attio-2026",
+    "at": "34 to 40 s",
+    "what": "\"Ask Attio\" fixed, a grey tail swapped"
+   },
+   {
+    "film": "framer-framer-3-0-2026",
+    "what": "the brand statement replaced in place"
+   },
+   {
+    "film": "openai-gpt-5-launch-2025",
+    "what": "statements typed and erased"
+   }
+  ],
+  "avoid": "A hard cut between two lines that share half their words.",
+  "harness": "the in-place cut swaps text without movement; the quiet type greys the words that aren't emphasised",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/attio-ask-attio-2026.md",
+   "docs/research/sheets/framer-framer-3-0-2026.md"
+  ]
+ },
+ {
+  "id": "typewriter-caret",
+  "trade": "type",
+  "when": [
+   "text",
+   "entrance",
+   "ending"
+  ],
+  "looks": [
+   "signal",
+   "type-essay",
+   "night-ui",
+   "burst"
+  ],
+  "situation": "A developer or AI product, a prompt, or a sign-off.",
+  "do": "Type the words out behind a block cursor, about 22 letters a second, and let the cursor blink after the last letter while it holds.",
+  "why": "Typing shows the product's own act (a prompt, a command) and the blinking cursor keeps a still card alive.",
+  "examples": [
+   {
+    "film": "linear-releases-2025",
+    "at": "22.6 to 25.6 s",
+    "what": "\"RELEASES\" and \"AVAILABLE NOW\" behind a block cursor"
+   },
+   {
+    "film": "pika-1-0-idea-to-video-2023",
+    "what": "the caret chase: prompts typed, results follow"
+   },
+   {
+    "film": "notion-notion-3-0-agents-2025",
+    "at": "23.9 s",
+    "what": "a typed prompt with a caret"
+   }
+  ],
+  "avoid": "Typing so slow the viewer waits for the end of the word.",
+  "harness": "the mono and dot-matrix types type their words behind a block cursor",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/linear-releases-2025.md",
+   "docs/research/sheets/pika-1-0-idea-to-video-2023.md"
+  ]
+ },
+ {
+  "id": "tilted-plane",
+  "trade": "motion",
+  "when": [
+   "camera",
+   "product"
+  ],
+  "looks": [
+   "night-ui",
+   "neon"
+  ],
+  "situation": "Showing an interface so it feels cinematic rather than like a screenshot.",
+  "do": "Lay the interface on a plane tilted away from the viewer, let its edges fall into the dark or out of focus, keep a band in focus where the action is, and drift slowly.",
+  "why": "The tilt and falloff give a flat screen depth and point the eye at one band of it.",
+  "examples": [
+   {
+    "film": "linear-linear-agent-2026",
+    "what": "the whole film on a tilted plane with depth of field"
+   },
+   {
+    "film": "spec-linear-concept-kroma",
+    "what": "tilted panels with defocus"
+   },
+   {
+    "film": "superlist-1-0",
+    "what": "tilted UI cards"
+   }
+  ],
+  "avoid": "Text tilted so far it can't be read.",
+  "harness": "the tilted camera lays held shots on a tilted plane",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/linear-linear-agent-2026.md",
+   "docs/research/sheets/spec-linear-concept-kroma.md"
+  ]
+ },
+ {
+  "id": "edge-light",
+  "trade": "colour",
+  "when": [
+   "colour",
+   "light",
+   "texture",
+   "entrance"
+  ],
+  "looks": [
+   "neon"
+  ],
+  "situation": "A neon look: black, and one saturated hue.",
+  "do": "Use the one hue as light only: trace panel edges in it, sweep a streak of it across the black, glow emphasised words; nothing else on screen is coloured.",
+  "why": "Colour spent as light reads as energy and precision, and keeps the black deep.",
+  "examples": [
+   {
+    "film": "framer-framer-3-0-2026",
+    "at": "1.2 and 8.2 s",
+    "what": "electric-blue edge light tracing a panel; a glowing bar"
+   },
+   {
+    "film": "spec-linear-concept-kroma",
+    "what": "periwinkle glow and blobs on black"
+   }
+  ],
+  "avoid": "Several neon colours at once, or the hue used for flat fills, which turns it cheap.",
+  "harness": "the neon world sweeps a streak of the brand colour across dark grounds; bloom glows the type",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/framer-framer-3-0-2026.md",
+   "docs/research/sheets/spec-linear-concept-kroma.md"
+  ]
+ },
+ {
+  "id": "signal-break",
+  "trade": "editing",
+  "when": [
+   "transition",
+   "hook",
+   "ending",
+   "texture"
+  ],
+  "looks": [
+   "signal"
+  ],
+  "situation": "A raw, technical look, or a teaser.",
+  "do": "Open and close on a breath of TV static, and break the turns with two or three frames of torn signal (colour fringes, a jolt sideways); set words in dot-matrix or mono.",
+  "why": "The static frames the film as a transmission; the tear marks the turn without a fade.",
+  "examples": [
+   {
+    "film": "the-browser-company-arc-max-2023",
+    "at": "0 and 17.5 s",
+    "what": "static bookends"
+   },
+   {
+    "film": "pika-1-0-idea-to-video-2023",
+    "at": "40.75 s",
+    "what": "a glitch at the turn"
+   },
+   {
+    "film": "nothing-phone-1-2022",
+    "what": "dot-matrix words"
+   }
+  ],
+  "avoid": "Glitch on every cut, which turns a style into noise, or static long enough to flash.",
+  "harness": "the static texture adds the bookends; the glitch cut tears the chapter turns",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/the-browser-company-arc-max-2023.md",
+   "docs/research/sheets/pika-1-0-idea-to-video-2023.md",
+   "docs/research/sheets/nothing-phone-1-2022.md"
+  ]
+ },
+ {
+  "id": "heavy-caps-hero",
+  "trade": "type",
+  "when": [
+   "text",
+   "product",
+   "hook"
+  ],
+  "looks": [
+   "hardware-night",
+   "burst"
+  ],
+  "situation": "A product with one big name or one big claim.",
+  "do": "Set the name in wide heavy capitals, 15 to 25% of the frame height, on black, with the product lit beside or rising from behind it; then quiet sentence-case cards for the features.",
+  "why": "The name becomes architecture: it states scale before a word is read.",
+  "numbers": {
+   "cap height, share of the frame height": [
+    0.16,
+    0.23
+   ]
+  },
+  "examples": [
+   {
+    "film": "apple-iphone-17-pro-2025",
+    "at": "2.8 to 4.7 s",
+    "what": "\"PRO\" in wide heavy caps behind the product"
+   },
+   {
+    "film": "tesla-cybercab-the-future-is-autonomous-2024",
+    "at": "43.8 s",
+    "what": "the name at 40% of the width above the car"
+   }
+  ],
+  "avoid": "Heavy caps for every line, so the name is no louder than the features.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/apple-iphone-17-pro-2025.md",
+   "docs/research/sheets/tesla-cybercab-the-future-is-autonomous-2024.md"
+  ]
+ },
+ {
+  "id": "warm-world",
+  "trade": "colour",
+  "when": [
+   "colour",
+   "text",
+   "treatment"
+  ],
+  "looks": [
+   "warm-material"
+  ],
+  "situation": "A product people touch or wear: wellness, home, craft.",
+  "do": "Build a warm near-monochrome world of real materials (oat, wood, linen, olive), and set one keyword a line in an italic serif among plain sans.",
+  "why": "Warmth and material say the product belongs in a life, not on a desk; the italic keyword gives the line a human voice.",
+  "examples": [
+   {
+    "film": "oura-ring-4-2024",
+    "what": "oatmeal, wood and olive; an italic serif keyword per line"
+   },
+   {
+    "film": "the-browser-company-dia-2025",
+    "what": "a warm teal and amber grade"
+   }
+  ],
+  "avoid": "Warm tints on cold UI, or white text on pale beige that can't be read.",
+  "harness": "the warm world tints paper and ink; the serif-keyword type sets emphasised words in Instrument Serif italic",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/oura-ring-4-2024.md",
+   "docs/research/sheets/the-browser-company-dia-2025.md"
+  ]
+ },
+ {
+  "id": "character-bookend",
+  "trade": "story",
+  "when": [
+   "hook",
+   "ending",
+   "treatment"
+  ],
+  "looks": [
+   "playful",
+   "neon",
+   "gradient-pop"
+  ],
+  "situation": "An agent, an assistant or a product with a personality.",
+  "do": "Give it a character: a drawn face, a mascot, an oversized cursor with click states. Open on it, let it act through the film, and close on it.",
+  "why": "A character gives the viewer someone to follow and makes an abstract agent concrete.",
+  "examples": [
+   {
+    "film": "notion-notion-3-0-agents-2025",
+    "what": "a drawn agent in a cowboy hat opens and closes"
+   },
+   {
+    "film": "github-copilot-coding-agent-2025",
+    "at": "0.8 and 46.4 s",
+    "what": "a robot mascot bookends"
+   },
+   {
+    "film": "lovable-lovable-2-0-2025",
+    "what": "a giant cursor with press states"
+   }
+  ],
+  "avoid": "A mascot that appears once and is never seen again.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sheets/notion-notion-3-0-agents-2025.md",
+   "docs/research/sheets/github-copilot-coding-agent-2025.md"
+  ]
+ },
+ {
+  "id": "look-first",
+  "trade": "story",
+  "when": [
+   "treatment"
+  ],
+  "situation": "Before any shot: choosing what the film looks like.",
+  "do": "Choose the look before the shots, from the whole library (mgs looks), for this brief: what the product is, who it is for, what it should feel like. Take a look whole or mix it (another look's type, a different pace). Do not reach for the look you used last.",
+  "why": "The 32 films are twelve different looks, not one; a model that always picks the same one makes the same film for every brief.",
+  "avoid": "Every film in the same look: the same grounds, type, pace and cuts whatever the product.",
+  "harness": "the guided plan offers every look in a shuffled order and names the ones used lately",
+  "evidence": "owner",
+  "sources": [
+   "owner, 2026-12-17: the films must not follow one template",
+   "docs/research/looks.md"
+  ]
+ }
+]

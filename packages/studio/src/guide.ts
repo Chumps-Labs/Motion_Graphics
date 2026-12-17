@@ -6,8 +6,9 @@ import { Brand, Prop, PROP_KINDS, PropMaterial, Screens, Shot, Video } from '@mg
 import { COMMANDS } from './api.ts';
 import { templates } from './props.ts';
 import { craftGuide } from './craft.ts';
+import { looksGuide } from './looks.ts';
 
-export const TOPICS = ['spec', '3d', 'scenes', 'assets', 'props', 'craft', 'checks', 'all'] as const;
+export const TOPICS = ['spec', 'looks', '3d', 'scenes', 'assets', 'props', 'craft', 'checks', 'all'] as const;
 export type Topic = (typeof TOPICS)[number];
 
 // ---------------------------------------------------------------- from the schemas
@@ -73,7 +74,8 @@ function spec(): string {
 		'- `shots` (**required**): 1-30 shots, played in order. Each is one of the types below.',
 		'',
 		'Fields every shot has: `id` (lowercase, unique), `type`, `beats`, and, except `custom`, `backdrop` ("brand", "paper" or',
-		'"ink"; each type has a default) and `transition` ("push", "wipe" or "cut"; the default is `style.transition`).',
+		'"ink"; each look\'s world has a default for each type) and `transition` (cut, swap, dip, blur, glitch, zoom, push or wipe;',
+		'the default comes from the look\'s cut: most hand-overs one way, chapter turns another).',
 		'',
 		...shots.flatMap((s) => {
 			const type = (z.toJSONSchema(s.shape.type) as Json).const as string;
@@ -143,6 +145,10 @@ const CHECKS: [rule: string, means: string][] = [
 	['sound-missing', 'a recording that sounds/manifest.json names is not there'],
 	['mostly-3d', 'built-in 3D shots fill over half the film: keep 3D for the hero moments'],
 	['clutter', 'too much on screen at once'],
+	['no-look', 'the film has no look and is made in the plain classic look: choose one of the twelve for the brief (`mgs looks`)'],
+	['colour-flood', 'vivid colour fills the frame for more of the film than the look\'s world allows (a gallery 10%, colour blocks 60%, a gradient field 75%)'],
+	['gradient', 'a gradient runs through hues the brand doesn\'t own; gradient fields belong only to the gradient and neon worlds, in the brand\'s own colours'],
+	['palette', 'the brand\'s colours are a slop palette (electric violet with neon) or its ink and paper are colours: in every look'],
 ];
 
 function overview(): string {
@@ -162,23 +168,27 @@ function overview(): string {
 		'   `mgs brand <project>` checks that the colours stand apart.',
 		'4. The product\'s screens: `mgs capture <url> <project>` for a public page, or an HTML page in the project with named',
 		'   regions (see `mgs guide spec`). `mgs inspect <project>` lists the region names a shot can use.',
-		'5. Write `video.json`: the story first, then a shot type for each beat of it. `mgs guide spec` has every type with an',
+		'5. Choose the look: `mgs looks` lists twelve looks from 32 craft films (a white gallery, night UI, neon edge, gradient pop,',
+		'   colour block, serif manifesto, type essay, hardware night, warm material, signal, playful, burst) and the options to mix',
+		'   your own. Choose for this brief, not the one you used last: `"style": {"look": "<id>"}`, with `"mix"` to swap any part.',
+		'6. Write `video.json`: the story first, then a shot type for each beat of it. `mgs guide spec` has every type with an',
 		'   example; `mgs guide 3d` says when to use 3D. A picture no shot type can make is a `custom` shot (`mgs guide scenes`).',
-		'   At each decision, ask what top editors do: `mgs craft transition` (or pace, entrance, camera, light, `mgs craft --help`).',
-		'6. While writing, `mgs check <project> --quick` (2 s, no browser). Before you finish, the full `mgs check <project>` (about',
+		'   At each decision, ask what top editors do in your look: `mgs craft transition --look <id>` (or pace, entrance, camera).',
+		'7. While writing, `mgs check <project> --quick` (2 s, no browser). Before you finish, the full `mgs check <project>` (about',
 		'   a minute: it draws frames), then `mgs fix <project>` for what can be repaired safely; fix the rest by hand.',
-		'   `mgs direct <project>` edits the timing as top editors would (lengths that vary, no dead holds) and says why.',
-		'7. Look at the motion: `mgs storyboard <project> --strip 5` (frames across every shot; `--shots a,b` for the ones you',
+		'   `mgs direct <project>` edits the timing to the look\'s pace (lengths that vary, no dead holds) and says why.',
+		'8. Look at the motion: `mgs storyboard <project> --strip 5` (frames across every shot; `--shots a,b` for the ones you',
 		'   changed), `mgs sheet --cuts` (every cut), or `mgs preview <project>` to watch it play. Look at every picture you make.',
-		'8. `mgs render <project>`, then `mgs export <project> --preset <where>` for each place it will be posted.',
+		'9. `mgs render <project>`, then `mgs export <project> --preset <where>` for each place it will be posted.',
 		'',
 		'## A good launch video',
 		'',
 		'- 20 to 35 seconds. One idea per shot; short lines (1-5 words); the facts from the brief only.',
-		'- A story: the problem (hook) → the promise → the product working (`ui`, clicks and zooms) → proof (`metric`) → the',
-		'  product\'s hero look (`device`, in 3D) → the logo and one next step (`end-card`, `"look": "3d"`).',
-		'- Show the real product. Keep shot lengths to multiples of 4 beats where you can, so cuts land on the downbeat.',
-		'- 3D for a few big moments, 2D for everything that is read or explained.',
+		'- A story shape chosen for the brief, not the same one every time: problem, solution, next step; one flow demo; a feature',
+		'  montage; before and after; a teaser that withholds, then reveals; prompt, then result; a manifesto; a list; a story.',
+		'- One through-line: a thing that travels, one sentence across cards, a repeated word, a character, one continuous camera,',
+		'  or a rhythm that builds. Whichever suits the brief; the look alone can be enough.',
+		'- Shot lengths in multiples of 2 or 4 beats where you can, so cuts land on the beat. 3D where it earns its place.',
 		'',
 		'## Commands',
 		'',
@@ -189,7 +199,7 @@ function overview(): string {
 		'',
 		'## More',
 		'',
-		'`mgs guide spec` (the files, every shot type), `mgs guide 3d` (when and how to use 3D), `mgs guide scenes` (custom shots',
+		'`mgs guide spec` (the files, every shot type), `mgs guide looks` (the style library), `mgs guide 3d` (when and how to use 3D), `mgs guide scenes` (custom shots',
 		'in code), `mgs guide assets` (free models, HDRIs, materials, icons, fonts and shaders from the internet), `mgs guide props`',
 		'(making 3D objects of your own), `mgs guide craft`',
 		'(what makes it look made by a studio), `mgs guide checks` (what each check means), `mgs guide all`.',
@@ -212,12 +222,13 @@ export function guide(topic?: Topic): string {
 	switch (topic) {
 		case undefined: return overview();
 		case 'spec': return spec();
+		case 'looks': return looksGuide();
 		case '3d': return chapters('2D or 3D', '3D');
 		case 'assets': return chapters('The asset library');
 		case 'props': return props();
 		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Colour', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
 		case 'craft': return ['# The craft: what top editors and motion designers do, and why', '', 'Each entry is one decision: when it applies, what top artists do, why, the numbers, and the mistake to avoid. `mgs craft <decision>` gives only the entries for one decision.', '', craftGuide()].join('\n');
 		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
-		case 'all': return [overview(), spec(), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
+		case 'all': return [overview(), spec(), guide('looks'), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
 	}
 }

@@ -3,6 +3,7 @@
 // those come from the brand kit, the style and the shot types. What no shot type can show goes into a `custom` shot, whose
 // picture is code in the project folder; the spec still says when it plays and what it's for.
 import { z } from 'zod';
+import { CAMERAS, CUTS, FONTS, LOOKS, PACES, TEXTURES, TYPES, WORLDS } from './looks.ts';
 
 export const SPEC_VERSION = 1 as const;
 
@@ -14,7 +15,8 @@ const beats = z.int().min(2).max(48).describe('length in beats of the music; mul
 const copy = (max: number, what: string) => z.string().min(1).max(max).describe(`${what}. Put *stars* around words to emphasise them`);
 const name = (what: string) => z.string().min(1).describe(what);
 const backdrop = z.enum(['brand', 'paper', 'ink']).optional().describe('background: brand colour, light paper or dark ink. Each shot type has a default');
-const transition = z.enum(['push', 'wipe', 'cut']).optional().describe('how this shot takes over from the one before it: cut (on motion, the default), or push or wipe for a new chapter. The default is style.transition');
+const TRANSITIONS = ['cut', 'swap', 'dip', 'blur', 'glitch', 'zoom', 'push', 'wipe'] as const;
+const transition = z.enum(TRANSITIONS).optional().describe('how this shot takes over from the one before it: cut (hard, on motion), swap (in place, no movement), dip (through black), blur (defocus into it), glitch (a tear of signal), zoom (fly through), push or wipe (the whole frame slides). The default comes from the look');
 
 export const Action = z.union([
 	z.strictObject({
@@ -118,8 +120,17 @@ export const Video = z.strictObject({
 	formats: z.array(Format).min(1).default(['16:9']),
 	fps: z.union([z.literal(24), z.literal(30), z.literal(60)]).default(30),
 	style: z.strictObject({
-		tone: z.enum(['corporate', 'saas', 'playful']).default('saas').describe('how much motion overshoots'),
-		transition: z.enum(['push', 'wipe', 'cut']).default('cut').describe('how shots hand over. cut: a hard cut on motion, what leaves and what arrives moving the same way, as in top films (the default); push and wipe: the whole frame slides, for a change of chapter'),
+		look: z.enum(Object.keys(LOOKS) as [keyof typeof LOOKS, ...(keyof typeof LOOKS)[]]).optional().describe('the look the film is made in, from the style library (mgs looks): its world, type, pace, cuts, camera and texture. Choose for the brief; without one the film has the plain classic look'),
+		mix: z.strictObject({
+			world: z.enum(Object.keys(WORLDS) as [keyof typeof WORLDS, ...(keyof typeof WORLDS)[]]).optional(),
+			type: z.enum(Object.keys(TYPES) as [keyof typeof TYPES, ...(keyof typeof TYPES)[]]).optional(),
+			pace: z.enum(Object.keys(PACES) as [keyof typeof PACES, ...(keyof typeof PACES)[]]).optional(),
+			cut: z.enum(Object.keys(CUTS) as [keyof typeof CUTS, ...(keyof typeof CUTS)[]]).optional(),
+			camera: z.enum(Object.keys(CAMERAS) as [keyof typeof CAMERAS, ...(keyof typeof CAMERAS)[]]).optional(),
+			texture: z.enum(Object.keys(TEXTURES) as [keyof typeof TEXTURES, ...(keyof typeof TEXTURES)[]]).optional(),
+		}).optional().describe('swap any dimension of the look for another option (mgs looks lists them): your own mix'),
+		tone: z.enum(['corporate', 'saas', 'playful']).optional().describe('how much motion overshoots; the default comes from the look'),
+		transition: z.enum(TRANSITIONS).optional().describe('how shots hand over, for every shot; the default comes from the look (its cut: most cuts one way, chapter turns another)'),
 	}).prefault({}),
 	music: z.strictObject({
 		bpm: z.int().min(80).max(140).default(120),
@@ -133,7 +144,7 @@ export type Video = z.infer<typeof Video>;
 
 const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'use a six-digit hex colour such as #1B34E8');
 
-export const FONTS = ['Instrument Sans', 'Inter', 'JetBrains Mono'] as const;
+export { FONTS };
 
 export const Brand = z.strictObject({
 	name: z.string().min(1).max(40),

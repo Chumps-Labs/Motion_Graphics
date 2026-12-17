@@ -31,10 +31,11 @@ export default scene({
 
 ## Start with the story
 
-1. **Find one thing that travels.** A number, a shape or a line that is there at the start and means something else at the end.
-2. **Take the rhythm from the product.** If it does eight checks, give each one a beat.
-3. **End each shot on the next one's first picture**, and use `"transition": "cut"`. A button that grows to fill the frame
-   becomes the next background.
+1. **Choose the look first** (`mgs looks`): twelve looks from 32 craft films, or your own mix. Choose for the brief, not the
+   look you used last; a scene is written in the film's look (its grounds, type, pace and cuts).
+2. **Find the through-line, of the kind the brief suits:** a thing that travels and changes, one sentence split across cards,
+   a repeated word, a character who opens and closes it, one continuous camera, or a rhythm that builds into silence.
+3. **Take the rhythm from the product.** If it does eight checks, give each one a beat.
 4. **Write it down first:** one row per shot, with what the viewer sees and what it turns into.
 
 ## Craft rules
@@ -59,19 +60,22 @@ finished films. Break one on purpose, not by accident.
 
 ## Colour
 
-Measured in the 32 films the owner set as the bar ([research/colour.md](research/colour.md)): about 90% of a frame has almost
-no colour, vivid colour covers at most 6% of a frame nine times in ten, grounds are flat neutrals, and gradients through several
-hues are almost absent. `mgs check` holds every film to this, and these are **errors**, so the film is not rendered:
+Colour belongs to the film's look ([research/looks.md](research/looks.md)). The 32 films the owner set as the bar spend colour
+in very different ways: most keep a neutral world and spend colour in small accents (AirPods, Linear, OP-1), but colour blocks
+(Superlist, Arc Max), gradient fields in the brand's own colours (Lovable) and neon light on black (Framer) are in the bar
+too. So `mgs check` holds a film to its look's world, and these are **errors**, so the film is not rendered:
 
-- **Vivid colour filling the frame** (over 40% of it) for more than a fifth of the film. Spend colour on accents: a word, a
-  button, the product, the logo.
-- **A gradient through several hues**, in scene code (`linear-gradient(135deg, #7C3AED, #EC4899)`) or in any frame. For depth,
-  go from light to dark in one hue: mix a brand colour with `c.ink` or `c.paper` (`tint(c.primary, c.ink, 0.4)`).
-- **A slop palette:** electric violet with a neon accent, or an ink or paper that is a colour rather than a neutral. Unless
-  `brand.json` has `"owned": true` (the company's own published colours), which turns the palette rules into warnings.
+- **Vivid colour filling the frame** (over 40% of it) for more of the film than the world allows: a gallery 10%, ink 12%, a
+  tinted dark 25%, neon 35%, colour block 60%, a gradient field 75% (the end card is free).
+- **A gradient through hues the brand doesn't own**, in scene code or in any frame. In the gradient and neon worlds a gradient
+  through the brand's primary and accent and the hues between them is the look; in every other world, go from light to dark
+  in one hue (`tint(c.primary, c.ink, 0.4)`).
+- **A slop palette**, in every look: electric violet with a neon accent, or an ink or paper that is a colour rather than a
+  neutral. Unless `brand.json` has `"owned": true` (the company's own published colours), which turns the palette rules into
+  warnings.
 
-In a scene: draw on `c.paper` or `c.ink`, keep one brand hue and its shades, and put `c.accent` on one thing at a time. The
-built-in grounds already do this: paper and ink are neutral, the brand colour is flat and kept for the end card.
+In a scene: draw on the world's grounds (`c.paper`, `c.ink`, `c.primary`), and spend colour the way the look's films do
+(`mgs looks` names them).
 
 ## Every format
 

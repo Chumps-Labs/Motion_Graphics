@@ -2,7 +2,7 @@
 // Every model gets it for free; each change says which entry it comes from. It never changes words, shot types or order.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { COLOUR, compile, type Format, type Sources, type Video } from '@mgs/spec';
+import { compile, groundFor, resolveLook, WORLDS, type Format, type Sources, type Video, type World } from '@mgs/spec';
 import { checkTimeline } from './check.ts';
 import { openProject } from './project.ts';
 
@@ -26,9 +26,10 @@ function need(video: Video, i: number, formats: Format[], src: Sources): number 
 }
 
 /**
- * Edits the plan's shot lengths (in beats): flat shots tightened to what they need plus a short hold, heroes held 4 to 7 s,
- * the end given room, never three equal lengths in a row, lengths even so cuts land on the beat, and the film kept near its
- * planned length, spare time going to the product.
+ * Edits the plan's shot lengths (in beats) to the pace of the film's look (looks.ts: the films it comes from, not an average
+ * of all of them): flat shots within the look's range and never under what their words need, heroes held as long as the
+ * look holds them, the end given room, never three equal lengths in a row, lengths even so cuts land on the beat, and the
+ * film kept near its planned length, spare time going to the product.
  */
 export interface GroundChange { shot: string; from: string; to: string; why: string; craft: string }
 export function direct(video: Video, src: Sources, o: { formats?: Format[] } = {}): { video: Video; changes: Direction[]; grounds: GroundChange[] } {
@@ -48,15 +49,19 @@ export function direct(video: Video, src: Sources, o: { formats?: Format[] } = {
 	};
 	const current = () => ({ ...video, shots } as Video);
 	const needs = shots.map((_, i) => need(current(), i, formats, src));
-	const heroMin = even(4 / beat), heroMax = even(7 / beat);
+	const look = resolveLook(video.style);
+	const { pace, world } = look;
+	const heroMin = even(pace.hero[0] / beat), heroMax = even(pace.hero[1] / beat);
+	const flatMin = even(pace.flat[0] / beat), flatMax = Math.max(2, even(pace.flat[1] / beat));
 
 	// 1. Each shot its length: flat ones to what they need plus half a second to breathe; heroes held; the end resolved.
 	shots.forEach((s, i) => {
 		const n = needs[i];
 		if (s.type === 'custom' || s.type === 'clip') return;
 		if (s.beats < n) return set(i, even(n), `its words need ${n} beats to read`, 'reading-time');
-		if (FLAT.has(s.type) && s.beats > even(n + 1)) return set(i, even(n + 1), 'tightened to what it needs plus a breath: top films rarely hold still past 1.5 s', 'never-static');
-		if (HERO.has(s.type) && (s.beats < heroMin || s.beats > heroMax)) return set(i, Math.min(heroMax, Math.max(heroMin, even(s.beats))), 'a hero shot holds 4 to 7 s', 'hero-hold');
+		if (FLAT.has(s.type) && s.beats > Math.max(even(n), flatMax)) return set(i, Math.max(even(n), flatMax), `tightened to the look's pace (${pace.name.toLowerCase()}: held shots of ${pace.flat[0]} to ${pace.flat[1]} s)`, 'pace-by-look');
+		if (FLAT.has(s.type) && s.beats < flatMin) return set(i, flatMin, `held longer, to the look's pace (${pace.name.toLowerCase()}: held shots of ${pace.flat[0]} to ${pace.flat[1]} s)`, 'pace-by-look');
+		if (HERO.has(s.type) && (s.beats < heroMin || s.beats > heroMax)) return set(i, Math.min(heroMax, Math.max(heroMin, even(s.beats))), `a hero shot holds ${pace.hero[0]} to ${pace.hero[1]} s at this pace`, 'hero-hold');
 		if (s.type === 'end-card' && s.beats < even(n + 2)) return set(i, even(n + 2), 'the end holds long enough to read twice', 'end-resolves');
 		if (s.beats % 2) set(i, even(s.beats), 'an even length lands the next cut on the beat', 'vary-lengths');
 	});
@@ -82,23 +87,24 @@ export function direct(video: Video, src: Sources, o: { formats?: Format[] } = {
 	}
 	vary();
 
-	// 4. Grounds: the brand colour fills the frame for at most a fifth of the film, as in top films (measured: 5% of frames);
-	// the end card keeps it, other shots on it move to paper or ink, away from the ground of the shot before.
+	// 4. Grounds: the brand colour fills the frame for no more of the film than the look's world allows (a gallery 10%, colour
+	// blocks 60%, a gradient field 75%); the end card keeps it, other shots on it move to paper or ink, away from the ground of
+	// the shot before.
 	const rest = () => shots.filter((s) => s.type !== 'end-card');
-	const brandTime = () => rest().reduce((n, s) => n + (groundOf(s) === 'brand' ? s.beats : 0), 0) / Math.max(1, total(rest()));
-	for (let i = 0; i < shots.length && brandTime() > COLOUR.floodTime; i++) {
+	const brandTime = () => rest().reduce((n, s) => n + (groundOf(s, world) === 'brand' ? s.beats : 0), 0) / Math.max(1, total(rest()));
+	for (let i = 0; i < shots.length && brandTime() > world.flood; i++) {
 		const s = shots[i] as Video['shots'][number] & { backdrop?: string };
-		if (s.type === 'end-card' || s.type === 'custom' || groundOf(s) !== 'brand') continue;
-		const before = i > 0 ? groundOf(shots[i - 1]) : 'ink';
+		if (s.type === 'end-card' || s.type === 'custom' || groundOf(s, world) !== 'brand') continue;
+		const before = i > 0 ? groundOf(shots[i - 1], world) : 'ink';
 		const to = before === 'paper' ? 'ink' : 'paper';
 		(s as { backdrop?: string }).backdrop = to;
-		grounds.push({ shot: s.id, from: 'brand', to, why: 'the brand colour filled the frame for too much of the film; top films keep grounds neutral and spend colour in accents', craft: 'flat-grounds' });
+		grounds.push({ shot: s.id, from: 'brand', to, why: `the brand colour filled the frame for more of the film than the ${world.name.toLowerCase()} world allows (${Math.round(world.flood * 100)}%)`, craft: 'flat-grounds' });
 	}
 	return { video: current(), changes, grounds };
 }
 
-/** A shot's ground: its own backdrop, or its type's default. */
-export const groundOf = (s: { type: string; backdrop?: string }) => s.backdrop ?? (s.type === 'end-card' ? 'brand' : s.type === 'metric' || s.type === 'code' || s.type === 'custom' ? 'ink' : 'paper');
+/** A shot's ground: its own backdrop, or its world's default for its type. */
+export const groundOf = (s: { type: string; backdrop?: string }, world: World = WORLDS.classic) => s.backdrop ?? groundFor(world, s.type);
 
 /** Which shots get spare time first: the product, then the end, then the rest. */
 const rank = (type: string) => (type === 'ui' ? 0 : type === 'device' || type === 'prop' || type === 'ui-layers' ? 1 : type === 'end-card' ? 2 : 3);

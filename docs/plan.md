@@ -431,8 +431,9 @@ In order:
    - **the director:** a pass after planning that applies the editing entries (rhythm on musical phrases, variety, the product
      on screen, one hero 3D moment, transitions chosen from both sides of a cut, the hush before the payoff, the end) and says
      why for each change;
-   - **style packs:** four to six whole-film looks (type, easing, transitions, camera, light, materials, texture, colour,
-     sound) so nothing in a film disagrees with the rest.
+   - **style packs:** done as the style library (2026-12-17, after the owner found every film in one look): twelve looks
+     from the 32 films, six dimensions a model mixes freely, each drawn by the engine, the bar and the codex held per look
+     ([research/looks.md](research/looks.md)).
 5. **Building blocks made to the bar (T5).** Motion, effects, 3D and shaders made by us, to the bar, and chosen by intent:
    a model that can't write GLSL or a 3D scene still asks for "a light sweep across the product", "glass", "an exploded view",
    "the camera pushes in with weight". Every shot type and primitive is rebuilt with the codex's animation entries; the shot

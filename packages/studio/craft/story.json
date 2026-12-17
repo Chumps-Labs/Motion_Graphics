@@ -7,7 +7,7 @@
    "structure"
   ],
   "situation": "Before choosing any shot, with the brief in hand.",
-  "do": "Write the intent in four lines: the one feeling, the one thing the viewer must remember, the object, number or shape that travels through the film, and the hero moment. Judge every later choice against it.",
+  "do": "Write the intent in four lines: the one feeling, the one thing the viewer must remember, the through-line (what holds the shots together), and the hero moment. Judge every later choice against it.",
   "why": "Pace, look, transitions and sound all need a direction to agree on; without one each shot is chosen on its own and the film becomes a list.",
   "avoid": "A list of features in a row, each shot fine on its own, ending on a logo.",
   "check": "The plan carries a treatment, and each shot says which line of it it serves.",
@@ -18,34 +18,46 @@
   ]
  },
  {
-  "id": "one-thing-travels",
+  "id": "through-line",
   "trade": "story",
   "when": [
    "treatment",
    "structure",
    "transition"
   ],
-  "situation": "Choosing what connects the shots.",
-  "do": "Pick one thing that is there at the start and means something else by the end: a number that grows, a shape that becomes the logo, a line that becomes a chart. Bring it back at least three times.",
-  "why": "A recurring element turns separate shots into one film and gives the ending a payoff the viewer has been carried toward.",
-  "avoid": "Shots that share nothing but the brand colours.",
+  "situation": "Choosing what holds the shots together.",
+  "do": "Give the film one through-line, of the kind the brief suits: a thing that travels and changes (Raycast's red cursor, Framer's glowing bar), one sentence split across cards (Lovable 2.0, Oura), one word threading a montage (Keep Thinking), a character who opens and closes it (Notion's agent, Copilot's robot), one continuous camera (v0, Linear Releases), or a rhythm that builds into silence (Raycast). One is enough, and the look itself can be it.",
+  "why": "Something that carries across the cuts turns separate shots into one film and gives the ending a payoff; which kind fits depends on the product and the look, so a film that forces a travelling object into every brief repeats itself.",
+  "avoid": "The same device (a travelling line, a playhead) in every film whatever the brief; or shots that share nothing but the brand colours.",
   "evidence": "practice",
   "sources": [
    "docs/scenes.md \"Start with the story\"",
    "owner: the Tallyport zipper (cells turning into teeth that lock) was the one move liked in the rebuild",
    "docs/research/sheets/framer-framer-3-0-2026.md",
-   "docs/research/sheets/raycast-raycast-focus-2025.md"
+   "docs/research/sheets/raycast-raycast-focus-2025.md",
+   "docs/research/looks.md"
   ],
   "examples": [
-   {
-    "film": "framer-framer-3-0-2026",
-    "at": "8.2 s",
-    "what": "a glowing bar that links the beats"
-   },
    {
     "film": "raycast-raycast-focus-2025",
     "at": "11.9 and 26.2 s",
     "what": "a red cursor motif that returns"
+   },
+   {
+    "film": "lovable-lovable-2-0-2025",
+    "what": "one sentence across giant word cards"
+   },
+   {
+    "film": "anthropic-keep-thinking-brand-2025",
+    "what": "the word \"problem\" threads 97 shots"
+   },
+   {
+    "film": "notion-notion-3-0-agents-2025",
+    "what": "a drawn agent opens and closes the film"
+   },
+   {
+    "film": "vercel-v0-generative-ui-2023",
+    "what": "one continuous take"
    }
   ]
  },
@@ -85,6 +97,19 @@
   "sources": [
    "docs/reports/phase-1-2-research.md finding 1",
    "docs/research/hype-corpus.md"
+  ],
+  "looks": [
+   "gallery",
+   "night-ui",
+   "neon",
+   "gradient-pop",
+   "colour-block",
+   "type-essay",
+   "hardware-night",
+   "warm-material",
+   "signal",
+   "playful",
+   "burst"
   ]
  },
  {
@@ -123,6 +148,12 @@
   "sources": [
    "docs/research/craft.md section 0",
    "docs/research/sheets/teenage-engineering-op-1-field-2022.md"
+  ],
+  "looks": [
+   "gallery",
+   "night-ui",
+   "type-essay",
+   "warm-material"
   ]
  },
  {
@@ -163,6 +194,19 @@
     "at": "0.38-1.0 s",
     "what": "the laptop whips in, huge and blurred, and settles with its logo readable by about 0.67 s"
    }
+  ],
+  "looks": [
+   "gallery",
+   "night-ui",
+   "neon",
+   "gradient-pop",
+   "colour-block",
+   "manifesto",
+   "type-essay",
+   "hardware-night",
+   "warm-material",
+   "signal",
+   "playful"
   ]
  },
  {
@@ -385,6 +429,12 @@
   "sources": [
    "docs/research/sheets/teenage-engineering-op-1-field-2022.md",
    "docs/research/sheets/apple-hello-macbook-neo-2026.md"
+  ],
+  "looks": [
+   "gallery",
+   "hardware-night",
+   "warm-material",
+   "night-ui"
   ]
  }
 ]

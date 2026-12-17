@@ -15,11 +15,23 @@ const require = createRequire(import.meta.url);
 const MIME: Record<string, string> = { '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream', '.hdr': 'image/vnd.radiance', '.glsl': 'text/plain', '.wav': 'audio/wav', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 
 // OFL fonts from npm. Every font in the spec's FONTS list needs an entry here. Captured pages use them as /asset/font-0.woff2 and so on.
-export const FONT_FILES = [
+const FONT_LIST: { family: string; weight: string; file: string; style?: 'italic'; stretch?: string }[] = [
 	{ family: 'Instrument Sans', weight: '400 700', file: '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2' },
 	{ family: 'Inter', weight: '100 900', file: '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2' },
 	{ family: 'JetBrains Mono', weight: '100 800', file: '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2' },
-].map((f, i) => ({ ...f, key: `font-${i}.woff2`, path: require.resolve(f.file) }));
+	// The looks' type (docs/research/looks.md): a serif with its italic, an expressive serif, a grotesk with a width axis for
+	// wide heavy caps, condensed caps, dot matrix, rounded and a technical grotesk. All OFL.
+	{ family: 'Instrument Serif', weight: '400', file: '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2' },
+	{ family: 'Instrument Serif', weight: '400', style: 'italic', file: '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2' },
+	{ family: 'Fraunces', weight: '100 900', file: '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2' },
+	{ family: 'Fraunces', weight: '100 900', style: 'italic', file: '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2' },
+	{ family: 'Archivo', weight: '100 900', stretch: '62% 125%', file: '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2' },
+	{ family: 'Anton', weight: '400', file: '@fontsource/anton/files/anton-latin-400-normal.woff2' },
+	{ family: 'Doto', weight: '100 900', file: '@fontsource-variable/doto/files/doto-latin-wght-normal.woff2' },
+	{ family: 'Nunito', weight: '200 1000', file: '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2' },
+	{ family: 'Space Grotesk', weight: '300 700', file: '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2' },
+];
+export const FONT_FILES = FONT_LIST.map((f, i) => ({ ...f, key: `font-${i}.woff2`, path: require.resolve(f.file) }));
 
 /** What the 3D script takes from the page instead of bundling its own: one React, and the page's picture tracking. */
 const FROM_PAGE: Plugin = {
@@ -61,7 +73,7 @@ export type Assets = Record<string, string>;
 export interface Extra { html?: string; files?: Record<string, string>; port?: number }
 export async function serve(timeline: Timeline, assets: Assets, extra: Extra = {}): Promise<{ url: string; close: () => void }> {
 	const { code, three } = await bundle();
-	const fonts = FONT_FILES.map(({ family, weight, key }) => ({ family, weight, key }));
+	const fonts = FONT_FILES.map(({ family, weight, key, style, stretch }) => ({ family, weight, key, ...(style && { style }), ...(stretch && { stretch }) }));
 	const data = JSON.stringify({ timeline, fonts }).replace(/</g, '\\u003c');
 	const html = `<!doctype html><meta charset="utf-8"><body><div id="stage"></div><script id="data" type="application/json">${data}</script><script src="/page.js"></script>${uses3d(timeline, assets) ? '<script src="/three.js"></script>' : ''}${timeline.code ? `<script src="${`/asset/${timeline.code}`}"></script>` : ''}${extra.html ?? ''}`;
 	const files: Assets = { ...assets, ...Object.fromEntries(FONT_FILES.map((f) => [f.key, f.path])) };

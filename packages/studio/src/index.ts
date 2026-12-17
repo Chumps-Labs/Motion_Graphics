@@ -17,3 +17,4 @@ export * from './screenshot.ts';
 export * from './webstate.ts';
 export * from './direct.ts';
 export * from './guided.ts';
+export * from './looks.ts';

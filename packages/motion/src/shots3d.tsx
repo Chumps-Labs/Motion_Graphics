@@ -1,7 +1,7 @@
 // The built-in shots drawn in 3D. They live in the 3D script, which only films with 3D load, and reach the page's toolkit
 // through window.mgsKit.
 import type { ReactNode } from 'react';
-import { grounds, type TDevice, type TEnd, type TProp, type Timeline } from '@mgs/spec';
+import { worldGrounds, type TDevice, type TEnd, type TProp, type Timeline } from '@mgs/spec';
 import * as THREE from 'three';
 import { clamp, ease, inks, lerp, prog, spring, tint, Title } from './scene.tsx';
 import { Bloom, DepthOfField, EffectComposer, gradient, PerspectiveCamera, Three, TONE, ToneMapping, Vignette } from './three.tsx';
@@ -15,7 +15,7 @@ const markup = (runs: { text: string; em: boolean }[]) => runs.map((r) => (r.em 
 function ground(tl: Timeline, backdrop: 'brand' | 'paper' | 'ink') {
 	const { accent } = tl.brand.colours;
 	// The wall is the film's ground: paper and ink made neutral, light to dark in their own hue, never tinted with another.
-	const base = grounds(tl.brand.colours)[backdrop];
+	const base = worldGrounds(tl.brand.colours, tl.look.world)[backdrop];
 	const wall = backdrop === 'paper'
 		? gradient([[0, '#FFFFFF'], [0.5, base], [1, tint(base, '#000000', 0.1)]])
 		: gradient([[0, tint(base, '#FFFFFF', 0.12)], [0.4, base], [1, tint(base, '#000000', 0.45)]]);
@@ -32,7 +32,7 @@ export function DeviceShot({ tl, shot, t }: Props<TDevice>) {
 	const len = shot.end - shot.start;
 	const beside = f.w / f.h > 1.2;
 	const lines = shot.lines.length > 0;
-	const { text, em } = inks(tl.brand, shot.backdrop);
+	const { text, em } = inks(tl.brand, shot.backdrop, tl.look.world);
 	const g = ground(tl, shot.backdrop);
 	const phone = shot.device === 'phone';
 
@@ -157,7 +157,7 @@ export function PropShot({ tl, shot, t }: Props<TProp>) {
 	const len = shot.end - shot.start;
 	const beside = f.w / f.h > 1.2;
 	const lines = shot.lines.length > 0;
-	const { text, em } = inks(tl.brand, shot.backdrop);
+	const { text, em } = inks(tl.brand, shot.backdrop, tl.look.world);
 	const g = ground(tl, shot.backdrop);
 	const at = beside ? { x: lines ? 0.66 : 0.5, y: 0.52 } : { x: 0.5, y: lines ? 0.62 : 0.52 };
 	const size = 2;

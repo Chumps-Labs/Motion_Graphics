@@ -3,6 +3,7 @@
 import { frameFor, frameRegion, HOME, moveSeconds, phoneRect, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
 import type { Action, Brand, CueKind, Format, Shot, Video } from './schema.ts';
 import type { Prop } from './prop.ts';
+import { groundFor, resolveLook, type Look, type Transition } from './looks.ts';
 
 // ---------------------------------------------------------------- captured screens
 export interface Region { name: string; /** regions that belong together, like the rows of a list; usable as a target */ group?: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
@@ -36,7 +37,7 @@ interface Base {
 	/** The shot stays on screen until here, under the next one's transition. */
 	until: number;
 	backdrop: 'brand' | 'paper' | 'ink';
-	transition: { kind: 'push' | 'wipe' | 'cut'; dur: number };
+	transition: { kind: Transition; dur: number };
 	/** At a cut, how motion carries across it: what leaves goes this way, and what arrives keeps going the same way. */
 	seam?: { in?: Seam; out?: Seam };
 }
@@ -85,6 +86,8 @@ export interface Timeline {
 	frames: number;
 	bpm: number;
 	tone: 'corporate' | 'saas' | 'playful';
+	/** the film's look, every dimension resolved (docs/research/looks.md) */
+	look: Look;
 	brand: Brand;
 	screens: ScreenMap;
 	shots: TShot[];
@@ -108,8 +111,9 @@ export function runs(text: string): Run[] {
 }
 export const plain = (r: Run[]) => r.map((x) => x.text).join('');
 
-// Grounds are neutral, as in top films (nine frames of ten); the brand colour is a flat ground for the end card, once.
-const BACKDROP: Record<Shot['type'], Base['backdrop']> = { custom: 'ink', code: 'ink', statement: 'paper', ui: 'paper', 'ui-layers': 'paper', metric: 'ink', clip: 'paper', device: 'paper', prop: 'paper', 'end-card': 'brand' };
+// Each world has its grounds: which shots stand on paper, ink or the brand colour unless they say (looks.ts).
+/** How long each kind of hand-over takes, in seconds: the cuts, swaps, dips and glitches are instant. */
+const OVERLAP: Partial<Record<Transition, number>> = { blur: 0.45, push: 0.75, wipe: 0.75 };
 
 /** Seconds for one clip frame range: how many composition frames a clip shot needs. */
 export const clipFrames = (video: Video, shot: Shot) => Math.ceil(((shot.beats * 60) / video.music.bpm + 1) * video.fps);
@@ -122,24 +126,29 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 	const cues: Cue[] = [];
 	const shots: TShot[] = [];
 	let beatAt = 0;
+	const look = resolveLook(video.style);
 
 	video.shots.forEach((shot, i) => {
 		const start = snap(beatAt * beat);
 		beatAt += shot.beats;
 		const end = snap(beatAt * beat);
 		const len = end - start;
-		const kind = i === 0 ? 'cut' : shot.transition ?? video.style.transition;
-		const transition = { kind, dur: kind === 'cut' ? 0 : snap(0.75) } as const;
-		const base: Base = { id: shot.id, start, end, until: end, backdrop: ('backdrop' in shot && shot.backdrop) || BACKDROP[shot.type], transition };
+		const backdrop = ('backdrop' in shot && shot.backdrop) || groundFor(look.world, shot.type);
 		const prev = shots[i - 1];
+		// The look's cut: most hand-overs one way, and another where the ground changes, which marks a new chapter.
+		const turn = !!prev && prev.backdrop !== backdrop;
+		const kind: Transition = i === 0 ? 'cut' : shot.transition ?? video.style.transition ?? (turn ? look.cut.turn : look.cut.main);
+		const transition = { kind, dur: snap(OVERLAP[kind] ?? 0) };
+		const base: Base = { id: shot.id, start, end, until: end, backdrop: backdrop as Base['backdrop'], transition };
 		if (prev) prev.until = Math.min(prev.end + transition.dur, end);
 		const cue = (t: number, k: CueKind, gain = 1, x = f.w / 2, step?: number) => cues.push({ t: start + t, kind: k, gain, step, pan: Math.round(((x / f.w) * 2 - 1) * 40) / 100 });
-		if (kind !== 'cut') cue(0.2, 'whoosh', shot.type === 'statement' ? 0.7 : 0.85);
+		if (kind === 'push' || kind === 'wipe' || kind === 'blur' || kind === 'zoom') cue(kind === 'zoom' ? -0.1 : 0.2, 'whoosh', shot.type === 'statement' ? 0.7 : 0.85);
+		if (kind === 'glitch') cue(-0.02, 'swish', 0.5);
 		// A cut lands on motion: the last shot leaves along a seam and this one arrives along it (craft: cut-on-action, measured:
 		// a quarter of moves in top films speed up into their end). Sideways mostly, up every third cut, and towards the viewer
 		// into 3D and the end card. A short swish peaks on the cut.
-		if (prev && kind === 'cut') {
-			const deep = shot.type === 'device' || shot.type === 'prop' || shot.type === 'end-card';
+		if (prev && (kind === 'cut' || kind === 'zoom')) {
+			const deep = kind === 'zoom' || shot.type === 'device' || shot.type === 'prop' || shot.type === 'end-card';
 			const way: Seam = deep ? 'push' : i % 3 === 2 ? 'up' : 'left';
 			prev.seam = { ...prev.seam, out: way };
 			base.seam = { in: way };
@@ -148,7 +157,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		}
 		const b = (n: number) => snap(start + n * beat) - start; // beat n of this shot
 		// Let a transition open the frame first. The very first shot is already moving at frame 0: it's also the thumbnail.
-		const intro = i === 0 ? -0.3 : kind === 'cut' ? 0 : 0.22;
+		const intro = i === 0 ? -0.3 : kind === 'cut' || kind === 'swap' || kind === 'glitch' || kind === 'zoom' ? 0 : kind === 'dip' ? 0.12 : 0.22;
 
 		switch (shot.type) {
 			case 'statement': {
@@ -244,7 +253,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		}
 	});
 	const frames = Math.round(beatAt * beat * fps);
-	return { frame: f, fps, frames, bpm: video.music.bpm, tone: video.style.tone, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }), ...(src.library && Object.keys(src.library).length && { library: src.library }), ...(src.props && Object.keys(src.props).length && { props: src.props }) };
+	return { frame: f, fps, frames, bpm: video.music.bpm, tone: look.tone, look, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }), ...(src.library && Object.keys(src.library).length && { library: src.library }), ...(src.props && Object.keys(src.props).length && { props: src.props }) };
 }
 
 /** The lines of two versions of a text, as kept, removed and added (a longest-common-subsequence diff). */
