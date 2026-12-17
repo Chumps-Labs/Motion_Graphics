@@ -24,6 +24,12 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
   world's budget; gradients only in worlds that own them and only through the brand's hues; the slop palette stays an error
   everywhere. The codex is tagged by look (16 new entries from the films never cited); the guided plan chooses the look
   first, from all twelve in a shuffled order with the looks used lately named, and the through-line is one option of six.
+- **Tested** ([bench/rounds/variety.md](../bench/rounds/variety.md)): the same Chumps Motion film drawn in all twelve looks
+  (`D:\MotionSaaS\bench\looks-12`), and Qwen 4 35B planning the five bench briefs through the guided plan
+  (`D:\MotionSaaS\bench\looks-qwen`): five briefs, five looks, most of them mixed, each with a reason naming the product
+  and its audience, and through-lines and story shapes of different kinds. Fixed on the way: a number with a word after it
+  overflowed; a shot list answered in prose stopped a plan (now a schema, and every stage asks once more); a valid but empty
+  film (two shots, a code shot changing "x" to "x") passed (now a film must carry its shot list, last 15 s and end on an end card).
 
 ## 2026-12-17 — M5.5: the engine first, colour held to the bar, and the guided plan
 

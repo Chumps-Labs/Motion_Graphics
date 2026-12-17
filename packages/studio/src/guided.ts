@@ -45,8 +45,16 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 		const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
 		let text: string;
 		try { text = await chat(m.url, m.key, m.model, messages, false, schema); } catch { text = await chat(m.url, m.key, m.model, messages, false); }
-		const output = jsonIn(text);
-		stages.push({ name, seconds: Math.round((performance.now() - t0) / 1000), output, notes: [] });
+		// A small model sometimes answers in prose: ask once more for the JSON alone before giving up.
+		const notes: string[] = [];
+		let output: unknown;
+		try { output = jsonIn(text); } catch {
+			notes.push('the first answer had no JSON; asked again');
+			const again = [...messages, { role: 'assistant', content: text }, { role: 'user', content: 'Your answer had no JSON object. Answer again with the JSON object only, nothing before or after it.' }];
+			try { text = await chat(m.url, m.key, m.model, again, false, schema); } catch { text = await chat(m.url, m.key, m.model, again, false); }
+			output = jsonIn(text);
+		}
+		stages.push({ name, seconds: Math.round((performance.now() - t0) / 1000), output, notes });
 		keepLog();
 		return output as Record<string, unknown>;
 	};
@@ -86,7 +94,8 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 		['You are the director. Turn the treatment into a shot list: for each shot its type, its role in the story, its length in beats (at 120 beats a minute, 2 beats = 1 second; vary the lengths), its ground (paper, ink or brand), and what the viewer sees.',
 			`Pace: ${look.pace.name}: held shots of ${look.pace.flat[0]} to ${look.pace.flat[1]} s, so ${few} to ${many} shots in all. ${grounds} Use 3D (device, prop, the 3D end card) for a hero moment or two at most. At most two shots of the same type in a row.`,
 			`Answer with JSON only: {"mood": "bright|calm|driving", "shots": [{"id", "type", "role", "beats", "backdrop", "sees"}]}, ${few} to ${many} shots, 40 to 64 beats in all.`, '', lookText, '', '# The shot types', '', SHOT_TYPES(), '', '# Prop templates a prop shot can use (by name)', '', props, '', '# What top editors do in this look', '', craftGuide(['structure', 'pace', 'product', '3d', 'transition', 'colour'], { look: lookId })].join('\n'),
-		[context, '', '## Your treatment', '', JSON.stringify(treatment, null, 1)].join('\n'));
+		[context, '', '## Your treatment', '', JSON.stringify(treatment, null, 1)].join('\n'),
+		{ type: 'object', properties: { mood: { type: 'string', enum: ['bright', 'calm', 'driving'] }, shots: { type: 'array', minItems: 2, maxItems: 30, items: { type: 'object', properties: { id: { type: 'string' }, type: { type: 'string', enum: Shot.options.map((o) => (o.shape.type as unknown as { value: string }).value).filter((t) => t !== 'custom' && t !== 'clip') }, role: { type: 'string' }, beats: { type: 'integer' }, backdrop: { type: 'string', enum: ['paper', 'ink', 'brand'] }, sees: { type: 'string' } }, required: ['id', 'type', 'role', 'beats', 'backdrop', 'sees'] } } }, required: ['mood', 'shots'] });
 	const plannedProps = ((structure.shots as { type?: string; sees?: string; id?: string }[]) ?? []).filter((s) => s.type === 'prop');
 	const names = templates().map((t) => t.name);
 	for (const s of plannedProps) {
@@ -100,6 +109,7 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 		'Use only the built-in shot types (statement, ui, ui-layers, metric, code, device, prop, end-card); never custom or clip. Use screen and region names exactly as listed.',
 		`The film is made in the look "${lookId}"${mix ? ` mixed with ${JSON.stringify(mix)}` : ''}: write "style": {"look": "${lookId}"${mix ? `, "mix": ${JSON.stringify(mix)}` : ''}}. The look sets the fonts, grounds, cuts and camera; you write the words for it (${look.type.name.toLowerCase()}: ${look.type.about}).`, '', guide('spec'), '', '# What top editors do in this look', '', craftGuide(['text', 'entrance', 'camera', 'hold', 'colour'], { look: lookId })].join('\n');
 	const filmUser = [context, '', '## Your treatment', '', JSON.stringify(treatment, null, 1), '', '## Your shot list', '', JSON.stringify(structure, null, 1)].join('\n');
+	const planned = ((structure.shots as unknown[]) ?? []).length;
 	let messages: { role: string; content: unknown }[] = [{ role: 'system', content: filmSystem }, { role: 'user', content: filmUser }];
 	let video: Video | null = null;
 	for (let round = 1; round <= (o.rounds ?? 3); round++) {
@@ -109,7 +119,7 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 		try { answer = await chat(m.url, m.key, m.model, messages, true); } catch { answer = await chat(m.url, m.key, m.model, messages, false); }
 		let found: { video: Video | null; problems: string[] };
 		let fixed: string[] = [];
-		try { const raw = jsonIn(answer) as Record<string, unknown>; raw.style = { ...(raw.style as object ?? {}), look: lookId, ...(mix && { mix }) }; fixed = repair(raw); found = problemsWith(raw, brand, screens, propNames(), brief); } catch (e) { found = { video: null, problems: [`the answer was not one JSON object: ${(e as Error).message}`] }; }
+		try { const raw = jsonIn(answer) as Record<string, unknown>; raw.style = { ...(raw.style as object ?? {}), look: lookId, ...(mix && { mix }) }; fixed = repair(raw); found = problemsWith(raw, brand, screens, propNames(), brief); if (found.video) found.problems.push(...followsPlan(found.video, planned)); } catch (e) { found = { video: null, problems: [`the answer was not one JSON object: ${(e as Error).message}`] }; }
 		stages.push({ name: `film, round ${round}`, seconds: Math.round((performance.now() - t0) / 1000), output: found.problems, notes: fixed });
 		keepLog();
 		if (found.video && !found.problems.length) { video = found.video; break; }
@@ -136,10 +146,12 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 		say('look', 'the model is looking');
 		const lookSchema = { type: 'object', properties: { changes: { type: 'array', maxItems: 5, items: { type: 'object', properties: { shot: { type: 'string' }, field: { type: 'string', enum: ['lines', 'caption', 'label', 'cta', 'tagline', 'beats', 'backdrop', 'move'] }, value: {}, why: { type: 'string' } }, required: ['shot', 'field', 'value', 'why'] } } }, required: ['changes'] };
 		let look: { changes?: { shot: string; field: string; value: unknown; why: string }[] } = { changes: [] };
-		try { look = jsonIn(await chat(m.url, m.key, m.model, [
+		// Asked twice at most: a model looking at a picture sometimes answers in prose.
+		const lookAt = async (msgs: { role: string; content: unknown }[]) => { const text = await chat(m.url, m.key, m.model, msgs, false, lookSchema); try { return jsonIn(text); } catch { return jsonIn(await chat(m.url, m.key, m.model, [...msgs, { role: 'assistant', content: text }, { role: 'user', content: 'Your answer had no JSON object. Answer again with the JSON object only: {"changes": [...]}.' }], false, lookSchema)); } };
+		try { look = (await lookAt([
 			{ role: 'system', content: ['You are the director looking at your film: one row per shot, from its entrance to its exit, left to right. Find what top editors would change: words too long or weak, a shot that sits still, a shot too long or too short, the same ground twice where a change would mark a new section, a hero moment that is not strong enough.', 'Answer with JSON only: {"changes": [{"shot": "<id>", "field": "lines|caption|label|cta|tagline|beats|backdrop|move", "value": <new value>, "why": "<reason>"}]}, at most 5 changes. lines is a list of strings; beats a number; backdrop paper, ink or brand.', '', lookText, '', craftGuide(['hold', 'text', 'pace', 'product'], { look: lookId })].join('\n') },
 			{ role: 'user', content: [{ type: 'text', text: `The film, shot by shot: ${video.shots.map((s, i) => `row ${i + 1} = ${s.id} (${s.type}, ${s.beats} beats)`).join('; ')}.\n\nThe current video.json:\n${JSON.stringify(video)}` }, { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${sheet}` } }] },
-		], false, lookSchema)) as typeof look; } catch (e) { stages.push({ name: 'look', seconds: Math.round((performance.now() - t0) / 1000), output: null, notes: [`the model's look gave nothing usable: ${(e as Error).message}`] }); keepLog(); return { stages, written: file, model: m.model }; }
+		])) as typeof look; } catch (e) { stages.push({ name: 'look', seconds: Math.round((performance.now() - t0) / 1000), output: null, notes: [`the model's look gave nothing usable: ${(e as Error).message}`] }); keepLog(); return { stages, written: file, model: m.model }; }
 		const allowed = new Set(['lines', 'caption', 'label', 'cta', 'tagline', 'beats', 'backdrop', 'move']);
 		const next = structuredClone(video) as unknown as { shots: Record<string, unknown>[] };
 		const applied: string[] = [];
@@ -156,6 +168,21 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 		keepLog();
 	}
 	return { stages, written: o.dryRun ? null : file, model: m.model };
+}
+
+/**
+ * Whether the film is the one that was planned: a small model can answer with a valid but empty film (two shots, a code
+ * shot whose before and after are the same) that no per-shot rule catches.
+ */
+export function followsPlan(video: Video, planned: number): string[] {
+	const out: string[] = [];
+	const shots = video.shots;
+	if (planned && shots.length < Math.max(3, Math.ceil(planned * 0.6))) out.push(`the film has ${shots.length} shots but your shot list has ${planned}: write every shot of the list`);
+	const seconds = shots.reduce((n, s) => n + s.beats, 0) * 60 / video.music.bpm;
+	if (seconds < 15) out.push(`the film is ${seconds.toFixed(0)} s long; a launch film is 20 to 35 s`);
+	if (shots.at(-1)?.type !== 'end-card') out.push('the film does not end on an end-card shot with the next step');
+	for (const s of shots) if (s.type === 'code' && s.before.trim() === s.after.trim()) out.push(`shot "${s.id}": the code before and after are the same; show the change the product makes`);
+	return out;
 }
 
 export type { ScreenMap };

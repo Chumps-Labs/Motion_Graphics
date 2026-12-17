@@ -35,8 +35,31 @@ while another job draws can fail (twelve redrawn one at a time: all drawn).
 `node tools/bench/variety.ts plan looks-qwen`: the five bench briefs, one after another, each planned by the local model with
 `mgs plan --guided`. The first stage shows every look in a shuffled order, the mixing options, and the looks used lately.
 
-| Brief | Look chosen | Mix | Qwen's reason (short) |
-|---|---|---|---|
-| even (bill splitting) | playful | world gradient, pace brisk | a friendly consumer app sold on Instagram and TikTok; the brand's violet and lime as fields; a quick social pace |
+| Brief | Look chosen | Mix | Through-line (Qwen's own) | Arc |
+|---|---|---|---|---|
+| even (bill splitting) | playful | world gradient, pace brisk | the receipt travels: photographed, read, split into four shares, each turning into a paid tick | one flow demo |
+| halo (desk lamp of aluminium and oak) | warm material | pace calm | the light travels: cool morning white to low amber, one day over one object | hero reveal |
+| tallyport (month-end close) | colour block | none | one figure, $107,377.50, until one click zeroes it; one sentence split across blue cards | problem, solution, next step |
+| tandem (shared bank account) | gradient pop | type rounded, texture grain | pairs (two cards, two receipts), and the word "ours" | manifesto with a feature spine |
+| forgeline (live previews per pull request) | night UI (third run) | type mono, pace brisk, cut glitch, texture lines | one violet line: typed as `git push`, becomes the 40-second count, the preview link, and is erased on merge | prompt, then result |
 
-(The rest are filled in as the run finishes.)
+Five briefs, five looks, four of them mixed; through-lines of four kinds (an object that travels, light, a figure and a sentence, pairs); four story shapes. Forgeline was planned three times (the first stopped, the second gave an empty film) and chose neon, then signal, then night UI, each mixed with mono type: Qwen holds to what the brief needs (terminal culture) and varies the rest. Each
+reason names the product and its audience ("a friendly consumer app sold on Instagram and TikTok", "a touchable object in
+aluminium and oak", "finance leads scrolling X, LinkedIn and Product Hunt"). Storyboards on
+`D:\MotionSaaS\bench\looks-qwen\index.html`.
+
+Seen in the run:
+
+- **The shot-list stage had no schema**, so one prose answer stopped Forgeline. Now it has one, and every stage asks once
+  more when an answer has no JSON.
+- **Qwen's look at its own storyboard answered in prose every time** (five of five, Forgeline even when asked twice): no
+  changes came from it. Open: probably the picture and the schema together; the stage is not fatal.
+- **A valid but empty film passed:** Forgeline's second run wrote two shots (a typed line and a code shot changing "x" to
+  "x") where its shot list had twelve. A guided film must now carry its shot list (at least 60% of it), last 15 s, end on an
+  end card, and a code shot must change something; the third run wrote all twelve.
+- **3D shots kept the old type** (a bold grotesk caption next to a mono film): their captions now take the look's type.
+- **A number with a word after it overflowed** ("9 seconds" in Even): the fitter treated the no-break space as a space and
+  sized the number for two lines. Fixed for every look; numbers like "40%" never showed it.
+- **Qwen misread one colour:** it called Even's lavender accent "lime". The engine draws from brand.json, so the film is right.
+- **Slow:** 16 to 52 minutes a brief, mostly writing the whole video.json (up to 26 minutes for one round of Tallyport) and
+  looking at the storyboard (8 to 14 minutes).

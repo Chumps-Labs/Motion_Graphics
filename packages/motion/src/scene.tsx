@@ -88,15 +88,19 @@ export interface TitleProps {
 	enter?: Entrance;
 	/** replaces the rise from a mask: the style of unit i (letter or word), given how far in it is (0..1) and how far gone (0..1) */
 	each?: KineticProps['each'];
+	/** letter spacing (em) and width, for a look's type */
+	face?: KineticProps['face'];
+	/** emphasised words set in this face, in italic */
+	emFont?: string;
 }
 /** Big type that fits its box and arrives letter by letter or word by word. */
-export function Title({ lines, x, y, w, h, size, t, at = -1, out, by = 'word', align = 'left', valign = 'top', color, em = color, weight = 650, font = 'Instrument Sans', leading = 1.04, enter, each }: TitleProps) {
+export function Title({ lines, x, y, w, h, size, t, at = -1, out, by = 'word', align = 'left', valign = 'top', color, em = color, weight = 650, font = 'Instrument Sans', leading = 1.04, enter, each, face, emFont }: TitleProps) {
 	const ls = [lines].flat();
 	const ats = Array.isArray(at) ? at : ls.map(() => at);
-	const fitted: Fitted = fit(ls.map((l) => runs(l)), { w, h }, size, font, weight, leading, 0.6);
+	const fitted: Fitted = fit(ls.map((l) => runs(l)), { w, h }, size, font, weight, leading, 0.6, face);
 	return (
 		<div style={{ position: 'absolute', left: x, top: y, width: w, height: h, display: 'flex', flexDirection: 'column', justifyContent: { top: 'flex-start', middle: 'center', bottom: 'flex-end' }[valign] }}>
-			<Kinetic fitted={fitted} font={font} weight={weight} t={t} at={ats} out={out} by={by} color={color} em={em} align={align} enter={enter} each={each} />
+			<Kinetic fitted={fitted} font={font} weight={weight} t={t} at={ats} out={out} by={by} color={color} em={em} align={align} enter={enter} each={each} face={face} emFont={emFont} />
 		</div>
 	);
 }

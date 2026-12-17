@@ -7,6 +7,7 @@ import { clamp, ease, inks, lerp, prog, spring, tint, Title } from './scene.tsx'
 import { Bloom, DepthOfField, EffectComposer, gradient, PerspectiveCamera, Three, TONE, ToneMapping, Vignette } from './three.tsx';
 import { Laptop, laptopSize, LogoTile, Phone, phoneSize, Studio } from './devices3d.tsx';
 import { Prop } from './library3d.tsx';
+import { typeset } from './looktype.ts';
 
 interface Props<T> { tl: Timeline; shot: T; t: number }
 const markup = (runs: { text: string; em: boolean }[]) => runs.map((r) => (r.em ? `*${r.text}*` : r.text)).join('');
@@ -33,6 +34,7 @@ export function DeviceShot({ tl, shot, t }: Props<TDevice>) {
 	const beside = f.w / f.h > 1.2;
 	const lines = shot.lines.length > 0;
 	const { text, em } = inks(tl.brand, shot.backdrop, tl.look.world);
+	const ty = typeset(tl);
 	const g = ground(tl, shot.backdrop);
 	const phone = shot.device === 'phone';
 
@@ -94,8 +96,8 @@ export function DeviceShot({ tl, shot, t }: Props<TDevice>) {
 				</EffectComposer>
 			</Three>
 			{lines && (beside
-				? <Title lines={shot.lines.map((l) => markup(l.runs))} x={110} y={f.h * 0.3} w={Math.min(f.w * 0.4, (at.x - fill.w / 2 - 0.04) * f.w - 110)} h={f.h * 0.4} size={128} valign="middle" t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />
-				: <Title lines={shot.lines.map((l) => markup(l.runs))} x={f.safe.x + 10} y={f.safe.y + 20} w={f.safe.w - 20} h={f.h * 0.2} size={112} t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />)}
+				? <Title lines={shot.lines.map((l) => markup(ty.cased(l.runs)))} x={110} y={f.h * 0.3} w={Math.min(f.w * 0.4, (at.x - fill.w / 2 - 0.04) * f.w - 110)} h={f.h * 0.4} size={128} valign="middle" t={t} at={shot.lines.map((l) => l.at)} enter={ty.enter === 'slam' || ty.enter === 'swap' ? 'blur' : ty.enter} font={ty.font} weight={ty.weight} leading={ty.leading} face={ty.face} emFont={ty.emFont} color={text} em={em} />
+				: <Title lines={shot.lines.map((l) => markup(ty.cased(l.runs)))} x={f.safe.x + 10} y={f.safe.y + 20} w={f.safe.w - 20} h={f.h * 0.2} size={112} t={t} at={shot.lines.map((l) => l.at)} enter={ty.enter === 'slam' || ty.enter === 'swap' ? 'blur' : ty.enter} font={ty.font} weight={ty.weight} leading={ty.leading} face={ty.face} emFont={ty.emFont} color={text} em={em} />)}
 		</>
 	);
 }
@@ -158,6 +160,7 @@ export function PropShot({ tl, shot, t }: Props<TProp>) {
 	const beside = f.w / f.h > 1.2;
 	const lines = shot.lines.length > 0;
 	const { text, em } = inks(tl.brand, shot.backdrop, tl.look.world);
+	const ty = typeset(tl);
 	const g = ground(tl, shot.backdrop);
 	const at = beside ? { x: lines ? 0.66 : 0.5, y: 0.52 } : { x: 0.5, y: lines ? 0.62 : 0.52 };
 	const size = 2;
@@ -199,8 +202,8 @@ export function PropShot({ tl, shot, t }: Props<TProp>) {
 				</EffectComposer>
 			</Three>
 			{lines && (beside
-				? <Title lines={shot.lines.map((l) => markup(l.runs))} x={110} y={f.h * 0.3} w={Math.min(f.w * 0.4, (at.x - 0.2 - 0.04) * f.w - 110)} h={f.h * 0.4} size={128} valign="middle" t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />
-				: <Title lines={shot.lines.map((l) => markup(l.runs))} x={f.safe.x + 10} y={f.safe.y + 20} w={f.safe.w - 20} h={f.h * 0.2} size={112} t={t} at={shot.lines.map((l) => l.at)} enter="blur" color={text} em={em} />)}
+				? <Title lines={shot.lines.map((l) => markup(ty.cased(l.runs)))} x={110} y={f.h * 0.3} w={Math.min(f.w * 0.4, (at.x - 0.2 - 0.04) * f.w - 110)} h={f.h * 0.4} size={128} valign="middle" t={t} at={shot.lines.map((l) => l.at)} enter={ty.enter === 'slam' || ty.enter === 'swap' ? 'blur' : ty.enter} font={ty.font} weight={ty.weight} leading={ty.leading} face={ty.face} emFont={ty.emFont} color={text} em={em} />
+				: <Title lines={shot.lines.map((l) => markup(ty.cased(l.runs)))} x={f.safe.x + 10} y={f.safe.y + 20} w={f.safe.w - 20} h={f.h * 0.2} size={112} t={t} at={shot.lines.map((l) => l.at)} enter={ty.enter === 'slam' || ty.enter === 'swap' ? 'blur' : ty.enter} font={ty.font} weight={ty.weight} leading={ty.leading} face={ty.face} emFont={ty.emFont} color={text} em={em} />)}
 		</>
 	);
 }

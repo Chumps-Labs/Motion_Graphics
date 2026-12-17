@@ -1,12 +1,13 @@
 // The shot types. Each is a pure function of the timeline and the time since the shot began.
 import type { CSSProperties, ReactNode } from 'react';
 import type * as Kit3d from './kit3d.tsx';
-import { HOME, mixCamera, type Run, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TDevice, type TEnd, type TProp, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
+import { HOME, mixCamera, type Brand, type Camera, type Rect, type Screen, type TClip, type TCode, type TCustom, type TDevice, type TEnd, type TProp, type Timeline, type TLayers, type TMetric, type TShot, type TStatement, type TUi } from '@mgs/spec';
 import { assetUrl, Pic } from './assets.tsx';
 import { inks, tint } from './backdrop.tsx';
 import { Base, box, Cursor, fill, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
 import { clamp, ease, lerp, pop, prog } from './time.ts';
-import { Captions, fit, Kinetic, nameWidth, spoken, type Typeset } from './type.tsx';
+import { Captions, fit, Kinetic, nameWidth, spoken } from './type.tsx';
+import { typeset } from './looktype.ts';
 
 interface Props<T extends TShot> { tl: Timeline; shot: T; t: number }
 export function Shot({ tl, shot, t }: Props<Exclude<TShot, TCustom>>): ReactNode {
@@ -26,13 +27,6 @@ export function Shot({ tl, shot, t }: Props<Exclude<TShot, TCustom>>): ReactNode
 /** The 3D script, which the page loads only for films with 3D. */
 const kit3d = () => (window as unknown as { mgs3d?: typeof Kit3d }).mgs3d;
 
-/** The film's type, from its look: face, weight, case, how it enters, how emphasis shows (looks.ts). */
-export function typeset(tl: Timeline): Typeset {
-	const ty = tl.look.type;
-	const font = ty.font === 'brand' ? tl.brand.fonts.display : ty.font;
-	const cased = (r: Run[]) => (ty.case === 'as-is' ? r : r.map((x) => ({ ...x, text: ty.case === 'upper' ? x.text.toUpperCase() : x.text.toLowerCase() })));
-	return { font, weight: ty.weight, face: { track: ty.track, ...(ty.stretch && { stretch: ty.stretch }) }, leading: ty.leading, enter: ty.enter, by: ty.by, emFont: ty.em === 'serif' ? 'Instrument Serif' : undefined, glow: tl.look.texture.bloom, align: ty.align, scale: ty.scale, cased, em: ty.em };
-}
 /** The text colour and the emphasis colour a look's type uses on a ground: greyed text with the emphasised words in full,
  * the emphasis in the same colour as a serif, or the emphasis in the accent. */
 function typeInks(tl: Timeline, backdrop: 'brand' | 'paper' | 'ink'): { text: string; em: string } {
@@ -324,7 +318,9 @@ function Metric({ tl, shot, t }: Props<TMetric>) {
 	const widest = show(Math.abs(shot.from) > Math.abs(shot.value) ? shot.from : shot.value);
 	const W = wide ? 1500 : f.safe.w - 48;
 	const x = wide ? (f.w - W) / 2 : f.safe.x + 24;
-	const size = 0.91 * fit([[{ text: widest.replace(/ /g, '\u00a0'), em: false }]], { w: W, h: f.h }, wide ? 400 : f.portrait ? 330 : 300, ty.font, ty.weight, 1.06, 0, ty.face).size;
+	// Measured as one word, as it is drawn: a no-break space still counts as a space to the fitter, which would let "9 seconds"
+	// wrap onto two lines and come out too big for one. An "i" is about as wide as a space.
+	const size = 0.91 * fit([[{ text: widest.replace(/\s/g, 'i'), em: false }]], { w: W, h: f.h }, wide ? 400 : f.portrait ? 330 : 300, ty.font, ty.weight, 1.06, 0, ty.face).size;
 	const labelWeight = Math.min(560, ty.weight);
 	const label = fit([ty.cased(shot.label)], { w: W / 1.04, h: wide ? 160 : 260 }, wide ? 76 : 84, ty.font, labelWeight, 1.12, 0, ty.face);
 	const land = shot.countAt + shot.countDur;

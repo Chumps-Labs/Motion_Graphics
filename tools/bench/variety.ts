@@ -54,6 +54,8 @@ function plan(round: string, only?: string) {
 	for (const b of briefs) {
 		const dir = join(base, b);
 		if (!existsSync(dir)) cpSync(join(BRIEFS, b), dir, { recursive: true });
+		// A brief planned again replaces its row.
+		for (let i = rows.length - 1; i >= 0; i--) if (rows[i].name === b) rows.splice(i, 1);
 		console.log(`== ${b}`);
 		const t0 = Date.now();
 		const r = mgs(['plan', dir, '--guided']);
@@ -63,7 +65,7 @@ function plan(round: string, only?: string) {
 		const treatment = g.stages.find((s: { name: string }) => s.name === 'treatment')?.output ?? {};
 		console.log(`  plan: exit ${r.status} in ${seconds} s; look ${style.look}${style.mix && Object.keys(style.mix).length ? ` mixed ${JSON.stringify(style.mix)}` : ''}`);
 		const sheet = existsSync(join(dir, 'video.json')) ? strip(dir) : undefined;
-		rows.push({ name: b, look: style.look, mix: style.mix, why: style.why, through: treatment.through, arc: treatment.arc, sheet, code: r.status, seconds, at: new Date().toISOString() });
+		rows.push({ name: b, look: style.look, mix: style.mix, why: style.why, through: treatment.through, arc: treatment.arc, sheet, code: r.status, seconds, at: new Date().toISOString(), ...(r.status && r.status > 1 && { error: r.stderr.slice(-800) }) });
 		writeFileSync(file, JSON.stringify(rows, null, 1));
 	}
 }
