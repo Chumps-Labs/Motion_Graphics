@@ -6,7 +6,7 @@
    "sound"
   ],
   "situation": "Adding effects.",
-  "do": "Give every effect a visible cause; few and exact; recordings beat synthetic tones.",
+  "do": "Give every effect a visible cause; few and exact. On a track, recordings beat synthetic tones; in a score written to picture, the sound is computed from its cause.",
   "why": "Sound that matches what is seen makes the picture feel physical; sound without a cause is clutter.",
   "avoid": "Whooshes on every cut whether anything moves or not.",
   "evidence": "practice",
@@ -52,11 +52,145 @@
    "research median LUFS": -19
   },
   "avoid": "Clipping, or a mix so quiet it seems broken.",
-  "harness": "the mix targets -14 LUFS",
+  "harness": "the mix targets -14 LUFS, or -16 for a score written to picture",
   "evidence": "official",
   "sources": [
    "craft.md B-7",
    "docs/research/craft.md section 0"
+  ]
+ },
+ {
+  "id": "score-to-picture-or-track",
+  "trade": "sound",
+  "when": [
+   "music",
+   "treatment"
+  ],
+  "situation": "Deciding what kind of score a film gets, before any sound.",
+  "do": "Choose one of two ways. Written to picture (`\"score\": \"picture\"`): no steady beat, every sound made by something on screen, harmony turning where the story does. Or a track (`\"score\": \"beat\"`), and the film cut to it. Serious, precise, cinematic films take the first; montages and loud, playful films the second.",
+  "why": "A steady loop under a film that does not move to it is heard as background music. Nine of the 32 craft films have no beat at all, among them Nothing, Linear, Raycast and MacBook Neo.",
+  "numbers": {
+   "films written to picture": 9,
+   "films on a track": 23,
+   "loudness range LU, picture": 11.3,
+   "loudness range LU, track": 4.2
+  },
+  "avoid": "A groove running under a calm product film, the same from start to end whatever happens.",
+  "harness": "music.score in video.json",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sound.md"
+  ]
+ },
+ {
+  "id": "sound-from-the-same-function",
+  "trade": "sound",
+  "when": [
+   "sound"
+  ],
+  "situation": "Writing the sounds of a custom scene scored to picture.",
+  "do": "Hand the sound the function that draws the picture: the path to `air`, the light to `glow`, the height to `tone`, the angle or count to `notches`, the moment of contact to `strike`.",
+  "why": "Pitch, loudness and timing then match what is seen by construction, and matched sound and sight fuse into one event.",
+  "avoid": "A fixed whoosh of 0.7 s on a move that takes 0.3 s or 2 s; a click placed by eye next to the contact.",
+  "harness": "strike, air, glow, tone, notches, hit and gather in the scene toolkit",
+  "evidence": "practice",
+  "sources": [
+   "docs/research/sound.md",
+   "Spence 2011"
+  ]
+ },
+ {
+  "id": "hits-mean-something",
+  "trade": "sound",
+  "when": [
+   "sound",
+   "peak"
+  ],
+  "situation": "Deciding which cuts and moments get a hit.",
+  "do": "Put a hit on about a third of the cuts and let the others pass quietly. Keep deep notes for the few moments that carry weight, two or three in a short film.",
+  "why": "In films scored to picture 32% of cuts carry a hit and deep notes come about 16 a minute; in our first launch film it was 69% and 82, and it sounded like a machine.",
+  "numbers": {
+   "cuts with a hit, picture": "27-33%",
+   "deep hits a minute, picture": 16
+  },
+  "avoid": "An impact or whoosh on every cut, and a kick under everything.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sound.md"
+  ]
+ },
+ {
+  "id": "gather-breathe-land",
+  "trade": "sound",
+  "when": [
+   "peak",
+   "sound"
+  ],
+  "situation": "The biggest moment of the film.",
+  "do": "Three stages: something gathers for one to three seconds, everything stops for 0.1 to 0.35 s (picture too, if it can), then it lands in layers on one instant. Make the landing clearly louder than the build. A gather cut off early in the film promises a landing the ear waits for.",
+  "why": "The silence is what makes the hit sound big: without it the end of the build masks the attack.",
+  "numbers": {
+   "breath s": [
+    0.06,
+    0.35
+   ]
+  },
+  "avoid": "A riser that runs into the hit, or a landing no louder than what led to it.",
+  "harness": "hit(at, weight, { build, breath }) and gather()",
+  "evidence": "practice",
+  "sources": [
+   "docs/research/sound.md",
+   "stradal-audio.com"
+  ]
+ },
+ {
+  "id": "the-level-travels",
+  "trade": "sound",
+  "when": [
+   "music",
+   "structure"
+  ],
+  "situation": "Planning loudness over the whole film.",
+  "do": "Give the level a shape with valleys in it: quiet after loud, a held silence where the story is empty, the top at the peak, and a fall of 10 to 20 dB at the end.",
+  "why": "Films scored to picture range over 11 LU and end 15 dB under their loudest; contrast is what the ear notices.",
+  "numbers": {
+   "loudness range LU": [
+    8,
+    13
+   ],
+   "last tenth under the loudest dB": 15
+  },
+  "avoid": "One level from the first second to the last.",
+  "evidence": "measured",
+  "sources": [
+   "docs/research/sound.md"
+  ],
+  "looks": [
+   "night-ui",
+   "hardware-night",
+   "signal",
+   "type-essay",
+   "manifesto",
+   "warm-material"
+  ]
+ },
+ {
+  "id": "few-sounds-one-room",
+  "trade": "sound",
+  "when": [
+   "sound",
+   "music"
+  ],
+  "situation": "Choosing the palette of sounds.",
+  "do": "Pick three or four materials that belong to what is on screen and make everything from them, in one key and one room. Near things are dry, far things belong to the room.",
+  "why": "Sounds that share a source, a key and a space are heard as one world; a library of unrelated effects is heard as a library.",
+  "avoid": "A different effect pack for every shot, dry pops over a wet track.",
+  "harness": "one room and one harmony for the whole film with \"score\": \"picture\"",
+  "evidence": "practice",
+  "sources": [
+   "docs/research/sound.md",
+   "kevinpollard.com",
+   "cypher.audio"
   ]
  }
 ]

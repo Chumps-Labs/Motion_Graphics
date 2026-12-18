@@ -5,5 +5,8 @@ export * from './clip.ts';
 export * from './scenes.ts';
 export * from './sound/mix.ts';
 export * from './sound/music.ts';
+export { scoreToPicture } from './sound/picture.ts';
+export { fft } from './sound/space.ts';
+export { SR } from './sound/dsp.ts';
 export type { SoundFile } from './sound/recordings.ts';
 export type { Track } from './sound/track.ts';

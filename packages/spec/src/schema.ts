@@ -137,6 +137,8 @@ export const Video = z.strictObject({
 		mood: z.enum(['bright', 'calm', 'driving']).default('bright'),
 		seed: z.int().default(1).describe('change it for a different arrangement'),
 		track: z.string().min(1).optional().describe('a recorded track from music/manifest.json, by file name, instead of our own music'),
+		score: z.enum(['beat', 'picture']).default('beat').describe('beat: music with a steady pulse, and the film cut to it. picture: no steady beat; the score follows what moves, shines and touches on screen (serious, cinematic, precise)'),
+		key: z.string().regex(/^[A-G][#b]? (major|minor)$/, 'like "D minor"').optional().describe('the key of a score written to picture'),
 	}).prefault({}),
 	shots: z.array(Shot).min(1).max(30),
 }).describe('A launch video');

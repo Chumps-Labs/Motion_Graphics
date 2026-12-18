@@ -76,9 +76,33 @@ export interface MusicMarks {
 	home?: number;
 	/** the last chord lands here and rings out; for the end of the video */
 	final?: number;
+	/** the harmony, where the story turns: from each time on, a chord as semitones above the key's root, bass first. For a score written to picture */
+	chords?: [at: number, chord: number[]][];
 }
+
+/** What something on screen is made of, as the ear knows it: how the notes of its ring are spaced and how fast they die. */
+export type Matter = 'glass' | 'steel' | 'wood' | 'stone' | 'plastic' | 'felt';
+/** Where a sound comes from: x 0 left to 1 right, z 0 near to 1 far (further is quieter, darker and more of the room). */
+interface Place { gain: number; x: number; z: number }
+/**
+ * A sound with its cause on screen, in a score written to picture (docs/research/sound.md). Curves are sampled from the very
+ * functions the scene draws with, so the sound moves exactly as the picture does. `at` is in seconds: into the shot when a scene
+ * tells it, into the video in a timeline.
+ */
+export type Heard =
+	/** two things touch. size 0 (a bead) to 1 (a door); force 0..1 makes it louder and brighter; tone counts up the chord that is sounding, semi is an exact note above the key */
+	| ({ kind: 'strike'; at: number; of: Matter; size: number; force: number; tone?: number; semi?: number; /** rings longer (over 1) or shorter */ ring: number } & Place)
+	/** something moves through air: speed in frame widths a second */
+	| { kind: 'air'; at: number; rate: number; speed: number[]; x: number[]; z: number[]; size: number; gain: number }
+	/** light: the chord, opening and brightening as the light does (0..1) */
+	| { kind: 'glow'; at: number; rate: number; level: number[]; x: number[]; tones?: number[]; gain: number }
+	/** one held note that bends with the picture: pitch in semitones above the key; edge 0 is a pure tone, 1 is full of overtones */
+	| { kind: 'tone'; at: number; rate: number; level: number[]; pitch: number[]; x: number[]; edge: number[]; gain: number }
+	/** a big moment: something gathers for `build` seconds, everything holds its breath for `breath`, then it lands */
+	| { kind: 'hit'; at: number; weight: number; build: number; breath: number; of: Matter; x: number; gain: number; /** false: it gathers and never lands, a promise for later */ lands?: boolean };
+
 /** What a custom scene says about itself, asked for by running it in the browser. Times are seconds into the shot. */
-export interface Told { cues: { kind: CueKind; at: number; gain?: number; /** 0 left edge, 1 right edge */ x?: number; step?: number }[]; music: MusicMarks }
+export interface Told { cues: { kind: CueKind; at: number; gain?: number; /** 0 left edge, 1 right edge */ x?: number; step?: number }[]; music: MusicMarks; heard?: Heard[] }
 
 export interface Timeline {
 	frame: Frame;
@@ -92,6 +116,8 @@ export interface Timeline {
 	screens: ScreenMap;
 	shots: TShot[];
 	cues: Cue[];
+	/** sounds tied to what moves, shines and touches on screen, in video time (a score written to picture) */
+	heard: Heard[];
 	/** asset key of the custom scenes' code */
 	code?: string;
 	/** the project's assets from the library, by name */
@@ -124,6 +150,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 	const beat = 60 / video.music.bpm;
 	const snap = (t: number) => Math.round(t * fps) / fps;
 	const cues: Cue[] = [];
+	const heard: Heard[] = [];
 	const shots: TShot[] = [];
 	let beatAt = 0;
 	const look = resolveLook(video.style);
@@ -247,13 +274,14 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 			case 'custom': {
 				const told = src.told?.[shot.id];
 				for (const c of told?.cues ?? []) cue(c.at, c.kind, c.gain, (c.x ?? 0.5) * f.w, c.step);
+				for (const h of told?.heard ?? []) heard.push({ ...h, at: start + h.at });
 				shots.push({ ...base, backdrop: 'none', type: 'custom', scene: shot.scene, code: src.scenes?.hashes[shot.scene] ?? '', music: told?.music ?? {} });
 				break;
 			}
 		}
 	});
 	const frames = Math.round(beatAt * beat * fps);
-	return { frame: f, fps, frames, bpm: video.music.bpm, tone: look.tone, look, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), ...(src.scenes && { code: src.scenes.key }), ...(src.library && Object.keys(src.library).length && { library: src.library }), ...(src.props && Object.keys(src.props).length && { props: src.props }) };
+	return { frame: f, fps, frames, bpm: video.music.bpm, tone: look.tone, look, brand: src.brand, screens: src.screens, shots, cues: cues.filter((c) => c.t >= 0).sort((a, b) => a.t - b.t), heard: heard.sort((a, b) => a.at - b.at), ...(src.scenes && { code: src.scenes.key }), ...(src.library && Object.keys(src.library).length && { library: src.library }), ...(src.props && Object.keys(src.props).length && { props: src.props }) };
 }
 
 /** The lines of two versions of a text, as kept, removed and added (a longest-common-subsequence diff). */

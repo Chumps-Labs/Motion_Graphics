@@ -108,7 +108,7 @@ but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover
 | `f`, `wide` | the canvas: `f.w`, `f.h` (1920 x 1080 in 16:9, 1080 x 1920 in 9:16, 1080 x 1080 in 1:1, 1080 x 1350 in 4:5), `f.safe`, `f.minText`; `wide` is true in 16:9 |
 | `c`, `brand`, `screens` | brand colours (`c.primary`, `c.accent`, `c.ink`, `c.paper`), the brand, and the captured product screens |
 
-A scene is `scene({ draw, cues?, music? })`. `cues` returns sounds: `{ kind, at, gain?, x?, step? }` (`x` 0 left to 1 right).
+A scene is `scene({ draw, cues?, sound?, music? })`. `cues` returns sounds: `{ kind, at, gain?, x?, step? }` (`x` 0 left to 1 right).
 `music` returns `{ energy?: [at, level][], hush?: [from, to][], home?: at, final?: at }`. Times are seconds into the shot.
 
 `Title` takes `lines` (a string, or a list of lines, with `*stars*` for emphasis), a box (`x`, `y`, `w`, `h`), `size` (the
@@ -132,6 +132,8 @@ largest it may be; it shrinks to fit), `t`, `at` (when it arrives, or one time p
   `Logo`, `tint`, `contrast`.
 - **Sounds:** `whoosh`, `swish`, `click`, `pop`, `tick`, `riser`, `impact`, `chime`, `confirm`, `bloom`, `note` (climbs with `step`),
   `alert`, `drop` (falls with `step`). `at` is when the sound is loudest.
+- **Sound from the picture** (with `"score": "picture"`): `strike`, `air`, `glow`, `tone`, `notches`, `hit`, `gather`; see
+  [A score written to picture](#a-score-written-to-picture).
 - **Music:** `energy` (0 sparse to 4 full, over time), `hush` (silences), `home` (the home chord lands here; use a downbeat) and
   `final` (the last chord, at the end of the video).
 
@@ -252,6 +254,38 @@ a recording that may not be shared can stay out of git.
 ```json
 [{ "kind": "pop", "file": "pop.wav", "gain": 1.2, "length": 0.5, "source": "where it's from", "licence": "CC0" }]
 ```
+
+## A score written to picture
+
+`"music": { "score": "picture", "key": "D minor" }` in video.json. There is no track and no beat: what moves, shines and touches on
+screen makes every sound, over low strings. Use it for serious, precise, cinematic films; use the default (`"beat"`) when the film is cut
+to a groove. Why, with measurements: [research/sound.md](research/sound.md).
+
+Return sounds from `sound`, and give them **the function you draw with**, never a copy of its timing:
+
+```tsx
+const y = (t: number) => 0.8 - 0.5 * ease.move(clamp(t / 1.2));          // draws the ball
+export default scene({
+  sound: ({ len }) => [
+    air(0, 1.2, (t) => [0.5, y(t)], { size: 0.3 }),                      // its own speed, as moving air
+    strike(1.2, 'glass', { size: 0.3, force: 0.6, x: 0.5 }),             // it touches down, on a note of the chord
+    tone(0, 1.4, { level: (t) => clamp(t * 5), pitch: (t) => 36 - 24 * y(t) }), // as high as it stands
+    glow(1.2, len, (t) => light(t)),                                     // the chord opens as the light does
+    notches(2, 3.5, angle, 15, 'steel'),                                 // a click every 15 degrees, as fast as it turns
+    hit(4, 1, { build: 1.6, breath: 0.25 }),                             // gathers, stops everything, lands
+  ],
+  music: () => ({ chords: [[0, [0, 7, 12, 14]], [4, [0, 7, 12, 16, 19]]], energy: [[0, 1], [4, 4]] }),
+  draw: ...
+});
+```
+
+- **Materials:** glass, steel, wood, stone, plastic, felt (a soft hammer on a string). Choose three or four for the film. `size` 0 (a bead)
+  to 1 (a door) sets the pitch; `tone` counts up the chord from there; `semi` asks for an exact note above the key.
+- **`x`** is 0 left to 1 right, **`z`** 0 near to 1 far: far things are quieter, darker and more of the room.
+- **`chords`** are semitones above the key, bass first. Turn them where the story turns, and come home once, on the peak.
+- **Look at it:** `mgs hear <project> -o sound.png` draws the sound under the film's own frames (its notes, its loudness, what made each
+  sound) and names what numbers can find: a landing no louder than its build, a silence nobody asked for, a beat where there should be none.
+- **`hush`** is true silence, room included. `gather` builds towards a moment and is cut off: a promise for a later `hit`.
 
 ## Recorded music
 

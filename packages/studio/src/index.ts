@@ -18,3 +18,4 @@ export * from './webstate.ts';
 export * from './direct.ts';
 export * from './guided.ts';
 export * from './looks.ts';
+export * from './hear.ts';

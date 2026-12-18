@@ -5,6 +5,7 @@ import type { Cue, CueKind, Timeline, Video } from '@mgs/spec';
 import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
 import { add, filter, hit, limit, midi, noise, random, readWav, reverb, shape, silence, SR, writeWav, type Stereo } from './dsp.ts';
 import { bell, compose } from './music.ts';
+import { scoreToPicture } from './picture.ts';
 import { envelope, loadRecording, pitched, type Recording, type SoundFile } from './recordings.ts';
 import { trackBed, type Track } from './track.ts';
 
@@ -140,34 +141,24 @@ export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 
 export interface MixResult { path: string; lufs: number; peakDb: number }
 
-/** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7). Cached by content. */
+/** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7); a score written to picture sits at -16, so its big moments keep their size. Cached by content. */
 export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
-	const code = ['dsp', 'music', 'mix', 'recordings', 'track'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
-	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
+	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
+	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {
 		mkdirSync(dir, { recursive: true });
 		const total = tl.frames / tl.fps;
-		const own = await Promise.all(sounds.map(loadRecording));
-		const score = track ? await trackBed(tl, track) : compose(tl, music);
-		const out = silence(total);
-		add(out, score.music, 0, 0.8);
-		const rnd = random(music.seed + 101);
-		const count: Partial<Record<CueKind, number>> = {};
-		for (const c of tl.cues as Cue[]) {
-			const n = (count[c.kind] = (count[c.kind] ?? -1) + 1);
-			// A riser leads into the next chord; everything else belongs to the chord that is sounding.
-			const s = effect(c.kind, n, c.kind === 'note' ? score.key : score.rootAt(c.t), rnd, c.step, own);
-			add(out, s.x, c.t - s.peak, LEVEL[c.kind] * c.gain, c.pan);
-		}
+		const aim = music.score === 'picture' && !track ? -16 : -14;
+		const out = aim === -16 ? scoreToPicture(tl, music).out : await overTrack(tl, music, total, sounds, track);
 		limit(out, 0.89);
 		const raw = join(dir, `${id}.raw.wav`);
 		writeWav(raw, out);
 		// Two passes: measure, then one constant gain (linear), so nothing pumps.
 		const m = loudness(raw);
 		const part = join(dir, `${id}.part.wav`);
-		let gain = -14 - m.lufs;
+		let gain = aim - m.lufs;
 		// AAC makes sharp peaks higher, by up to 2 dB. So listen to the encoded sound, and lower the ceiling until it passes.
 		const probe = join(dir, `${id}.probe.m4a`);
 		// The limiter takes loudness away from dense music, so the level is checked again too.
@@ -178,7 +169,7 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 			const heard = loudness(probe);
 			const over = heard.peakDb + 1.1;
 			if (over > 0) ceiling -= over + 0.1;
-			else if (heard.lufs < -14.5) gain += -14 - heard.lufs;
+			else if (heard.lufs < aim - 0.5) gain += aim - heard.lufs;
 			else break;
 		}
 		rmSync(probe, { force: true });
@@ -186,6 +177,23 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 	}
 	const { lufs, peakDb } = loudness(path);
 	return { path, lufs, peakDb };
+}
+
+/** Music with a beat, and an effect on each cue. */
+async function overTrack(tl: Timeline, music: Video['music'], total: number, sounds: SoundFile[], track?: Track): Promise<Stereo> {
+	const own = await Promise.all(sounds.map(loadRecording));
+	const score = track ? await trackBed(tl, track) : compose(tl, music);
+	const out = silence(total);
+	add(out, score.music, 0, 0.8);
+	const rnd = random(music.seed + 101);
+	const count: Partial<Record<CueKind, number>> = {};
+	for (const c of tl.cues as Cue[]) {
+		const n = (count[c.kind] = (count[c.kind] ?? -1) + 1);
+		// A riser leads into the next chord; everything else belongs to the chord that is sounding.
+		const s = effect(c.kind, n, c.kind === 'note' ? score.key : score.rootAt(c.t), rnd, c.step, own);
+		add(out, s.x, c.t - s.peak, LEVEL[c.kind] * c.gain, c.pan);
+	}
+	return out;
 }
 
 /** Integrated loudness (LUFS) and true peak (dBTP) of any audio or video file. */

@@ -10,6 +10,7 @@
 | [`patterns.md`](patterns.md) | 1 | Controlled vocabulary of craft patterns; every sheet is tagged with it so patterns can be correlated with hype |
 | [`rubric.md`](rubric.md) | 1 | Scores any launch video on the patterns that matter; the quality bar for later phases |
 | [`craft.md`](craft.md) + [`craft/`](craft/) | 2 | How motion graphics are made, written as rules a program can follow |
+| [`sound.md`](sound.md) | 5.5 | How launch films fit sound to picture, measured, and the engine built on it |
 | [`market.md`](market.md) + [`market/`](market/) | 2 | Prices, competitors and their gaps, buyers, the wedge, a pricing proposal |
 | `_work/` | 1–2 | Intermediate data: candidate lists, scripted metric pulls, per-video analysis JSON |
 

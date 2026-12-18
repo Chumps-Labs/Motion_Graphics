@@ -3,6 +3,28 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-19 — sound and picture as one
+
+- **The owner's finding** on the Chumps Motion launch film: funky where it should be serious, and its sound "feels like it's just
+  background music"; "the audio and video are one, and the audio should have some intent behind it".
+- **Measured why** ([research/sound.md](research/sound.md), `tools/research/sound.py`): the 32 craft films' soundtracks against the
+  cuts and motion already measured. Nine films have no steady beat; their sound is written to the picture. Ours had a beat of 0.73 (0 to
+  1), a hit on 69% of cuts (theirs: a third), 82 deep notes a minute (theirs: 16), and no relation at all between sound and motion.
+- **A second way to score a film:** `"music": { "score": "picture" }`. No track, no samples, no beat. Scenes hand the sound the very
+  functions they draw with (`strike`, `air`, `glow`, `tone`, `notches`, `hit`, `gather`): a path's speed is moving air, a light opens a
+  chord, an angle clicks as it turns. Instruments are physical models (a material is the spacing and damping of its ring), all in one
+  room, tuned to a harmony that turns where the story does; everything, the room too, holds its breath before a big moment. Built-in
+  shots are translated, so it works without scenes. Recommended in the looks whose films do it (night UI, hardware night, signal).
+- **`mgs hear`:** the sound as a picture, under the film's own frames, with the mistakes numbers can find. Models can't hear; they can look.
+- **3D:** `AreaLight` (a studio light whose shape slides over glass and metal) and `TrueTone` (a tone curve that keeps a dark interface's
+  greys; the neutral one crushed them).
+- **Faster:** headless Chrome drew on a laptop's integrated graphics; it now asks for the real one. What scenes say about their sounds is
+  asked once and kept, which saves every command a browser start (about 20 s here).
+- **First film made with it** (outside the repo): 48 s, one take, 334 sounds, each with a cause on screen. Loudness range 14 LU, no beat
+  (0.00), two deep hits, and sound that follows motion at r = 0.40 (chance 0.16), closer than any of the 32 films.
+  Numbers find mistakes; whether it is good is the owner's to say.
+- **Open:** scoring takes about 30 s for a 48 s film; the follow measure favours films like this one, where little else moves.
+
 ## 2026-12-18 — fonts for a brand film, and two rules for scene writers
 
 - **Fonts:** Fraunces now loads its full file (weight, optical size, and the soft and wonky axes), and Unbounded (OFL) joins

@@ -137,7 +137,8 @@ export async function launch(gl: Gl, profile: string): Promise<Browser> {
 		headless: 'shell',
 		userDataDir: profile,
 		args: [
-			...(gl === 'gpu' ? [`--use-angle=${GPU}`, '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
+			// A laptop has two graphics chips, and headless Chrome takes the weak one unless told.
+			...(gl === 'gpu' ? [`--use-angle=${GPU}`, '--ignore-gpu-blocklist', '--force_high_performance_gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
 			// Without these two, every screenshot waits about five refreshes of a 60 Hz display that doesn't exist.
 			'--disable-gpu-vsync', '--disable-frame-rate-limit',
 			// Nothing from a job is reused, and every file written gets scanned by Windows Defender.

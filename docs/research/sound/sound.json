@@ -1,0 +1,3828 @@
+{
+ "films": [
+  {
+   "id": "anthropic-keep-thinking-brand-2025",
+   "duration": 90.0,
+   "lufs": -14.1,
+   "lra": 4.2,
+   "peak": -1.2,
+   "quiet_to_loud_db": 9.6,
+   "silent_share": 0.023,
+   "first_second_db": -16.7,
+   "level_by_tenth": [
+    -8.7,
+    -3.7,
+    -6.0,
+    -4.4,
+    -3.5,
+    -3.4,
+    -4.8,
+    -3.3,
+    -3.3,
+    -6.0
+   ],
+   "octaves_db": [
+    -14.4,
+    -6.0,
+    -6.2,
+    -6.3,
+    -8.5,
+    -12.5,
+    -16.1,
+    -21.1,
+    -25.0,
+    -33.5
+   ],
+   "side_to_mid_db": {
+    "sub": -17.0,
+    "bass": -14.3,
+    "low-mid": -11.5,
+    "mid": -11.7,
+    "high-mid": -10.9,
+    "air": -21.0
+   },
+   "onsets_per_s": 7.7,
+   "strong_per_s": 3.08,
+   "hit": {
+    "n": 22,
+    "breath_share": 0.18,
+    "build_share": 0.05,
+    "ring_s": [
+     0.27,
+     0.43,
+     3.52
+    ]
+   },
+   "sub_hits_per_min": 48.0,
+   "sub_share_of_time": 0.48,
+   "beat": {
+    "bpm": 176.5,
+    "clarity": 0.253
+   },
+   "cuts": 96,
+   "cut_hit": {
+    "share": 0.344,
+    "chance": 0.302,
+    "n": 96
+   },
+   "cut_any": {
+    "share": 0.771,
+    "chance": 0.694,
+    "n": 96
+   },
+   "swell_into_cut_db": -0.0,
+   "move_starts": {
+    "share": 0.75,
+    "chance": 0.696,
+    "n": 60
+   },
+   "move_peaks": {
+    "share": 0.733,
+    "chance": 0.687,
+    "n": 60
+   },
+   "move_lands": {
+    "share": 0.8,
+    "chance": 0.701,
+    "n": 60
+   },
+   "follows": {
+    "sub": {
+     "r": 0.081,
+     "chance95": 0.126
+    },
+    "bass": {
+     "r": 0.087,
+     "chance95": 0.111
+    },
+    "low-mid": {
+     "r": 0.103,
+     "chance95": 0.123
+    },
+    "mid": {
+     "r": 0.165,
+     "chance95": 0.113
+    },
+    "high-mid": {
+     "r": 0.13,
+     "chance95": 0.109
+    },
+    "air": {
+     "r": 0.15,
+     "chance95": 0.12
+    },
+    "all": {
+     "r": 0.099,
+     "chance95": 0.126
+    }
+   },
+   "fast_minus_still_db": [
+    3.0,
+    2.9
+   ]
+  },
+  {
+   "id": "apple-airpods-max-2-2026",
+   "duration": 38.57,
+   "lufs": -16.1,
+   "lra": 3.8,
+   "peak": -2.2,
+   "quiet_to_loud_db": 133.9,
+   "silent_share": 0.141,
+   "first_second_db": -28.7,
+   "level_by_tenth": [
+    -7.8,
+    -3.8,
+    -4.8,
+    -5.0,
+    -4.0,
+    -4.9,
+    -3.2,
+    -3.7,
+    -10.3,
+    -137.3
+   ],
+   "octaves_db": [
+    -11.9,
+    -5.2,
+    -5.9,
+    -7.0,
+    -9.8,
+    -13.3,
+    -18.6,
+    -22.5,
+    -27.0,
+    -31.1
+   ],
+   "side_to_mid_db": {
+    "sub": -14.7,
+    "bass": -11.5,
+    "low-mid": -6.1,
+    "mid": -3.8,
+    "high-mid": -3.8,
+    "air": -6.4
+   },
+   "onsets_per_s": 5.73,
+   "strong_per_s": 2.31,
+   "hit": {
+    "n": 9,
+    "breath_share": 0.22,
+    "build_share": 0.0,
+    "ring_s": [
+     0.31,
+     0.32,
+     0.4
+    ]
+   },
+   "sub_hits_per_min": 35.8,
+   "sub_share_of_time": 0.66,
+   "beat": {
+    "bpm": 120.0,
+    "clarity": 0.591
+   },
+   "cuts": 5,
+   "cut_hit": {
+    "share": 0.2,
+    "chance": 0.211,
+    "n": 5
+   },
+   "cut_any": {
+    "share": 0.6,
+    "chance": 0.567,
+    "n": 5
+   },
+   "swell_into_cut_db": -0.3,
+   "move_starts": {
+    "share": 0.75,
+    "chance": 0.572,
+    "n": 8
+   },
+   "move_peaks": {
+    "share": 0.75,
+    "chance": 0.561,
+    "n": 8
+   },
+   "move_lands": {
+    "share": 0.5,
+    "chance": 0.566,
+    "n": 8
+   },
+   "follows": {
+    "sub": {
+     "r": 0.014,
+     "chance95": 0.168
+    },
+    "bass": {
+     "r": 0.036,
+     "chance95": 0.156
+    },
+    "low-mid": {
+     "r": 0.015,
+     "chance95": 0.16
+    },
+    "mid": {
+     "r": 0.02,
+     "chance95": 0.182
+    },
+    "high-mid": {
+     "r": 0.056,
+     "chance95": 0.129
+    },
+    "air": {
+     "r": 0.05,
+     "chance95": 0.151
+    },
+    "all": {
+     "r": 0.021,
+     "chance95": 0.177
+    }
+   },
+   "fast_minus_still_db": [
+    57.4,
+    53.4
+   ]
+  },
+  {
+   "id": "apple-airpods-pro-3-2025",
+   "duration": 47.87,
+   "lufs": -15.6,
+   "lra": 2.8,
+   "peak": -1.1,
+   "quiet_to_loud_db": 39.5,
+   "silent_share": 0.105,
+   "first_second_db": -12.9,
+   "level_by_tenth": [
+    -3.7,
+    -6.3,
+    -4.9,
+    -4.4,
+    -6.2,
+    -4.3,
+    -4.3,
+    -4.4,
+    -4.1,
+    -138.9
+   ],
+   "octaves_db": [
+    -9.0,
+    -3.3,
+    -6.1,
+    -11.9,
+    -14.5,
+    -16.7,
+    -17.5,
+    -22.9,
+    -25.4,
+    -32.9
+   ],
+   "side_to_mid_db": {
+    "sub": -17.4,
+    "bass": -10.6,
+    "low-mid": -11.4,
+    "mid": -9.1,
+    "high-mid": -14.2,
+    "air": -13.3
+   },
+   "onsets_per_s": 4.41,
+   "strong_per_s": 1.78,
+   "hit": {
+    "n": 11,
+    "breath_share": 0.36,
+    "build_share": 0.36,
+    "ring_s": [
+     0.21,
+     0.44,
+     0.69
+    ]
+   },
+   "sub_hits_per_min": 47.6,
+   "sub_share_of_time": 0.58,
+   "beat": {
+    "bpm": 130.4,
+    "clarity": 0.379
+   },
+   "cuts": 13,
+   "cut_hit": {
+    "share": 0.077,
+    "chance": 0.176,
+    "n": 13
+   },
+   "cut_any": {
+    "share": 0.462,
+    "chance": 0.422,
+    "n": 13
+   },
+   "swell_into_cut_db": -3.5,
+   "move_starts": {
+    "share": 0.385,
+    "chance": 0.441,
+    "n": 26
+   },
+   "move_peaks": {
+    "share": 0.423,
+    "chance": 0.424,
+    "n": 26
+   },
+   "move_lands": {
+    "share": 0.577,
+    "chance": 0.439,
+    "n": 26
+   },
+   "follows": {
+    "sub": {
+     "r": 0.088,
+     "chance95": 0.159
+    },
+    "bass": {
+     "r": 0.091,
+     "chance95": 0.193
+    },
+    "low-mid": {
+     "r": 0.069,
+     "chance95": 0.209
+    },
+    "mid": {
+     "r": -0.006,
+     "chance95": 0.193
+    },
+    "high-mid": {
+     "r": 0.052,
+     "chance95": 0.152
+    },
+    "air": {
+     "r": 0.103,
+     "chance95": 0.147
+    },
+    "all": {
+     "r": 0.077,
+     "chance95": 0.204
+    }
+   },
+   "fast_minus_still_db": [
+    45.6,
+    39.4
+   ]
+  },
+  {
+   "id": "apple-hello-macbook-neo-2026",
+   "duration": 229.69,
+   "lufs": -15.9,
+   "lra": 8.2,
+   "peak": -1.5,
+   "quiet_to_loud_db": 17.8,
+   "silent_share": 0.042,
+   "first_second_db": -26.5,
+   "level_by_tenth": [
+    -5.7,
+    -6.8,
+    -5.3,
+    -5.0,
+    -3.1,
+    -6.5,
+    -5.5,
+    -6.7,
+    -6.9,
+    -8.7
+   ],
+   "octaves_db": [
+    -17.6,
+    -8.9,
+    -6.1,
+    -5.1,
+    -7.8,
+    -11.7,
+    -15.3,
+    -17.1,
+    -18.7,
+    -28.9
+   ],
+   "side_to_mid_db": {
+    "sub": -10.4,
+    "bass": -14.1,
+    "low-mid": -13.3,
+    "mid": -9.9,
+    "high-mid": -13.7,
+    "air": -18.6
+   },
+   "onsets_per_s": 4.8,
+   "strong_per_s": 1.92,
+   "hit": {
+    "n": 56,
+    "breath_share": 0.32,
+    "build_share": 0.18,
+    "ring_s": [
+     0.12,
+     0.26,
+     0.49
+    ]
+   },
+   "sub_hits_per_min": 18.3,
+   "sub_share_of_time": 0.3,
+   "beat": {
+    "bpm": 166.7,
+    "clarity": 0.044
+   },
+   "cuts": 14,
+   "cut_hit": {
+    "share": 0.286,
+    "chance": 0.183,
+    "n": 14
+   },
+   "cut_any": {
+    "share": 0.429,
+    "chance": 0.462,
+    "n": 14
+   },
+   "swell_into_cut_db": 2.2,
+   "move_starts": {
+    "share": 0.48,
+    "chance": 0.458,
+    "n": 75
+   },
+   "move_peaks": {
+    "share": 0.387,
+    "chance": 0.456,
+    "n": 75
+   },
+   "move_lands": {
+    "share": 0.467,
+    "chance": 0.452,
+    "n": 75
+   },
+   "follows": {
+    "sub": {
+     "r": 0.053,
+     "chance95": 0.091
+    },
+    "bass": {
+     "r": 0.032,
+     "chance95": 0.083
+    },
+    "low-mid": {
+     "r": 0.008,
+     "chance95": 0.073
+    },
+    "mid": {
+     "r": 0.072,
+     "chance95": 0.07
+    },
+    "high-mid": {
+     "r": -0.009,
+     "chance95": 0.069
+    },
+    "air": {
+     "r": -0.003,
+     "chance95": 0.081
+    },
+    "all": {
+     "r": 0.027,
+     "chance95": 0.076
+    }
+   },
+   "fast_minus_still_db": [
+    13.7,
+    13.7
+   ]
+  },
+  {
+   "id": "apple-iphone-17-pro-2025",
+   "duration": 59.54,
+   "lufs": -16.2,
+   "lra": 4.2,
+   "peak": -1.9,
+   "quiet_to_loud_db": 16.9,
+   "silent_share": 0.088,
+   "first_second_db": -27.0,
+   "level_by_tenth": [
+    -3.6,
+    -4.4,
+    -6.7,
+    -4.2,
+    -3.0,
+    -3.9,
+    -3.4,
+    -2.1,
+    -1.8,
+    -25.7
+   ],
+   "octaves_db": [
+    -9.7,
+    -4.0,
+    -7.0,
+    -11.9,
+    -11.6,
+    -12.1,
+    -16.2,
+    -20.0,
+    -23.2,
+    -31.0
+   ],
+   "side_to_mid_db": {
+    "sub": -10.5,
+    "bass": -8.3,
+    "low-mid": -3.9,
+    "mid": -0.7,
+    "high-mid": -2.2,
+    "air": -2.4
+   },
+   "onsets_per_s": 5.78,
+   "strong_per_s": 2.32,
+   "hit": {
+    "n": 13,
+    "breath_share": 0.08,
+    "build_share": 0.08,
+    "ring_s": [
+     2.71,
+     4.0,
+     4.0
+    ]
+   },
+   "sub_hits_per_min": 9.1,
+   "sub_share_of_time": 0.77,
+   "beat": {
+    "bpm": 130.4,
+    "clarity": 0.442
+   },
+   "cuts": 34,
+   "cut_hit": {
+    "share": 0.265,
+    "chance": 0.227,
+    "n": 34
+   },
+   "cut_any": {
+    "share": 0.382,
+    "chance": 0.514,
+    "n": 34
+   },
+   "swell_into_cut_db": -0.1,
+   "move_starts": {
+    "share": 0.423,
+    "chance": 0.525,
+    "n": 26
+   },
+   "move_peaks": {
+    "share": 0.731,
+    "chance": 0.53,
+    "n": 26
+   },
+   "move_lands": {
+    "share": 0.615,
+    "chance": 0.52,
+    "n": 26
+   },
+   "follows": {
+    "sub": {
+     "r": -0.004,
+     "chance95": 0.199
+    },
+    "bass": {
+     "r": 0.016,
+     "chance95": 0.211
+    },
+    "low-mid": {
+     "r": 0.03,
+     "chance95": 0.181
+    },
+    "mid": {
+     "r": 0.024,
+     "chance95": 0.191
+    },
+    "high-mid": {
+     "r": 0.014,
+     "chance95": 0.191
+    },
+    "air": {
+     "r": 0.066,
+     "chance95": 0.19
+    },
+    "all": {
+     "r": 0.022,
+     "chance95": 0.207
+    }
+   },
+   "fast_minus_still_db": [
+    33.6,
+    32.3
+   ]
+  },
+  {
+   "id": "attio-ask-attio-2026",
+   "duration": 46.79,
+   "lufs": -12.3,
+   "lra": 11.4,
+   "peak": 1.0,
+   "quiet_to_loud_db": 17.7,
+   "silent_share": 0.019,
+   "first_second_db": -15.2,
+   "level_by_tenth": [
+    -13.4,
+    -9.0,
+    -10.5,
+    -9.7,
+    -5.3,
+    -8.5,
+    -4.3,
+    -1.1,
+    -6.7,
+    -16.3
+   ],
+   "octaves_db": [
+    -14.2,
+    -2.7,
+    -6.9,
+    -11.4,
+    -10.6,
+    -15.0,
+    -17.8,
+    -23.6,
+    -26.5,
+    -29.4
+   ],
+   "side_to_mid_db": {
+    "sub": -20.6,
+    "bass": -16.0,
+    "low-mid": -3.3,
+    "mid": -2.9,
+    "high-mid": -6.4,
+    "air": -7.8
+   },
+   "onsets_per_s": 5.69,
+   "strong_per_s": 2.29,
+   "hit": {
+    "n": 10,
+    "breath_share": 0.1,
+    "build_share": 0.2,
+    "ring_s": [
+     0.56,
+     1.93,
+     3.22
+    ]
+   },
+   "sub_hits_per_min": 11.5,
+   "sub_share_of_time": 0.4,
+   "beat": {
+    "bpm": 176.5,
+    "clarity": 0.104
+   },
+   "cuts": 2,
+   "cut_hit": null,
+   "cut_any": null,
+   "swell_into_cut_db": 1.0,
+   "move_starts": {
+    "share": 0.5,
+    "chance": 0.527,
+    "n": 4
+   },
+   "move_peaks": {
+    "share": 0.75,
+    "chance": 0.51,
+    "n": 4
+   },
+   "move_lands": {
+    "share": 0.5,
+    "chance": 0.522,
+    "n": 4
+   },
+   "follows": {
+    "sub": {
+     "r": 0.21,
+     "chance95": 0.18
+    },
+    "bass": {
+     "r": 0.172,
+     "chance95": 0.197
+    },
+    "low-mid": {
+     "r": 0.107,
+     "chance95": 0.171
+    },
+    "mid": {
+     "r": 0.165,
+     "chance95": 0.19
+    },
+    "high-mid": {
+     "r": 0.235,
+     "chance95": 0.149
+    },
+    "air": {
+     "r": 0.318,
+     "chance95": 0.157
+    },
+    "all": {
+     "r": 0.155,
+     "chance95": 0.191
+    }
+   },
+   "fast_minus_still_db": [
+    3.3,
+    6.3
+   ]
+  },
+  {
+   "id": "dji-osmo-pocket-3-2023",
+   "duration": 143.51,
+   "lufs": -17.7,
+   "lra": 7.2,
+   "peak": -0.4,
+   "quiet_to_loud_db": 28.3,
+   "silent_share": 0.095,
+   "first_second_db": -27.5,
+   "level_by_tenth": [
+    -5.2,
+    -6.3,
+    -4.4,
+    -4.0,
+    -5.7,
+    -4.7,
+    -4.9,
+    -4.0,
+    -6.3,
+    -44.6
+   ],
+   "octaves_db": [
+    -18.4,
+    -12.7,
+    -10.3,
+    -5.0,
+    -6.4,
+    -7.8,
+    -11.2,
+    -14.4,
+    -18.0,
+    -27.8
+   ],
+   "side_to_mid_db": {
+    "sub": -20.5,
+    "bass": -9.5,
+    "low-mid": -10.4,
+    "mid": -11.1,
+    "high-mid": -12.2,
+    "air": -11.4
+   },
+   "onsets_per_s": 4.64,
+   "strong_per_s": 1.86,
+   "hit": {
+    "n": 34,
+    "breath_share": 0.09,
+    "build_share": 0.15,
+    "ring_s": [
+     0.13,
+     0.3,
+     0.59
+    ]
+   },
+   "sub_hits_per_min": 13.4,
+   "sub_share_of_time": 0.52,
+   "beat": {
+    "bpm": 157.9,
+    "clarity": 0.041
+   },
+   "cuts": 56,
+   "cut_hit": {
+    "share": 0.179,
+    "chance": 0.183,
+    "n": 56
+   },
+   "cut_any": {
+    "share": 0.411,
+    "chance": 0.436,
+    "n": 56
+   },
+   "swell_into_cut_db": 0.1,
+   "move_starts": {
+    "share": 0.54,
+    "chance": 0.434,
+    "n": 50
+   },
+   "move_peaks": {
+    "share": 0.38,
+    "chance": 0.437,
+    "n": 50
+   },
+   "move_lands": {
+    "share": 0.46,
+    "chance": 0.447,
+    "n": 50
+   },
+   "follows": {
+    "sub": {
+     "r": 0.0,
+     "chance95": 0.095
+    },
+    "bass": {
+     "r": -0.024,
+     "chance95": 0.085
+    },
+    "low-mid": {
+     "r": -0.027,
+     "chance95": 0.094
+    },
+    "mid": {
+     "r": 0.048,
+     "chance95": 0.086
+    },
+    "high-mid": {
+     "r": -0.001,
+     "chance95": 0.092
+    },
+    "air": {
+     "r": 0.028,
+     "chance95": 0.105
+    },
+    "all": {
+     "r": -0.017,
+     "chance95": 0.086
+    }
+   },
+   "fast_minus_still_db": [
+    29.5,
+    29.1
+   ]
+  },
+  {
+   "id": "framer-framer-3-0-2026",
+   "duration": 75.12,
+   "lufs": -13.7,
+   "lra": 6.6,
+   "peak": 1.0,
+   "quiet_to_loud_db": 9.5,
+   "silent_share": 0.048,
+   "first_second_db": -60.0,
+   "level_by_tenth": [
+    -5.1,
+    -7.7,
+    -5.4,
+    -4.5,
+    -1.6,
+    -2.3,
+    -3.3,
+    -9.3,
+    -6.2,
+    -13.5
+   ],
+   "octaves_db": [
+    -9.4,
+    -4.6,
+    -9.0,
+    -9.5,
+    -8.4,
+    -10.0,
+    -17.1,
+    -26.2,
+    -39.3,
+    -51.6
+   ],
+   "side_to_mid_db": {
+    "sub": -4.5,
+    "bass": -8.3,
+    "low-mid": -3.0,
+    "mid": -1.5,
+    "high-mid": -1.5,
+    "air": -1.1
+   },
+   "onsets_per_s": 7.61,
+   "strong_per_s": 3.05,
+   "hit": {
+    "n": 18,
+    "breath_share": 0.0,
+    "build_share": 0.0,
+    "ring_s": [
+     4.0,
+     4.0,
+     4.0
+    ]
+   },
+   "sub_hits_per_min": 12.8,
+   "sub_share_of_time": 0.77,
+   "beat": {
+    "bpm": 120.0,
+    "clarity": 0.442
+   },
+   "cuts": 26,
+   "cut_hit": {
+    "share": 0.462,
+    "chance": 0.303,
+    "n": 26
+   },
+   "cut_any": {
+    "share": 0.731,
+    "chance": 0.671,
+    "n": 26
+   },
+   "swell_into_cut_db": -0.3,
+   "move_starts": {
+    "share": 0.69,
+    "chance": 0.678,
+    "n": 29
+   },
+   "move_peaks": {
+    "share": 0.862,
+    "chance": 0.672,
+    "n": 29
+   },
+   "move_lands": {
+    "share": 0.828,
+    "chance": 0.672,
+    "n": 29
+   },
+   "follows": {
+    "sub": {
+     "r": 0.043,
+     "chance95": 0.11
+    },
+    "bass": {
+     "r": 0.06,
+     "chance95": 0.113
+    },
+    "low-mid": {
+     "r": 0.008,
+     "chance95": 0.115
+    },
+    "mid": {
+     "r": -0.002,
+     "chance95": 0.124
+    },
+    "high-mid": {
+     "r": -0.002,
+     "chance95": 0.105
+    },
+    "air": {
+     "r": -0.01,
+     "chance95": 0.099
+    },
+    "all": {
+     "r": 0.028,
+     "chance95": 0.106
+    }
+   },
+   "fast_minus_still_db": [
+    8.9,
+    11.8
+   ]
+  },
+  {
+   "id": "github-copilot-coding-agent-2025",
+   "duration": 50.26,
+   "lufs": -13.9,
+   "lra": 5.7,
+   "peak": -0.5,
+   "quiet_to_loud_db": 17.8,
+   "silent_share": 0.065,
+   "first_second_db": -17.8,
+   "level_by_tenth": [
+    -7.4,
+    -9.0,
+    -6.6,
+    -2.9,
+    -3.8,
+    -4.8,
+    -3.8,
+    -3.5,
+    -3.2,
+    -14.0
+   ],
+   "octaves_db": [
+    -13.6,
+    -3.7,
+    -5.2,
+    -11.1,
+    -13.6,
+    -13.6,
+    -15.0,
+    -18.4,
+    -20.2,
+    -28.2
+   ],
+   "side_to_mid_db": {
+    "sub": -21.2,
+    "bass": -17.7,
+    "low-mid": -10.8,
+    "mid": -5.4,
+    "high-mid": -7.2,
+    "air": -10.6
+   },
+   "onsets_per_s": 4.18,
+   "strong_per_s": 1.67,
+   "hit": {
+    "n": 12,
+    "breath_share": 0.75,
+    "build_share": 0.25,
+    "ring_s": [
+     0.27,
+     0.3,
+     0.3
+    ]
+   },
+   "sub_hits_per_min": 77.6,
+   "sub_share_of_time": 0.53,
+   "beat": {
+    "bpm": 120.0,
+    "clarity": 0.599
+   },
+   "cuts": 13,
+   "cut_hit": {
+    "share": 0.231,
+    "chance": 0.169,
+    "n": 13
+   },
+   "cut_any": {
+    "share": 0.538,
+    "chance": 0.423,
+    "n": 13
+   },
+   "swell_into_cut_db": 2.1,
+   "move_starts": {
+    "share": 0.467,
+    "chance": 0.421,
+    "n": 15
+   },
+   "move_peaks": {
+    "share": 0.2,
+    "chance": 0.411,
+    "n": 15
+   },
+   "move_lands": {
+    "share": 0.267,
+    "chance": 0.41,
+    "n": 15
+   },
+   "follows": {
+    "sub": {
+     "r": 0.041,
+     "chance95": 0.151
+    },
+    "bass": {
+     "r": 0.021,
+     "chance95": 0.163
+    },
+    "low-mid": {
+     "r": 0.068,
+     "chance95": 0.158
+    },
+    "mid": {
+     "r": 0.064,
+     "chance95": 0.129
+    },
+    "high-mid": {
+     "r": 0.021,
+     "chance95": 0.166
+    },
+    "air": {
+     "r": -0.018,
+     "chance95": 0.144
+    },
+    "all": {
+     "r": 0.031,
+     "chance95": 0.134
+    }
+   },
+   "fast_minus_still_db": [
+    4.6,
+    6.4
+   ]
+  },
+  {
+   "id": "google-gemini-era-io-2024",
+   "duration": 60.04,
+   "lufs": -16.0,
+   "lra": 3.1,
+   "peak": -4.8,
+   "quiet_to_loud_db": 13.7,
+   "silent_share": 0.001,
+   "first_second_db": -17.0,
+   "level_by_tenth": [
+    -6.5,
+    -4.6,
+    -4.8,
+    -4.0,
+    -5.7,
+    -3.8,
+    -5.3,
+    -5.1,
+    -3.8,
+    -9.0
+   ],
+   "octaves_db": [
+    -23.2,
+    -9.6,
+    -6.1,
+    -9.8,
+    -8.3,
+    -8.5,
+    -8.5,
+    -11.7,
+    -15.1,
+    -26.5
+   ],
+   "side_to_mid_db": {
+    "sub": -11.5,
+    "bass": -15.8,
+    "low-mid": -13.5,
+    "mid": -19.0,
+    "high-mid": -20.0,
+    "air": -21.6
+   },
+   "onsets_per_s": 3.9,
+   "strong_per_s": 1.57,
+   "hit": {
+    "n": 15,
+    "breath_share": 0.13,
+    "build_share": 0.0,
+    "ring_s": [
+     0.2,
+     0.29,
+     0.78
+    ]
+   },
+   "sub_hits_per_min": 47.0,
+   "sub_share_of_time": 0.39,
+   "beat": {
+    "bpm": 89.6,
+    "clarity": 0.497
+   },
+   "cuts": 30,
+   "cut_hit": {
+    "share": 0.2,
+    "chance": 0.16,
+    "n": 30
+   },
+   "cut_any": {
+    "share": 0.467,
+    "chance": 0.383,
+    "n": 30
+   },
+   "swell_into_cut_db": -1.0,
+   "move_starts": {
+    "share": 0.511,
+    "chance": 0.383,
+    "n": 47
+   },
+   "move_peaks": {
+    "share": 0.426,
+    "chance": 0.382,
+    "n": 47
+   },
+   "move_lands": {
+    "share": 0.468,
+    "chance": 0.374,
+    "n": 47
+   },
+   "follows": {
+    "sub": {
+     "r": 0.186,
+     "chance95": 0.133
+    },
+    "bass": {
+     "r": 0.087,
+     "chance95": 0.154
+    },
+    "low-mid": {
+     "r": 0.101,
+     "chance95": 0.118
+    },
+    "mid": {
+     "r": 0.034,
+     "chance95": 0.114
+    },
+    "high-mid": {
+     "r": 0.133,
+     "chance95": 0.127
+    },
+    "air": {
+     "r": 0.22,
+     "chance95": 0.14
+    },
+    "all": {
+     "r": 0.08,
+     "chance95": 0.122
+    }
+   },
+   "fast_minus_still_db": [
+    6.0,
+    6.5
+   ]
+  },
+  {
+   "id": "linear-linear-agent-2026",
+   "duration": 54.87,
+   "lufs": -28.9,
+   "lra": 11.3,
+   "peak": -5.3,
+   "quiet_to_loud_db": 13.7,
+   "silent_share": 0.004,
+   "first_second_db": -15.4,
+   "level_by_tenth": [
+    5.3,
+    -6.4,
+    -8.7,
+    -9.8,
+    -8.6,
+    -9.6,
+    -10.3,
+    -3.5,
+    -10.3,
+    -18.7
+   ],
+   "octaves_db": [
+    -4.0,
+    -4.6,
+    -14.7,
+    -11.8,
+    -12.9,
+    -13.6,
+    -21.7,
+    -34.2,
+    -44.7,
+    -48.1
+   ],
+   "side_to_mid_db": {
+    "sub": -13.9,
+    "bass": -16.7,
+    "low-mid": -4.1,
+    "mid": -1.5,
+    "high-mid": -1.7,
+    "air": -5.2
+   },
+   "onsets_per_s": 7.55,
+   "strong_per_s": 3.03,
+   "hit": {
+    "n": 13,
+    "breath_share": 0.08,
+    "build_share": 0.15,
+    "ring_s": [
+     4.0,
+     4.0,
+     4.0
+    ]
+   },
+   "sub_hits_per_min": 2.2,
+   "sub_share_of_time": 0.08,
+   "beat": {
+    "bpm": 142.9,
+    "clarity": 0.025
+   },
+   "cuts": 8,
+   "cut_hit": {
+    "share": 0.25,
+    "chance": 0.283,
+    "n": 8
+   },
+   "cut_any": {
+    "share": 0.625,
+    "chance": 0.682,
+    "n": 8
+   },
+   "swell_into_cut_db": 0.6,
+   "move_starts": {
+    "share": 0.6,
+    "chance": 0.691,
+    "n": 5
+   },
+   "move_peaks": {
+    "share": 0.8,
+    "chance": 0.669,
+    "n": 5
+   },
+   "move_lands": {
+    "share": 0.6,
+    "chance": 0.697,
+    "n": 5
+   },
+   "follows": {
+    "sub": {
+     "r": 0.026,
+     "chance95": 0.16
+    },
+    "bass": {
+     "r": 0.055,
+     "chance95": 0.13
+    },
+    "low-mid": {
+     "r": 0.006,
+     "chance95": 0.129
+    },
+    "mid": {
+     "r": 0.049,
+     "chance95": 0.141
+    },
+    "high-mid": {
+     "r": -0.024,
+     "chance95": 0.137
+    },
+    "air": {
+     "r": 0.023,
+     "chance95": 0.191
+    },
+    "all": {
+     "r": 0.138,
+     "chance95": 0.139
+    }
+   },
+   "fast_minus_still_db": [
+    3.2,
+    2.9
+   ]
+  },
+  {
+   "id": "linear-releases-2025",
+   "duration": 30.02,
+   "lufs": -24.7,
+   "lra": 9.5,
+   "peak": -11.2,
+   "quiet_to_loud_db": 11.4,
+   "silent_share": 0.004,
+   "first_second_db": -8.6,
+   "level_by_tenth": [
+    -4.7,
+    -5.9,
+    -8.1,
+    -2.9,
+    -4.2,
+    -4.6,
+    -0.5,
+    -3.7,
+    -8.0,
+    -21.3
+   ],
+   "octaves_db": [
+    -17.5,
+    -6.8,
+    -7.1,
+    -6.2,
+    -5.7,
+    -12.6,
+    -21.0,
+    -30.1,
+    -41.7,
+    -44.5
+   ],
+   "side_to_mid_db": {
+    "sub": -20.6,
+    "bass": -11.7,
+    "low-mid": -2.8,
+    "mid": -2.3,
+    "high-mid": -2.6,
+    "air": -6.7
+   },
+   "onsets_per_s": 7.16,
+   "strong_per_s": 2.87,
+   "hit": {
+    "n": 6,
+    "breath_share": 0.0,
+    "build_share": 0.0,
+    "ring_s": [
+     0.19,
+     0.43,
+     0.92
+    ]
+   },
+   "sub_hits_per_min": 24.0,
+   "sub_share_of_time": 0.63,
+   "beat": {
+    "bpm": 111.1,
+    "clarity": 0.146
+   },
+   "cuts": 0,
+   "cut_hit": null,
+   "cut_any": null,
+   "swell_into_cut_db": null,
+   "move_starts": {
+    "share": 0.6,
+    "chance": 0.651,
+    "n": 5
+   },
+   "move_peaks": {
+    "share": 0.8,
+    "chance": 0.628,
+    "n": 5
+   },
+   "move_lands": {
+    "share": 0.8,
+    "chance": 0.643,
+    "n": 5
+   },
+   "follows": {
+    "sub": {
+     "r": 0.118,
+     "chance95": 0.175
+    },
+    "bass": {
+     "r": 0.109,
+     "chance95": 0.165
+    },
+    "low-mid": {
+     "r": -0.074,
+     "chance95": 0.274
+    },
+    "mid": {
+     "r": -0.113,
+     "chance95": 0.292
+    },
+    "high-mid": {
+     "r": -0.065,
+     "chance95": 0.272
+    },
+    "air": {
+     "r": -0.15,
+     "chance95": 0.236
+    },
+    "all": {
+     "r": 0.069,
+     "chance95": 0.192
+    }
+   },
+   "fast_minus_still_db": [
+    8.0,
+    6.0
+   ]
+  },
+  {
+   "id": "lovable-growth-tools-2026",
+   "duration": 50.79,
+   "lufs": -12.8,
+   "lra": 8.1,
+   "peak": -2.1,
+   "quiet_to_loud_db": 13.9,
+   "silent_share": 0.015,
+   "first_second_db": -29.1,
+   "level_by_tenth": [
+    -18.0,
+    -7.2,
+    -4.0,
+    -4.4,
+    -7.3,
+    -5.5,
+    -3.4,
+    -3.4,
+    -3.4,
+    -14.7
+   ],
+   "octaves_db": [
+    -11.0,
+    -3.3,
+    -6.1,
+    -14.0,
+    -14.7,
+    -15.0,
+    -16.9,
+    -15.9,
+    -14.7,
+    -20.0
+   ],
+   "side_to_mid_db": {
+    "sub": -33.9,
+    "bass": -29.0,
+    "low-mid": -12.8,
+    "mid": -4.8,
+    "high-mid": -3.2,
+    "air": -4.0
+   },
+   "onsets_per_s": 5.81,
+   "strong_per_s": 2.32,
+   "hit": {
+    "n": 12,
+    "breath_share": 0.5,
+    "build_share": 0.0,
+    "ring_s": [
+     0.32,
+     0.64,
+     0.72
+    ]
+   },
+   "sub_hits_per_min": 44.9,
+   "sub_share_of_time": 0.59,
+   "beat": {
+    "bpm": 68.2,
+    "clarity": 0.618
+   },
+   "cuts": 18,
+   "cut_hit": {
+    "share": 0.111,
+    "chance": 0.236,
+    "n": 18
+   },
+   "cut_any": {
+    "share": 0.556,
+    "chance": 0.561,
+    "n": 18
+   },
+   "swell_into_cut_db": 0.7,
+   "move_starts": {
+    "share": 0.448,
+    "chance": 0.553,
+    "n": 29
+   },
+   "move_peaks": {
+    "share": 0.483,
+    "chance": 0.554,
+    "n": 29
+   },
+   "move_lands": {
+    "share": 0.483,
+    "chance": 0.558,
+    "n": 29
+   },
+   "follows": {
+    "sub": {
+     "r": 0.027,
+     "chance95": 0.122
+    },
+    "bass": {
+     "r": 0.027,
+     "chance95": 0.094
+    },
+    "low-mid": {
+     "r": 0.021,
+     "chance95": 0.129
+    },
+    "mid": {
+     "r": 0.032,
+     "chance95": 0.129
+    },
+    "high-mid": {
+     "r": 0.013,
+     "chance95": 0.117
+    },
+    "air": {
+     "r": -0.006,
+     "chance95": 0.119
+    },
+    "all": {
+     "r": 0.004,
+     "chance95": 0.125
+    }
+   },
+   "fast_minus_still_db": [
+    6.4,
+    3.8
+   ]
+  },
+  {
+   "id": "lovable-lovable-2-0-2025",
+   "duration": 80.41,
+   "lufs": -11.8,
+   "lra": 6.0,
+   "peak": 0.8,
+   "quiet_to_loud_db": 10.3,
+   "silent_share": 0.027,
+   "first_second_db": -17.7,
+   "level_by_tenth": [
+    -12.7,
+    -6.2,
+    -5.8,
+    -5.1,
+    -5.0,
+    -5.4,
+    -5.7,
+    -3.5,
+    -3.7,
+    -4.8
+   ],
+   "octaves_db": [
+    -12.6,
+    -2.5,
+    -7.3,
+    -12.2,
+    -14.1,
+    -14.1,
+    -17.0,
+    -18.5,
+    -18.2,
+    -23.8
+   ],
+   "side_to_mid_db": {
+    "sub": -12.9,
+    "bass": -11.9,
+    "low-mid": -6.7,
+    "mid": -5.5,
+    "high-mid": -6.6,
+    "air": -7.4
+   },
+   "onsets_per_s": 5.48,
+   "strong_per_s": 2.2,
+   "hit": {
+    "n": 20,
+    "breath_share": 0.1,
+    "build_share": 0.0,
+    "ring_s": [
+     0.24,
+     0.55,
+     2.04
+    ]
+   },
+   "sub_hits_per_min": 83.6,
+   "sub_share_of_time": 0.66,
+   "beat": {
+    "bpm": 109.1,
+    "clarity": 0.744
+   },
+   "cuts": 21,
+   "cut_hit": {
+    "share": 0.19,
+    "chance": 0.221,
+    "n": 21
+   },
+   "cut_any": {
+    "share": 0.667,
+    "chance": 0.547,
+    "n": 21
+   },
+   "swell_into_cut_db": -1.3,
+   "move_starts": {
+    "share": 0.447,
+    "chance": 0.548,
+    "n": 47
+   },
+   "move_peaks": {
+    "share": 0.511,
+    "chance": 0.549,
+    "n": 47
+   },
+   "move_lands": {
+    "share": 0.638,
+    "chance": 0.55,
+    "n": 47
+   },
+   "follows": {
+    "sub": {
+     "r": 0.102,
+     "chance95": 0.121
+    },
+    "bass": {
+     "r": 0.104,
+     "chance95": 0.106
+    },
+    "low-mid": {
+     "r": 0.052,
+     "chance95": 0.135
+    },
+    "mid": {
+     "r": 0.091,
+     "chance95": 0.128
+    },
+    "high-mid": {
+     "r": 0.101,
+     "chance95": 0.105
+    },
+    "air": {
+     "r": 0.112,
+     "chance95": 0.131
+    },
+    "all": {
+     "r": 0.068,
+     "chance95": 0.106
+    }
+   },
+   "fast_minus_still_db": [
+    -0.3,
+    -0.7
+   ]
+  },
+  {
+   "id": "meta-ray-ban-collection-2023",
+   "duration": 30.01,
+   "lufs": -12.7,
+   "lra": 1.7,
+   "peak": -0.4,
+   "quiet_to_loud_db": 7.6,
+   "silent_share": 0.0,
+   "first_second_db": -6.9,
+   "level_by_tenth": [
+    -3.4,
+    -3.2,
+    -2.7,
+    -4.6,
+    -5.8,
+    -2.7,
+    -3.0,
+    -5.3,
+    -4.2,
+    -6.1
+   ],
+   "octaves_db": [
+    -11.4,
+    -4.3,
+    -7.7,
+    -8.3,
+    -9.3,
+    -14.3,
+    -15.7,
+    -16.5,
+    -17.0,
+    -24.4
+   ],
+   "side_to_mid_db": {
+    "sub": -18.9,
+    "bass": -19.2,
+    "low-mid": -19.3,
+    "mid": -14.5,
+    "high-mid": -9.8,
+    "air": -13.6
+   },
+   "onsets_per_s": 5.46,
+   "strong_per_s": 2.2,
+   "hit": {
+    "n": 7,
+    "breath_share": 0.14,
+    "build_share": 0.0,
+    "ring_s": [
+     0.7,
+     1.47,
+     2.01
+    ]
+   },
+   "sub_hits_per_min": 46.0,
+   "sub_share_of_time": 0.73,
+   "beat": {
+    "bpm": 113.2,
+    "clarity": 0.261
+   },
+   "cuts": 16,
+   "cut_hit": {
+    "share": 0.188,
+    "chance": 0.22,
+    "n": 16
+   },
+   "cut_any": {
+    "share": 0.5,
+    "chance": 0.519,
+    "n": 16
+   },
+   "swell_into_cut_db": -0.7,
+   "move_starts": {
+    "share": 0.368,
+    "chance": 0.524,
+    "n": 19
+   },
+   "move_peaks": {
+    "share": 0.579,
+    "chance": 0.523,
+    "n": 19
+   },
+   "move_lands": {
+    "share": 0.474,
+    "chance": 0.534,
+    "n": 19
+   },
+   "follows": {
+    "sub": {
+     "r": -0.01,
+     "chance95": 0.219
+    },
+    "bass": {
+     "r": 0.055,
+     "chance95": 0.215
+    },
+    "low-mid": {
+     "r": 0.063,
+     "chance95": 0.209
+    },
+    "mid": {
+     "r": 0.084,
+     "chance95": 0.198
+    },
+    "high-mid": {
+     "r": -0.004,
+     "chance95": 0.225
+    },
+    "air": {
+     "r": -0.008,
+     "chance95": 0.272
+    },
+    "all": {
+     "r": 0.046,
+     "chance95": 0.196
+    }
+   },
+   "fast_minus_still_db": [
+    2.2,
+    2.5
+   ]
+  },
+  {
+   "id": "nothing-phone-1-2022",
+   "duration": 22.96,
+   "lufs": -12.6,
+   "lra": 7.1,
+   "peak": -2.2,
+   "quiet_to_loud_db": 25.5,
+   "silent_share": 0.048,
+   "first_second_db": -18.8,
+   "level_by_tenth": [
+    -5.4,
+    -5.0,
+    -7.3,
+    -5.0,
+    -4.8,
+    -2.6,
+    -5.1,
+    -14.1,
+    -4.9,
+    -2.1
+   ],
+   "octaves_db": [
+    -35.7,
+    -20.3,
+    -6.9,
+    -7.3,
+    -8.9,
+    -9.9,
+    -6.7,
+    -9.4,
+    -13.7,
+    -33.3
+   ],
+   "side_to_mid_db": {
+    "sub": -14.0,
+    "bass": -16.8,
+    "low-mid": -9.6,
+    "mid": -7.7,
+    "high-mid": -12.2,
+    "air": -12.7
+   },
+   "onsets_per_s": 4.57,
+   "strong_per_s": 1.83,
+   "hit": {
+    "n": 5,
+    "breath_share": 0.4,
+    "build_share": 0.0,
+    "ring_s": [
+     0.24,
+     0.45,
+     0.86
+    ]
+   },
+   "sub_hits_per_min": 31.4,
+   "sub_share_of_time": 0.38,
+   "beat": {
+    "bpm": 162.2,
+    "clarity": 0.03
+   },
+   "cuts": 6,
+   "cut_hit": {
+    "share": 0.333,
+    "chance": 0.171,
+    "n": 6
+   },
+   "cut_any": {
+    "share": 0.667,
+    "chance": 0.418,
+    "n": 6
+   },
+   "swell_into_cut_db": 15.8,
+   "move_starts": {
+    "share": 0.5,
+    "chance": 0.427,
+    "n": 14
+   },
+   "move_peaks": {
+    "share": 0.357,
+    "chance": 0.401,
+    "n": 14
+   },
+   "move_lands": {
+    "share": 0.5,
+    "chance": 0.432,
+    "n": 14
+   },
+   "follows": {
+    "sub": {
+     "r": 0.168,
+     "chance95": 0.218
+    },
+    "bass": {
+     "r": 0.304,
+     "chance95": 0.23
+    },
+    "low-mid": {
+     "r": 0.289,
+     "chance95": 0.204
+    },
+    "mid": {
+     "r": 0.25,
+     "chance95": 0.248
+    },
+    "high-mid": {
+     "r": 0.336,
+     "chance95": 0.226
+    },
+    "air": {
+     "r": 0.308,
+     "chance95": 0.217
+    },
+    "all": {
+     "r": 0.299,
+     "chance95": 0.194
+    }
+   },
+   "fast_minus_still_db": [
+    2.5,
+    7.1
+   ]
+  },
+  {
+   "id": "nothing-phone-3-2025",
+   "duration": 29.85,
+   "lufs": -12.2,
+   "lra": 17.1,
+   "peak": 1.5,
+   "quiet_to_loud_db": 29.2,
+   "silent_share": 0.05,
+   "first_second_db": -24.3,
+   "level_by_tenth": [
+    -15.1,
+    -12.4,
+    -7.8,
+    -0.5,
+    -7.2,
+    -14.5,
+    -16.9,
+    -15.8,
+    -5.7,
+    -9.3
+   ],
+   "octaves_db": [
+    -19.0,
+    -11.2,
+    -7.5,
+    -3.8,
+    -9.9,
+    -12.3,
+    -10.1,
+    -13.5,
+    -19.8,
+    -29.8
+   ],
+   "side_to_mid_db": {
+    "sub": -6.0,
+    "bass": 4.3,
+    "low-mid": 9.8,
+    "mid": -1.6,
+    "high-mid": -3.8,
+    "air": -7.6
+   },
+   "onsets_per_s": 3.22,
+   "strong_per_s": 1.31,
+   "hit": {
+    "n": 7,
+    "breath_share": 0.29,
+    "build_share": 0.29,
+    "ring_s": [
+     0.04,
+     0.05,
+     1.32
+    ]
+   },
+   "sub_hits_per_min": 42.2,
+   "sub_share_of_time": 0.26,
+   "beat": {
+    "bpm": 88.2,
+    "clarity": 0.091
+   },
+   "cuts": 18,
+   "cut_hit": {
+    "share": 0.333,
+    "chance": 0.135,
+    "n": 18
+   },
+   "cut_any": {
+    "share": 0.556,
+    "chance": 0.312,
+    "n": 18
+   },
+   "swell_into_cut_db": -1.9,
+   "move_starts": {
+    "share": 0.214,
+    "chance": 0.309,
+    "n": 14
+   },
+   "move_peaks": {
+    "share": 0.143,
+    "chance": 0.305,
+    "n": 14
+   },
+   "move_lands": {
+    "share": 0.214,
+    "chance": 0.303,
+    "n": 14
+   },
+   "follows": {
+    "sub": {
+     "r": 0.268,
+     "chance95": 0.194
+    },
+    "bass": {
+     "r": 0.333,
+     "chance95": 0.179
+    },
+    "low-mid": {
+     "r": 0.333,
+     "chance95": 0.19
+    },
+    "mid": {
+     "r": 0.257,
+     "chance95": 0.177
+    },
+    "high-mid": {
+     "r": 0.233,
+     "chance95": 0.216
+    },
+    "air": {
+     "r": 0.251,
+     "chance95": 0.208
+    },
+    "all": {
+     "r": 0.315,
+     "chance95": 0.177
+    }
+   },
+   "fast_minus_still_db": [
+    1.3,
+    8.3
+   ]
+  },
+  {
+   "id": "notion-notion-3-0-agents-2025",
+   "duration": 90.0,
+   "lufs": -15.2,
+   "lra": 9.5,
+   "peak": -0.7,
+   "quiet_to_loud_db": 17.7,
+   "silent_share": 0.005,
+   "first_second_db": -13.1,
+   "level_by_tenth": [
+    -16.0,
+    -7.3,
+    -6.1,
+    -5.8,
+    -5.8,
+    -5.1,
+    -5.4,
+    -5.1,
+    -5.3,
+    -7.1
+   ],
+   "octaves_db": [
+    -11.2,
+    -5.0,
+    -4.9,
+    -9.4,
+    -12.5,
+    -13.0,
+    -13.5,
+    -24.8,
+    -27.0,
+    -33.2
+   ],
+   "side_to_mid_db": {
+    "sub": -25.4,
+    "bass": -11.8,
+    "low-mid": -7.7,
+    "mid": -6.8,
+    "high-mid": -7.8,
+    "air": -8.8
+   },
+   "onsets_per_s": 5.16,
+   "strong_per_s": 2.07,
+   "hit": {
+    "n": 21,
+    "breath_share": 0.0,
+    "build_share": 0.0,
+    "ring_s": [
+     0.27,
+     0.82,
+     1.45
+    ]
+   },
+   "sub_hits_per_min": 96.0,
+   "sub_share_of_time": 0.34,
+   "beat": {
+    "bpm": 120.0,
+    "clarity": 0.447
+   },
+   "cuts": 14,
+   "cut_hit": {
+    "share": 0.214,
+    "chance": 0.209,
+    "n": 14
+   },
+   "cut_any": {
+    "share": 0.643,
+    "chance": 0.487,
+    "n": 14
+   },
+   "swell_into_cut_db": 2.8,
+   "move_starts": {
+    "share": 0.654,
+    "chance": 0.503,
+    "n": 26
+   },
+   "move_peaks": {
+    "share": 0.5,
+    "chance": 0.491,
+    "n": 26
+   },
+   "move_lands": {
+    "share": 0.462,
+    "chance": 0.496,
+    "n": 26
+   },
+   "follows": {
+    "sub": {
+     "r": 0.066,
+     "chance95": 0.09
+    },
+    "bass": {
+     "r": 0.067,
+     "chance95": 0.117
+    },
+    "low-mid": {
+     "r": 0.08,
+     "chance95": 0.098
+    },
+    "mid": {
+     "r": 0.037,
+     "chance95": 0.09
+    },
+    "high-mid": {
+     "r": 0.063,
+     "chance95": 0.114
+    },
+    "air": {
+     "r": 0.073,
+     "chance95": 0.118
+    },
+    "all": {
+     "r": 0.066,
+     "chance95": 0.11
+    }
+   },
+   "fast_minus_still_db": [
+    2.4,
+    3.4
+   ]
+  },
+  {
+   "id": "openai-gpt-5-launch-2025",
+   "duration": 89.41,
+   "lufs": -17.6,
+   "lra": 8.6,
+   "peak": -2.3,
+   "quiet_to_loud_db": 15.5,
+   "silent_share": 0.019,
+   "first_second_db": -17.1,
+   "level_by_tenth": [
+    -8.4,
+    -4.4,
+    -4.7,
+    -6.3,
+    -5.2,
+    -6.3,
+    -6.4,
+    -6.1,
+    -4.3,
+    -6.2
+   ],
+   "octaves_db": [
+    -10.9,
+    -4.3,
+    -4.9,
+    -8.3,
+    -12.8,
+    -18.2,
+    -26.3,
+    -25.5,
+    -25.8,
+    -35.5
+   ],
+   "side_to_mid_db": {
+    "sub": -23.3,
+    "bass": -22.5,
+    "low-mid": -12.2,
+    "mid": -5.6,
+    "high-mid": -7.2,
+    "air": -9.3
+   },
+   "onsets_per_s": 4.1,
+   "strong_per_s": 1.64,
+   "hit": {
+    "n": 22,
+    "breath_share": 0.45,
+    "build_share": 0.0,
+    "ring_s": [
+     0.05,
+     0.06,
+     0.07
+    ]
+   },
+   "sub_hits_per_min": 32.9,
+   "sub_share_of_time": 0.43,
+   "beat": {
+    "bpm": 93.8,
+    "clarity": 0.393
+   },
+   "cuts": 12,
+   "cut_hit": {
+    "share": 0.333,
+    "chance": 0.159,
+    "n": 12
+   },
+   "cut_any": {
+    "share": 0.5,
+    "chance": 0.371,
+    "n": 12
+   },
+   "swell_into_cut_db": -1.1,
+   "move_starts": {
+    "share": 0.526,
+    "chance": 0.383,
+    "n": 19
+   },
+   "move_peaks": {
+    "share": 0.526,
+    "chance": 0.394,
+    "n": 19
+   },
+   "move_lands": {
+    "share": 0.632,
+    "chance": 0.387,
+    "n": 19
+   },
+   "follows": {
+    "sub": {
+     "r": 0.021,
+     "chance95": 0.124
+    },
+    "bass": {
+     "r": 0.006,
+     "chance95": 0.148
+    },
+    "low-mid": {
+     "r": 0.05,
+     "chance95": 0.104
+    },
+    "mid": {
+     "r": 0.017,
+     "chance95": 0.097
+    },
+    "high-mid": {
+     "r": 0.155,
+     "chance95": 0.126
+    },
+    "air": {
+     "r": 0.17,
+     "chance95": 0.144
+    },
+    "all": {
+     "r": -0.014,
+     "chance95": 0.111
+    }
+   },
+   "fast_minus_still_db": [
+    1.2,
+    1.6
+   ]
+  },
+  {
+   "id": "oura-ring-4-2024",
+   "duration": 30.04,
+   "lufs": -23.8,
+   "lra": 2.9,
+   "peak": -11.5,
+   "quiet_to_loud_db": 8.2,
+   "silent_share": 0.002,
+   "first_second_db": -24.3,
+   "level_by_tenth": [
+    -6.8,
+    -4.4,
+    -4.6,
+    -4.6,
+    -4.0,
+    -3.3,
+    -4.9,
+    -8.2,
+    -2.3,
+    -4.5
+   ],
+   "octaves_db": [
+    -13.4,
+    -3.2,
+    -5.7,
+    -11.6,
+    -13.0,
+    -13.0,
+    -17.8,
+    -20.3,
+    -25.5,
+    -42.0
+   ],
+   "side_to_mid_db": {
+    "sub": -17.2,
+    "bass": -17.3,
+    "low-mid": -6.1,
+    "mid": -1.6,
+    "high-mid": -3.9,
+    "air": -4.8
+   },
+   "onsets_per_s": 4.59,
+   "strong_per_s": 1.83,
+   "hit": {
+    "n": 7,
+    "breath_share": 0.0,
+    "build_share": 0.0,
+    "ring_s": [
+     1.31,
+     2.01,
+     2.09
+    ]
+   },
+   "sub_hits_per_min": 10.0,
+   "sub_share_of_time": 0.83,
+   "beat": {
+    "bpm": 72.3,
+    "clarity": 0.625
+   },
+   "cuts": 14,
+   "cut_hit": {
+    "share": 0.071,
+    "chance": 0.19,
+    "n": 14
+   },
+   "cut_any": {
+    "share": 0.357,
+    "chance": 0.459,
+    "n": 14
+   },
+   "swell_into_cut_db": -3.4,
+   "move_starts": {
+    "share": 0.2,
+    "chance": 0.441,
+    "n": 10
+   },
+   "move_peaks": {
+    "share": 0.6,
+    "chance": 0.469,
+    "n": 10
+   },
+   "move_lands": {
+    "share": 0.3,
+    "chance": 0.469,
+    "n": 10
+   },
+   "follows": {
+    "sub": {
+     "r": 0.023,
+     "chance95": 0.219
+    },
+    "bass": {
+     "r": 0.046,
+     "chance95": 0.187
+    },
+    "low-mid": {
+     "r": 0.077,
+     "chance95": 0.185
+    },
+    "mid": {
+     "r": 0.0,
+     "chance95": 0.192
+    },
+    "high-mid": {
+     "r": -0.047,
+     "chance95": 0.159
+    },
+    "air": {
+     "r": -0.077,
+     "chance95": 0.189
+    },
+    "all": {
+     "r": 0.027,
+     "chance95": 0.189
+    }
+   },
+   "fast_minus_still_db": [
+    1.5,
+    -0.9
+   ]
+  },
+  {
+   "id": "pika-1-0-idea-to-video-2023",
+   "duration": 54.43,
+   "lufs": -9.6,
+   "lra": 2.3,
+   "peak": 1.1,
+   "quiet_to_loud_db": 11.2,
+   "silent_share": 0.004,
+   "first_second_db": -11.1,
+   "level_by_tenth": [
+    -5.8,
+    -3.6,
+    -3.7,
+    -3.4,
+    -5.3,
+    -4.1,
+    -1.3,
+    -3.9,
+    -3.9,
+    -6.5
+   ],
+   "octaves_db": [
+    -7.2,
+    -3.9,
+    -7.8,
+    -13.8,
+    -16.6,
+    -13.9,
+    -14.8,
+    -16.0,
+    -15.2,
+    -18.2
+   ],
+   "side_to_mid_db": {
+    "sub": -14.0,
+    "bass": -9.9,
+    "low-mid": -9.6,
+    "mid": -8.5,
+    "high-mid": -6.3,
+    "air": -5.6
+   },
+   "onsets_per_s": 6.23,
+   "strong_per_s": 2.5,
+   "hit": {
+    "n": 13,
+    "breath_share": 0.54,
+    "build_share": 0.08,
+    "ring_s": [
+     0.09,
+     0.1,
+     0.1
+    ]
+   },
+   "sub_hits_per_min": 22.0,
+   "sub_share_of_time": 0.78,
+   "beat": {
+    "bpm": 65.2,
+    "clarity": 0.632
+   },
+   "cuts": 41,
+   "cut_hit": {
+    "share": 0.439,
+    "chance": 0.251,
+    "n": 41
+   },
+   "cut_any": {
+    "share": 0.634,
+    "chance": 0.599,
+    "n": 41
+   },
+   "swell_into_cut_db": -2.3,
+   "move_starts": {
+    "share": 0.614,
+    "chance": 0.59,
+    "n": 44
+   },
+   "move_peaks": {
+    "share": 0.636,
+    "chance": 0.594,
+    "n": 44
+   },
+   "move_lands": {
+    "share": 0.5,
+    "chance": 0.596,
+    "n": 44
+   },
+   "follows": {
+    "sub": {
+     "r": 0.085,
+     "chance95": 0.149
+    },
+    "bass": {
+     "r": 0.1,
+     "chance95": 0.16
+    },
+    "low-mid": {
+     "r": 0.155,
+     "chance95": 0.128
+    },
+    "mid": {
+     "r": 0.13,
+     "chance95": 0.147
+    },
+    "high-mid": {
+     "r": 0.005,
+     "chance95": 0.146
+    },
+    "air": {
+     "r": -0.062,
+     "chance95": 0.145
+    },
+    "all": {
+     "r": 0.089,
+     "chance95": 0.157
+    }
+   },
+   "fast_minus_still_db": [
+    4.4,
+    0.5
+   ]
+  },
+  {
+   "id": "raycast-raycast-focus-2025",
+   "duration": 50.77,
+   "lufs": -14.6,
+   "lra": 17.9,
+   "peak": 0.5,
+   "quiet_to_loud_db": 28.5,
+   "silent_share": 0.005,
+   "first_second_db": -11.4,
+   "level_by_tenth": [
+    -8.8,
+    -11.4,
+    -11.2,
+    -15.5,
+    -11.0,
+    -1.9,
+    -4.7,
+    -16.6,
+    -10.0,
+    -7.0
+   ],
+   "octaves_db": [
+    -20.9,
+    -7.3,
+    -5.4,
+    -3.8,
+    -12.5,
+    -16.4,
+    -19.0,
+    -22.0,
+    -23.8,
+    -29.4
+   ],
+   "side_to_mid_db": {
+    "sub": -1.9,
+    "bass": -3.1,
+    "low-mid": -3.4,
+    "mid": -6.2,
+    "high-mid": -9.4,
+    "air": -10.1
+   },
+   "onsets_per_s": 5.67,
+   "strong_per_s": 2.27,
+   "hit": {
+    "n": 12,
+    "breath_share": 0.42,
+    "build_share": 0.08,
+    "ring_s": [
+     0.05,
+     0.07,
+     0.28
+    ]
+   },
+   "sub_hits_per_min": 4.7,
+   "sub_share_of_time": 0.16,
+   "beat": {
+    "bpm": 100.0,
+    "clarity": 0.031
+   },
+   "cuts": 37,
+   "cut_hit": {
+    "share": 0.324,
+    "chance": 0.219,
+    "n": 37
+   },
+   "cut_any": {
+    "share": 0.649,
+    "chance": 0.508,
+    "n": 37
+   },
+   "swell_into_cut_db": 2.4,
+   "move_starts": {
+    "share": 0.762,
+    "chance": 0.489,
+    "n": 21
+   },
+   "move_peaks": {
+    "share": 0.667,
+    "chance": 0.514,
+    "n": 21
+   },
+   "move_lands": {
+    "share": 0.667,
+    "chance": 0.507,
+    "n": 21
+   },
+   "follows": {
+    "sub": {
+     "r": -0.032,
+     "chance95": 0.186
+    },
+    "bass": {
+     "r": 0.014,
+     "chance95": 0.191
+    },
+    "low-mid": {
+     "r": 0.074,
+     "chance95": 0.163
+    },
+    "mid": {
+     "r": 0.066,
+     "chance95": 0.188
+    },
+    "high-mid": {
+     "r": 0.033,
+     "chance95": 0.154
+    },
+    "air": {
+     "r": 0.111,
+     "chance95": 0.197
+    },
+    "all": {
+     "r": 0.057,
+     "chance95": 0.167
+    }
+   },
+   "fast_minus_still_db": [
+    7.4,
+    15.5
+   ]
+  },
+  {
+   "id": "screen-studio-4-0-2026",
+   "duration": 82.59,
+   "lufs": -12.8,
+   "lra": 8.9,
+   "peak": 1.1,
+   "quiet_to_loud_db": 21.5,
+   "silent_share": 0.009,
+   "first_second_db": -9.9,
+   "level_by_tenth": [
+    -5.9,
+    -8.6,
+    -4.9,
+    -2.4,
+    -2.8,
+    -11.6,
+    -4.3,
+    -4.3,
+    -4.0,
+    -5.4
+   ],
+   "octaves_db": [
+    -18.3,
+    -11.6,
+    -6.1,
+    -6.9,
+    -6.1,
+    -8.6,
+    -13.7,
+    -15.6,
+    -18.5,
+    -26.5
+   ],
+   "side_to_mid_db": {
+    "sub": -10.2,
+    "bass": -10.1,
+    "low-mid": -5.0,
+    "mid": -4.2,
+    "high-mid": -4.8,
+    "air": -9.8
+   },
+   "onsets_per_s": 3.85,
+   "strong_per_s": 1.54,
+   "hit": {
+    "n": 18,
+    "breath_share": 0.17,
+    "build_share": 0.06,
+    "ring_s": [
+     0.36,
+     1.43,
+     4.0
+    ]
+   },
+   "sub_hits_per_min": 6.5,
+   "sub_share_of_time": 0.08,
+   "beat": {
+    "bpm": 125.0,
+    "clarity": 0.461
+   },
+   "cuts": 58,
+   "cut_hit": {
+    "share": 0.241,
+    "chance": 0.155,
+    "n": 58
+   },
+   "cut_any": {
+    "share": 0.483,
+    "chance": 0.377,
+    "n": 58
+   },
+   "swell_into_cut_db": -0.1,
+   "move_starts": {
+    "share": 0.44,
+    "chance": 0.375,
+    "n": 50
+   },
+   "move_peaks": {
+    "share": 0.34,
+    "chance": 0.379,
+    "n": 50
+   },
+   "move_lands": {
+    "share": 0.4,
+    "chance": 0.373,
+    "n": 50
+   },
+   "follows": {
+    "sub": {
+     "r": 0.068,
+     "chance95": 0.105
+    },
+    "bass": {
+     "r": 0.063,
+     "chance95": 0.108
+    },
+    "low-mid": {
+     "r": 0.067,
+     "chance95": 0.104
+    },
+    "mid": {
+     "r": 0.043,
+     "chance95": 0.109
+    },
+    "high-mid": {
+     "r": 0.027,
+     "chance95": 0.114
+    },
+    "air": {
+     "r": 0.062,
+     "chance95": 0.14
+    },
+    "all": {
+     "r": 0.121,
+     "chance95": 0.115
+    }
+   },
+   "fast_minus_still_db": [
+    2.3,
+    -0.8
+   ]
+  },
+  {
+   "id": "spec-linear-concept-kroma",
+   "duration": 43.71,
+   "lufs": -13.1,
+   "lra": 6.9,
+   "peak": 1.1,
+   "quiet_to_loud_db": 15.1,
+   "silent_share": 0.027,
+   "first_second_db": -13.6,
+   "level_by_tenth": [
+    -8.2,
+    -2.4,
+    -3.4,
+    -3.4,
+    -6.8,
+    -6.4,
+    -5.1,
+    -5.9,
+    -7.8,
+    -14.7
+   ],
+   "octaves_db": [
+    -12.6,
+    -2.7,
+    -6.6,
+    -11.1,
+    -14.9,
+    -15.9,
+    -17.8,
+    -20.3,
+    -18.5,
+    -22.7
+   ],
+   "side_to_mid_db": {
+    "sub": -11.8,
+    "bass": -13.2,
+    "low-mid": -4.8,
+    "mid": -2.9,
+    "high-mid": -2.7,
+    "air": -4.4
+   },
+   "onsets_per_s": 5.44,
+   "strong_per_s": 2.17,
+   "hit": {
+    "n": 10,
+    "breath_share": 0.1,
+    "build_share": 0.1,
+    "ring_s": [
+     1.04,
+     3.08,
+     4.0
+    ]
+   },
+   "sub_hits_per_min": 17.8,
+   "sub_share_of_time": 0.82,
+   "beat": {
+    "bpm": 88.2,
+    "clarity": 0.565
+   },
+   "cuts": 23,
+   "cut_hit": {
+    "share": 0.217,
+    "chance": 0.213,
+    "n": 23
+   },
+   "cut_any": {
+    "share": 0.522,
+    "chance": 0.524,
+    "n": 23
+   },
+   "swell_into_cut_db": 0.7,
+   "move_starts": {
+    "share": 0.655,
+    "chance": 0.532,
+    "n": 29
+   },
+   "move_peaks": {
+    "share": 0.828,
+    "chance": 0.519,
+    "n": 29
+   },
+   "move_lands": {
+    "share": 0.552,
+    "chance": 0.528,
+    "n": 29
+   },
+   "follows": {
+    "sub": {
+     "r": 0.118,
+     "chance95": 0.223
+    },
+    "bass": {
+     "r": 0.156,
+     "chance95": 0.207
+    },
+    "low-mid": {
+     "r": 0.123,
+     "chance95": 0.164
+    },
+    "mid": {
+     "r": 0.134,
+     "chance95": 0.169
+    },
+    "high-mid": {
+     "r": 0.177,
+     "chance95": 0.196
+    },
+    "air": {
+     "r": 0.206,
+     "chance95": 0.183
+    },
+    "all": {
+     "r": 0.184,
+     "chance95": 0.209
+    }
+   },
+   "fast_minus_still_db": [
+    8.1,
+    16.0
+   ]
+  },
+  {
+   "id": "spec-linear-launch-film-bhaskar",
+   "duration": 26.43,
+   "lufs": -14.8,
+   "lra": 13.1,
+   "peak": 0.3,
+   "quiet_to_loud_db": 18.6,
+   "silent_share": 0.006,
+   "first_second_db": -18.2,
+   "level_by_tenth": [
+    -15.9,
+    -16.8,
+    -2.2,
+    -8.5,
+    -15.8,
+    -13.7,
+    -4.9,
+    -4.4,
+    -1.6,
+    -19.3
+   ],
+   "octaves_db": [
+    -5.6,
+    -3.9,
+    -10.9,
+    -14.1,
+    -12.2,
+    -19.9,
+    -26.1,
+    -30.2,
+    -34.2,
+    -40.6
+   ],
+   "side_to_mid_db": {
+    "sub": -9.9,
+    "bass": -9.9,
+    "low-mid": -5.1,
+    "mid": -3.3,
+    "high-mid": -0.9,
+    "air": -3.3
+   },
+   "onsets_per_s": 6.02,
+   "strong_per_s": 2.42,
+   "hit": {
+    "n": 3,
+    "breath_share": 0.0,
+    "build_share": 0.0,
+    "ring_s": [
+     0.29,
+     0.38,
+     2.19
+    ]
+   },
+   "sub_hits_per_min": 15.9,
+   "sub_share_of_time": 0.39,
+   "beat": {
+    "bpm": 130.4,
+    "clarity": 0.117
+   },
+   "cuts": 4,
+   "cut_hit": {
+    "share": 0.75,
+    "chance": 0.214,
+    "n": 4
+   },
+   "cut_any": {
+    "share": 0.75,
+    "chance": 0.56,
+    "n": 4
+   },
+   "swell_into_cut_db": -2.1,
+   "move_starts": {
+    "share": 0.5,
+    "chance": 0.552,
+    "n": 8
+   },
+   "move_peaks": {
+    "share": 0.75,
+    "chance": 0.544,
+    "n": 8
+   },
+   "move_lands": {
+    "share": 0.625,
+    "chance": 0.538,
+    "n": 8
+   },
+   "follows": {
+    "sub": {
+     "r": 0.112,
+     "chance95": 0.176
+    },
+    "bass": {
+     "r": 0.106,
+     "chance95": 0.237
+    },
+    "low-mid": {
+     "r": 0.138,
+     "chance95": 0.255
+    },
+    "mid": {
+     "r": 0.194,
+     "chance95": 0.289
+    },
+    "high-mid": {
+     "r": 0.183,
+     "chance95": 0.224
+    },
+    "air": {
+     "r": 0.241,
+     "chance95": 0.277
+    },
+    "all": {
+     "r": 0.168,
+     "chance95": 0.262
+    }
+   },
+   "fast_minus_still_db": [
+    6.0,
+    9.9
+   ]
+  },
+  {
+   "id": "superlist-1-0",
+   "duration": 33.88,
+   "lufs": -15.8,
+   "lra": 8.1,
+   "peak": -0.7,
+   "quiet_to_loud_db": 19.9,
+   "silent_share": 0.069,
+   "first_second_db": -26.0,
+   "level_by_tenth": [
+    -11.1,
+    -3.0,
+    -2.4,
+    -3.4,
+    -7.9,
+    -6.3,
+    -2.8,
+    -2.6,
+    -3.6,
+    -19.4
+   ],
+   "octaves_db": [
+    -14.8,
+    -5.4,
+    -7.5,
+    -9.9,
+    -8.1,
+    -10.0,
+    -11.3,
+    -14.4,
+    -18.1,
+    -25.0
+   ],
+   "side_to_mid_db": {
+    "sub": -22.7,
+    "bass": -8.7,
+    "low-mid": -3.4,
+    "mid": -5.4,
+    "high-mid": -3.5,
+    "air": -3.8
+   },
+   "onsets_per_s": 3.04,
+   "strong_per_s": 1.21,
+   "hit": {
+    "n": 8,
+    "breath_share": 0.25,
+    "build_share": 0.25,
+    "ring_s": [
+     0.14,
+     0.54,
+     2.38
+    ]
+   },
+   "sub_hits_per_min": 3.5,
+   "sub_share_of_time": 0.49,
+   "beat": {
+    "bpm": 66.7,
+    "clarity": 0.704
+   },
+   "cuts": 17,
+   "cut_hit": {
+    "share": 0.471,
+    "chance": 0.126,
+    "n": 17
+   },
+   "cut_any": {
+    "share": 0.588,
+    "chance": 0.288,
+    "n": 17
+   },
+   "swell_into_cut_db": 0.5,
+   "move_starts": {
+    "share": 0.263,
+    "chance": 0.298,
+    "n": 19
+   },
+   "move_peaks": {
+    "share": 0.421,
+    "chance": 0.296,
+    "n": 19
+   },
+   "move_lands": {
+    "share": 0.474,
+    "chance": 0.29,
+    "n": 19
+   },
+   "follows": {
+    "sub": {
+     "r": 0.127,
+     "chance95": 0.237
+    },
+    "bass": {
+     "r": 0.124,
+     "chance95": 0.236
+    },
+    "low-mid": {
+     "r": 0.068,
+     "chance95": 0.333
+    },
+    "mid": {
+     "r": 0.057,
+     "chance95": 0.168
+    },
+    "high-mid": {
+     "r": 0.06,
+     "chance95": 0.378
+    },
+    "air": {
+     "r": 0.056,
+     "chance95": 0.257
+    },
+    "all": {
+     "r": 0.07,
+     "chance95": 0.205
+    }
+   },
+   "fast_minus_still_db": [
+    31.1,
+    28.2
+   ]
+  },
+  {
+   "id": "teenage-engineering-op-1-field-2022",
+   "duration": 28.05,
+   "lufs": -10.7,
+   "lra": 2.6,
+   "peak": 0.7,
+   "quiet_to_loud_db": 14.5,
+   "silent_share": 0.02,
+   "first_second_db": -21.8,
+   "level_by_tenth": [
+    -6.1,
+    -5.6,
+    -3.6,
+    -4.7,
+    -5.9,
+    -4.0,
+    -3.6,
+    -5.3,
+    -6.9,
+    -6.8
+   ],
+   "octaves_db": [
+    -11.7,
+    -3.8,
+    -3.7,
+    -13.4,
+    -16.3,
+    -18.2,
+    -26.8,
+    -32.1,
+    -37.3,
+    -40.3
+   ],
+   "side_to_mid_db": {
+    "sub": -4.8,
+    "bass": -8.1,
+    "low-mid": -0.0,
+    "mid": 1.9,
+    "high-mid": 0.9,
+    "air": -7.0
+   },
+   "onsets_per_s": 3.24,
+   "strong_per_s": 1.32,
+   "hit": {
+    "n": 7,
+    "breath_share": 0.0,
+    "build_share": 0.0,
+    "ring_s": [
+     0.14,
+     0.15,
+     0.15
+    ]
+   },
+   "sub_hits_per_min": 36.4,
+   "sub_share_of_time": 0.82,
+   "beat": {
+    "bpm": 109.1,
+    "clarity": 0.86
+   },
+   "cuts": 8,
+   "cut_hit": {
+    "share": 0.5,
+    "chance": 0.138,
+    "n": 8
+   },
+   "cut_any": {
+    "share": 0.625,
+    "chance": 0.305,
+    "n": 8
+   },
+   "swell_into_cut_db": -0.1,
+   "move_starts": null,
+   "move_peaks": null,
+   "move_lands": null,
+   "follows": {
+    "sub": {
+     "r": 0.154,
+     "chance95": 0.196
+    },
+    "bass": {
+     "r": 0.178,
+     "chance95": 0.21
+    },
+    "low-mid": {
+     "r": 0.132,
+     "chance95": 0.194
+    },
+    "mid": {
+     "r": 0.081,
+     "chance95": 0.197
+    },
+    "high-mid": {
+     "r": 0.037,
+     "chance95": 0.235
+    },
+    "air": {
+     "r": 0.074,
+     "chance95": 0.207
+    },
+    "all": {
+     "r": 0.161,
+     "chance95": 0.182
+    }
+   },
+   "fast_minus_still_db": [
+    3.3,
+    -21.5
+   ]
+  },
+  {
+   "id": "tesla-cybercab-the-future-is-autonomous-2024",
+   "duration": 51.06,
+   "lufs": -19.4,
+   "lra": 4.3,
+   "peak": -5.5,
+   "quiet_to_loud_db": 38.3,
+   "silent_share": 0.108,
+   "first_second_db": -3.2,
+   "level_by_tenth": [
+    -1.2,
+    -6.1,
+    -3.0,
+    -3.2,
+    -4.4,
+    -2.8,
+    -5.2,
+    -5.4,
+    -7.0,
+    -42.2
+   ],
+   "octaves_db": [
+    -9.6,
+    -2.7,
+    -7.1,
+    -14.2,
+    -18.8,
+    -18.6,
+    -20.4,
+    -20.3,
+    -21.9,
+    -27.6
+   ],
+   "side_to_mid_db": {
+    "sub": -12.8,
+    "bass": -13.0,
+    "low-mid": -7.9,
+    "mid": -8.1,
+    "high-mid": -5.8,
+    "air": -4.7
+   },
+   "onsets_per_s": 3.02,
+   "strong_per_s": 1.21,
+   "hit": {
+    "n": 12,
+    "breath_share": 0.08,
+    "build_share": 0.08,
+    "ring_s": [
+     1.39,
+     3.66,
+     4.0
+    ]
+   },
+   "sub_hits_per_min": 20.0,
+   "sub_share_of_time": 0.75,
+   "beat": {
+    "bpm": 63.8,
+    "clarity": 0.455
+   },
+   "cuts": 37,
+   "cut_hit": {
+    "share": 0.27,
+    "chance": 0.123,
+    "n": 37
+   },
+   "cut_any": {
+    "share": 0.459,
+    "chance": 0.298,
+    "n": 37
+   },
+   "swell_into_cut_db": -3.1,
+   "move_starts": {
+    "share": 0.458,
+    "chance": 0.312,
+    "n": 24
+   },
+   "move_peaks": {
+    "share": 0.292,
+    "chance": 0.303,
+    "n": 24
+   },
+   "move_lands": {
+    "share": 0.333,
+    "chance": 0.302,
+    "n": 24
+   },
+   "follows": {
+    "sub": {
+     "r": 0.361,
+     "chance95": 0.211
+    },
+    "bass": {
+     "r": 0.318,
+     "chance95": 0.194
+    },
+    "low-mid": {
+     "r": 0.347,
+     "chance95": 0.188
+    },
+    "mid": {
+     "r": 0.266,
+     "chance95": 0.224
+    },
+    "high-mid": {
+     "r": 0.295,
+     "chance95": 0.209
+    },
+    "air": {
+     "r": 0.33,
+     "chance95": 0.199
+    },
+    "all": {
+     "r": 0.34,
+     "chance95": 0.217
+    }
+   },
+   "fast_minus_still_db": [
+    39.0,
+    42.0
+   ]
+  },
+  {
+   "id": "the-browser-company-arc-1-0-2023",
+   "duration": 34.28,
+   "lufs": -11.5,
+   "lra": 2.1,
+   "peak": 0.1,
+   "quiet_to_loud_db": 5.3,
+   "silent_share": 0.0,
+   "first_second_db": -1.9,
+   "level_by_tenth": [
+    -2.4,
+    -2.5,
+    -2.5,
+    -2.2,
+    -2.0,
+    -1.7,
+    -1.9,
+    -1.8,
+    -1.1,
+    -1.8
+   ],
+   "octaves_db": [
+    -7.3,
+    -2.8,
+    -11.4,
+    -13.5,
+    -10.4,
+    -12.5,
+    -19.3,
+    -24.2,
+    -29.9,
+    -51.9
+   ],
+   "side_to_mid_db": {
+    "sub": -22.4,
+    "bass": -9.0,
+    "low-mid": -3.0,
+    "mid": -1.8,
+    "high-mid": -4.3,
+    "air": -6.3
+   },
+   "onsets_per_s": 4.93,
+   "strong_per_s": 1.98,
+   "hit": {
+    "n": 6,
+    "breath_share": 0.17,
+    "build_share": 0.33,
+    "ring_s": [
+     4.0,
+     4.0,
+     4.0
+    ]
+   },
+   "sub_hits_per_min": 0.0,
+   "sub_share_of_time": 0.91,
+   "beat": {
+    "bpm": 139.5,
+    "clarity": 0.691
+   },
+   "cuts": 22,
+   "cut_hit": {
+    "share": 0.182,
+    "chance": 0.195,
+    "n": 22
+   },
+   "cut_any": {
+    "share": 0.455,
+    "chance": 0.488,
+    "n": 22
+   },
+   "swell_into_cut_db": 0.1,
+   "move_starts": {
+    "share": 0.391,
+    "chance": 0.48,
+    "n": 23
+   },
+   "move_peaks": {
+    "share": 0.783,
+    "chance": 0.49,
+    "n": 23
+   },
+   "move_lands": {
+    "share": 0.609,
+    "chance": 0.486,
+    "n": 23
+   },
+   "follows": {
+    "sub": {
+     "r": -0.078,
+     "chance95": 0.169
+    },
+    "bass": {
+     "r": -0.066,
+     "chance95": 0.153
+    },
+    "low-mid": {
+     "r": 0.294,
+     "chance95": 0.242
+    },
+    "mid": {
+     "r": 0.044,
+     "chance95": 0.124
+    },
+    "high-mid": {
+     "r": 0.036,
+     "chance95": 0.101
+    },
+    "air": {
+     "r": 0.009,
+     "chance95": 0.103
+    },
+    "all": {
+     "r": -0.069,
+     "chance95": 0.169
+    }
+   },
+   "fast_minus_still_db": [
+    -0.1,
+    1.3
+   ]
+  },
+  {
+   "id": "the-browser-company-arc-max-2023",
+   "duration": 17.96,
+   "lufs": -21.6,
+   "lra": 3.3,
+   "peak": -6.5,
+   "quiet_to_loud_db": 4.8,
+   "silent_share": 0.002,
+   "first_second_db": -6.8,
+   "level_by_tenth": [
+    -5.3,
+    -5.6,
+    -4.3,
+    -2.9,
+    -2.4,
+    -2.6,
+    -2.0,
+    -2.8,
+    -3.1,
+    -3.1
+   ],
+   "octaves_db": [
+    -35.3,
+    -16.9,
+    -7.1,
+    -6.4,
+    -4.3,
+    -16.1,
+    -15.6,
+    -13.1,
+    -11.7,
+    -17.0
+   ],
+   "side_to_mid_db": {
+    "sub": -4.2,
+    "bass": -0.3,
+    "low-mid": -1.6,
+    "mid": -4.0,
+    "high-mid": -12.9,
+    "air": -20.2
+   },
+   "onsets_per_s": 4.4,
+   "strong_per_s": 1.78,
+   "hit": {
+    "n": 5,
+    "breath_share": 0.2,
+    "build_share": 0.0,
+    "ring_s": [
+     1.78,
+     2.15,
+     3.97
+    ]
+   },
+   "sub_hits_per_min": 26.7,
+   "sub_share_of_time": 0.84,
+   "beat": {
+    "bpm": 130.4,
+    "clarity": 0.473
+   },
+   "cuts": 13,
+   "cut_hit": {
+    "share": 0.231,
+    "chance": 0.178,
+    "n": 13
+   },
+   "cut_any": {
+    "share": 0.462,
+    "chance": 0.425,
+    "n": 13
+   },
+   "swell_into_cut_db": -2.9,
+   "move_starts": {
+    "share": 0.3,
+    "chance": 0.436,
+    "n": 10
+   },
+   "move_peaks": {
+    "share": 0.2,
+    "chance": 0.433,
+    "n": 10
+   },
+   "move_lands": {
+    "share": 0.5,
+    "chance": 0.427,
+    "n": 10
+   },
+   "follows": {
+    "sub": {
+     "r": -0.193,
+     "chance95": 0.232
+    },
+    "bass": {
+     "r": -0.368,
+     "chance95": 0.207
+    },
+    "low-mid": {
+     "r": -0.29,
+     "chance95": 0.194
+    },
+    "mid": {
+     "r": 0.192,
+     "chance95": 0.168
+    },
+    "high-mid": {
+     "r": 0.251,
+     "chance95": 0.238
+    },
+    "air": {
+     "r": 0.293,
+     "chance95": 0.164
+    },
+    "all": {
+     "r": 0.27,
+     "chance95": 0.134
+    }
+   },
+   "fast_minus_still_db": [
+    -0.0,
+    6.5
+   ]
+  },
+  {
+   "id": "the-browser-company-dia-2025",
+   "duration": 77.78,
+   "lufs": -17.8,
+   "lra": 3.4,
+   "peak": -2.6,
+   "quiet_to_loud_db": 9.2,
+   "silent_share": 0.005,
+   "first_second_db": -9.7,
+   "level_by_tenth": [
+    -4.2,
+    -5.3,
+    -4.3,
+    -3.9,
+    -5.2,
+    -6.0,
+    -5.2,
+    -4.8,
+    -4.2,
+    -3.5
+   ],
+   "octaves_db": [
+    -29.2,
+    -10.3,
+    -5.8,
+    -8.4,
+    -6.8,
+    -8.7,
+    -10.4,
+    -14.8,
+    -16.4,
+    -23.9
+   ],
+   "side_to_mid_db": {
+    "sub": -17.4,
+    "bass": -20.3,
+    "low-mid": -18.1,
+    "mid": -18.5,
+    "high-mid": -12.3,
+    "air": -8.4
+   },
+   "onsets_per_s": 5.89,
+   "strong_per_s": 2.35,
+   "hit": {
+    "n": 18,
+    "breath_share": 0.39,
+    "build_share": 0.11,
+    "ring_s": [
+     0.12,
+     0.4,
+     0.68
+    ]
+   },
+   "sub_hits_per_min": 43.2,
+   "sub_share_of_time": 0.43,
+   "beat": {
+    "bpm": 171.4,
+    "clarity": 0.245
+   },
+   "cuts": 47,
+   "cut_hit": {
+    "share": 0.234,
+    "chance": 0.232,
+    "n": 47
+   },
+   "cut_any": {
+    "share": 0.617,
+    "chance": 0.557,
+    "n": 47
+   },
+   "swell_into_cut_db": -0.3,
+   "move_starts": {
+    "share": 0.647,
+    "chance": 0.555,
+    "n": 34
+   },
+   "move_peaks": {
+    "share": 0.588,
+    "chance": 0.557,
+    "n": 34
+   },
+   "move_lands": {
+    "share": 0.5,
+    "chance": 0.566,
+    "n": 34
+   },
+   "follows": {
+    "sub": {
+     "r": 0.13,
+     "chance95": 0.151
+    },
+    "bass": {
+     "r": 0.074,
+     "chance95": 0.14
+    },
+    "low-mid": {
+     "r": 0.071,
+     "chance95": 0.128
+    },
+    "mid": {
+     "r": 0.04,
+     "chance95": 0.132
+    },
+    "high-mid": {
+     "r": 0.047,
+     "chance95": 0.146
+    },
+    "air": {
+     "r": 0.0,
+     "chance95": 0.156
+    },
+    "all": {
+     "r": 0.075,
+     "chance95": 0.123
+    }
+   },
+   "fast_minus_still_db": [
+    0.1,
+    1.0
+   ]
+  },
+  {
+   "id": "vercel-v0-generative-ui-2023",
+   "duration": 47.47,
+   "lufs": -16.6,
+   "lra": 4.6,
+   "peak": -3.1,
+   "quiet_to_loud_db": 8.3,
+   "silent_share": 0.015,
+   "first_second_db": -18.8,
+   "level_by_tenth": [
+    -7.3,
+    -3.7,
+    -3.3,
+    -2.5,
+    -1.9,
+    -1.4,
+    -1.0,
+    -1.2,
+    -1.8,
+    -9.5
+   ],
+   "octaves_db": [
+    -21.5,
+    -10.3,
+    -7.1,
+    -5.6,
+    -4.9,
+    -12.7,
+    -15.5,
+    -18.7,
+    -26.4,
+    -38.2
+   ],
+   "side_to_mid_db": {
+    "sub": -1.0,
+    "bass": -0.0,
+    "low-mid": 0.2,
+    "mid": 0.0,
+    "high-mid": -0.3,
+    "air": -0.4
+   },
+   "onsets_per_s": 6.03,
+   "strong_per_s": 2.42,
+   "hit": {
+    "n": 11,
+    "breath_share": 0.0,
+    "build_share": 0.0,
+    "ring_s": [
+     4.0,
+     4.0,
+     4.0
+    ]
+   },
+   "sub_hits_per_min": 58.1,
+   "sub_share_of_time": 0.82,
+   "beat": {
+    "bpm": 100.0,
+    "clarity": 0.814
+   },
+   "cuts": 0,
+   "cut_hit": null,
+   "cut_any": null,
+   "swell_into_cut_db": null,
+   "move_starts": null,
+   "move_peaks": null,
+   "move_lands": null,
+   "follows": {
+    "sub": {
+     "r": 0.057,
+     "chance95": 0.143
+    },
+    "bass": {
+     "r": 0.069,
+     "chance95": 0.136
+    },
+    "low-mid": {
+     "r": 0.007,
+     "chance95": 0.167
+    },
+    "mid": {
+     "r": 0.034,
+     "chance95": 0.144
+    },
+    "high-mid": {
+     "r": 0.051,
+     "chance95": 0.115
+    },
+    "air": {
+     "r": 0.016,
+     "chance95": 0.112
+    },
+    "all": {
+     "r": 0.011,
+     "chance95": 0.174
+    }
+   },
+   "fast_minus_still_db": [
+    5.2,
+    6.8
+   ]
+  }
+ ]
+}

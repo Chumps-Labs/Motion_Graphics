@@ -6,12 +6,14 @@ import { runs } from '@mgs/spec';
 import { assetUrl, library, libraryUrl, Pic } from './assets.tsx';
 import { contrast, inks, tint } from './backdrop.tsx';
 import { Base, Cursor as Pointer, Regions, tap, windowStyle, type LayerLook } from './window.tsx';
+import type { Heard } from './heard.ts';
 import { press, travel, type Entrance, type Stop } from './moves.ts';
 import { clamp, ease, lerp, type Ease } from './time.ts';
 import { fit, Kinetic, type Fitted, type KineticProps } from './type.tsx';
 
 export { bezier, clamp, ease, lerp, pop, prog, type Ease } from './time.ts';
 export * from './moves.ts';
+export * from './heard.ts';
 export { contrast, fit, inks, tap, tint };
 export type { Brand, Frame, LayerLook, Screen };
 
@@ -42,6 +44,8 @@ export interface Scene {
 	draw: (m: Moment) => ReactNode;
 	/** sounds, on the same times the picture uses */
 	cues?: (s: Setting) => Cue[];
+	/** sounds made from the picture's own motion (strike, air, glow, tone, notches, hit), for a score written to picture */
+	sound?: (s: Setting) => (Heard | Heard[])[];
 	/** what the music does under this shot */
 	music?: (s: Setting) => MusicMarks;
 	/** 'engine' to have the engine carry the scene's content across its cuts (it moves everything, ground included); by default a scene moves its own, with leave and arrive */
@@ -49,7 +53,7 @@ export interface Scene {
 }
 /** Declares a scene; use it as the file's default export. */
 export const scene = (s: Scene): Scene => s;
-export const tell = (s: Scene, x: Setting): Told => ({ cues: s.cues?.(x) ?? [], music: s.music?.(x) ?? {} });
+export const tell = (s: Scene, x: Setting): Told => ({ cues: s.cues?.(x) ?? [], music: s.music?.(x) ?? {}, ...(s.sound && { heard: s.sound(x).flat() }) });
 
 // ---------------------------------------------------------------- time
 /** A value that moves through stops, [time, value], easing between each pair. */

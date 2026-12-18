@@ -1,8 +1,8 @@
 // A project is a folder: video.json, brand.json, screens.json, the files they name, scenes/*.tsx for custom shots, and
 // sounds/manifest.json for recordings.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { extname, join, resolve } from 'node:path';
-import { buildScenes, fileHash, prepareClip, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname, extname, join, resolve } from 'node:path';
+import { buildScenes, bundle, CACHE, fileHash, prepareClip, sha, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
 import { Brand, checkReferences, Prop, type LibraryAsset, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 import { libraryOf } from './assets.ts';
@@ -86,6 +86,13 @@ export async function timelineOf(p: Project, format: Format): Promise<Timeline> 
 	const src = { brand: p.brand, screens: p.screens, clips: p.clips, scenes: p.scenes, library: p.library, props: p.props };
 	const plan = compile(p.video, format, src);
 	if (!p.scenes) return plan;
-	const told = await withStage(plan, p.assets, 'software', async (s) => (await s.page.evaluate('mgsTell()')) as Record<string, Told>);
-	return compile(p.video, format, { ...src, told });
+	// The answer depends on nothing but the plan and the code, so it is asked for once: starting a browser costs seconds.
+	const file = join(CACHE, 'told', `${sha(JSON.stringify(plan), (await bundle()).hash)}.json`);
+	if (!existsSync(file)) {
+		const told = await withStage(plan, p.assets, 'software', async (s) => (await s.page.evaluate('mgsTell()')) as Record<string, Told>);
+		mkdirSync(dirname(file), { recursive: true });
+		writeFileSync(`${file}.${process.pid}`, JSON.stringify(told));
+		renameSync(`${file}.${process.pid}`, file);
+	}
+	return compile(p.video, format, { ...src, told: JSON.parse(readFileSync(file, 'utf8')) as Record<string, Told> });
 }

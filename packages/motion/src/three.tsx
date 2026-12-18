@@ -3,7 +3,9 @@
 import { useLayoutEffect, useRef, type CSSProperties, type FC, type ReactNode } from 'react';
 import { advance, createRoot, extend, flushSync, type ReconcilerRoot } from '@react-three/fiber';
 import * as postprocessing from '@react-three/postprocessing';
+import { Effect } from 'postprocessing';
 import * as THREE from 'three';
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 import { assetUrl, track } from './assets.tsx';
 import type { Frame, Screen } from './scene.tsx';
 
@@ -20,7 +22,7 @@ type V3 = [number, number, number] | THREE.Vector3;
 interface Post {
 	EffectComposer: FC<{ children: ReactNode; multisampling?: number; enableNormalPass?: boolean; resolutionScale?: number }>;
 	Bloom: Fx<{ intensity?: number; luminanceThreshold?: number; luminanceSmoothing?: number; mipmapBlur?: boolean; radius?: number; levels?: number }>;
-	DepthOfField: Fx<{ target?: V3; worldFocusDistance?: number; worldFocusRange?: number; focusDistance?: number; focalLength?: number; focusRange?: number; bokehScale?: number }>;
+	DepthOfField: Fx<{ target?: V3; worldFocusDistance?: number; worldFocusRange?: number; focusDistance?: number; focalLength?: number; focusRange?: number; bokehScale?: number; resolutionScale?: number }>;
 	Vignette: Fx<{ offset?: number; darkness?: number; eskil?: boolean }>;
 	N8AO: FC<{ aoRadius?: number; intensity?: number; distanceFalloff?: number; quality?: 'performance' | 'low' | 'medium' | 'high' | 'ultra'; halfRes?: boolean; color?: string }>;
 	SMAA: Fx<object>;
@@ -131,6 +133,33 @@ export function Three({ f, t, children, exposure = 1, style }: { f: Frame; t: nu
 	});
 	return <div ref={box} style={{ position: 'absolute', left: 0, top: 0, width: f.w, height: f.h, ...style }} />;
 }
+
+/**
+ * A light with a shape, as in a photo studio: its own outline slides over glass and metal when it or they move, which is what makes
+ * a surface read as expensive. `at` is where it hangs, `to` what it faces. It casts no shadow: add a directional light for that.
+ */
+export function AreaLight({ at, to = [0, 0, 0], w, h, power = 10, color = '#ffffff' }: { at: [number, number, number]; to?: [number, number, number]; w: number; h: number; power?: number; color?: string }) {
+	memo('area lights', () => { RectAreaLightUniformsLib.init(); return true; });
+	const turn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(...at), new THREE.Vector3(...to), Math.abs(at[0] - to[0]) + Math.abs(at[2] - to[2]) < 1e-4 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0)));
+	return <rectAreaLight position={at} quaternion={turn} width={w} height={h} intensity={power} color={color} />;
+}
+
+/**
+ * The tone curve for real screens in a lit scene: colours stay exactly as captured up to three quarters of white, and only
+ * highlights roll off. (The neutral curve also pulls dark greys down to black, which ruins a dark interface.) Last in an EffectComposer.
+ */
+class TrueToneEffect extends Effect {
+	constructor() {
+		super('TrueTone', `void mainImage(const in vec4 c, const in vec2 uv, out vec4 o) {
+			vec3 x = max(c.rgb, vec3(0.0));
+			float p = max(x.r, max(x.g, x.b));
+			const float s = 0.76;
+			if (p > s) { float d = 1.0 - s; float n = 1.0 - d * d / (p + d - s); x *= n / p; x = mix(x, vec3(n), 1.0 - 1.0 / (0.12 * (p - n) + 1.0)); }
+			o = vec4(x, c.a);
+		}`);
+	}
+}
+export const TrueTone = () => <primitive object={memo('true tone', () => new TrueToneEffect())} dispose={null} />;
 
 /** Tone curves for `<ToneMapping mode>` inside an EffectComposer, which turns the renderer's own off. */
 export const TONE = { neutral: 9, agx: 8, aces: 7, linear: 0 } as const;

@@ -9,6 +9,7 @@ import type { Gl } from '@mgs/engine';
 import { captureUrl } from './capture-url.ts';
 import type { Finding } from './check.ts';
 import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
+import { hear } from './hear.ts';
 import { fix } from './fix.ts';
 import { guide, TOPICS } from './guide.ts';
 import { makeProp, plan } from './plan.ts';
@@ -182,6 +183,19 @@ export const COMMANDS: Command[] = [
 		run: async (i) => {
 			const r = await still(projectDir(i.project), i.at, { format: i.format, out: resolve(i.out), gl: glOf(i.software) });
 			return { data: r, text: `${r.out} (shot "${r.shot}" at ${r.at.toFixed(2)} s)`, code: 0 };
+		},
+	}),
+	command({
+		name: 'hear', summary: 'the film\'s sound as a picture: its spectrogram, loudness and causes under its own frames, and the mistakes numbers can find', args: ['project'],
+		input: z.strictObject({ project, out: z.string().describe('the picture to write, .png'), format, software }),
+		run: async (i) => {
+			const r = await hear(projectDir(i.project), { format: i.format, out: resolve(i.out), gl: glOf(i.software) });
+			return { data: r, text: [
+				r.out, '  top: the film; then low notes at the bottom, high at the top; loudness; and what made each sound (strikes, air, light, tones, big moments, cues)',
+				`${r.lufs} LUFS, ${r.range} LU between quiet and loud, steady beat ${r.beat} (0 none, 1 a machine)`,
+				...r.shots.map((s) => `  ${s.from.toFixed(1).padStart(5)}-${s.to.toFixed(1).padEnd(5)} ${s.id.padEnd(12)} ${String(s.level).padStart(4)} dB  ${s.sounds}`),
+				...(r.notes.length ? r.notes.map((n) => `look at: ${n}`) : ['nothing numbers can find. How it feels is for a person to judge.']),
+			].join('\n'), code: 0 };
 		},
 	}),
 	command({
