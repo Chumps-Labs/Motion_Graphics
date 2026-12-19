@@ -37,6 +37,20 @@ test('a scene that rolls dice fails with advice', () => project({ 'dice.tsx': BO
 	await assert.rejects(stage(dir, 'dice', (s) => s.seek(0.5)), /can't use Math\.random.*rand\(n\)/s);
 }));
 
+test('when a scene breaks, the error names the file and the line it broke in, also in a file it brings in', () => project({
+	'ok.tsx': BOX,
+	'breaks.tsx': "import { Fill, scene } from 'mgs';\nimport { place } from './help.ts';\n\nexport default scene({\n\tdraw: ({ t }) => {\n\t\tconst list: number[][] = [[1, 2]];\n\t\tconst [x] = list[t > 0.5 ? 3 : 0];\n\t\treturn <Fill color=\"#fff\"><div style={{ left: place(t, x) }} /></Fill>;\n\t},\n});\n",
+	'help.ts': "export const place = (t: number, x: number) => {\n\tif (t > 0.2 && t < 0.4) throw new Error('no place');\n\treturn x;\n};\n",
+}, async (dir) => {
+	const { brand, assets } = brandIn(dir);
+	const built = await buildScenes(dir, ['ok', 'breaks']);
+	const tl = compile(video({ shots: [{ id: 'a', type: 'custom', beats: 4, scene: 'ok', shows: 'x' }, { id: 'b', type: 'custom', beats: 4, scene: 'breaks', shows: 'x' }] }), '16:9', { brand, screens: {}, scenes: built.scenes });
+	const at = (t: number) => withStage(tl, { ...assets, ...built.assets }, 'software', (s) => s.seek(t));
+	await at(2.1);
+	await assert.rejects(at(3), /\(scenes\/breaks\.tsx:7\)/);
+	await assert.rejects(at(2.3), /no place.*\(scenes\/help\.ts:2\)/);
+}));
+
 test('editing one scene changes only its own hash', () => project({ 'a.tsx': BOX, 'b.tsx': BOX.replace('600', '300') }, async (dir) => {
 	const before = (await buildScenes(dir, ['a', 'b'])).scenes;
 	writeFileSync(join(dir, 'scenes', 'b.tsx'), BOX.replace('600', '200'));

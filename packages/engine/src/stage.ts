@@ -10,6 +10,7 @@ import { build, type Plugin } from 'esbuild';
 import puppeteer, { type Browser, type CDPSession, type Page } from 'puppeteer-core';
 import { is3d, type Timeline } from '@mgs/spec';
 import { chromePath, sha } from './env.ts';
+import { whereInScene } from './scenes.ts';
 
 const require = createRequire(import.meta.url);
 const MIME: Record<string, string> = { '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream', '.hdr': 'image/vnd.radiance', '.glsl': 'text/plain', '.wav': 'audio/wav', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
@@ -196,7 +197,7 @@ export class Stage {
 		this.page = page;
 		this.cdp = cdp;
 		this.url = url;
-		page.on('pageerror', (e) => this.errors.push(e instanceof Error ? e.message : String(e)));
+		page.on('pageerror', (e) => this.errors.push(e instanceof Error ? `${e.message}${whereInScene(e.stack)}` : String(e)));
 		page.on('requestfailed', (r) => this.errors.push(`could not load ${r.url()}`));
 		page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) this.errors.push(`${r.status()} for ${r.url()}`); });
 	}
@@ -229,7 +230,7 @@ export class Stage {
 
 	private async call(expression: string, t: number): Promise<unknown> {
 		const r = await this.cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-		if (r.exceptionDetails) throw new Error(`Drawing ${t.toFixed(3)} s failed: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`);
+		if (r.exceptionDetails) { const said = r.exceptionDetails.exception?.description ?? r.exceptionDetails.text; throw new Error(`Drawing ${t.toFixed(3)} s failed: ${said.split('\n')[0]}${whereInScene(said)}\n${said.split('\n').slice(1).join('\n')}`); }
 		this.check();
 		return r.result.value;
 	}

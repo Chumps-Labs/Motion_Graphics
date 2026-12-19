@@ -2,7 +2,7 @@
 // sounds/manifest.json for recordings.
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
-import { buildScenes, bundle, CACHE, fileHash, prepareClip, sha, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
+import { buildScenes, bundle, CACHE, fileHash, prepareClip, sha, whereInScene, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
 import { Brand, checkReferences, Prop, type LibraryAsset, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 import { libraryOf } from './assets.ts';
@@ -90,7 +90,7 @@ export async function timelineOf(p: Project, format: Format): Promise<Timeline> 
 	// The answer depends on nothing but the plan and the code, so it is asked for once: starting a browser costs seconds.
 	const file = join(CACHE, 'told', `${sha(JSON.stringify(plan), (await bundle()).hash)}.json`);
 	if (!existsSync(file)) {
-		const told = await withStage(plan, p.assets, 'software', async (s) => (await s.page.evaluate('mgsTell()')) as Record<string, Told>);
+		const told = await withStage(plan, p.assets, 'software', async (s) => (await s.page.evaluate('mgsTell()').catch((e: Error) => { throw new Error(`${e.message.split('\n')[0]}${whereInScene(`${e.stack}\n${e.message}`)}`); })) as Record<string, Told>);
 		mkdirSync(dirname(file), { recursive: true });
 		writeFileSync(`${file}.${process.pid}`, JSON.stringify(told));
 		renameSync(`${file}.${process.pid}`, file);

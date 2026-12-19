@@ -132,7 +132,7 @@ async function problemsOf(dir: string, id: string, scene: string, gl: Gl): Promi
 		tl = await timelineOf(p, p.video.formats[0]);
 	} catch (e) {
 		if (e instanceof SpecError) return { problems: e.problems.map((x) => `${x.path}: ${x.problem}${x.fix ? ` (${x.fix})` : ''}`), advice: [] };
-		return { problems: [`running the scene's sound or music failed: ${said(e)}`], advice: [] };
+		return { problems: [shown(dir, `running the scene's sound or music failed: ${said(e)}`)], advice: [] };
 	}
 	const shot = tl.shots[0];
 	const len = shot.end - shot.start;
@@ -149,7 +149,7 @@ async function problemsOf(dir: string, id: string, scene: string, gl: Gl): Promi
 		const music = shot.type === 'custom' ? offKey(p.video.music.key, shot.music.chords, tl.heard) : [];
 		return { problems: out, advice: [...music, ...found.filter((f) => f.level === 'warning' && ['still-stretch', 'title-creeps', 'clutter', 'reading-time'].includes(f.rule)).map(say)], tl, draws: true };
 	} catch (e) {
-		return { problems: [...out, `drawing the scene failed: ${said(e)}`], advice: [], tl };
+		return { problems: [...out, shown(dir, `drawing the scene failed: ${said(e)}`)], advice: [], tl };
 	}
 }
 /**
@@ -169,6 +169,8 @@ export function offKey(key: string | undefined, chords: [number, number[]][] = [
 	return said;
 }
 const said = (e: unknown) => String((e as Error).message ?? e).split('\n').filter((l) => !/node_modules|node:internal|http:\/\/127/.test(l)).slice(0, 4).join(' ').slice(0, 500);
+/** What went wrong, with the line of the scene it happened in written out: a model can't count lines well. */
+const shown = (dir: string, text: string) => { const m = /\((scenes\/[\w.-]+):(\d+)\)/.exec(text); const line = m && existsSync(join(dir, m[1])) ? readFileSync(join(dir, m[1]), 'utf8').split('\n')[Number(m[2]) - 1]?.trim() : undefined; return line ? `${text}. That line is: ${line.slice(0, 300)}` : text; };
 
 /** Draws the moments that show each row of the direction, four across, and says which of them are one flat colour, and which are all but black. */
 async function frames(dir: string, id: string, at: number[], out: string, gl: Gl): Promise<{ flat: boolean[]; dark: boolean[]; png: string }> {
