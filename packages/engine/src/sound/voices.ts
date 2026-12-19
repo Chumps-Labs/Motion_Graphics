@@ -36,6 +36,9 @@ const RINGS: Record<Exclude<Matter, Dull>, Ring> = {
 };
 
 /** Two things touch; this one rings at `hz`. Peak level follows the force. */
+/** What there is to strike and to rub with, by name: what a scene may ask for. */
+export const STRUCK: string[] = [...Object.keys(RINGS), 'paper', 'clay', 'bubble'];
+export const rubbed = (): string[] => Object.keys(TEETH);
 export function strike(hz: number, o: { of: Matter; size: number; force: number; ring: number }, rnd: Rnd): Stereo {
 	if (o.of === 'paper' || o.of === 'clay' || o.of === 'bubble') return dull(hz, { ...o, of: o.of }, rnd);
 	const m = RINGS[o.of];

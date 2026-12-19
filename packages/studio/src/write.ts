@@ -4,7 +4,7 @@
 // direction it should show. The harness never writes a line of the scene: a small model can do this if it is told exactly what is the matter.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ffmpeg, withStage, type Gl } from '@mgs/engine';
+import { ffmpeg, PALETTES, rubbed, STRUCK, withStage, type Gl } from '@mgs/engine';
 import { LOOKS, MEDIA, parseWith, SpecError, Video, type Heard, type MediumId, type Timeline } from '@mgs/spec';
 import { check } from './check.ts';
 import { kitCard, typeProblems, withImports } from './kits.ts';
@@ -140,6 +140,8 @@ async function problemsOf(dir: string, id: string, scene: string, gl: Gl): Promi
 	if (!tl.heard.length) out.push('the scene makes no sound: return strikes, rubs, air or glow from `sound`, one for each thing that touches, moves or lights up');
 	const late = tl.heard.filter((h) => h.at < -0.01 || h.at > len + 0.01);
 	if (late.length) out.push(`${late.length} sounds are outside the shot, which runs from 0 to ${len.toFixed(1)} s (the first is at ${late[0].at.toFixed(2)} s)`);
+	const wrong = [...new Set(tl.heard.flatMap((h) => [...(h.kind === 'strike' && !STRUCK.includes(h.of) ? [`there is no matter '${h.of}' to strike: ${STRUCK.join(', ')}`] : []), ...(h.kind === 'rub' && !rubbed().includes(h.of) ? [`nothing is rubbed with '${h.of}': ${rubbed().join(', ')}`] : []), ...(h.room && !(h.room in PALETTES) ? [`there is no room '${h.room}': ${Object.keys(PALETTES).join(', ')}`] : [])]))];
+	out.push(...wrong);
 	const bad = tl.heard.filter((h) => JSON.stringify(h).includes('null'));
 	if (bad.length) out.push(`${bad.length} sounds have a value that is not a number (the first is a ${bad[0].kind} at ${bad[0].at?.toFixed?.(2)} s): check the function you gave it at both ends of its time`);
 	try {

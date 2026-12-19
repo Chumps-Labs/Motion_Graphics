@@ -184,5 +184,7 @@ test('what is wrong with a scene\'s names and properties is said, and harmless l
 		const a = await typeProblems(tmp.dir, ['scenes/a.tsx']);
 		assert.ok(a.some((p) => /^scenes\/a\.tsx:1: .*sparkle/.test(p)) && a.some((p) => /^scenes\/a\.tsx:2: .*colour/.test(p)), a.join('\n'));
 		assert.deepEqual(await typeProblems(tmp.dir, ['scenes/b.tsx']), [], 'a list of pairs runs as it should, whatever its type');
+		writeFileSync(join(tmp.dir, 'scenes/c.tsx'), "import { scene, strike } from 'mgs';\nconst of = ['wood', 'glass'];\nexport default scene({ sound: () => of.map((m, i) => strike(i, m)), draw: () => null });\n");
+		assert.deepEqual(await typeProblems(tmp.dir, ['scenes/c.tsx']), [], 'so does a list of names');
 	} finally { await tmp.clean(); }
 });

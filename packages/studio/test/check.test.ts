@@ -107,6 +107,13 @@ test('words that are drawn, not set in type, are read by the checks, and things 
 	assert.deepEqual(got.filter((r) => /contrast|text-size|clutter|overlap|still-stretch/.test(r)).sort(), ['error:contrast:faint', 'error:text-size:small']);
 });
 
+test('letters drawn as SVG are measured in the paint they have, and an outline can carry them', async () => {
+	const shot = (id: string) => ({ id, type: 'custom', beats: 6, scene: id, shows: 'x' });
+	const svg = (ground: string, paint: string) => `import { Fill, scene } from 'mgs';\nexport default scene({ draw: ({ t }) => <Fill color="${ground}"><svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}><rect x={200 + t * 300} y={900} width={60} height={60} fill="#808080" /><text x={960} y={600} textAnchor="middle" fontSize={300} fontFamily="Anton" ${paint}>H</text></svg></Fill> });\n`;
+	const got = await rules([shot('bright'), shot('outlined'), shot('lost'), end], { bright: svg('#000000', 'fill="#E8EEF4"'), outlined: svg('#FBFAF5', 'fill="#FBFAF5" stroke="#111111" strokeWidth={12}'), lost: svg('#FBFAF5', 'fill="#E9E6DA"') });
+	assert.deepEqual(got.filter((r) => r.includes('contrast')), ['error:contrast:lost']);
+});
+
 test('a 3D scene whose parts come and go looks the same when the film comes back to it', async () => {
 	const parts = "import { scene } from 'mgs';\nimport { Three, View } from 'mgs/3d';\nexport default scene({ draw: ({ t, f }) => <div style={{ position: 'absolute', inset: 0, background: '#123' }}>{t > 0.3 && <Three f={f} t={t}><View f={f} at={[0, 0, 10]} to={[0, 0, 0]} /><ambientLight intensity={3} />{Array.from({ length: t > 2 ? 2 : 6 }, (_, i) => <mesh key={i} position={[i - 3 + t * 0.2, 0, 0]}><boxGeometry args={[0.6, 0.6, 0.6]} /><meshStandardMaterial color=\"#fff\" /></mesh>)}</Three>}</div> });\n";
 	assert.ok(!(await rules([{ id: 'parts', type: 'custom', beats: 8, scene: 'parts', shows: 'x' }, end], { parts })).some((r) => r.includes('repeatable')));

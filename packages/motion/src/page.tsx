@@ -237,7 +237,14 @@ const stand = (shot: string) => [...document.querySelectorAll<HTMLElement>(`[dat
 /** Scenes may draw text without the toolkit's components. Every element with letters of its own counts as one text. */
 const loose = () => [...document.querySelectorAll<HTMLElement>('[data-free] *')].filter((el) => !el.closest('[data-text],[data-scenery]') && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()));
 
-export interface SeenText { shot: string; text: string; size: number; opacity: number; /** none for words that are drawn, not set in type: see `Said` */ colours: string[]; rect: { x: number; y: number; w: number; h: number } }
+export interface SeenText { shot: string; text: string; size: number; opacity: number; /** none for words that are drawn, not set in type: see `Said` */ colours: string[]; /** letters with a fill and an outline can be read if either stands out */ either?: boolean; rect: { x: number; y: number; w: number; h: number } }
+/** What letters are painted in. SVG type has a fill and perhaps an outline, and no use for `color`. */
+function paints(el: Element): string[] {
+	const s = getComputedStyle(el);
+	if (!(el instanceof SVGElement)) return [s.color];
+	const seen = (c: string) => /^rgb/.test(c) && !/^rgba\(.*, 0\)$/.test(c);
+	return [s.fill, ...(parseFloat(s.strokeWidth) > 0 ? [s.stroke] : [])].filter(seen);
+}
 function texts(): SeenText[] {
 	return [...document.querySelectorAll<HTMLElement>('[data-text]')].filter((el) => !el.closest('[data-scenery]')).concat(loose()).flatMap((el) => {
 		const free = !!el.closest('[data-free]');
@@ -265,7 +272,7 @@ function texts(): SeenText[] {
 			...about,
 			// A scene can scale its text, so there the size on screen counts.
 			size: (el.dataset.size ? Number(el.dataset.size) : parseFloat(getComputedStyle(el).fontSize)) * (free ? scaleOf(el) : 1), opacity: free && covered(el, r) ? 0 : opacityOf(el),
-			colours: [...new Set(leaves.map((x) => getComputedStyle(x).color))], rect: { x: r.x0, y: r.y0, w: r.x1 - r.x0, h: r.y1 - r.y0 },
+			colours: [...new Set(leaves.flatMap(paints))], ...(leaves.some((x) => paints(x).length > 1) && { either: true }), rect: { x: r.x0, y: r.y0, w: r.x1 - r.x0, h: r.y1 - r.y0 },
 		}];
 	});
 }
@@ -278,7 +285,9 @@ function scaleOf(el: HTMLElement): number {
 const noInk = document.createElement('style');
 noInk.textContent = '[data-text],[data-text] *{color:transparent!important}[data-free] :not([data-scenery],[data-scenery] *){-webkit-text-fill-color:transparent!important}'
 	// what is part of the picture stays, and does not take the hiding over from what it lies in
-	+ '[data-free] [data-scenery]{-webkit-text-fill-color:currentcolor!important}';
+	+ '[data-free] [data-scenery]{-webkit-text-fill-color:currentcolor!important}'
+	// SVG type is hidden by its own paint
+	+ '[data-free] :is(text,tspan):not([data-scenery] *){fill:transparent!important;stroke:transparent!important}';
 
 Object.assign(window, {
 	mgsTexts: texts,

@@ -40,6 +40,7 @@ export async function typeProblems(dir: string, files: string[]): Promise<string
 			const text = m[5].replace(/\s*\n\s*/g, ' ').trim();
 			if (/number\[\](\[\])*' is not assignable to (type|parameter of type) '(P2|V3|Pt|\[|readonly \[|Vector|Euler|\(P2|\(V3)|Target requires \d+ element/.test(text)) continue;
 			if (/implicitly has an? '?any/.test(text) || m[4] === '7016') continue;
+			if (/^(Argument of type|Type) 'string' is not assignable to (parameter of )?type '/.test(text)) continue; // a name kept in a plain list: whether it is a real one is asked when the scene runs
 			found.push(`${file}:${m[2]}: ${text.length > 420 ? `${text.slice(0, 420)}...` : text}`);
 		}
 		return found;
