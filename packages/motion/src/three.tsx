@@ -14,6 +14,7 @@ extend(THREE as unknown as Parameters<typeof extend>[0]);
 export { THREE };
 // Pieces from drei and postprocessing that draw the same picture every time: no clocks, no files fetched from the web, no
 // pictures built up over many frames.
+import { PerspectiveCamera } from '@react-three/drei';
 export { Center, ContactShadows, Environment, Lightformer, MeshTransmissionMaterial, PerspectiveCamera, RoundedBox } from '@react-three/drei';
 
 // The package's own type files use import paths TypeScript's nodenext mode can't follow, so the effects we offer get types here.
@@ -160,6 +161,37 @@ class TrueToneEffect extends Effect {
 	}
 }
 export const TrueTone = () => <primitive object={memo('true tone', () => new TrueToneEffect())} dispose={null} />;
+
+/** A slab with softened edges, front face at z 0: w by h, corners r, thickness t. An edge is what catches light, so it is never sharp. */
+export const slab = (w: number, h: number, r: number, t: number, edge = 0.028): THREE.BufferGeometry => memo(`slab ${w} ${h} ${r} ${t} ${edge}`, () => new THREE.ExtrudeGeometry(roundedRect(w - edge * 2, h - edge * 2, Math.max(0.01, r - edge)), { depth: t - edge * 2, bevelEnabled: true, bevelThickness: edge, bevelSize: edge, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -t + edge));
+
+/**
+ * The camera, standing `at` and looking `to`. `fov` is its vertical angle in 16:9; other frames keep nearly the same width of view and
+ * gain height, so one set of positions works in every format.
+ */
+export function View({ f, at, to, fov = 28, roll = 0 }: { f: Frame; at: [number, number, number]; to: [number, number, number]; fov?: number; roll?: number }) {
+	const up = Math.max(1, (16 / 9 / (f.w / f.h)) * 0.86);
+	const angle = (2 * Math.atan(Math.tan(((fov / 2) * Math.PI) / 180) * up) * 180) / Math.PI;
+	const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(...at), new THREE.Vector3(...to), new THREE.Vector3(0, 1, 0)));
+	if (roll) q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), (roll * Math.PI) / 180));
+	return <PerspectiveCamera makeDefault fov={angle} near={0.05} far={900} position={at} quaternion={q} />;
+}
+
+/**
+ * One region of a captured screen as a thing in space, `k` units a pixel, its middle at the origin: it glows as a screen does (`on`), and
+ * with `lit` above 0 the glass over it reflects the studio. With `lit` 0 it is pixel for pixel the capture.
+ */
+export function ScreenPart({ screen, region, k = 0.01, on = 1, lit = 0, opacity = 1, order = 1, position }: { screen: Screen; region: string; k?: number; on?: number; lit?: number; opacity?: number; order?: number; position?: [number, number, number] }) {
+	const r = screen.regions.find((v) => v.name === region);
+	if (!r) throw new Error(`ScreenPart: the screen has no region "${region}"; it has ${screen.regions.map((v) => v.name).join(', ')}`);
+	const tex = picture(r.layer);
+	return (
+		<mesh position={position} renderOrder={order}>
+			<planeGeometry args={[r.pic.w * k, r.pic.h * k]} />
+			<meshPhysicalMaterial color="#000000" map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={on} opacity={opacity} transparent depthWrite={false} roughness={0.17} specularIntensity={lit} envMapIntensity={lit} />
+		</mesh>
+	);
+}
 
 /** Tone curves for `<ToneMapping mode>` inside an EffectComposer, which turns the renderer's own off. */
 export const TONE = { neutral: 9, agx: 8, aces: 7, linear: 0 } as const;

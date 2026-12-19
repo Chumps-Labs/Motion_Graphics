@@ -9,9 +9,9 @@ import { openProject, timelineOf } from './project.ts';
 
 const W = 1920;
 const ROWS = { frames: 136, spectrum: 420, level: 120, lane: 18 };
-const LANES = ['strike', 'air', 'glow', 'tone', 'hit', 'cue'] as const;
+const LANES = ['strike', 'air', 'rub', 'glow', 'tone', 'hit', 'cue'] as const;
 type Rgb = [number, number, number];
-const TINT: Record<(typeof LANES)[number], Rgb> = { strike: [225, 230, 240], air: [120, 190, 255], glow: [215, 255, 58], tone: [255, 190, 120], hit: [255, 110, 100], cue: [190, 190, 190] };
+const TINT: Record<(typeof LANES)[number], Rgb> = { strike: [225, 230, 240], air: [120, 190, 255], rub: [230, 170, 200], glow: [215, 255, 58], tone: [255, 190, 120], hit: [255, 110, 100], cue: [190, 190, 190] };
 
 export interface Hearing { out: string; lufs: number; /** loud against quiet, LU */ range: number; /** 0 no steady beat, towards 1 a machine's */ beat: number; shots: { id: string; from: number; to: number; level: number; sounds: string }[]; notes: string[] }
 
@@ -70,7 +70,7 @@ export async function hear(path: string, o: { format?: Format; out: string; gl?:
 
 	// ---- what made each sound
 	const heard: { kind: (typeof LANES)[number]; what: string; from: number; to: number; gain: number }[] = [
-		...tl.heard.map((h: Heard) => ({ kind: h.kind, what: h.kind === 'strike' ? h.of : h.kind === 'hit' ? (h.lands === false ? 'promise' : 'big moment') : { air: 'air', glow: 'light', tone: 'tone' }[h.kind], from: h.at, to: h.at + ('speed' in h ? h.speed.length / h.rate : 'level' in h ? h.level.length / h.rate : 0), gain: 'force' in h ? h.force : 'weight' in h ? h.weight : 1 })),
+		...tl.heard.map((h: Heard) => ({ kind: h.kind, what: h.kind === 'strike' ? h.of : h.kind === 'hit' ? (h.lands === false ? 'promise' : 'big moment') : h.kind === 'rub' ? h.of : { air: 'air', glow: 'light', tone: 'tone' }[h.kind], from: h.at, to: h.at + ('speed' in h ? h.speed.length / h.rate : 'level' in h ? h.level.length / h.rate : 0), gain: 'force' in h ? h.force : 'weight' in h ? h.weight : 1 })),
 		...(tl.cues as Cue[]).map((c) => ({ kind: 'cue' as const, what: c.kind, from: c.t, to: c.t, gain: c.gain })),
 	];
 	for (const h of heard) {

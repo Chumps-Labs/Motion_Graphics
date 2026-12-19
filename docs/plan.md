@@ -433,7 +433,8 @@ In order:
      why for each change;
    - **style packs:** done as the style library (2026-12-17, after the owner found every film in one look): twelve looks
      from the 32 films, six dimensions a model mixes freely, each drawn by the engine, the bar and the codex held per look
-     ([research/looks.md](research/looks.md)).
+     ([research/looks.md](research/looks.md)). Since 2026-12-19 sixteen looks and a seventh dimension, what the film is made of, with
+     kits for drawn, printed, glossy and handmade films and a method for any other ([research/media.md](research/media.md)).
 5. **Building blocks made to the bar (T5).** Motion, effects, 3D and shaders made by us, to the bar, and chosen by intent:
    a model that can't write GLSL or a 3D scene still asks for "a light sweep across the product", "glass", "an exploded view",
    "the camera pushes in with weight". Every shot type and primitive is rebuilt with the codex's animation entries; the shot

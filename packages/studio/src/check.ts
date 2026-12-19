@@ -4,6 +4,7 @@ import { ffmpeg, loudness, probe, withStage, type Gl, type Stage } from '@mgs/en
 import { brandHues, chroma, COLOUR, frameRegion, hue, hueGradients, hueSpread, is3d, oklab, paletteProblems, plain, resolveLook, toStage, union, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { sameAgain } from './looks.ts';
 import { timelineOf, type Project } from './project.ts';
 
 export interface Finding {
@@ -38,6 +39,16 @@ function copyOf(s: TShot, watched: Watched): Line[] {
 /** Seconds needed to read text (craft T-5), after a short entrance. A bare number or a time is taken in at a glance. */
 export const readingTime = (text: string) => /^[\d\s.,:%$€£+-]+([ap]m)?$/.test(text) ? 0.5 : Math.max(0.83, text.trim().split(/\s+/).length * 0.343, text.length / 20) + 0.2;
 
+/**
+ * Whether a text is one card of a sentence that runs across cards: a word or two, replaced by the next card or replacing the last. The eye
+ * stays where it is and takes a word in at reading speed (craft T-5), with nothing to find first.
+ */
+function card(lines: Line[], i: number): boolean {
+	const short = (l?: Line) => !!l && plain(l.runs).trim().split(/\s+/).length <= 2;
+	const meets = (a?: Line, b?: Line) => !!a && !!b && b.from - a.to < 0.25 && b.from - a.to > -0.25;
+	return short(lines[i]) && ((meets(lines[i], lines[i + 1]) && short(lines[i + 1])) || (meets(lines[i - 1], lines[i]) && short(lines[i - 1])));
+}
+
 /** Checks that need no browser. */
 export function checkTimeline(tl: Timeline, watched: Watched = {}): Finding[] {
 	const out: Finding[] = [];
@@ -53,10 +64,11 @@ export function checkTimeline(tl: Timeline, watched: Watched = {}): Finding[] {
 	for (const s of tl.shots) {
 		// Lines that share the screen are read one after another.
 		let busy = 0;
-		for (const l of copyOf(s, watched)) {
+		const copy = copyOf(s, watched);
+		for (const [i, l] of copy.entries()) {
 			const text = plain(l.runs);
 			const start = Math.max(busy, l.from);
-			busy = start + readingTime(text);
+			busy = start + (card(copy, i) ? text.trim().split(/\s+/).length * 0.343 : readingTime(text));
 			const short = busy - l.to;
 			if (short > 0.05) say({ level: short > 0.6 ? 'error' : 'warning', rule: 'reading-time', shot: s.id, at: l.from, problem: `${l.what} "${text}" needs ${(busy - start).toFixed(1)} s to read but gets ${(l.to - start).toFixed(1)} s`, fix: s.type === 'ui' ? `add ${Math.ceil(short / beat)} beats: to the shot for its opening caption, else to the action whose caption it is; or use fewer words` : `add ${Math.ceil(short / beat)} beats to the shot, or use fewer words` });
 		}
@@ -128,7 +140,7 @@ async function watch(tl: Timeline, stage: Stage): Promise<{ watched: Watched; fi
 				// Slow enough to be no move, but never still: up to 4 px in a tenth of a second.
 				const slow = was ? Math.max(Math.abs(x.rect.x - was.rect.x), Math.abs(x.rect.y - was.rect.y), Math.abs(x.rect.w - was.rect.w)) : 0;
 				const creep = slow > 0.2 && slow < 4 ? (was?.creep ?? 0) + 1 : 0;
-				if (creep === 9 && x.size > 60) findings.push({ level: 'warning', rule: 'title-creeps', format, shot: s.id, at: t - 0.9, problem: `"${x.text}" keeps creeping after it has arrived`, fix: 'let it stand still until it leaves; move something else instead' });
+				if (creep === 9 && x.size > 60 && !tl.look.medium.alive) findings.push({ level: 'warning', rule: 'title-creeps', format, shot: s.id, at: t - 0.9, problem: `"${x.text}" keeps creeping after it has arrived`, fix: 'let it stand still until it leaves; move something else instead' });
 				open.set(x.text, { line, rect: x.rect, calm, creep });
 			}
 		}
@@ -211,21 +223,25 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 /**
  * Colour rules that need no browser (docs/research/colour.md, docs/research/looks.md): the palette is not the violet-and-neon
  * slop pair, ink and paper are neutral, and no custom scene draws a gradient through several hues, unless the film's look is
- * one whose films spend colour that way (a gradient field, neon light), and then only through the brand's own hues.
+ * one whose films spend colour that way (a gradient field, neon light), and then only through the brand's own hues. A film drawn,
+ * printed or built by hand has no gradients to judge. And one style must not become the only one: see `sameAgain`.
  */
 export function colourRules(p: Project): Finding[] {
 	const format = p.video.formats[0];
-	const { world } = resolveLook(p.video.style);
+	const { world: w, medium } = resolveLook(p.video.style);
+	const world = { ...w, gradients: w.gradients || medium.tones === 'own' };
 	const out: Finding[] = paletteProblems(p.brand.colours, p.brand.owned).map((x) => ({ level: x.level, rule: 'palette', format, problem: `brand.json: ${x.colour}: ${x.problem}`, fix: x.fix }));
-	if (!p.video.style.look) out.push({ level: 'warning', rule: 'no-look', format, problem: 'the film has no look, so it is made in the plain classic look', fix: 'choose one of the twelve looks for this brief (mgs looks) and set "style": {"look": "<id>"}; mix it with "mix" if you like' });
+	if (!p.video.style.look) out.push({ level: 'warning', rule: 'no-look', format, problem: 'the film has no look, so it is made in the plain classic look', fix: 'choose a look for this brief (mgs looks) and set "style": {"look": "<id>"}; mix it with "mix" if you like' });
 	const own = brandHues(p.brand.colours);
 	const scenes = join(p.dir, 'scenes');
-	if (existsSync(scenes)) for (const f of readdirSync(scenes).filter((x) => /\.(tsx|ts|jsx|js|css)$/.test(x))) {
+	if (existsSync(scenes) && medium.tones !== 'any') for (const f of readdirSync(scenes).filter((x) => /\.(tsx|ts|jsx|js|css)$/.test(x))) {
 		for (const g of hueGradients(readFileSync(join(scenes, f), 'utf8'))) {
 			if (world.gradients && g.hues.every(own)) continue;
 			out.push({ level: 'error', rule: 'gradient', format, problem: `scenes/${f}: ${g.gradient} runs through ${g.spread} degrees of hue: a multi-colour gradient${world.gradients ? ' through colours the brand does not own' : ''}`, fix: world.gradients ? 'keep the gradient to the brand\'s own colours (its primary and accent and the hues between them)' : 'a flat colour, or one hue from light to dark (mix a brand colour with c.ink or c.paper); in this look\'s films grounds are flat and colour is spent in small accents. Gradient fields belong to the gradient and neon worlds (mgs looks)' });
 		}
 	}
+	const again = sameAgain(p.dir, p.video.style.look, medium.name);
+	if (again) out.push({ level: 'warning', rule: 'same-again', format, problem: again, fix: 'if this brief calls for it, keep it; if it was only the nearest to hand, choose again (mgs looks)' });
 	return out;
 }
 
@@ -245,7 +261,9 @@ async function checkColour(tl: Timeline, stage: Stage): Promise<Finding[]> {
 	const out: Finding[] = [];
 	let flooded = 0, counted = 0;
 	const shotAt = (t: number) => tl.shots.find((s) => t >= s.start && t < s.end)?.id;
-	const { world } = tl.look;
+	// What sweeps through hues in ink, print or a lit set is dots and light, not a gradient; shiny silk is one, in the brand's own.
+	const { tones } = tl.look.medium;
+	const world = { ...tl.look.world, gradients: tl.look.world.gradients || tones === 'own' };
 	const own = brandHues(tl.brand.colours);
 	const gradients = new Map<string, number>();
 	times.forEach((t, k) => {
@@ -264,7 +282,7 @@ async function checkColour(tl: Timeline, stage: Stage): Promise<Finding[]> {
 		}
 		// A world with gradient fields may sweep through the brand's own hues, never through others.
 		const theirs = world.gradients ? hs.reduce((n, h, j) => n + (own(h) ? 0 : ws[j]), 0) / Math.max(1e-9, ws.reduce((a, b) => a + b, 0)) : 1;
-		if (hs.length > 0.2 * W * H && hueSpread(hs, ws) > COLOUR.sweep && theirs > 0.15) { const id = shotAt(t) ?? ''; if (!gradients.has(id)) gradients.set(id, t); }
+		if (tones !== 'any' && hs.length > 0.2 * W * H && hueSpread(hs, ws) > COLOUR.sweep && theirs > 0.15) { const id = shotAt(t) ?? ''; if (!gradients.has(id)) gradients.set(id, t); }
 	});
 	for (const [shot, at] of gradients) out.push({ level: 'error', rule: 'gradient', format, shot, at, problem: world.gradients ? 'a gradient through colours the brand does not own fills the frame' : 'a gradient through several colours fills the frame', fix: world.gradients ? 'keep gradients to the brand\'s own colours and the hues between them' : `a flat ground, or one hue from light to dark; the ${world.name.toLowerCase()} world has flat grounds (gradient fields belong to the gradient and neon worlds)` });
 	const share = counted ? flooded / counted : 0;
@@ -289,7 +307,7 @@ export async function check(p: Project, formats: Format[] = p.video.formats, gl:
 }
 
 /** Checks a finished file: format, length, colour tags, loudness, and flashing. */
-export async function verifyFile(path: string, tl: Timeline): Promise<Finding[]> {
+export async function verifyFile(path: string, tl: Timeline, aim = -14): Promise<Finding[]> {
 	const { format, w, h } = tl.frame;
 	const out: Finding[] = [];
 	const bad = (rule: string, problem: string) => out.push({ level: 'error', rule, format, problem, fix: 'this is an engine fault; please report it' });
@@ -303,7 +321,7 @@ export async function verifyFile(path: string, tl: Timeline): Promise<Finding[]>
 	if (!streams.some((s) => s.codec_type === 'audio')) bad('audio', 'has no sound');
 	else {
 		const { lufs, peakDb } = loudness(path);
-		if (Math.abs(lufs + 14) > 1) bad('loudness', `is ${lufs} LUFS instead of -14`);
+		if (Math.abs(lufs - aim) > 1) bad('loudness', `is ${lufs} LUFS instead of ${aim}`);
 		if (peakDb > -0.9) bad('loudness', `peaks at ${peakDb} dBTP; the limit is -1`);
 	}
 	// WCAG 2.3.1: no more than three flashes in any second. A flash is a pair of opposite brightness jumps over 10%.

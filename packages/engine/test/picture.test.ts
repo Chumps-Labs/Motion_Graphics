@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { compile, type Heard, type MusicMarks, type Told } from '@mgs/spec';
 import { random, SR, type Stereo } from '../src/sound/dsp.ts';
-import { harmony, scoreToPicture, tuned } from '../src/sound/picture.ts';
+import { harmony, paletteOf, scoreToPicture, tuned } from '../src/sound/picture.ts';
 import { convolve, octaveLevels, room } from '../src/sound/space.ts';
-import { air, strike } from '../src/sound/voices.ts';
+import { air, rub, strike } from '../src/sound/voices.ts';
 import { brandIn, video } from './helpers.ts';
 import { tempDir } from '../src/index.ts';
 
@@ -78,4 +78,32 @@ test('the room answers a click with a tail that dies away, highs first', () => {
 	const part = (a: number, b: number) => octaveLevels({ l: y.l.slice(a * SR, b * SR), r: y.r.slice(a * SR, b * SR) });
 	const [early, late] = [part(0, 0.5), part(1, 1.5)];
 	assert.ok(early[8] - early[3] > late[8] - late[3] + 6, 'the highs should have faded more than the lows');
+});
+
+test('a film sounds like what it is made of, unless it asks for something else', () => {
+	const of = (style: object, music = {}) => { const v = video({ style, music: { score: 'picture', ...music }, shots: [{ id: 'a', type: 'statement', beats: 4, lines: ['x'] }] }); const tmp = tempDir(); try { return paletteOf(compile(v, '16:9', { brand: brandIn(tmp.dir).brand, screens: {} }), v.music); } finally { void tmp.clean(); } };
+	assert.equal(of({}), 'studio');
+	assert.equal(of({ look: 'sketchbook' }), 'table');
+	assert.equal(of({ look: 'print-shop' }), 'tape');
+	assert.equal(of({ look: 'gradient-pop' }), 'glow');
+	assert.equal(of({ look: 'sketchbook' }, { palette: 'hall' }), 'hall');
+});
+
+test('a table-top set has no strings under it and a small room; worn tape loses the top, leans to the middle and hisses', () => {
+	const heard: Heard[] = [{ kind: 'strike', at: 0.5, of: 'steel', size: 0.1, force: 0.8, ring: 0.4, gain: 1, x: 0.95, z: 0 }, { kind: 'rub', at: 2, of: 'paper', rate: 120, speed: Array(120).fill(1), x: [0.5], gain: 2 }, { kind: 'strike', at: 7, of: 'steel', size: 0.1, force: 0.8, ring: 0.4, ...place }];
+	const play = (palette: 'studio' | 'table' | 'tape') => { const { v, tl } = film(heard, { energy: [[0, 2]] }); return scoreToPicture(tl, { ...v.music, palette }).out; };
+	const [studio, table, tape] = [play('studio'), play('table'), play('tape')];
+	assert.ok(level(table, 4.5, 6.5) < level(studio, 4.5, 6.5) / 20, 'between its sounds a table is quiet');
+	const top = (x: Stereo) => { const o = octaveLevels({ l: x.l.slice(2.1 * SR, 2.95 * SR), r: x.r.slice(2.1 * SR, 2.95 * SR) }); return o[9] - o[6]; };
+	assert.ok(top(tape) < top(table) - 8, `16 kHz against 2 kHz on tape ${top(tape)}, on a table ${top(table)}`);
+	const side = (x: Stereo) => level({ l: x.r, r: x.r }, 0.5, 0.7) / level({ l: x.l, r: x.l }, 0.5, 0.7);
+	assert.ok(side(tape) < side(table) / 1.5, `right over left on tape ${side(tape)}, on a table ${side(table)}`);
+	assert.ok(level(tape, 4.5, 6.5) > level(table, 4.5, 6.5), 'tape is never quite silent');
+});
+
+test('a pen scratches as fast as it is drawn, and is silent when it stops', () => {
+	const line = (v: number) => rub({ rate: 120, speed: [...Array(60).fill(v), ...Array(60).fill(0)], of: 'marker' }, random(4));
+	const [slow, fast] = [line(0.3), line(1.4)];
+	assert.ok(level(fast, 0.1, 0.4) > 1.8 * level(slow, 0.1, 0.4));
+	assert.ok(level(fast, 0.65, 0.95) < level(fast, 0.1, 0.4) / 30, 'a pen that stands still makes no sound');
 });

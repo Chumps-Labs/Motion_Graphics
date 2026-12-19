@@ -8,10 +8,10 @@
 //   4. a look: the model sees its storyboard strip and proposes changes, which the harness applies and checks
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Brand, LOOKS, parseWith, resolveLook, Screens, Shot, Video, type LookId, type Mix, type ScreenMap } from '@mgs/spec';
+import { Brand, LOOKS, MEDIA, parseWith, resolveLook, Screens, Shot, SpecError, Video, type LookId, type Mix, type ScreenMap } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 import { craftGuide } from './craft.ts';
-import { cleanMix, lookMenu, noteLook } from './looks.ts';
+import { builtInLooks, cleanMix, lookMenu, noteLook } from './looks.ts';
 import { direct } from './direct.ts';
 import { guide } from './guide.ts';
 import { storyboard } from './make.ts';
@@ -28,6 +28,8 @@ const SHOT_TYPES = (): string => Shot.options.map((o) => `- ${(o.shape.type as u
 const SHOTS: Record<string, [number, number]> = { 'one-take': [2, 4], calm: [4, 7], steady: [6, 10], brisk: [9, 14], burst: [14, 24] };
 
 export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; style?: LookId; onStage?: (name: string, line: string) => void } = {}): Promise<GuidedResult> {
+	// A look that is drawn, printed or built would come out as a flat imitation of itself: say so instead.
+	if (o.style && !builtInLooks().includes(o.style)) throw new SpecError([{ path: 'look', problem: `the ${LOOKS[o.style].name.toLowerCase()} look is ${MEDIA[LOOKS[o.style].medium].name.toLowerCase()}, which takes custom scenes; the guided plan uses only the built-in shots`, fix: `choose one of: ${builtInLooks().join(', ')}; or have the scenes written (mgs guide style)` }]);
 	const m = await modelAt(o);
 	const say = o.onStage ?? (() => {});
 	const brief = readFileSync(join(dir, 'brief.md'), 'utf8');
@@ -59,25 +61,27 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 		return output as Record<string, unknown>;
 	};
 
-	// 0. The look: the whole library, shuffled, with what was used lately. The model chooses for this brief.
-	const ids = Object.keys(LOOKS) as LookId[];
+	// 0. The look: every look the built-in shots can draw, shuffled, with what was used lately. The model chooses for this brief. Looks drawn,
+	// printed or built by hand need custom scenes, which this plan doesn't write.
+	const ids = builtInLooks();
 	let lookId: LookId;
 	let mix: Mix | undefined;
 	if (o.style) { lookId = o.style; stages.push({ name: 'style', seconds: 0, output: { look: lookId, why: 'chosen by the person' }, notes: [] }); keepLog(); }
 	else {
 		const chosen = await call('style',
 			['You are the art director of a short launch film. First you choose what it looks like: one look from the library below, taken whole or mixed with other options, the one that fits THIS product and THIS brief best. Think about what the product is, who it is for, and what it should feel like; then pick. Every look is as good as any other; they suit different films.',
-				'Answer with JSON only: {"look": "<look id>", "mix": {"world"?, "type"?, "pace"?, "cut"?, "camera"?, "texture"?} (only the dimensions you swap, or {}), "why": "<two sentences: why this look suits this brief>"}.', '', lookMenu()].join('\n'),
+				'Answer with JSON only: {"look": "<look id>", "mix": {"world"?, "type"?, "pace"?, "cut"?, "camera"?, "texture"?} (only the dimensions you swap, or {}), "why": "<two sentences: why this look suits this brief>"}.', '', lookMenu(undefined, ids)].join('\n'),
 			context, { type: 'object', properties: { look: { type: 'string', enum: ids }, mix: { type: 'object', properties: Object.fromEntries(['world', 'type', 'pace', 'cut', 'camera', 'texture'].map((k) => [k, { type: 'string' }])) }, why: { type: 'string' } }, required: ['look', 'mix', 'why'] });
 		lookId = ids.includes(chosen.look as LookId) ? chosen.look as LookId : ids[Math.floor(Math.random() * ids.length)];
 		mix = cleanMix(chosen.mix);
+		if (mix?.medium && !MEDIA[mix.medium].builtIn) { delete mix.medium; if (!Object.keys(mix).length) mix = undefined; }
 		if (lookId !== chosen.look) stages.at(-1)!.notes.push(`"${String(chosen.look)}" is no look; ${lookId} was taken`);
 	}
 	if (!o.dryRun) noteLook(lookId, mix, dir);
 	const look = resolveLook({ look: lookId, mix });
 	const def = LOOKS[lookId];
 	const lookText = [`# Your look: ${def.name}${mix ? ` (mixed: ${Object.entries(mix).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}`, '',
-		`${def.feel}. World: ${look.world.name} (${look.world.about}). Type: ${look.type.name} (${look.type.about}). Pace: ${look.pace.name} (${look.pace.about}). Cuts: ${look.cut.name} (${look.cut.about}). Camera: ${look.camera.name} (${look.camera.about}). Texture: ${look.texture.name} (${look.texture.about}).`,
+		`${def.feel}. Made of: ${look.medium.name} (${look.medium.about}; believable when: ${look.medium.tells}; fake when: ${look.medium.breaks}). World: ${look.world.name} (${look.world.about}). Type: ${look.type.name} (${look.type.about}). Pace: ${look.pace.name} (${look.pace.about}). Cuts: ${look.cut.name} (${look.cut.about}). Camera: ${look.camera.name} (${look.camera.about}). Texture: ${look.texture.name} (${look.texture.about}).`,
 		`Story shapes that suit it: ${def.arcs.join(', ')}.`].join('\n');
 
 	// 1. The treatment.

@@ -7,6 +7,38 @@ import { clamp, lerp, type Ease } from './time.ts';
 
 /** Accelerating and slowing down by a power, like GSAP's power2 (n = 3) to power4 (n = 5). */
 export const powIn = (n: number): Ease => (p) => clamp(p) ** n;
+/**
+ * A value through stops [time, value] that never halts between them: one smooth path, at rest only at its two ends, never past a stop.
+ * For a camera or a light in a long take, where easing each leg on its own would stop it at every stop.
+ */
+export function flow(t: number, stops: [at: number, value: number][]): number {
+	const n = stops.length - 1;
+	if (t <= stops[0][0]) return stops[0][1];
+	if (t >= stops[n][0]) return stops[n][1];
+	const i = stops.findLastIndex((s) => s[0] <= t);
+	const slope = (k: number) => {
+		if (k <= 0 || k >= n) return 0;
+		const [a, b, c] = [stops[k - 1], stops[k], stops[k + 1]];
+		const [d0, d1] = [(b[1] - a[1]) / (b[0] - a[0]), (c[1] - b[1]) / (c[0] - b[0])];
+		return d0 * d1 <= 0 ? 0 : (2 * d0 * d1) / (d0 + d1);
+	};
+	const [a, b] = [stops[i], stops[i + 1]];
+	const h = b[0] - a[0];
+	const p = (t - a[0]) / h;
+	const [p2, p3] = [p * p, p * p * p];
+	return (2 * p3 - 3 * p2 + 1) * a[1] + (p3 - 2 * p2 + p) * h * slope(i) + (-2 * p3 + 3 * p2) * b[1] + (p3 - p2) * h * slope(i + 1);
+}
+/** `flow` for points: `stops` are [time, x, y, ...]. */
+export const flowTo = (t: number, stops: [at: number, ...v: number[]][]): number[] => stops[0].slice(1).map((_, k) => flow(t, stops.map((s) => [s[0], s[k + 1]])));
+/** A part pulled home as by a magnet: it speeds up, touches at `at` (put the strike there) and gives by a hair. 0 to 1. */
+export const snap = (t: number, at: number, dur = 0.3): number => (t < at - dur ? 0 : t < at ? ((t - at + dur) / dur) ** 2.4 : 1 - 0.02 * Math.sin(Math.min(Math.PI, (t - at) * 24)) * Math.exp(-(t - at) * 9));
+/** A line being drawn: nearly even, soft at both ends, so things it passes on the way come as a phrase and not all at once. */
+export const stroke: Ease = (p) => { const q = clamp(p); return 0.35 * q + 0.65 * q * q * (3 - 2 * q); };
+/**
+ * Time that moves in steps, as drawn or stop-motion pictures do: 12 a second is animation "on twos", 8 "on threes". Give it to whatever is
+ * drawn or moved by hand, and the real time to the camera, if the camera is a camera.
+ */
+export const held = (t: number, fps = 12): number => Math.floor(t * fps + 1e-6) / fps;
 export const powOut = (n: number): Ease => (p) => 1 - (1 - clamp(p)) ** n;
 
 /**

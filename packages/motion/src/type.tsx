@@ -25,6 +25,27 @@ function width(text: string, font: string, weight: number, face: Face = {}): num
 	return w;
 }
 
+const wides = new Map<string, number>();
+let tape: HTMLSpanElement | undefined;
+/**
+ * The width of a line at 100 px in any style, measured as the page sets it: the width axis, optical size and spacing (in em) count, which
+ * a canvas would miss. `size = room / wide(text, style) * 100` fills a room exactly, so a giant word never runs off the frame by accident.
+ */
+export function wide(text: string, style: CSSProperties): number {
+	const key = `${text}|${JSON.stringify(style)}`;
+	let w = wides.get(key);
+	if (w === undefined) {
+		if (!tape) document.body.appendChild((tape = document.createElement('span')));
+		tape.removeAttribute('style');
+		Object.assign(tape.style, { ...style, position: 'absolute', left: '0', top: '0', visibility: 'hidden', whiteSpace: 'pre', fontSize: '100px' });
+		tape.textContent = text;
+		w = tape.getBoundingClientRect().width;
+		tape.textContent = '';
+		wides.set(key, w);
+	}
+	return w;
+}
+
 /** `glue`: no space before it, as when emphasis ends mid-word: in "is *slow*." the full stop belongs to "slow". */
 interface Word { text: string; em: boolean; glue?: boolean }
 export interface Fitted { size: number; lines: Word[][]; /** index of the source line each wrapped line came from */ from: number[]; leading: number }

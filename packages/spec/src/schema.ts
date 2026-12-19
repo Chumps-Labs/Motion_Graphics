@@ -3,7 +3,7 @@
 // those come from the brand kit, the style and the shot types. What no shot type can show goes into a `custom` shot, whose
 // picture is code in the project folder; the spec still says when it plays and what it's for.
 import { z } from 'zod';
-import { CAMERAS, CUTS, FONTS, LOOKS, PACES, TEXTURES, TYPES, WORLDS } from './looks.ts';
+import { CAMERAS, CUTS, FONTS, LOOKS, MEDIA, PACES, SOUNDS, TEXTURES, TYPES, WORLDS } from './looks.ts';
 
 export const SPEC_VERSION = 1 as const;
 
@@ -120,8 +120,9 @@ export const Video = z.strictObject({
 	formats: z.array(Format).min(1).default(['16:9']),
 	fps: z.union([z.literal(24), z.literal(30), z.literal(60)]).default(30),
 	style: z.strictObject({
-		look: z.enum(Object.keys(LOOKS) as [keyof typeof LOOKS, ...(keyof typeof LOOKS)[]]).optional().describe('the look the film is made in, from the style library (mgs looks): its world, type, pace, cuts, camera and texture. Choose for the brief; without one the film has the plain classic look'),
+		look: z.enum(Object.keys(LOOKS) as [keyof typeof LOOKS, ...(keyof typeof LOOKS)[]]).optional().describe('the look the film is made in, from the style library (mgs looks): what it is made of, its world, type, pace, cuts, camera and texture. Choose for the brief; without one the film has the plain classic look'),
 		mix: z.strictObject({
+			medium: z.enum(Object.keys(MEDIA) as [keyof typeof MEDIA, ...(keyof typeof MEDIA)[]]).optional().describe('what the film is made of; `own` is anything not in the library, drawn by the film\'s own scenes (mgs guide style)'),
 			world: z.enum(Object.keys(WORLDS) as [keyof typeof WORLDS, ...(keyof typeof WORLDS)[]]).optional(),
 			type: z.enum(Object.keys(TYPES) as [keyof typeof TYPES, ...(keyof typeof TYPES)[]]).optional(),
 			pace: z.enum(Object.keys(PACES) as [keyof typeof PACES, ...(keyof typeof PACES)[]]).optional(),
@@ -138,6 +139,7 @@ export const Video = z.strictObject({
 		seed: z.int().default(1).describe('change it for a different arrangement'),
 		track: z.string().min(1).optional().describe('a recorded track from music/manifest.json, by file name, instead of our own music'),
 		score: z.enum(['beat', 'picture']).default('beat').describe('beat: music with a steady pulse, and the film cut to it. picture: no steady beat; the score follows what moves, shines and touches on screen (serious, cinematic, precise)'),
+		palette: z.enum(SOUNDS).optional().describe('what the sound is made of, for sounds that come from the picture; the default belongs to the film\'s medium. studio: low strings, a big dark room. hall: the same strings far off, wide and airy. table: no strings, a small dry room close to the ear, for things drawn or made by hand. glow: a soft synthetic pad, bright and wide, good over a beat. tape: narrow, warm and worn, for print and retro looks'),
 		key: z.string().regex(/^[A-G][#b]? (major|minor)$/, 'like "D minor"').optional().describe('the key of a score written to picture'),
 	}).prefault({}),
 	shots: z.array(Shot).min(1).max(30),

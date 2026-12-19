@@ -60,3 +60,29 @@ test('a 3D scene draws the same frame whenever it is drawn, and its movement is 
 	assert.ok((await s.page.evaluate("document.querySelectorAll('[data-m]').length")) as number >= 1, 'the cube has a marker the checks can read');
 	assert.ok((await s.measure(0.5)) > 1, 'a turning cube counts as movement, so it gets motion blur');
 })));
+
+/** One small scene in each medium that has a kit. Software drawing is slow, so they are small. */
+const MADE: Record<string, string> = {
+	ink: `import { act, Figure, Hatch, held, POSES, scene, Sketch, Stroke, Wash, Write } from 'mgs';
+export default scene({ draw: ({ now, f }) => { const t = held(now); return <div style={{ position: 'absolute', inset: 0, background: '#fff' }}><Sketch w={f.w} h={f.h}><Wash t={t} d="M300 400h600v300h-600Z" color="#E2452F" /><Hatch t={t} d="M1200 400h200v200h-200Z" /><Stroke t={t} tool="pencil" pts={[[100, 800], [900, 790], [1700, 805]]} drawn={Math.min(1, t)} /><Figure t={t} x={960} y={790} h={380} pose={act(t, [[0, POSES.stand], [0.6, POSES.cheer]])} /></Sketch><Write t={t} text="hello there" at={0} x={960} y={100} size={110} align="center" /></div>; } });`,
+	gloss: `import { Balls, CutOut, Flare, Leak, Rush, scene, Silk, Smear, Split, wide } from 'mgs';
+const BIG = { fontFamily: 'Archivo', fontWeight: 850, fontStretch: '118%', letterSpacing: '-0.04em' };
+export default scene({ draw: ({ t, f }) => <div style={{ position: 'absolute', inset: 0 }}><Split by={6}><Smear by={10}><Silk w={f.w} h={f.h} t={t} colours={['#FF0F86', '#FF8A3D']} /></Smear><Rush by={0.1} n={3}><CutOut fill={<Balls w={f.w} h={f.h} t={t} balls={[{ x: 900, y: 500, r: 300 }]} colours={['#FF0F86']} />}><div style={{ position: 'absolute', top: 300, left: 0, width: f.w, textAlign: 'center', whiteSpace: 'pre', fontSize: (1200 / wide('SHINE', BIG)) * 100, ...BIG }} data-size={200} id="word">SHINE</div></CutOut></Rush></Split><Flare w={f.w} h={f.h} x={400 + t * 100} y={200} k={0.8} /><Leak w={f.w} h={f.h} t={t} colours={['#FF7A2F']} k={0.4} /></div> });`,
+	print: `import { bones, Dots, held, misprint, Pass, POSES, Roller, scene, Stock, taper } from 'mgs';
+export default scene({ draw: ({ now, t, f }) => { const n = Math.round(held(now) * 12); const b = bones(POSES.cheer); return <Stock w={f.w} h={f.h} seed={n % 3}><Pass ink="#FFC400" off={misprint(n, 0)} to={[0, 0.8]}><svg width={f.w} height={f.h}><circle cx={900} cy={500} r={300} /><path d={taper([900, 400], [900 + b.handR[0] * 400, 300], 30, 12)} fill="#fff" /></svg></Pass><Pass ink="#FF4B70" off={misprint(n, 1)}><Dots w={f.w} h={f.h} pitch={40} tone={(x, y) => y} /></Pass><Roller x={300 + t * 400} h={f.h} ink="#1A37B4" /></Stock>; } });`.replace('b.handR[0]', 'b.armR[2][0]'),
+	craft: `import { held, scene } from 'mgs';
+import { Cut, Flap, Letters, Made, Printed, Puff, Rod, Thread, Three, touch, View } from 'mgs/3d';
+export default scene({ draw: ({ now, t, f }) => { const n = Math.round(held(now) * 12); return <div style={{ position: 'absolute', inset: 0, background: '#223' }}><Three f={f} t={t}><View f={f} at={[0, 2, 9]} to={[0, 1, 0]} /><directionalLight position={[3, 5, 6]} intensity={2} /><mesh rotation={[-1.57, 0, 0]}><planeGeometry args={[12, 8]} /><Made of="wood" over={[12, 8]} /></mesh><Flap up={Math.min(1, t)}><Cut shape={[[-1, 0], [1, 0], [0, 1.6]]} color="#E4573D" /></Flap><Letters text="ok" size={1} each={() => touch(n, 1)} position={[2, 0.2, 0]} /><Printed lines={['paper']} w={2} h={0.6} size={0.4} position={[-2.4, 0.5, 0]} /><Puff size={0.8} seed={n} position={[-2, 1.8, 0]} /><Rod a={[2, 0, 1]} b={[2, 1, 1]} round of="clay" /><Thread through={[[-2, 2, 0], [-2, 5, 0]]} /></Three></div>; } });`,
+};
+test('a scene in every medium draws, moves, and comes back to the same picture', { timeout: 300_000 }, async () => {
+	for (const [name, code] of Object.entries(MADE)) await project({ [`${name}.tsx`]: code }, (dir) => stage(dir, name, async (s) => {
+		await s.seek(0.5);
+		const [first, as] = [await s.shoot('png'), await s.page.evaluate("mgsLooks('s')")];
+		await s.seek(1.5);
+		assert.ok(!first.equals(await s.shoot('png')), `${name}: another time, another picture`);
+		await s.seek(0.5);
+		assert.ok(first.equals(await s.shoot('png')), `${name}: the same time, the same picture`);
+		assert.equal(await s.page.evaluate("mgsLooks('s')"), as, `${name}: the checker sees the same picture too`);
+		if (name === 'gloss') assert.ok(Math.abs(((await s.page.evaluate("(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById('word')); return r.getBoundingClientRect().width; })()")) as number) - 1200) < 12, 'a word set with wide() is as wide as it was asked to be');
+	}));
+});

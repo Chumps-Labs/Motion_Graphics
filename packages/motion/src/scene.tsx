@@ -9,12 +9,16 @@ import { Base, Cursor as Pointer, Regions, tap, windowStyle, type LayerLook } fr
 import type { Heard } from './heard.ts';
 import { press, travel, type Entrance, type Stop } from './moves.ts';
 import { clamp, ease, lerp, type Ease } from './time.ts';
-import { fit, Kinetic, type Fitted, type KineticProps } from './type.tsx';
+import { fit, Kinetic, wide, type Fitted, type KineticProps } from './type.tsx';
 
 export { bezier, clamp, ease, lerp, pop, prog, type Ease } from './time.ts';
 export * from './moves.ts';
 export * from './heard.ts';
-export { contrast, fit, inks, tap, tint };
+export * from './actor.ts';
+export * from './hand.tsx';
+export * from './gloss.tsx';
+export * from './print.tsx';
+export { contrast, fit, inks, tap, tint, wide };
 export type { Brand, Frame, LayerLook, Screen };
 
 // ---------------------------------------------------------------- what a scene is
@@ -23,6 +27,8 @@ export interface Setting {
 	b: (n: number) => number;
 	/** length of the shot in seconds */
 	len: number;
+	/** where the shot begins in the film, in seconds: shots that are one take share one clock, `start + t` */
+	start: number;
 	/** the canvas: w, h, safe area, smallest legible text */
 	f: Frame;
 	/** true in 16:9 */

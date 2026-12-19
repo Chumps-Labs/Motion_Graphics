@@ -1,10 +1,10 @@
 // The style library, as a model meets it (docs/research/looks.md): the looks in a shuffled order, so the first on the list
 // doesn't win by being first; the options for mixing; and the looks used lately, so a model doesn't make every film in the
-// one it reached for last time.
+// one it reached for last time. A film that turned out well is one example, never the way films are made here.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { HOME_DIR } from '@mgs/engine';
-import { CAMERAS, CUTS, LOOKS, lookCard, mixCard, PACES, TEXTURES, TYPES, WORLDS, type LookId, type Mix } from '@mgs/spec';
+import { CAMERAS, CUTS, LOOKS, lookCard, MEDIA, mixCard, PACES, resolveLook, TEXTURES, TYPES, WORLDS, type LookId, type Mix } from '@mgs/spec';
 
 const USED = join(HOME_DIR, 'looks-used.json');
 interface Used { look: string; mix?: Mix; at: string; project?: string }
@@ -13,11 +13,20 @@ interface Used { look: string; mix?: Mix; at: string; project?: string }
 export function looksUsed(n = 6): Used[] {
 	try { return (JSON.parse(readFileSync(USED, 'utf8')) as Used[]).slice(0, n); } catch { return []; }
 }
-/** Notes a look chosen for a film. */
+/** Notes the look a film is made in: when one is chosen, and when a film is rendered, whoever made it. A film counts once, at its latest. */
 export function noteLook(look: string, mix?: Mix, project?: string): void {
-	const all = existsSync(USED) ? looksUsed(50) : [];
+	const all = (existsSync(USED) ? looksUsed(50) : []).filter((u) => !project || !u.project || resolve(u.project) !== resolve(project));
 	mkdirSync(dirname(USED), { recursive: true });
 	writeFileSync(USED, `${JSON.stringify([{ look, ...(mix && Object.keys(mix).length && { mix }), at: new Date().toISOString(), ...(project && { project }) }, ...all].slice(0, 50), null, 1)}\n`);
+}
+
+/** How many films in a row may share a look and a medium before the checks ask whether it was chosen or only habit. */
+const RUN = 2;
+/** What to say when the last films were all made as this one is, or nothing. `used` is newest first. */
+export function sameAgain(dir: string, look: LookId | undefined, medium: string, used: { look: string; mix?: Mix; project?: string }[] = looksUsed(12)): string | undefined {
+	const others = used.filter((u) => !u.project || resolve(u.project) !== resolve(dir)).slice(0, RUN);
+	const same = (u: { look: string; mix?: Mix }) => u.look === (look ?? 'classic') && (u.look in LOOKS ? resolveLook({ look: u.look as LookId, mix: u.mix }).medium.name : MEDIA.screen.name) === medium;
+	return others.length === RUN && others.every(same) ? `the last ${RUN} films were made in this look too (${look ?? 'classic'}, ${medium.toLowerCase()})` : undefined;
 }
 
 /** Every look id, shuffled. */
@@ -27,15 +36,18 @@ export function shuffledLooks(random: () => number = Math.random): LookId[] {
 	return ids;
 }
 
-/** The menu a model chooses from: every look in a shuffled order, the options for mixing, and what was used lately. */
-export function lookMenu(random?: () => number): string {
+/** The looks whose medium the built-in shots can draw. The others are made of custom scenes, so only a model that writes code can make them. */
+export const builtInLooks = (): LookId[] => (Object.keys(LOOKS) as LookId[]).filter((id) => MEDIA[LOOKS[id].medium].builtIn);
+
+/** The menu a model chooses from: every look in a shuffled order, the options for mixing, and what was used lately. With `only`, those looks. */
+export function lookMenu(random?: () => number, only?: LookId[]): string {
 	const used = looksUsed();
 	return [
 		'# The looks',
 		'',
-		'Each comes from real launch films (the ids name them). They are in no particular order: none is the default.',
+		'Each comes from real launch films (the ids name them) or from a craft with rules of its own. They are in no particular order: none is the default.',
 		'',
-		...shuffledLooks(random).map((id) => `- ${lookCard(id)}`),
+		...shuffledLooks(random).filter((id) => !only || only.includes(id)).map((id) => `- ${lookCard(id)}`),
 		'',
 		'# Mixing',
 		'',
@@ -49,7 +61,7 @@ export function lookMenu(random?: () => number): string {
 /** Whether a mix names only real options. */
 export function cleanMix(mix: unknown): Mix | undefined {
 	if (!mix || typeof mix !== 'object') return undefined;
-	const tables: Record<keyof Mix, Record<string, unknown>> = { world: WORLDS, type: TYPES, pace: PACES, cut: CUTS, camera: CAMERAS, texture: TEXTURES };
+	const tables: Record<keyof Mix, Record<string, unknown>> = { medium: MEDIA, world: WORLDS, type: TYPES, pace: PACES, cut: CUTS, camera: CAMERAS, texture: TEXTURES };
 	const out: Mix = {};
 	for (const [k, v] of Object.entries(mix as Record<string, unknown>)) {
 		if (k in tables && typeof v === 'string' && v in tables[k as keyof Mix] && v !== 'classic' && v !== 'bold-left') (out as Record<string, string>)[k] = v;
@@ -59,18 +71,20 @@ export function cleanMix(mix: unknown): Mix | undefined {
 
 /** The library as text, for `mgs looks`: every look, then every option. */
 export function looksGuide(): string {
-	const dim = (name: string, t: Record<string, { name: string; about: string; from: string[] }>) => [`## ${name}`, '', ...Object.entries(t).filter(([k]) => k !== 'classic' && k !== 'bold-left').map(([k, v]) => `- **${k}** (${v.name}): ${v.about}. From ${v.from.join(', ')}.`), ''];
+	const dim = (name: string, t: Record<string, { name: string; about: string; from: string[]; practice?: string }>) => [`## ${name}`, '', ...Object.entries(t).filter(([k]) => k !== 'classic' && k !== 'bold-left').map(([k, v]) => `- **${k}** (${v.name}): ${v.about}. From ${[...v.from, ...(v.practice ? [`the craft (${v.practice})`] : [])].join(', ')}.`), ''];
 	return [
 		'# The style library',
 		'',
 		'A film is made in one look (`style.look` in video.json), or a mix (`style.mix` swaps any dimension). The looks and their',
-		'options come from 32 craft films (docs/research/looks.md); the checks and the director hold a film to the range of the films',
-		'its look comes from. Without a look a film has the plain classic look.',
+		'options come from 32 craft films (docs/research/looks.md) and from crafts launch films rarely use (docs/research/media.md);',
+		'the checks and the director hold a film to the range of the films its look comes from. Without a look a film has the plain',
+		'classic look. None is the house style: choose for the brief. And none is the limit: for a style that is not here, take it',
+		'apart with `mgs guide style` and set `"mix": { "medium": "own" }`.',
 		'',
 		'## Looks',
 		'',
 		...(Object.keys(LOOKS) as LookId[]).map((id) => `- ${lookCard(id)}`),
 		'',
-		...dim('world', WORLDS), ...dim('type', TYPES), ...dim('pace', PACES), ...dim('cut', CUTS), ...dim('camera', CAMERAS), ...dim('texture', TEXTURES),
+		...dim('medium', MEDIA), ...dim('world', WORLDS), ...dim('type', TYPES), ...dim('pace', PACES), ...dim('cut', CUTS), ...dim('camera', CAMERAS), ...dim('texture', TEXTURES),
 	].join('\n');
 }

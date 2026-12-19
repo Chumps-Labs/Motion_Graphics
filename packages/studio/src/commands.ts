@@ -1,9 +1,10 @@
 // The commands behind the CLI, and later the MCP server, the REST API and the web app.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { ffmpeg, HOME_DIR, mix, render as renderVideo, withStage, type Gl, type RenderResult } from '@mgs/engine';
+import { aimFor, ffmpeg, HOME_DIR, mix, render as renderVideo, withStage, type Gl, type RenderResult } from '@mgs/engine';
 import { brandJsonSchema, videoJsonSchema, type Format } from '@mgs/spec';
 import { check, checkTimeline, colourRules, verifyFile, type Finding } from './check.ts';
+import { noteLook } from './looks.ts';
 import { openProject, timelineOf } from './project.ts';
 
 export interface RenderOpts { formats?: Format[]; quality?: 'draft' | 'final'; out?: string; gl?: Gl; workers?: number; cache?: boolean; force?: boolean; onProgress?: (format: Format, done: number, total: number) => void }
@@ -24,9 +25,11 @@ export async function render(path: string, o: RenderOpts = {}): Promise<RenderRe
 		const audio = await mix(tl, p.video.music, p.sounds, p.track);
 		const out = join(dir, `${slug(p.video.title)}-${format.replace(':', 'x')}${o.quality === 'draft' ? '-draft' : ''}.mp4`);
 		const r = await renderVideo({ timeline: tl, assets: p.assets, out, audio: audio.path, quality: o.quality, gl: o.gl, workers: o.workers, cache: o.cache, onProgress: (d, t) => o.onProgress?.(format, d, t) });
-		findings.push(...(await verifyFile(out, tl)));
+		findings.push(...(await verifyFile(out, tl, aimFor(p.video.music, p.track))));
 		videos.push({ ...r, format, lufs: audio.lufs });
 	}
+	// A finished film counts towards the looks used lately, whoever chose it, so the next one is chosen afresh.
+	if (o.quality !== 'draft' && p.video.style.look) noteLook(p.video.style.look, p.video.style.mix, p.dir);
 	return { findings, videos };
 }
 

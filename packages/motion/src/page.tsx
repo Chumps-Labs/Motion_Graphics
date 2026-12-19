@@ -35,7 +35,7 @@ function setting(shot: TCustom): toolkit.Setting {
 	const b = (n: number) => Math.round((shot.start + (n * 60) / tl.bpm) * tl.fps) / tl.fps - shot.start;
 	// A scene paints with the world's grounds: its paper and ink (a warm oat, a tinted navy...) and the brand's colours.
 	const g = worldGrounds(tl.brand.colours, tl.look.world);
-	return { b, len: shot.end - shot.start, f: tl.frame, wide: tl.frame.format === '16:9', brand: tl.brand, c: { ...tl.brand.colours, paper: g.paper, ink: g.ink }, screens: tl.screens };
+	return { b, len: shot.end - shot.start, start: shot.start, f: tl.frame, wide: tl.frame.format === '16:9', brand: tl.brand, c: { ...tl.brand.colours, paper: g.paper, ink: g.ink }, screens: tl.screens };
 }
 const sceneOf = (shot: TCustom) => {
 	const s = scenes[shot.scene]?.default;
@@ -210,8 +210,8 @@ function covered(el: Element, r: { x0: number; y0: number; x1: number; y1: numbe
 		return false;
 	});
 }
-/** What a shot looks like, as text. The order in which styles were set doesn't matter. */
-const looks = (shot: string) => document.querySelector(`[data-shot="${shot}"]`)!.innerHTML.replace(/style="([^"]*)"/g, (_, s: string) => s.split(/; ?/).filter(Boolean).sort().join(';'));
+/** What a shot looks like, as text. The order in which styles were set doesn't matter, nor do the names of filters and clips, which React makes up afresh. */
+const looks = (shot: string) => document.querySelector(`[data-shot="${shot}"]`)!.innerHTML.replace(/(\sid="|url\((?:&quot;)?#|href="#)[^")&]*/g, '$1').replace(/style="([^"]*)"/g, (_, s: string) => s.split(/; ?/).filter(Boolean).sort().join(';'));
 
 /** Where everything in a shot stands, to 2 px. Two moments with the same answer look the same to a viewer. */
 const stand = (shot: string) => [...document.querySelectorAll<HTMLElement>(`[data-shot="${shot}"] *`)].map((el) => {

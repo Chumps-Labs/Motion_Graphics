@@ -3,6 +3,37 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-19 — any style, not one
+
+- **The owner's word** on the launch film below: perfect, sound included. And: lock what we did into the engine, "but also make sure that ... every
+  single video that we make from here on forth using our engine does not look like this"; it should make any style, very well: drawn stick figures,
+  practical effects, shiny pink gradients, and styles nobody has named. "Do not lock yourself to the styles I reference."
+- **What was missing:** our twelve looks differed in colour, type, pace and cuts, and still had one hand: crisp shapes gliding over a flat ground. The
+  missing dimension is the **medium**: what the picture is made of, and who moves it ([research/media.md](research/media.md), with sources).
+- **The library** (`mgs looks`) has seven dimensions now, and sixteen looks. Seven media: screen, real object, liquid gloss, drawn by hand, printed,
+  made by hand, and `own`, which is open on purpose. Each says what makes it believable, what gives it away, how often a hand moves it, what draws it
+  and what it sounds like.
+- **Four kits**, so a scene can be made of something else: `hand.tsx` (lines that swell and boil, handwriting, a figure that acts; `actor.ts` is the
+  actor without the ink, for any medium), `gloss.tsx` (wet silk in the brand's colours, glossy balls, and a lens: flare, leak, split, whip, crash zoom),
+  `print.tsx` (inks that overprint and miss each other, dots, rollers) and `craft3d.tsx` (card, paper, wood, felt, clay, cotton, foil and thread under
+  one lamp and a macro lens, and any font cut out as solid letters).
+- **A sound world for each:** five palettes (studio, hall, table, glow, tape), plucked strings, drum skin, paper, clay and bubbles, and `rub`, one thing
+  drawn over another: a pen scratches as fast as you see it move. The sounds also play over a beat now. The launch film's own sound did not change
+  (0.9999 the same).
+- **`mgs guide style`:** nine questions that take any style apart into its causes, then the rules every medium shares.
+- **Proved with five films**, all outside the repo, all passing the full check. Four use the kits: a stick figure gives its product legs; three inks
+  make a diver and the press runs him into life; pink silk and words the size of the frame; a pop-up book where a paper rocket leaves on its wire.
+  The fifth was made with no kit at all, only with the nine questions, in a medium nobody asked for: embroidery. A tangle of thread is pulled straight,
+  and the name is sewn up and down from the line.
+- **Guards against one house style** ([research/looks.md](research/looks.md#keeping-it-from-narrowing-again-2026-12-19)): nothing of the praised film is a default, its look is one of sixteen, its lessons
+  are split into what holds for all films and what belongs to its look, finished renders are remembered, and a third film in a row in one look
+  and medium is questioned. Tests hold all of it.
+- **Faults found on the way, fixed:** three checks enforced one style's habits (see the same place); a finished film whose score follows the picture was
+  reported as too quiet (-16 LUFS is what we aim for there); each piece of card carried its own copy of its material, which filled the graphics
+  card until a render died.
+- **Open:** looks that are drawn, printed or built need custom scenes, so the guided plan for small models doesn't offer them yet. The film the owner
+  calls "OpenHiver" was not found; a link would help.
+
 ## 2026-12-19 — sound and picture as one
 
 - **The owner's finding** on the Chumps Motion launch film: funky where it should be serious, and its sound "feels like it's just

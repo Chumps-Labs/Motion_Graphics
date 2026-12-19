@@ -2,9 +2,9 @@
 // A scene's `sound` returns these. Give them the path, the light or the angle you draw with: the speed of the path becomes the
 // rush of air, the light opens the chord, each notch the angle passes clicks. Why each one is tied to what it is tied to, with
 // sources: docs/research/sound.md.
-import type { Heard, Matter } from '@mgs/spec';
+import type { Heard, Matter, Rub } from '@mgs/spec';
 
-export type { Heard, Matter };
+export type { Heard, Matter, Rub };
 type Place = { gain?: number; /** 0 left to 1 right */ x?: number; /** 0 near to 1 far */ z?: number };
 /** A place on screen while something moves: x and y in frame widths from the top left, z 0 near to 1 far. A number is a distance along a straight path, in frame widths. */
 export type Path = (t: number) => number | readonly [x: number, y: number, z?: number];
@@ -26,6 +26,19 @@ export function air(from: number, to: number, path: Path, o: { size?: number; ga
 	const h = 1 / 480;
 	const speed = sample(from, to, (t) => { const [a, b] = [at(Math.max(from, t - h)), at(Math.min(to, t + h))]; return Math.hypot(b[0] - a[0], b[1] - a[1], (b[2] - a[2]) * 0.8) / (Math.min(to, t + h) - Math.max(from, t - h)); });
 	return { kind: 'air', at: from, rate: RATE, speed, x: sample(from, to, (t) => o.x ?? (at(t)[3] ? at(t)[0] : 0.5)), z: sample(from, to, (t) => o.z ?? at(t)[2]), size: o.size ?? 0.4, gain: o.gain ?? 1 };
+}
+
+/** Something is drawn or dragged along `path` (the function you draw it with, or how far along it is, in frame widths): the scratch of it, at its own speed. Silent where it stops. */
+export function rub(from: number, to: number, of: Rub, path: Path, o: { gain?: number; x?: number } = {}): Heard {
+	const a = air(from, to, path, { x: o.x });
+	return { kind: 'rub', at: from, rate: RATE, of, speed: a.kind === 'air' ? a.speed : [], x: a.kind === 'air' ? a.x : [0.5], gain: o.gain ?? 1 };
+}
+
+/** When a rising `value` (0 to 1) first passes each of `n` even heights: give each one a note, and a line plays its own shape. */
+export function passes(from: number, to: number, value: (t: number) => number, n: number): [at: number, k: number][] {
+	const out: [number, number][] = [];
+	for (let t = from, k = 0; t <= to && k < n; t += 1 / 480) while (k < n && value(t) >= (k + 0.35) / n) out.push([t, k++]);
+	return out;
 }
 
 /** Light: the chord swells and brightens as `level` (0 dark to 1 full) does. `tones` picks notes of the chord by number, lowest first. */

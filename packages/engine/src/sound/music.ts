@@ -34,7 +34,7 @@ const KEYS = [50, 48, 53, 45, 52, 47]; // D, C, F, A, E, B (MIDI, around the thi
 /** How full the arrangement is under each kind of shot. */
 const ENERGY: Record<TShot['type'], number> = { custom: 3, code: 2, statement: 1, ui: 3, 'ui-layers': 4, metric: 2, clip: 3, device: 3, prop: 2, 'end-card': 0 };
 
-export interface Score { key: number; /** the root sounding at time t, MIDI */ rootAt: (t: number) => number; music: Stereo }
+export interface Score { key: number; /** the root sounding at time t, MIDI */ rootAt: (t: number) => number; /** the whole chord, MIDI, bass first; a recorded track only knows its key */ chordAt?: (t: number) => number[]; music: Stereo }
 
 export function compose(tl: Timeline, opt: Video['music']): Score {
 	const total = tl.frames / tl.fps;
@@ -178,7 +178,7 @@ export function compose(tl: Timeline, opt: Video['music']): Score {
 		out.l[i] = Math.tanh(out.l[i] * drive) * g * 0.7;
 		out.r[i] = Math.tanh(out.r[i] * drive) * g * 0.7;
 	}
-	return { key, rootAt: (t) => key + chordAt(t)[0], music: out };
+	return { key, rootAt: (t) => key + chordAt(t)[0], chordAt: (t) => chordAt(t).map((c) => key - 12 + c), music: out };
 }
 
 // ---------------------------------------------------------------- instruments

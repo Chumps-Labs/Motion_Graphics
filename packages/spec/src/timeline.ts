@@ -81,7 +81,9 @@ export interface MusicMarks {
 }
 
 /** What something on screen is made of, as the ear knows it: how the notes of its ring are spaced and how fast they die. */
-export type Matter = 'glass' | 'steel' | 'wood' | 'stone' | 'plastic' | 'felt';
+export type Matter = 'glass' | 'steel' | 'wood' | 'stone' | 'plastic' | 'felt' | 'string' | 'skin' | 'paper' | 'clay' | 'bubble';
+/** What is dragged over what: a pencil or chalk on paper, a marker, a brush, a sheet of paper, cloth. */
+export type Rub = 'pencil' | 'marker' | 'chalk' | 'brush' | 'paper' | 'cloth';
 /** Where a sound comes from: x 0 left to 1 right, z 0 near to 1 far (further is quieter, darker and more of the room). */
 interface Place { gain: number; x: number; z: number }
 /**
@@ -94,6 +96,8 @@ export type Heard =
 	| ({ kind: 'strike'; at: number; of: Matter; size: number; force: number; tone?: number; semi?: number; /** rings longer (over 1) or shorter */ ring: number } & Place)
 	/** something moves through air: speed in frame widths a second */
 	| { kind: 'air'; at: number; rate: number; speed: number[]; x: number[]; z: number[]; size: number; gain: number }
+	/** something is drawn or dragged: the scratch of it, at its own speed */
+	| { kind: 'rub'; at: number; rate: number; of: Rub; speed: number[]; x: number[]; gain: number }
 	/** light: the chord, opening and brightening as the light does (0..1) */
 	| { kind: 'glow'; at: number; rate: number; level: number[]; x: number[]; tones?: number[]; gain: number }
 	/** one held note that bends with the picture: pitch in semitones above the key; edge 0 is a pure tone, 1 is full of overtones */

@@ -8,6 +8,7 @@ import { LOOKS } from './looks.ts';
 /** The moments a film is decided at. A model planning a transition is handed the entries for `transition`, and so on. */
 export const DECISIONS = {
 	treatment: 'the film\'s intent before any shot: the feeling, the pace, what travels, the hero moment',
+	medium: 'what the picture is made of, and by what hand: a screen, a lit object, ink, print, a table-top set, or something of its own',
 	structure: 'the film\'s shape: which parts, in what order, how long each',
 	hook: 'the first two or three seconds',
 	pace: 'how long each shot is, and how the lengths vary across the film',

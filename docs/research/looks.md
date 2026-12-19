@@ -79,9 +79,9 @@ coloured ground, and the vivid share of the frame in the film's most colourful t
 
 ## 3. The style library
 
-A film picks one **look**, or builds its own by **mixing**: each look is a set of choices along six dimensions, and any
+A film picks one **look**, or builds its own by **mixing**: each look is a set of choices along seven dimensions, and any
 dimension can be swapped for another look's choice ("Gradient pop, with Serif manifesto's type, at Burst pace"). Every option
-comes from at least two of the 32 films. The library lives in `packages/spec/src/looks.ts`; `mgs looks` lists it.
+comes from at least two of the 32 films or, since 2026-12-19, from a craft studied in [media.md](media.md). The library lives in `packages/spec/src/looks.ts`; `mgs looks` lists it.
 
 ### The dimensions
 
@@ -94,7 +94,13 @@ comes from at least two of the 32 films. The library lives in `packages/spec/src
 | camera | flat push (AirPods, Notion); drift (OP-1, Nothing 1); tilted plane (Linear Agent, Kroma, Superlist, Lovable); punch-in (Lovable Growth, Pika, Arc Max) |
 | texture | clean (Notion, GPT-5, v0); grain (Arc 1.0, Keep Thinking, Oura); bloom (Framer, Kroma, Bhaskar); static (Arc Max, Pika); dots (Nothing 1, Keep Thinking); lines (Attio, Linear Releases) |
 
+The seventh dimension, the **medium**, came last and weighs most (2026-12-19). The twelve looks below differed in six ways and still had
+one hand: crisp shapes gliding over a flat ground. [media.md](media.md) says what a film can be made of (a screen, a real object, liquid
+gloss, ink, print, a table-top set, or anything of its own), and what each does to edges, timing, light and sound.
+
 ### The looks
+
+Made of a screen, unless it says otherwise.
 
 | Look | world, type, pace, cut, camera, texture | From |
 |---|---|---|
@@ -110,6 +116,12 @@ comes from at least two of the 32 films. The library lives in `packages/spec/src
 | Signal | void, dot matrix, brisk, glitch, punch, static | Nothing Phone 1, Arc Max, Pika, Linear Releases |
 | Playful | gallery, rounded, steady, on motion, punch, clean | Notion 3.0, Gemini, Lovable's cursor, MacBook Neo |
 | Burst | ink, condensed caps, burst, on motion, punch, grain | Keep Thinking, Pika, Arc 1.0, Cybercab |
+| Machined (a real object) | void, quiet, one take, on motion, drift, bloom | iPhone 17 Pro, Linear Agent, Linear Releases, Nothing 3 |
+| Sketchbook (drawn by hand) | gallery, handwritten, one take, in place, drift, clean | Notion 3.0, and drawn animation |
+| Handmade (a table-top set) | warm, cut letters, calm, on motion, drift, grain | MacBook Neo, and stop-motion |
+| Print shop (printed) | paper stock, condensed caps, steady, in place, flat, grain | risograph and screen print |
+
+Gradient pop is made of liquid gloss; Hardware night and Warm material of real objects.
 
 ### What changed in the harness
 
@@ -125,3 +137,20 @@ comes from at least two of the 32 films. The library lives in `packages/spec/src
   used listed so they are not repeated without a reason. A through-line is one option among several, not a requirement.
 - The engine draws each option: ten fonts, nine worlds, ten type treatments with the typewriter and in-place swaps, six cuts,
   four cameras and six textures.
+
+### Keeping it from narrowing again (2026-12-19)
+
+The second Chumps Motion launch film (serious, metallic, one take in the dark) went down very well with the owner, who asked for its lessons to
+be kept and its look not to spread: "make sure that every single video that we make from here on forth does not look like this". Averaging was the
+first way to end up with one style; praising one film is the second. So:
+
+- **What made it good is for every film; what it looked like is one look.** A reason for every element, one idea driving picture and sound, and sound
+  from the function that draws are in the codex for all looks. The one take, the object and the light along an edge belong to Machined and Hardware
+  night only (`looks` on the entry).
+- **Nothing from it is a default.** A film that asks for nothing gets the plain look, a beat, and no palette of its own. A test holds that.
+- **The checks ask what a film is made of.** Three rules were one style's habits in disguise: a halftone sunset was called a gradient, a sentence
+  across one-word cards was too fast to read, and a drawing that is redrawn was called unrepeatable. What still holds for every film: words can be
+  read, stand out and stay in the frame, nothing flashes, and a moment is drawn the same way twice.
+- **The library remembers what was made.** Every finished render counts towards the looks used lately, whoever chose it. Two films in a row in one
+  look and medium bring up a question (`same-again`): chosen for this brief, or only nearest to hand?
+- **The library is not the limit.** `"medium": "own"` with `mgs guide style` is the way to a style nobody has put in yet.

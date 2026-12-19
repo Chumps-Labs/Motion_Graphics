@@ -5,7 +5,7 @@ import type { Cue, CueKind, Timeline, Video } from '@mgs/spec';
 import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
 import { add, filter, hit, limit, midi, noise, random, readWav, reverb, shape, silence, SR, writeWav, type Stereo } from './dsp.ts';
 import { bell, compose } from './music.ts';
-import { scoreToPicture } from './picture.ts';
+import { overBeat, scoreToPicture, paletteOf } from './picture.ts';
 import { envelope, loadRecording, pitched, type Recording, type SoundFile } from './recordings.ts';
 import { trackBed, type Track } from './track.ts';
 
@@ -141,16 +141,19 @@ export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 
 export interface MixResult { path: string; lufs: number; peakDb: number }
 
+/** How loud a film is made, in LUFS: -14 as the platforms play it, or -16 when its score follows the picture, so its big moments keep their size. */
+export const aimFor = (music: Video['music'], track?: unknown): -14 | -16 => (music.score === 'picture' && !track ? -16 : -14);
+
 /** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7); a score written to picture sits at -16, so its big moments keep their size. Cached by content. */
 export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
 	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
-	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
+	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, paletteOf(tl, music), tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {
 		mkdirSync(dir, { recursive: true });
 		const total = tl.frames / tl.fps;
-		const aim = music.score === 'picture' && !track ? -16 : -14;
+		const aim = aimFor(music, track);
 		const out = aim === -16 ? scoreToPicture(tl, music).out : await overTrack(tl, music, total, sounds, track);
 		limit(out, 0.89);
 		const raw = join(dir, `${id}.raw.wav`);
@@ -184,6 +187,14 @@ async function overTrack(tl: Timeline, music: Video['music'], total: number, sou
 	const own = await Promise.all(sounds.map(loadRecording));
 	const score = track ? await trackBed(tl, track) : compose(tl, music);
 	const out = silence(total);
+	if (tl.heard.length) {
+		// Sounds the picture makes can ride on a beat too: in tune with it, and it stops for their big moments.
+		const chord = score.chordAt ?? ((t: number) => [score.rootAt(t) - 12, score.rootAt(t) - 5, score.rootAt(t)]);
+		const bar = 240 / tl.bpm;
+		const turns = Array.from({ length: Math.ceil(total / bar) }, (_, i) => i * bar).filter((t, i) => i === 0 || chord(t + 0.01).join() !== chord(t - 0.01).join());
+		const made = overBeat(tl, score.music, { key: score.key - 12, at: chord, turns }, music);
+		add(out, made, 0, 1);
+	}
 	add(out, score.music, 0, 0.8);
 	const rnd = random(music.seed + 101);
 	const count: Partial<Record<CueKind, number>> = {};

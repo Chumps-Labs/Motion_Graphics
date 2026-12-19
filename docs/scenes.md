@@ -31,12 +31,98 @@ export default scene({
 
 ## Start with the story
 
-1. **Choose the look first** (`mgs looks`): twelve looks from 32 craft films, or your own mix. Choose for the brief, not the
-   look you used last; a scene is written in the film's look (its grounds, type, pace and cuts).
+1. **Choose the look first** (`mgs looks`): what the film is made of, and how it is dressed. Take one, mix your own, or make a style that
+   isn't there ([Any style](#any-style)). Choose for the brief, not the look you used last, however well that film went.
 2. **Find the through-line, of the kind the brief suits:** a thing that travels and changes, one sentence split across cards,
    a repeated word, a character who opens and closes it, one continuous camera, or a rhythm that builds into silence.
 3. **Take the rhythm from the product.** If it does eight checks, give each one a beat.
 4. **Write it down first:** one row per shot, with what the viewer sees and what it turns into.
+
+## Any style
+
+The looks are starting points. A film can be made in any style, also one nobody has put in the library, as long as you know what
+it is made of. Never begin with the look of the last film, however well it went: take what made it work, not how it looked.
+
+**Take a style apart.** Answer these nine before you draw anything, in `treatment.md`. Answer from how the thing is really made
+(look it up: how a riso prints, how a puppet is moved), not from how a filter imitates it.
+
+1. **What is it made of?** Thread, light in glass tubes, wet paint, pixels, cut paper.
+2. **What does its edge look like, close up?** Fuzzy, pressed, bevelled, stepped, bleeding. The edge gives a fake away first.
+3. **What hand moves it, and how often?** A computer, 30 times a second. A drawing hand, 12. A press, 10. A puppet, 12, under a smooth camera.
+4. **What lights it?** Nothing (ink), a lamp, itself, the studio. Where is the shadow?
+5. **What does the camera do?** Locked, held by a person, on a rail, a macro lens, none at all.
+6. **How is type made in it?** Stitched, written, cut out, printed, lit. Never a font laid over the top.
+7. **Which few colours can it have?** The inks, the threads, the glazes there are. Then which of them are the brand's.
+8. **What does it sound like** when it is touched, moved, put down? Make the film's sounds from that, in a room of its size.
+9. **What would someone who makes it laugh at?** Leave exactly that out.
+
+Then **find the idea only this medium can have**: a print that means nothing until the third ink; a drawing that draws its own legs. If the
+film would be the same in another medium, the medium is only a costume.
+
+**Start from the nearest look** and swap what differs: `"style": { "look": "sketchbook", "mix": { "medium": "own", "type": "cut-out" } }`. With
+`"medium": "own"` the checks judge only what holds in every style: words can be read, stand out and stay in the frame, nothing flashes, and a
+moment is drawn the same way twice.
+
+**Rules every medium shares in a scene:**
+
+- What a hand moves or draws gets stepped time from **`held(now)`** (12 a second; `held(now, 8)` for slower). `now` holds still inside a frame, so
+  motion blur never mixes two drawings. The camera gets plain `t`.
+- Nothing a hand made is ever quite still: redraw it, nudge it, let the lamp breathe. A little.
+- Draw it, don't filter it. Build the thing from its parts (stitches, dots, tubes) and light each part.
+
+**Tools that exist.** Use them, mix them, or write your own next to them in the project:
+
+### Drawn by hand (`mgs`)
+
+```tsx
+draw: ({ now, f }) => { const t = held(now); return (
+  <Sketch w={f.w} h={f.h}>
+    <Wash t={t} d="M300 400h600v300h-600Z" color="#E2452F" />
+    <Stroke t={t} tool="marker" pts={[[280, 760], [960, 752], [1640, 764]]} drawn={prog(t, 0, 0.8, stroke)} />
+    <Figure t={t} x={960} y={750} h={420} pose={act(t, [[0, POSES.stand], [1, POSES.think], [2.2, POSES.cheer]])} paper="#fff" />
+  </Sketch>); }
+```
+
+- **Lines:** `Stroke` (tools `pen`, `marker`, `pencil`, `chalk`, `brush`; a path `d` or points `pts`; `drawn` 0 to 1 draws it on), `Wash` (colour that never
+  quite fits its line), `Hatch` (shading), `box`, `circle`, `curve`, `walk` (points along a path).
+- **Writing:** `Write` writes a line as you watch; `penAlong` is the pen's way, for `rub`.
+- **Acting:** `Figure` takes a `Pose`: hands, feet and hips in heights of the figure, and a face. `act` goes from pose to pose with a gather, an
+  overshoot and a settle; `step` walks or runs (`footfalls` gives the moments its feet land); `reach` puts a hand on something, `handAt` says where it is.
+- **`bones(pose)`** gives the joints without the drawing, so the same actor can be flat ink (`taper` makes limbs with flesh on them), cut paper or clay.
+
+### Liquid gloss and the lens (`mgs`)
+
+- **Shine:** `Silk` (folds of wet colour from up to four brand colours), `Balls` (glossy, in and out of focus), `CutOut` (letters made of whatever you put
+  behind them), `Shader` (your own fragment shader, in step with the film).
+- **Lens:** `Flare`, `Leak`, `Split` (colour fringes), `Smear` (a whip), `Rush` (a crash zoom), `handheld`. Each takes one strength: drive it from the hit.
+- **`wide(text, style)`** measures type as the page sets it: `size = 1700 / wide(text, style) * 100` fills the frame and never runs off it.
+
+### Printed (`mgs`)
+
+```tsx
+<Stock w={f.w} h={f.h} seed={n}>
+  <Pass ink="#FFC400" off={misprint(n, 0)}><svg>{/* black prints, white is knocked out */}</svg></Pass>
+  <Pass ink="#FF4B70" off={misprint(n, 1)}><Dots w={f.w} h={f.h} angle={22} tone={(x, y) => y} /></Pass>
+</Stock>
+```
+
+- Inks multiply: plan the overlaps, and knock light inks out from under a colour that must stay clean. `to` inks a pass from one side to the other, and
+  `Roller` is what does it. A new `seed` and `misprint` for each print, 12 a second, makes it printed animation.
+
+### Made by hand on a table (`mgs/3d`)
+
+- **Stuff:** `Made of="paper | card | wood | felt | cloth | clay | cotton | foil"` goes inside a `<mesh>` in place of a material. One unit is a few centimetres.
+- **Shapes:** `Cut` (an outline or SVG path as card, its edge paler than its face), `Letters` (any font cut out, each letter hung or thrown by `each`), `Printed`
+  (words on a card), `Rod` (sticks, tubes, limbs), `Thread`, `Puff` (cotton wool), `Flap` (a hinge: pop-ups, doors).
+- **The set:** `Lamp` (one warm bulb with a soft shadow), `Macro` (a shallow lens, last in `<Three>`), `touch` and `flicker` (what a hand and a lamp do between
+  photographs). Stars are small `meshBasicMaterial` discs on dark paper: holes with a lamp behind them.
+
+### How each one sounds
+
+With `"score": "picture"` a film is played on what belongs to its medium (`music.palette` overrides it): `studio` (low strings, a big room), `hall` (far and wide), `glow`
+(a bright pad, good over a beat), `table` (no strings, small and dry), `tape` (narrow, warm, worn). Two sounds were made for these media: `strike` also takes
+`string` (plucked), `skin` (a drum), `paper`, `clay` and `bubble`, and **`rub(from, to, 'marker', path)`** is one thing drawn over another (`pencil`, `marker`,
+`chalk`, `brush`, `paper`, `cloth`): as loud and bright as it is fast, so a pen scratches exactly when you see it move.
 
 ## Craft rules
 
@@ -87,17 +173,16 @@ but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover
 
 - **`draw` depends only on the time it's given.** Frames are drawn in any order, by several browsers at once. Clocks, random
   numbers, timers and the network throw an error. For fixed variety use `rand(n)`.
-- **Use `now`, not `t`, for things that change without moving**, like digits. Otherwise motion blur mixes two numbers.
+- **Use `now`, not `t`, for things that change without moving**, like digits, and for anything stepped (`held(now)`). Otherwise motion blur mixes
+  two numbers, or two drawings.
 - **Imports:** `mgs`, `react` (no state, no effects) and files in the project folder. SVG, PNG and JPG files can be imported too.
 - **No markers needed.** The engine finds everything that moves and adds motion blur. The checker finds every text.
 - **Text that's part of a picture** (a mock file, a chart label) goes into `<Scenery>`, so the reading checks skip it.
 - **Marks inside a word take `currentColor`.** To see what lies behind the letters, the check makes `color` transparent; a caret,
   an icon or a pair of eyes standing in for letters vanishes with them only if its fill or background is `currentColor` (set
   its colour with `color`). Anything else in the word's box counts as background.
-- **Measure text in the page, not on a canvas.** A canvas can't set a variable font's axes, so `measureText` is wrong for
-  Fraunces at its optical sizes (opsz 36 runs about a tenth wider than the canvas measures) and for any
-  `fontVariationSettings`. Measure a hidden span with the same style, once per text and size: the fonts are loaded before
-  the first frame.
+- **Measure text in the page, not on a canvas:** `wide(text, style)`. A canvas can't set a variable font's axes, so `measureText` is wrong for
+  Fraunces at its optical sizes (opsz 36 runs about a tenth wider than the canvas measures) and for any `fontVariationSettings`.
 
 ## What `draw` gets
 
@@ -279,7 +364,8 @@ export default scene({
 });
 ```
 
-- **Materials:** glass, steel, wood, stone, plastic, felt (a soft hammer on a string). Choose three or four for the film. `size` 0 (a bead)
+- **Materials:** glass, steel, wood, stone, plastic, felt (a soft hammer on a string), string (plucked), skin (a drum), paper, clay, bubble. Choose three
+  or four for the film, the ones its picture is made of; `rub` draws one over another. `size` 0 (a bead)
   to 1 (a door) sets the pitch; `tone` counts up the chord from there; `semi` asks for an exact note above the key.
 - **`x`** is 0 left to 1 right, **`z`** 0 near to 1 far: far things are quieter, darker and more of the room.
 - **`chords`** are semitones above the key, bass first. Turn them where the story turns, and come home once, on the peak.

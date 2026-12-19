@@ -2,8 +2,8 @@
 // models, not samples, so every one follows its cause exactly: a material is the spacing and the damping of its ring (Klatzky,
 // Pai & Krotkov 2000), air is speed over size (the Strouhal relation), light is how many overtones a chord shows (bright sounds
 // go with bright things: Spence 2011). Sources: docs/research/sound.md.
-import type { Heard, Matter } from '@mgs/spec';
-import { filter, midi, noise, saw, shape, silence, SR, type Stereo } from './dsp.ts';
+import type { Heard, Matter, Rub } from '@mgs/spec';
+import { filter, hit as swell, midi, noise, saw, shape, silence, SR, type Stereo } from './dsp.ts';
 
 type Rnd = () => number;
 type Of<K extends Heard['kind']> = Extract<Heard, { kind: K }>;
@@ -17,18 +17,25 @@ export const reader = (v: number[], rate: number) => (t: number) => {
 
 // ---------------------------------------------------------------- touch
 interface Ring { /** where its partials sit, against the lowest */ at: number[]; level: number[]; /** damping that grows with pitch, and damping that doesn't: together they are how the ear knows the material */ loss: number; floor: number; /** how hard its surface is: the sharper the contact, the brighter */ hard: number; /** partials in pairs that beat, as in anything round that isn't perfect */ split: number }
-const RINGS: Record<Matter, Ring> = {
+/** Things that have no ring of their own to speak of: a slap, a squash, a drop. */
+type Dull = 'paper' | 'clay' | 'bubble';
+const RINGS: Record<Exclude<Matter, Dull>, Ring> = {
 	glass: { at: [1, 2.32, 4.25, 6.63, 9.38, 12.2], level: [1, 0.5, 0.34, 0.2, 0.12, 0.07], loss: 0.0007, floor: 1.0, hard: 1, split: 0.0005 },
 	steel: { at: [1, 2.756, 5.404, 8.933, 13.34, 18.64], level: [1, 0.62, 0.42, 0.26, 0.15, 0.08], loss: 0.00026, floor: 0.6, hard: 1.15, split: 0.0003 },
 	wood: { at: [1, 3.93, 9.24, 15.6], level: [1, 0.34, 0.14, 0.06], loss: 0.012, floor: 8, hard: 0.5, split: 0 },
 	stone: { at: [1, 1.74, 2.61, 3.9, 5.2, 7.1], level: [1, 0.7, 0.55, 0.4, 0.28, 0.18], loss: 0.016, floor: 15, hard: 0.9, split: 0 },
 	plastic: { at: [1, 2.1, 3.4, 5.1, 7.7], level: [1, 0.6, 0.4, 0.25, 0.15], loss: 0.034, floor: 30, hard: 0.75, split: 0 },
+	// A finger plucks a short nylon string, a little off its end: warm, quick to die.
+	string: { at: Array.from({ length: 12 }, (_, i) => (i + 1) * Math.sqrt(1 + 0.00025 * (i + 1) ** 2)), level: Array.from({ length: 12 }, (_, i) => Math.abs(Math.sin((i + 1) * Math.PI * 0.23)) / (i + 1) ** 1.15), loss: 0.0042, floor: 3.4, hard: 0.42, split: 0 },
+	// A hand drum: a skin's own spacing, gone at once.
+	skin: { at: [1, 1.593, 2.135, 2.295, 2.653, 2.917, 3.5], level: [1, 0.55, 0.42, 0.3, 0.25, 0.2, 0.12], loss: 0.017, floor: 9, hard: 0.3, split: 0 },
 	// A felt hammer on a string: partials a little wider than whole numbers, a soft start, a long end.
 	felt: { at: Array.from({ length: 14 }, (_, i) => (i + 1) * Math.sqrt(1 + 0.0004 * (i + 1) ** 2)), level: Array.from({ length: 14 }, (_, i) => (i + 1) ** -1.25 * (i % 7 === 6 ? 0.3 : 1)), loss: 0.0007, floor: 0.8, hard: 0.16, split: 0.0002 },
 };
 
 /** Two things touch; this one rings at `hz`. Peak level follows the force. */
 export function strike(hz: number, o: { of: Matter; size: number; force: number; ring: number }, rnd: Rnd): Stereo {
+	if (o.of === 'paper' || o.of === 'clay' || o.of === 'bubble') return dull(hz, { ...o, of: o.of }, rnd);
 	const m = RINGS[o.of];
 	const force = Math.max(0.02, Math.min(1, o.force));
 	const bright = m.hard * (600 + 9500 * force ** 1.25) * (1 - 0.45 * o.size);
@@ -78,6 +85,70 @@ export function strike(hz: number, o: { of: Matter; size: number; force: number;
 	for (let i = 0; i < x.l.length; i++) peak = Math.max(peak, Math.abs(x.l[i]), Math.abs(x.r[i]));
 	const g = (0.42 * (0.12 + 0.88 * force ** 1.4)) / peak;
 	for (let i = 0; i < x.l.length; i++) { x.l[i] *= g; x.r[i] *= g; }
+	return x;
+}
+
+/** A card slapped on a table, a lump of clay set down, a drop: short, with next to no ring. */
+function dull(hz: number, o: { of: Dull; size: number; force: number; ring: number }, rnd: Rnd): Stereo {
+	const force = Math.max(0.05, Math.min(1, o.force));
+	const x = silence(o.of === 'paper' ? 0.34 : 0.5);
+	const n = x.l.length;
+	if (o.of === 'paper') for (const c of [x.l, x.r]) {
+		const body = shape(filter(noise(0.34, rnd), 'band', 700 + 2600 * (1 - o.size), 0.8), swell(0.0006, 0.008 + 0.03 * o.size * o.ring));
+		const edge = shape(filter(noise(0.34, rnd), 'high', 3800), swell(0.0004, 0.005));
+		const air = shape(filter(noise(0.34, rnd), 'low', 240 + 500 * (1 - o.size)), swell(0.002, 0.03 + 0.03 * o.size)); // the air pushed out from under it
+		for (let i = 0; i < n; i++) c[i] = body[i] + edge[i] * 0.5 * force + air[i] * 1.6 * o.size;
+		for (let k = 0; k < 5; k++) { const at = Math.round((0.012 + rnd() * 0.07) * SR); for (let i = 0; i < 90; i++) c[at + i] += (rnd() - 0.5) * 0.5 * Math.exp(-i / 18) * (1 - k * 0.15); }
+	}
+	if (o.of === 'clay') {
+		let ph = 0;
+		const f = Math.min(240, Math.max(60, hz / 2));
+		const wet = [filter(noise(0.5, rnd), 'band', (t) => 260 + 900 * t / 0.12, 1.4), filter(noise(0.5, rnd), 'low', 420)];
+		for (let i = 0; i < n; i++) { const t = i / SR; ph += (f * (1 + 0.5 * Math.exp(-t / 0.02))) / SR; const v = Math.sin(2 * Math.PI * ph) * Math.min(1, t / 0.004) * Math.exp(-t / (0.05 + 0.05 * o.size)) + wet[1][i] * 0.9 * Math.exp(-t / 0.022) + wet[0][i] * 0.5 * Math.max(0, Math.sin(Math.min(1, t / 0.13) * Math.PI)) * force; x.l[i] = v; x.r[i] = v; }
+	}
+	if (o.of === 'bubble') {
+		let ph = 0;
+		for (let i = 0; i < n; i++) { const t = i / SR; ph += (hz * (1 + 0.6 * (1 - Math.exp(-t / 0.03)))) / SR; const v = (Math.sin(2 * Math.PI * ph) + 0.15 * Math.sin(4 * Math.PI * ph)) * Math.min(1, t / 0.005) * Math.exp(-t / (0.045 * o.ring + 0.02)); x.l[i] = v; x.r[i] = v; }
+	}
+	let peak = 1e-9;
+	for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(x.l[i]), Math.abs(x.r[i]));
+	const g = (0.42 * (0.12 + 0.88 * force ** 1.4)) / peak;
+	for (let i = 0; i < n; i++) { const end = Math.min(1, (n - i) / 400); x.l[i] *= g * end; x.r[i] *= g * end; }
+	return x;
+}
+
+// ---------------------------------------------------------------- friction
+interface Tooth { /** where its hiss sits when slow and when fast, Hz */ low: number; high: number; q: number; /** how rough: 0 smooth, 1 all grains */ rough: number; /** grains a second at walking pace */ grains: number; squeak?: number; level: number }
+const TEETH: Record<Rub, Tooth> = {
+	pencil: { low: 1700, high: 4200, q: 0.9, rough: 0.75, grains: 1500, level: 1 },
+	marker: { low: 900, high: 1900, q: 1.1, rough: 0.35, grains: 700, squeak: 1750, level: 0.9 },
+	chalk: { low: 2200, high: 3600, q: 1.2, rough: 0.95, grains: 420, level: 1.1 },
+	brush: { low: 420, high: 1300, q: 0.7, rough: 0.25, grains: 260, level: 0.8 },
+	paper: { low: 900, high: 3000, q: 0.6, rough: 0.5, grains: 300, level: 1 },
+	cloth: { low: 260, high: 900, q: 0.6, rough: 0.3, grains: 160, level: 0.9 },
+};
+/** Something dragged over something: the tooth of the surface catches as often as the hand is fast. */
+export function rub(o: { of: Rub; speed: number[]; rate: number }, rnd: Rnd): Stereo {
+	const m = TEETH[o.of];
+	const sec = o.speed.length / o.rate;
+	const v = reader(o.speed, o.rate);
+	const pace = (t: number) => Math.min(1.4, v(t) / 1.1);
+	const hiss = (w: number) => filter(filter(noise(sec, rnd), 'band', (t) => (m.low + (m.high - m.low) * Math.min(1, pace(t))) * w, m.q), 'high', 180);
+	const [a, b] = [hiss(1), hiss(1.06)];
+	const x = silence(sec);
+	let [tick, grain, want, loud, ph] = [0, 0.5, 0.5, 0, 0];
+	for (let i = 0; i < a.length && i < x.l.length; i++) {
+		const t = i / SR;
+		if (i % 64 === 0) loud = pace(t) ** 0.8;
+		tick += (m.grains * (0.25 + pace(t))) / SR;
+		if (tick >= 1) { tick -= 1; want = rnd() ** 2.2 * 2.4; }
+		grain += (want - grain) * 0.09;
+		const g = loud * (1 - m.rough + m.rough * grain) * Math.min(1, t / 0.008, (sec - t) / 0.02) * 0.17 * m.level; // a scratch is far quieter than a note
+		let s = 0;
+		if (m.squeak && loud > 0.55) { ph += (m.squeak * (1 + 0.16 * (loud - 0.55) + 0.004 * grain)) / SR; s = Math.sin(2 * Math.PI * ph) * 0.05 * (loud - 0.55) ** 1.5; }
+		x.l[i] = a[i] * g + s;
+		x.r[i] = (a[i] * 0.6 + b[i] * 0.5) * g + s;
+	}
 	return x;
 }
 

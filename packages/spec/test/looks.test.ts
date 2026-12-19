@@ -1,23 +1,27 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { brandHues, CAMERAS, chromaOf, compile, CUTS, LOOKS, PACES, parseWith, resolveLook, TEXTURES, TYPES, Video, WORLDS, worldGrounds, type LookId } from '../src/index.ts';
+import { brandHues, CAMERAS, chromaOf, compile, CUTS, LOOKS, MEDIA, PACES, parseWith, resolveLook, TEXTURES, TYPES, Video, WORLDS, worldGrounds, type LookId, type Practice } from '../src/index.ts';
 
 const sheet = (film: string) => new URL(`../../../docs/research/sheets/${film}.md`, import.meta.url);
 
-test('every look and every option comes from real films in the research, at least two each', () => {
-	for (const [k, t] of Object.entries({ ...WORLDS, ...TYPES, ...PACES, ...CUTS, ...CAMERAS, ...TEXTURES })) {
+/** A craft from outside launch films counts as studied when its chapter says where it was learnt. */
+const studied = (p?: Practice) => { const chapter = readFileSync(new URL('../../../docs/research/media.md', import.meta.url), 'utf8').split(/^## /m).find((c) => c.toLowerCase().startsWith(`${p}\n`)); return !!chapter && (p === 'own' || (chapter.match(/\]\(https?:/g) ?? []).length >= 2); };
+
+test('every look and every option comes from real films in the research, at least two each, or from a craft we studied', () => {
+	for (const [k, t] of Object.entries({ ...MEDIA, ...WORLDS, ...TYPES, ...PACES, ...CUTS, ...CAMERAS, ...TEXTURES }) as [string, { from: string[]; practice?: Practice }][]) {
 		if (k === 'classic' || k === 'bold-left') continue;
-		assert.ok(t.from.length >= 2, `${k} comes from ${t.from.length} film`);
+		assert.ok(t.from.length >= 2 || studied(t.practice), `${k} comes from ${t.from.length} film and no studied craft`);
 		for (const f of t.from) assert.ok(existsSync(sheet(f)), `${k}: no research sheet for ${f}`);
 	}
-	for (const [id, l] of Object.entries(LOOKS)) {
-		assert.ok(l.from.length >= 3, `${id} comes from ${l.from.length} films`);
+	for (const [id, l] of Object.entries(LOOKS) as [string, { from: { film: string }[]; practice?: Practice }][]) {
+		assert.ok(l.from.length >= 3 || studied(l.practice), `${id} comes from ${l.from.length} films and no studied craft`);
 		for (const f of l.from) assert.ok(existsSync(sheet(f.film)), `${id}: no research sheet for ${f.film}`);
 	}
-	// Twelve looks that differ: no two share every dimension.
-	const keys = Object.values(LOOKS).map((l) => [l.world, l.type, l.pace, l.cut, l.camera, l.texture].join('|'));
+	// Looks that differ: no two share every dimension, and they are not all made of the same thing.
+	const keys = Object.values(LOOKS).map((l) => [l.medium, l.world, l.type, l.pace, l.cut, l.camera, l.texture].join('|'));
 	assert.equal(new Set(keys).size, keys.length);
+	assert.ok(new Set(Object.values(LOOKS).map((l) => l.medium)).size >= 6, 'the looks are made of at least six different things');
 	const films = new Set(Object.values(LOOKS).flatMap((l) => l.from.map((f) => f.film)));
 	assert.ok(films.size >= 28, `the looks draw on ${films.size} of the 32 films`);
 });
@@ -40,6 +44,25 @@ test('a film picks a look, mixes it, or keeps the classic look; the look reaches
 	const dip = compile(parseWith(Video, { ...video, style: { look: 'manifesto' } }), '16:9', { brand, screens: {} });
 	assert.equal(dip.shots[0].backdrop, 'ink', 'the manifesto world is ink');
 	assert.equal(dip.shots[1].transition.kind, 'dip', 'a change of ground is a chapter: the dip look dips there');
+});
+
+test('no look is the house style: a film that asks for nothing gets nothing of the films that went well', () => {
+	const plain = resolveLook({});
+	assert.equal(plain.ids.medium, 'screen');
+	const video = parseWith(Video, { spec: 1, title: 'T', shots: [{ id: 'a', type: 'statement', beats: 4, lines: ['One'] }] });
+	assert.equal(video.music.score, 'beat', 'a score written to picture is a choice');
+	assert.equal(video.music.palette, undefined, 'the sound belongs to what the film is made of');
+	assert.equal(video.style.look, undefined);
+	// The look of the launch film the owner liked is one among many, and shares its medium with others.
+	assert.ok(Object.keys(LOOKS).length >= 16 && LOOKS.machined.medium === 'object' && LOOKS['warm-material'].medium === 'object');
+});
+
+test('what a film is made of can be swapped, or be something the library has never heard of', () => {
+	assert.equal(resolveLook({ look: 'playful', mix: { medium: 'ink' } }).medium.hand, 12);
+	const own = resolveLook({ look: 'sketchbook', mix: { medium: 'own' } });
+	assert.equal(own.medium.tones, 'any', 'the checks judge no style they do not know');
+	assert.ok(!own.medium.builtIn, 'its own scenes draw it');
+	for (const [id, m] of Object.entries(MEDIA)) assert.ok(m.tells.length > 20 && m.breaks.length > 20 && m.heard.length > 10, `${id} says what makes it believable, what breaks it and how it sounds`);
 });
 
 test('each world paints its own grounds; gradients are allowed only through the brand\'s own hues', () => {

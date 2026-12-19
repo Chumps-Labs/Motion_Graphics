@@ -2,13 +2,13 @@
 // command list, the file reference from the schemas' own descriptions, and the craft, 3D and scene chapters from docs/scenes.md.
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { Brand, Prop, PROP_KINDS, PropMaterial, Screens, Shot, Video } from '@mgs/spec';
+import { Brand, LOOKS, MEDIA, Prop, PROP_KINDS, PropMaterial, Screens, Shot, Video } from '@mgs/spec';
 import { COMMANDS } from './api.ts';
 import { templates } from './props.ts';
 import { craftGuide } from './craft.ts';
 import { looksGuide } from './looks.ts';
 
-export const TOPICS = ['spec', 'looks', '3d', 'scenes', 'assets', 'props', 'craft', 'checks', 'all'] as const;
+export const TOPICS = ['spec', 'looks', 'style', '3d', 'scenes', 'assets', 'props', 'craft', 'checks', 'all'] as const;
 export type Topic = (typeof TOPICS)[number];
 
 // ---------------------------------------------------------------- from the schemas
@@ -128,7 +128,7 @@ function chapters(...headings: string[]): string {
 
 // ---------------------------------------------------------------- written here
 const CHECKS: [rule: string, means: string][] = [
-	['reading-time', 'a line is not on screen long enough to read (about 0.34 s a word, after it lands): add beats, or use fewer words'],
+	['reading-time', 'a line is not on screen long enough to read (about 0.34 s a word, after it lands; a sentence across one-word cards needs just that): add beats, or use fewer words'],
 	['contrast', 'type does not stand out from what is behind it (3:1 at least): change the backdrop or the colour'],
 	['safe-area', 'type runs into the edges, or in 9:16 into the apps\' buttons: move it or use fewer words'],
 	['text-size', 'type is smaller than the format\'s minimum: fewer words, so it can be larger'],
@@ -145,9 +145,10 @@ const CHECKS: [rule: string, means: string][] = [
 	['sound-missing', 'a recording that sounds/manifest.json names is not there'],
 	['mostly-3d', 'built-in 3D shots fill over half the film: keep 3D for the hero moments'],
 	['clutter', 'too much on screen at once'],
-	['no-look', 'the film has no look and is made in the plain classic look: choose one of the twelve for the brief (`mgs looks`)'],
+	['no-look', 'the film has no look and is made in the plain classic look: choose one for the brief (`mgs looks`)'],
+	['same-again', 'the last two films were made in this look and medium too: keep it only if this brief calls for it'],
 	['colour-flood', 'vivid colour fills the frame for more of the film than the look\'s world allows (a gallery 10%, colour blocks 60%, a gradient field 75%)'],
-	['gradient', 'a gradient runs through hues the brand doesn\'t own; gradient fields belong only to the gradient and neon worlds, in the brand\'s own colours'],
+	['gradient', 'a gradient runs through hues the brand doesn\'t own; gradient fields belong only to the gradient and neon worlds and liquid gloss, in the brand\'s own colours (a film drawn, printed or built by hand has none to judge)'],
 	['palette', 'the brand\'s colours are a slop palette (electric violet with neon) or its ink and paper are colours: in every look'],
 ];
 
@@ -168,9 +169,9 @@ function overview(): string {
 		'   `mgs brand <project>` checks that the colours stand apart.',
 		'4. The product\'s screens: `mgs capture <url> <project>` for a public page, or an HTML page in the project with named',
 		'   regions (see `mgs guide spec`). `mgs inspect <project>` lists the region names a shot can use.',
-		'5. Choose the look: `mgs looks` lists twelve looks from 32 craft films (a white gallery, night UI, neon edge, gradient pop,',
-		'   colour block, serif manifesto, type essay, hardware night, warm material, signal, playful, burst) and the options to mix',
-		'   your own. Choose for this brief, not the one you used last: `"style": {"look": "<id>"}`, with `"mix"` to swap any part.',
+		`5. Choose what the film is made of and how it looks: \`mgs looks\` lists ${Object.keys(LOOKS).length} looks (${Object.values(LOOKS).map((l) => l.name.toLowerCase()).join(', ')})`,
+		'   and the options to mix your own. Choose for this brief, not the one you used last: `"style": {"look": "<id>"}`, with `"mix"` to',
+		'   swap any part. A style that is not there can be made too: `mgs guide style` takes any style apart.',
 		'6. Write `video.json`: the story first, then a shot type for each beat of it. `mgs guide spec` has every type with an',
 		'   example; `mgs guide 3d` says when to use 3D. A picture no shot type can make is a `custom` shot (`mgs guide scenes`).',
 		'   At each decision, ask what top editors do in your look: `mgs craft transition --look <id>` (or pace, entrance, camera).',
@@ -199,7 +200,8 @@ function overview(): string {
 		'',
 		'## More',
 		'',
-		'`mgs guide spec` (the files, every shot type), `mgs guide looks` (the style library), `mgs guide 3d` (when and how to use 3D), `mgs guide scenes` (custom shots',
+		'`mgs guide spec` (the files, every shot type), `mgs guide looks` (the style library), `mgs guide style` (any other style, and the tools',
+		'for drawn, printed, glossy and handmade films), `mgs guide 3d` (when and how to use 3D), `mgs guide scenes` (custom shots',
 		'in code), `mgs guide assets` (free models, HDRIs, materials, icons, fonts and shaders from the internet), `mgs guide props`',
 		'(making 3D objects of your own), `mgs guide craft`',
 		'(what makes it look made by a studio), `mgs guide checks` (what each check means), `mgs guide all`.',
@@ -223,12 +225,13 @@ export function guide(topic?: Topic): string {
 		case undefined: return overview();
 		case 'spec': return spec();
 		case 'looks': return looksGuide();
+		case 'style': return [chapters('Any style'), '', '### The media in the library', '', ...Object.entries(MEDIA).map(([id, m]) => `- **${id}** (${m.name}): ${m.about}. Believable when: ${m.tells}. Fake when: ${m.breaks}. Heard in: ${m.heard}. ${m.builtIn ? 'The built-in shots can draw it.' : 'Made of custom scenes.'}`)].join('\n');
 		case '3d': return chapters('2D or 3D', '3D');
 		case 'assets': return chapters('The asset library');
 		case 'props': return props();
 		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Colour', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
 		case 'craft': return ['# The craft: what top editors and motion designers do, and why', '', 'Each entry is one decision: when it applies, what top artists do, why, the numbers, and the mistake to avoid. `mgs craft <decision>` gives only the entries for one decision.', '', craftGuide()].join('\n');
 		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
-		case 'all': return [overview(), spec(), guide('looks'), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
+		case 'all': return [overview(), spec(), guide('looks'), guide('style'), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
 	}
 }

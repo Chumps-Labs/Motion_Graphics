@@ -31,6 +31,9 @@ const FONT_LIST: { family: string; weight: string; file: string; style?: 'italic
 	{ family: 'Doto', weight: '100 900', file: '@fontsource-variable/doto/files/doto-latin-wght-normal.woff2' },
 	{ family: 'Nunito', weight: '200 1000', file: '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2' },
 	{ family: 'Space Grotesk', weight: '300 700', file: '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2' },
+	// Two hands: a marker whose letters can bounce (axes BNCE, INFM), and a quick pen.
+	{ family: 'Shantell Sans', weight: '300 800', file: '@fontsource-variable/shantell-sans/files/shantell-sans-latin-full-normal.woff2' },
+	{ family: 'Caveat', weight: '400 700', file: '@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2' },
 	{ family: 'Unbounded', weight: '200 900', file: '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2' },
 ];
 export const FONT_FILES = FONT_LIST.map((f, i) => ({ ...f, key: `font-${i}.woff2`, path: require.resolve(f.file) }));

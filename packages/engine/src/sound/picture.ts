@@ -2,10 +2,10 @@
 // harmony that turns where the story turns, over low strings that only fill the room. Films that work this way (Nothing, Linear,
 // Raycast, the MacBook Neo film) have no steady pulse, a wide range from quiet to loud, few low hits and a breath before the big
 // ones: docs/research/sound.md has the measurements this follows.
-import type { Cue, Heard, Timeline, Video } from '@mgs/spec';
+import type { Cue, Heard, SoundPalette, Timeline, Video } from '@mgs/spec';
 import { add, filter, filterStereo, hit as swell, midi, random, silence, SR, type Stereo } from './dsp.ts';
 import { balance, convolve, room } from './space.ts';
-import { air, glow, hit, reader, strike, strings, tone } from './voices.ts';
+import { air, glow, hit, reader, rub, strike, strings, tone } from './voices.ts';
 
 const NOTES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 /** The middle of the nine films scored to picture: how loud each octave is against the whole mix, in dB (31.5 Hz to 16 kHz). */
@@ -86,19 +86,26 @@ function place(dst: Stereo, src: Stereo, at: number, gain: (t: number) => number
 
 export interface Stems { near: Stereo; bed: Stereo; hits: Stereo; low: Stereo; room: Stereo }
 
-/** The whole sound of a film: score and effects are one thing here. Returns the mix, and its parts for anyone who wants to look. */
-export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Stereo; stems: Stems; key: number } {
-	const total = tl.frames / tl.fps;
-	const tail = 0.4;
-	const sound: Heard[] = [...tl.heard, ...(tl.cues as Cue[]).flatMap(fromCue)].sort((a, b) => a.at - b.at);
-	const H = harmony(tl, music);
-	const new_ = () => silence(total + tail);
-	const [near, bed, hits, low, send] = [new_(), new_(), new_(), new_(), new_()];
-	const N = near.l.length;
-	const distance = (z: number) => 1 / (1 + 1.7 * Math.max(0, z));
+/** What a score is made of and where it is played. The voices come from the picture; this is everything around them. */
+interface Palette { /** what fills the room under the sounds */ bed: 'strings' | 'pad' | 'none'; /** how long the room rings, s, and how much of it is heard */ room: number; wet: number; /** the tonal balance to lean towards, octave by octave; none leaves it alone */ tone?: number[]; /** narrow, unsteady and hissing, as a worn tape */ worn?: boolean }
+/** The palette a film is played on: the one it asks for, or the one that belongs to what it is made of. */
+export const paletteOf = (tl: Pick<Timeline, 'look'>, music: Video['music']): SoundPalette => music.palette ?? tl.look?.medium.sound ?? 'studio';
+export const PALETTES: Record<SoundPalette, Palette> = {
+	studio: { bed: 'strings', room: 2.9, wet: 0.9, tone: TONE_OF_FILMS },
+	hall: { bed: 'strings', room: 4.6, wet: 1.3, tone: TONE_OF_FILMS.map((v, i) => v + [-3, -2, -1, 0, 0, 1, 2, 2, 2, 2][i]) },
+	table: { bed: 'none', room: 0.45, wet: 0.55 },
+	glow: { bed: 'pad', room: 1.8, wet: 0.8, tone: TONE_OF_FILMS.map((v, i) => v + [0, 1, 0, -2, -1, 1, 3, 5, 6, 7][i]) },
+	tape: { bed: 'none', room: 0.8, wet: 0.5, worn: true },
+};
 
+const distance = (z: number) => 1 / (1 + 1.7 * Math.max(0, z));
+interface Parts { near: Stereo; bed: Stereo; hits: Stereo; low: Stereo; send: Stereo }
+/** Plays every sound the picture makes, each where it is on screen, tuned to the chord that sounds. */
+export function voices(sound: Heard[], H: Harmony, length: number, seed: number): Parts {
+	const part = () => silence(length);
+	const [near, bed, hits, low, send] = [part(), part(), part(), part(), part()];
 	for (const [i, h] of sound.entries()) {
-		const rnd = random(music.seed * 101 + i * 7919 + 5); // each sound its own chance, so editing one leaves the rest alone
+		const rnd = random(seed * 101 + i * 7919 + 5); // each sound its own chance, so editing one leaves the rest alone
 		const chord = H.at(h.at + 0.02);
 		if (h.kind === 'strike') {
 			const note = h.semi !== undefined ? H.key + h.semi : tuned(chord, h.size, h.tone);
@@ -111,6 +118,10 @@ export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Ster
 			const [px, pz] = [reader(h.x, h.rate), reader(h.z, h.rate)];
 			place(near, x, h.at, (t) => h.gain * 0.8 * distance(pz(t)), px);
 			place(send, x, h.at, (t) => h.gain * (0.12 + 0.25 * pz(t)), () => 0.5);
+		} else if (h.kind === 'rub') {
+			const x = rub(h, rnd);
+			place(near, x, h.at, () => h.gain, reader(h.x, h.rate));
+			place(send, x, h.at, () => h.gain * 0.12, () => 0.5);
 		} else if (h.kind === 'glow') {
 			// Light stays on through a change of harmony: the notes hand over, they don't restart.
 			const end = h.at + h.level.length / h.rate;
@@ -143,8 +154,53 @@ export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Ster
 			add(low, s.low, h.at, g * (0.4 + 0.5 * h.weight));
 		}
 	}
+	return { near, bed, hits, low, send };
+}
 
-	// ---- the bed: low strings, as full as each moment asks for
+/** Where everything stops before a big moment, gives way after it, and is silent because a scene said so: three gains over time. */
+export function breaths(tl: Timeline, sound: Heard[], N: number): { gate: Float32Array; duck: Float32Array; silent: Float32Array } {
+	const [gate, duck, silent] = [new Float32Array(N).fill(1), new Float32Array(N).fill(1), new Float32Array(N).fill(1)];
+	const hold = (g: Float32Array, from: number, to: number, floor: number, out: number) => {
+		const [a, b] = [Math.round((from - out) * SR), Math.round(to * SR)];
+		for (let i = Math.max(0, a); i < Math.min(N, b); i++) g[i] = Math.min(g[i], Math.max(floor, 1 - (1 - floor) * Math.min(1, (i - a) / (out * SR))));
+	};
+	for (const h of sound) if (h.kind === 'hit' && h.lands !== false) {
+		if (h.breath > 0.01) hold(gate, h.at - h.breath, h.at, 0.015, 0.05);
+		const o = Math.round(h.at * SR);
+		const dip = swell(0.004, 0.45);
+		for (let i = 0; i < 2 * SR && o + i < N; i++) if (o + i >= 0) duck[o + i] = Math.min(duck[o + i], 1 - 0.55 * h.weight * dip(i / SR));
+	}
+	for (const s of tl.shots) for (const [from, to] of (s.type === 'custom' && s.music.hush) || []) hold(silent, s.start + from, s.start + to, 0, 0.03);
+	return { gate, duck, silent };
+}
+
+/** The sounds the picture makes, over music with a beat: tuned to it, in a room of their own, and it stops for their big moments. `music` is changed in place. */
+export function overBeat(tl: Timeline, music: Stereo, H: Harmony, o: Video['music']): Stereo {
+	const N = music.l.length;
+	const p = voices(tl.heard, H, N / SR, o.seed);
+	const pal = PALETTES[paletteOf(tl, o)];
+	const wet = convolve(filterStereo(p.send, 'high', 180), room(Math.min(1.6, pal.room)));
+	const { gate, duck, silent } = breaths(tl, tl.heard, N);
+	const out: Stereo = { l: new Float32Array(N), r: new Float32Array(N) };
+	for (const c of ['l', 'r'] as const) for (let i = 0; i < N; i++) {
+		music[c][i] *= gate[i] * duck[i] * silent[i];
+		out[c][i] = (p.near[c][i] + p.bed[c][i] * 0.8 + p.low[c][i] + wet[c][i] * pal.wet * 0.7) * gate[i] + p.hits[c][i];
+	}
+	return out;
+}
+
+/** The whole sound of a film: score and effects are one thing here. Returns the mix, and its parts for anyone who wants to look. */
+export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Stereo; stems: Stems; key: number } {
+	const total = tl.frames / tl.fps;
+	const tail = 0.4;
+	const pal = PALETTES[paletteOf(tl, music)];
+	const sound: Heard[] = [...tl.heard, ...(tl.cues as Cue[]).flatMap(fromCue)].sort((a, b) => a.at - b.at);
+	const H = harmony(tl, music);
+	const new_ = () => silence(total + tail);
+	const { near, bed, hits, low, send } = voices(sound, H, total + tail, music.seed);
+	const N = near.l.length;
+
+	// ---- the bed, if this palette has one, as full as each moment asks for
 	const energy = (t: number) => {
 		const s = tl.shots.findLast((v) => t >= v.start - 1e-6) ?? tl.shots[0];
 		if (s.type === 'custom') return s.music.energy?.findLast(([at]) => t >= s.start + at - 1e-6)?.[1] ?? 1;
@@ -164,11 +220,12 @@ export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Ster
 	const level = reader(Array.from(open), 100);
 	const edges = [...new Set([0, ...H.turns.filter((t) => t > 0.2 && t < total - 0.2)]), total + tail];
 	const rnd = random(music.seed * 77 + 1);
-	for (let k = 0; k + 1 < edges.length; k++) {
+	for (let k = 0; k + 1 < edges.length && pal.bed !== 'none'; k++) {
 		const [a, b] = [Math.max(0, edges[k] - 0.25), Math.min(total + tail, edges[k + 1] + 0.7)];
 		if (![...Array(20)].some((_, i) => level(a + ((b - a) * i) / 19) > 0.01)) continue;
 		const chord = H.at(edges[k] + 0.01);
-		const x = strings(chord.slice(0, 5), b - a, (t) => level(a + t) * Math.min(1, k ? t / 0.6 : 1, k + 2 < edges.length ? (b - a - t) / 0.9 : 1), rnd);
+		const swelling = (t: number) => Math.max(0, level(a + t) * Math.min(1, k ? t / 0.6 : 1, k + 2 < edges.length ? (b - a - t) / 0.9 : 1));
+		const x = pal.bed === 'strings' ? strings(chord.slice(0, 5), b - a, swelling, rnd) : glow({ rate: 60, level: Array.from({ length: Math.max(2, Math.round((b - a) * 60)) }, (_, i) => 0.62 * swelling(i / 60)) }, chord.slice(0, 5).map((n) => midi(n < 47 ? n + 12 : n)), rnd);
 		add(bed, x, a, 1);
 		add(send, x, a, 0.5);
 		// the bass under them, felt more than heard
@@ -178,29 +235,17 @@ export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Ster
 	}
 
 	// ---- one room, and the breath before each big moment: everything stops, the room too
-	const wet = convolve(filterStereo(send, 'high', 150), room(2.9));
-	const gate = new Float32Array(N).fill(1);
-	const duck = new Float32Array(N).fill(1);
-	const silent = new Float32Array(N).fill(1);
-	const hold = (gate: Float32Array, from: number, to: number, floor: number, out: number) => {
-		const [a, b] = [Math.round((from - out) * SR), Math.round(to * SR)];
-		for (let i = Math.max(0, a); i < Math.min(N, b); i++) gate[i] = Math.min(gate[i], Math.max(floor, 1 - (1 - floor) * Math.min(1, (i - a) / (out * SR))));
-	};
-	for (const h of sound) if (h.kind === 'hit') {
-		if (h.lands === false) continue;
-		if (h.breath > 0.01) hold(gate, h.at - h.breath, h.at, 0.015, 0.05);
-		const o = Math.round(h.at * SR);
-		const dip = swell(0.004, 0.45);
-		for (let i = 0; i < 2 * SR && o + i < N; i++) if (o + i >= 0) duck[o + i] = Math.min(duck[o + i], 1 - 0.55 * h.weight * dip(i / SR));
-	}
-	for (const s of tl.shots) for (const [from, to] of (s.type === 'custom' && s.music.hush) || []) hold(silent, s.start + from, s.start + to, 0, 0.03);
+	const wet = convolve(filterStereo(send, 'high', 150), room(pal.room));
+	const { gate, duck, silent } = breaths(tl, sound, N);
 	// A breath stops everything but what gathers; a silence the scene asked for stops that too.
 	for (const b of [near, bed, low, wet, hits]) for (let i = 0; i < N; i++) { const g = silent[i] * (b === hits ? 1 : gate[i]) * (b === bed ? duck[i] : 1); b.l[i] *= g; b.r[i] *= g; }
 
 	let out = new_();
-	for (const [b, g] of [[near, 1], [bed, 1], [hits, 1], [low, 1], [wet, 0.9]] as [Stereo, number][]) add(out, b, 0, g);
+	for (const [b, g] of [[near, 1], [bed, 1], [hits, 1], [low, 1], [wet, pal.wet]] as [Stereo, number][]) add(out, b, 0, g);
 	// ---- the master: the balance of the films it follows, a firm centre for the lows, and a clean end
-	out = balance(filterStereo(out, 'high', 26), TONE_OF_FILMS, 4);
+	out = filterStereo(out, 'high', 26);
+	if (pal.tone) out = balance(out, pal.tone, 4);
+	if (pal.worn) out = worn(out, random(music.seed + 9));
 	const side = Float32Array.from(out.l, (v, i) => (v - out.r[i]) / 2);
 	const wide = filter(side, 'high', 130);
 	let peak = 1e-9;
@@ -214,4 +259,18 @@ export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Ster
 	}
 	const cut = (x: Stereo): Stereo => ({ l: x.l.slice(0, Math.ceil(total * SR)), r: x.r.slice(0, Math.ceil(total * SR)) });
 	return { out: cut(out), stems: { near, bed, hits, low, room: wet }, key: H.key };
+}
+
+/** An old tape: it runs a little unsteadily, keeps only the middle, leans to mono, and hisses. */
+function worn(x: Stereo, rnd: () => number): Stereo {
+	const N = x.l.length;
+	const [a, b, c] = [rnd() * 6, rnd() * 6, rnd() * 6];
+	const sway = (t: number) => 0.0042 + 0.0016 * Math.sin(2 * Math.PI * 0.55 * t + a) + 0.0007 * Math.sin(2 * Math.PI * 1.7 * t + b) + 0.00009 * Math.sin(2 * Math.PI * 8.3 * t + c);
+	const read = (y: Float32Array) => Float32Array.from({ length: N }, (_, i) => { const p = i - sway(i / SR) * SR; const k = Math.floor(p); return k < 0 ? 0 : y[k] + ((y[k + 1] ?? 0) - y[k]) * (p - k); });
+	const y = filterStereo(filterStereo({ l: read(x.l), r: read(x.r) }, 'low', 7200, 0.6), 'high', 95, 0.6);
+	let peak = 1e-9;
+	for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(y.l[i]), Math.abs(y.r[i]));
+	const hiss = filter(Float32Array.from({ length: N }, () => rnd() * 2 - 1), 'high', 2400);
+	for (let i = 0; i < N; i++) { const m = (y.l[i] + y.r[i]) / 2; for (const s of ['l', 'r'] as const) y[s][i] = Math.tanh(((m * 0.55 + y[s][i] * 0.45) / peak) * 1.7) * 0.6 * peak + hiss[i] * 0.0011 * peak; }
+	return y;
 }

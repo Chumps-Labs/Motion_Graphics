@@ -355,11 +355,11 @@ COMMANDS.push(
 		},
 	}),
 	command({
-		name: 'looks', summary: 'the style library: twelve looks from 32 craft films, and the options to mix your own (world, type, pace, cut, camera, texture)',
+		name: 'looks', summary: 'the style library: the looks, and the options to mix your own (medium, world, type, pace, cut, camera, texture)',
 		input: z.strictObject({}),
 		run: async () => {
 			const used = looksUsed();
-			const text = [looksGuide(), '', used.length ? `Used lately: ${used.map((u) => u.look).join(', ')}. Choose for the brief, not by habit.` : '', 'Set it in video.json: "style": {"look": "<id>"}; mix with "mix": {"type": "serif", "pace": "burst"}.'].filter(Boolean).join('\n');
+			const text = [looksGuide(), '', used.length ? `Used lately: ${used.map((u) => u.look).join(', ')}. Choose for the brief, not by habit.` : '', 'Set it in video.json: "style": {"look": "<id>"}; mix with "mix": {"type": "serif", "pace": "burst"}. For a style that is not here: mgs guide style.'].filter(Boolean).join('\n');
 			return { data: { looks: LOOKS, used }, text, code: 0 };
 		},
 	}),

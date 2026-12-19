@@ -71,6 +71,9 @@ importers:
       '@fontsource-variable/archivo':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/caveat':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/doto':
         specifier: ^5.3.1
         version: 5.3.1
@@ -87,6 +90,9 @@ importers:
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource-variable/nunito':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/shantell-sans':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/space-grotesk':
@@ -334,6 +340,9 @@ packages:
   '@fontsource-variable/archivo@5.3.1':
     resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
 
+  '@fontsource-variable/caveat@5.3.1':
+    resolution: {integrity: sha512-8fgFbsdZ9haWtTiHyBpojgjfTp+fKiy6zJYS7dLCFS9eY5gm+qbmBk/+u4V0OhfXHR3mokwuyOq5NLqG88rVHA==}
+
   '@fontsource-variable/doto@5.3.1':
     resolution: {integrity: sha512-fmmf2LUvvSi1iyvhQ0GLLj5JEiCcZj8A7DdSFKeLfpkYvMwaxATZP9hlQwhfgRet282l8wilLyoQO2QJf80hJw==}
 
@@ -351,6 +360,9 @@ packages:
 
   '@fontsource-variable/nunito@5.3.1':
     resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+
+  '@fontsource-variable/shantell-sans@5.3.1':
+    resolution: {integrity: sha512-Ex9nuKuoMfckWivJBjgZZHFg+EcFx5NlbWmhvFRGv4JCmggI2s5NpG+yDrrb5Xo1cNytY472zU8d0brZl0ZY8w==}
 
   '@fontsource-variable/space-grotesk@5.3.1':
     resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
@@ -1354,6 +1366,8 @@ snapshots:
 
   '@fontsource-variable/archivo@5.3.1': {}
 
+  '@fontsource-variable/caveat@5.3.1': {}
+
   '@fontsource-variable/doto@5.3.1': {}
 
   '@fontsource-variable/fraunces@5.3.2': {}
@@ -1365,6 +1379,8 @@ snapshots:
   '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
   '@fontsource-variable/nunito@5.3.1': {}
+
+  '@fontsource-variable/shantell-sans@5.3.1': {}
 
   '@fontsource-variable/space-grotesk@5.3.1': {}
 
