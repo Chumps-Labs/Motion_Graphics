@@ -70,7 +70,7 @@ export function checkTimeline(tl: Timeline, watched: Watched = {}): Finding[] {
 			const start = Math.max(busy, l.from);
 			busy = start + (card(copy, i) ? text.trim().split(/\s+/).length * 0.343 : readingTime(text));
 			const short = busy - l.to;
-			if (short > 0.05) say({ level: short > 0.6 ? 'error' : 'warning', rule: 'reading-time', shot: s.id, at: l.from, problem: `${l.what} "${text}" needs ${(busy - start).toFixed(1)} s to read but gets ${(l.to - start).toFixed(1)} s`, fix: s.type === 'ui' ? `add ${Math.ceil(short / beat)} beats: to the shot for its opening caption, else to the action whose caption it is; or use fewer words` : `add ${Math.ceil(short / beat)} beats to the shot, or use fewer words` });
+			if (short > 0.05) say({ level: short > 0.6 ? 'error' : 'warning', rule: 'reading-time', shot: s.id, at: l.from, problem: `${l.what} "${text}" needs ${(Math.ceil((busy - start) * 10) / 10).toFixed(1)} s to read but gets ${(Math.floor((l.to - start) * 10) / 10).toFixed(1)} s`, fix: s.type === 'ui' ? `add ${Math.ceil(short / beat)} beats: to the shot for its opening caption, else to the action whose caption it is; or use fewer words` : `add ${Math.ceil(short / beat)} beats to the shot, or use fewer words` });
 		}
 		if (['ui', 'metric', 'end-card'].includes(s.type) && s.start > 0 && Math.abs(s.start / beat / 4 - Math.round(s.start / beat / 4)) > 0.02) {
 			say({ level: 'warning', rule: 'downbeat', shot: s.id, at: s.start, problem: 'this reveal starts off the downbeat', fix: 'make the beats of the shots before it add up to a multiple of 4' });

@@ -52,7 +52,7 @@ export interface Scene {
 	/** sounds, on the same times the picture uses */
 	cues?: (s: Setting) => Cue[];
 	/** sounds made from the picture's own motion (strike, air, glow, tone, notches, hit), for a score written to picture */
-	sound?: (s: Setting) => (Heard | Heard[])[];
+	sound?: (s: Setting) => (Heard | null | false | undefined | (Heard | null | false | undefined)[])[];
 	/** what the music does under this shot */
 	music?: (s: Setting) => MusicMarks;
 	/** 'engine' to have the engine carry the scene's content across its cuts (it moves everything, ground included); by default a scene moves its own, with leave and arrive */
@@ -60,7 +60,7 @@ export interface Scene {
 }
 /** Declares a scene; use it as the file's default export. */
 export const scene = (s: Scene): Scene => s;
-export const tell = (s: Scene, x: Setting): Told => ({ cues: s.cues?.(x) ?? [], music: s.music?.(x) ?? {}, ...(s.sound && { heard: s.sound(x).flat() }) });
+export const tell = (s: Scene, x: Setting): Told => ({ cues: s.cues?.(x) ?? [], music: s.music?.(x) ?? {}, ...(s.sound && { heard: s.sound(x).flat().filter((h) => !!h) }) });
 
 // ---------------------------------------------------------------- time
 /** A value that moves through stops, [time, value], easing between each pair. */

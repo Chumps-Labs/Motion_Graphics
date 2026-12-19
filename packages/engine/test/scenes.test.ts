@@ -28,6 +28,11 @@ test('a scene runs in the page: it tells its sounds, and its movement is measure
 	assert.ok(Math.abs((await s.measure(0.5)) - 20) < 0.5, '600 px a second is 20 px a frame');
 })));
 
+test('an empty place in the list of sounds is no sound, as in a list of elements', () => project({ 'gaps.tsx': "import { Fill, scene, strike } from 'mgs';\nexport default scene({ sound: ({ len }) => [strike(0.5, 'wood'), len > 99 && strike(1, 'wood'), [0, 1].map((i) => (i ? strike(1.5, 'glass') : null))], draw: ({ c }) => <Fill color={c.ink} /> });\n" }, (dir) => stage(dir, 'gaps', async (s) => {
+	const told = (await s.page.evaluate('mgsTell()')) as Record<string, Told>;
+	assert.deepEqual(told.s.heard!.map((h) => h.at), [0.5, 1.5]);
+})));
+
 test('a scene can only import the toolkit and its own project, and the error says where', () => project({ 'bad.tsx': "import { readFileSync } from 'node:fs';\nexport default readFileSync;\n", 'up.tsx': "import x from '../../secret.ts';\nexport default x;\n" }, async (dir) => {
 	for (const name of ['bad', 'up']) await assert.rejects(buildScenes(dir, [name]), (e: unknown) => e instanceof SpecError && e.problems[0].path.startsWith(`scenes/${name}.tsx:1:`) && /can't import/.test(e.problems[0].problem));
 	await assert.rejects(buildScenes(dir, ['gone']), /not found/);
