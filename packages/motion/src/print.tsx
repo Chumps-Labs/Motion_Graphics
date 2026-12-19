@@ -58,8 +58,8 @@ export function Pass({ ink, children, off = [0, 0, 0], to, seed = 1, worn = 1, s
 	);
 }
 
-/** A tone as dots, the size of each from `tone` (0 paper to 1 solid) at its place (0..1, 0..1). `angle` differs for each ink, or the dots clash. Black, for a `Pass`. */
-export function Dots({ w, h, tone, pitch = 13, angle = 45, style }: { w: number; h: number; tone: (x: number, y: number) => number; pitch?: number; angle?: number; style?: CSSProperties }) {
+/** A tone as dots, the size of each from `tone` (0 paper to 1 solid) at its place. The place is given as parts of the layer, from 0 to 1 across and down, never in px: a sky that is gone two thirds down is `(_x, y) => 0.8 * clamp(1 - y / 0.66)`. `angle` differs for each ink, or the dots clash. Black, for a `Pass`. */
+export function Dots({ w, h, tone, pitch = 13, angle = 45, style }: { w: number; h: number; tone: (/** 0 left, 1 right */ x: number, /** 0 top, 1 bottom */ y: number) => number; pitch?: number; angle?: number; style?: CSSProperties }) {
 	const ref = useRef<HTMLCanvasElement>(null);
 	useLayoutEffect(() => {
 		const g = ref.current!.getContext('2d')!;
