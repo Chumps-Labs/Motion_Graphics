@@ -37,7 +37,7 @@ function copyOf(s: TShot, watched: Watched): Line[] {
 }
 
 /** Seconds needed to read text (craft T-5), after a short entrance. A bare number or a time is taken in at a glance. */
-export const readingTime = (text: string) => /^[\d\s.,:%$€£+-]+([ap]m)?$/.test(text) ? 0.5 : Math.max(0.83, text.trim().split(/\s+/).length * 0.343, text.length / 20) + 0.2;
+export const readingTime = (text: string) => /^\s*\p{L}\s*$/u.test(text) ? 0.1 /* one letter of a word that builds itself is seen, not read */ : /^[\d\s.,:%$€£+-]+([ap]m)?$/.test(text) ? 0.5 : Math.max(0.83, text.trim().split(/\s+/).length * 0.343, text.length / 20) + 0.2;
 
 /**
  * Whether a text is one card of a sentence that runs across cards: a word or two, replaced by the next card or replacing the last. The eye

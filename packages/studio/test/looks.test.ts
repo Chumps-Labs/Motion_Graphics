@@ -73,6 +73,14 @@ test('any style can be made: the guide says how, and says what no plan without s
 	await assert.rejects(guidedPlan('nowhere', { style: 'sketchbook' }), /takes custom scenes/, 'it says so, rather than faking it');
 });
 
+test('a word that builds itself letter by letter is not six texts to read', () => {
+	const tl = compile(parseWith(Video, { spec: 1, title: 'T', shots: [{ id: 'a', type: 'custom', beats: 8, scene: 'a', shows: 'x' }] }), '16:9', { brand: { name: 'Even', logo: 'logo.svg', colours: { primary: '#1B34E8', accent: '#1B34E8', ink: '#111111', paper: '#FAFAFA' }, fonts: { display: 'Instrument Sans', body: 'Inter' } }, screens: {}, scenes: { key: 'k', hashes: { a: 'h' } }, told: { a: { cues: [], music: {} } } } as never);
+	const line = (text: string, from: number, to: number) => ({ runs: [{ text, em: false }], from, to, what: 'text', rest: from + 0.2 });
+	const wrong = (lines: object[]) => checkTimeline(tl, { a: lines } as never).filter((f) => f.rule === 'reading-time').length;
+	assert.equal(wrong([...'LAUNCH'].map((ch, i) => line(ch, i * 0.25, 3 - i * 0.2))), 0);
+	assert.equal(wrong([line('Nine words that nobody can read in half a second', 1, 1.5)]), 1);
+});
+
 test('a sentence across one-word cards is read as one; a rushed line is still an error', () => {
 	const brand = { name: 'Even', logo: 'logo.svg', colours: { primary: '#E8590C', accent: '#1F6FEB', ink: '#111111', paper: '#FAFAFA' }, fonts: { display: 'Instrument Sans' as const, body: 'Inter' as const } };
 	const tl = compile(parseWith(Video, { spec: 1, title: 'T', style: { look: 'gradient-pop' }, shots: [{ id: 'a', type: 'custom', beats: 8, scene: 'a', shows: 'x' }] }), '16:9', { brand, screens: {} });
