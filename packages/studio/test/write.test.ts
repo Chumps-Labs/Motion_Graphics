@@ -170,6 +170,8 @@ test('an import a scene forgot is put in for it, if the toolkit has it, and noth
 		assert.match(code, /^import \{ Three \} from 'mgs\/3d';\nimport \{ scene, clamp, snap, rand \} from 'mgs';$/m);
 		assert.deepEqual((await typeProblems(tmp.dir, ['scenes/a.tsx'])).map((p) => p.replace(/^.*?: /, '')), ["Cannot find name 'sparkle'."]);
 		assert.deepEqual(await withImports(tmp.dir, 'scenes/a.tsx'), [], 'and once is enough');
+		writeFileSync(join(tmp.dir, 'scenes/b.tsx'), "import { scene } from 'mgs';\nconst wrap = (x: ReactNode) => <div>{x}</div>;\nexport default scene({ draw: () => wrap('a') });\n");
+		assert.deepEqual([await withImports(tmp.dir, 'scenes/b.tsx'), await typeProblems(tmp.dir, ['scenes/b.tsx'])], [['ReactNode'], []]);
 	} finally { await tmp.clean(); }
 });
 

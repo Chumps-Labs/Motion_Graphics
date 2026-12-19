@@ -66,11 +66,11 @@ export async function withImports(dir: string, file: string): Promise<string[]> 
 	if (!missing.length) return [];
 	const added: string[] = [];
 	let code = readFileSync(path, 'utf8');
-	for (const [from, names] of [['mgs', handed('scene.tsx')], ['mgs/3d', handed('kit3d.tsx')]] as const) {
+	for (const [from, names] of [['mgs', handed('scene.tsx')], ['mgs/3d', handed('kit3d.tsx')], ['react', new Set(['ReactNode', 'CSSProperties'])]] as const) {
 		const mine = missing.filter((n) => names.has(n) && !added.includes(n));
 		if (!mine.length) continue;
 		const has = new RegExp(`import \\{([^}]*)\\} from ['"]${from}['"];?`).exec(code);
-		code = has ? code.replace(has[0], () => `import { ${[...has[1].split(',').map((n) => n.trim()).filter(Boolean), ...mine].join(', ')} } from '${from}';`) : `import { ${mine.join(', ')} } from '${from}';\n${code}`;
+		code = has ? code.replace(has[0], () => `import { ${[...has[1].split(',').map((n) => n.trim()).filter(Boolean), ...mine].join(', ')} } from '${from}';`) : `import ${from === 'react' ? 'type ' : ''}{ ${mine.join(', ')} } from '${from}';\n${code}`;
 		added.push(...mine);
 	}
 	if (added.length) writeFileSync(path, code);
