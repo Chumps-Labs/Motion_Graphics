@@ -103,7 +103,8 @@ function mirror(box: HTMLDivElement, scene: THREE.Scene, camera: THREE.Camera, f
 
 /**
  * A 3D layer as big as the frame. Children are React Three Fiber elements (`<mesh>`, `<PerspectiveCamera makeDefault>`, lights),
- * set from `t` like everything else in a scene. It's transparent: put a backdrop under it and type over it, as DOM.
+ * set from `t` like everything else in a scene. It's transparent: put a backdrop under it and type over it, as DOM. Only with a lens or other
+ * effects in it (`Macro`, `EffectComposer`) it is not, and hides what is under it. Never put one `<Three>` inside another.
  */
 export function Three({ f, t, children, exposure = 1, style }: { f: Frame; t: number; children: ReactNode; exposure?: number; style?: CSSProperties }) {
 	const box = useRef<HTMLDivElement>(null);

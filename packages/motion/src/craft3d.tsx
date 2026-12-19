@@ -371,7 +371,7 @@ export function Lamp({ at, to = [0, 0, 0], power = 3, color = '#FFE3BD', size = 
 		</>
 	);
 }
-/** A macro lens close to small things: sharp at `focus`, soft `range` units either side, dark where things touch. Last inside `<Three>`. */
+/** A macro lens close to small things: sharp at `focus`, soft `range` units either side, dark where things touch. Last inside `<Three>`. A layer with a lens is not see-through: it hides everything under it in black. So put the whole set into one `<Three>`, and give a layer that lies over something else no lens. */
 export const Macro = ({ focus, range = 2.2, blur = 5, dark = 0.42, tone = 'neutral' }: { focus: V3; range?: number; blur?: number; dark?: number; tone?: keyof typeof TONE }) => (
 	<EffectComposer multisampling={4}>
 		<N8AO aoRadius={0.55} intensity={2.6} distanceFalloff={0.7} quality="high" />

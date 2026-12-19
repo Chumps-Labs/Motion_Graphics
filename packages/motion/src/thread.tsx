@@ -131,14 +131,28 @@ export function running(g: Pen, pts: P2[], o: StitchLook & { w?: number; colour:
 export interface Sewn { a: P2; b: P2; /** its middle */ x: number; y: number; seed: number; /** one of several in a run: its ends lie on its neighbours, not on the cloth */ split: boolean }
 const fills = new Map<string, Sewn[]>();
 let mask: HTMLCanvasElement | undefined;
+let notes: CanvasRenderingContext2D | undefined;
+/** What a drawing does, as text: every call with its numbers. The same shape somewhere else, or larger, is another text. */
+function traced(shape: (g: Pen) => void): string {
+	notes ??= Object.assign(document.createElement('canvas'), { width: 8, height: 8 }).getContext('2d')!;
+	const log: unknown[] = [];
+	notes.save();
+	shape(new Proxy(notes, {
+		get: (g, k) => { const v = Reflect.get(g, k, g) as unknown; return typeof v === 'function' ? (...a: unknown[]) => { log.push(k, a); return (v as (...x: unknown[]) => unknown).apply(g, a); } : v; },
+		set: (g, k, v) => { log.push(k, v); return Reflect.set(g, k, v, g); },
+	}));
+	notes.restore();
+	return JSON.stringify(log);
+}
 /**
  * The stitches that fill a shape: `shape` draws it on a canvas (any path, circle or text, with g.fill, g.stroke or g.fillText, in frame pixels). Rows lie `pitch`
- * apart at `angle`, cut where the shape ends, and long runs are split as a hand splits them. Found once for each `key`, so give every shape a key of its own.
+ * apart at `angle`, cut where the shape ends, and long runs are split as a hand splits them. They are found once for each shape, wherever it is drawn (which takes a
+ * moment: let a shape grow with `when` in `lay`, not by drawing it larger in every frame). `key` is its name.
  * Then lay them with `lay`.
  */
 export function satin(key: string, shape: (g: Pen) => void, o: { angle?: number; pitch?: number; longest?: number; w?: number; h?: number } = {}): Sewn[] {
 	const { angle = -0.16, pitch = 5.6, longest = 88, w = 1920, h = 1080 } = o;
-	const id = `${key}|${angle}|${pitch}|${longest}|${w}|${h}`;
+	const id = `${key}|${angle}|${pitch}|${longest}|${w}|${h}|${traced(shape)}`;
 	const was = fills.get(id);
 	if (was) return was;
 	mask ??= document.createElement('canvas');

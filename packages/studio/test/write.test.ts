@@ -63,6 +63,9 @@ test('a model may answer with corrections: each goes in exactly one place, or is
 	// A line taken out; one that is not there; and one that is there twice.
 	assert.equal(corrected('a\nb\nc\n', editsIn('<<<<<<< FIND\nb\n=======\n>>>>>>> PUT')).code, 'a\nc\n');
 	assert.match(corrected('a\nb\n', [{ find: 'z', put: 'y' }]).lost[0], /not in your file/);
+	// Spaces inside a line do not count; and what is nearly right is shown as it really is.
+	assert.equal(corrected('const a = [1, 2];\n', [{ find: 'const a=[1,2];', put: 'const a = 3;' }]).code, 'const a = 3;\n');
+	assert.match(corrected('const glow = lit * 0.5;\nconst x = 1;\n', [{ find: 'const glow = lit * 0.6;', put: '' }]).lost[0], /nearest lines in your file are:\nconst glow = lit \* 0\.5;$/);
 	assert.match(corrected('a\na\n', [{ find: 'a', put: 'b' }]).lost[0], /2 times/);
 	assert.deepEqual(editsIn('```tsx\nexport default scene({});\n```'), []);
 });

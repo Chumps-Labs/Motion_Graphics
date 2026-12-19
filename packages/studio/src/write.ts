@@ -54,7 +54,7 @@ Rules
 1. The file ends with \`export default scene({ sound, music, draw })\`. Import only from 'mgs', from 'mgs/3d' if it is listed below, and from the film's own files. Use only what is listed here: anything else does not exist.
 2. \`draw({ t, now, f })\` is called for any moment in any order, and the same moment must always give the same picture. No state, no hooks, no Math.random, no Date. For variety use rand(n).
 3. The frame is 1920 by 1080 px, (0, 0) at the top left, y down. Place everything absolutely. Keep words inside x 96 to 1824, y 54 to 1026, at least 40 px tall, and never two on top of each other.
-4. Write each moment once, as a constant at the top (seconds into the shot), and use that name in both \`sound\` and \`draw\`. Put motion into small functions of time, and give the same functions to the sounds.
+4. Write each moment once, as a constant at the top (seconds into the shot), and use that name in both \`sound\` and \`draw\`. Put motion into small functions of time, and give the same functions to the sounds. \`sound\` and \`music\` are called once, before anything is drawn: they get \`len\` and \`f\`, never \`t\`.
 5. Things must exist before they appear: if a thing arrives at 2.4, draw nothing of it before. Things that leave must be gone. Nothing pops in without a move.
 6. Paint your own ground over the whole frame first.
 7. Write the complete file, finished: no "...", no TODO, no left-out parts. 80 to 260 lines. Prefer simple shapes placed exactly over clever code.`;
@@ -83,15 +83,29 @@ export function codeIn(answer: string): string | null {
 
 /** Corrections a model gives as pieces to find and what to put there, instead of the whole file again. */
 export const editsIn = (answer: string): { find: string; put: string }[] => [...answer.replace(/<think>[\s\S]*?<\/think>/g, '').matchAll(/^<{4,} ?FIND[^\n]*\n([\s\S]*?)^={4,}[^\n]*\n([\s\S]*?)^>{4,} ?PUT/gm)].map((m) => ({ find: m[1].replace(/\n$/, ''), put: m[2].replace(/\n$/, '') })).filter((e) => e.find.trim());
-/** The code with those corrections in it, and the pieces that could not be placed: each must fit in exactly one place. Indentation does not count. */
+/** How alike two lines are, 0 to 1: the pairs of letters they share. */
+function alike(a: string, b: string): number {
+	const pairs = (s: string) => { const t = s.replace(/\s+/g, ''); return Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.slice(i, i + 2)); };
+	const [p, q] = [pairs(a), pairs(b)];
+	const left = [...q];
+	const same = p.filter((x) => { const i = left.indexOf(x); if (i >= 0) left.splice(i, 1); return i >= 0; }).length;
+	return (2 * same) / Math.max(1, p.length + q.length);
+}
+/** The code with those corrections in it, and the pieces that could not be placed: each must fit in exactly one place. Spaces do not count. */
 export function corrected(code: string, edits: { find: string; put: string }[]): { code: string; lost: string[] } {
 	const lost: string[] = [];
 	for (const { find, put } of edits) {
-		const [lines, want] = [code.split('\n'), find.split('\n').map((l) => l.trim())];
-		const at = lines.flatMap((_, i) => (want.every((l, k) => lines[i + k]?.trim() === l) ? [i] : []));
+		const bare = (l: string | undefined) => l?.replace(/\s+/g, '');
+		const [lines, want] = [code.split('\n'), find.split('\n').map(bare)];
+		const at = lines.flatMap((_, i) => (want.every((l, k) => bare(lines[i + k]) === l) ? [i] : []));
 		if (at.length === 1) code = [...lines.slice(0, at[0]), ...(put ? put.split('\n') : []), ...lines.slice(at[0] + want.length)].join('\n');
 		else if (!at.length && code.split(find.trim()).length === 2) code = code.replace(find.trim(), () => put.trim()); // part of a line
-		else lost.push(at.length ? `this is in your file ${at.length} times, so it is not clear which one you mean:\n${find}` : `this is not in your file:\n${find}`);
+		else if (at.length) lost.push(`this is in your file ${at.length} times, so it is not clear which one you mean:\n${find}`);
+		else {
+			const first = find.split('\n').find((l) => l.trim().length > 3) ?? find;
+			const near = lines.map((l, i) => [alike(l, first), i]).sort((a, b) => b[0] - a[0])[0];
+			lost.push(`this is not in your file:\n${find}${near && near[0] > 0.4 ? `\nThe nearest lines in your file are:\n${lines.slice(near[1], near[1] + want.length).join('\n')}` : ''}`);
+		}
 	}
 	return { code, lost };
 }
@@ -156,18 +170,25 @@ export function offKey(key: string | undefined, chords: [number, number[]][] = [
 }
 const said = (e: unknown) => String((e as Error).message ?? e).split('\n').filter((l) => !/node_modules|node:internal|http:\/\/127/.test(l)).slice(0, 4).join(' ').slice(0, 500);
 
-/** Draws the moments that show each row of the direction, four across, and says which of them are one flat colour. */
-async function frames(dir: string, id: string, at: number[], out: string, gl: Gl): Promise<{ flat: boolean[]; png: string }> {
+/** Draws the moments that show each row of the direction, four across, and says which of them are one flat colour, and which are all but black. */
+async function frames(dir: string, id: string, at: number[], out: string, gl: Gl): Promise<{ flat: boolean[]; dark: boolean[]; png: string }> {
 	const p = await openProject(dir, { only: [id] });
 	const tl = await timelineOf(p, p.video.formats[0]);
 	const last = tl.frames / tl.fps - 1 / tl.fps;
 	const shots: Buffer[] = [];
 	await withStage(tl, p.assets, gl, async (s) => { for (const t of at) { await s.seek(Math.min(last, Math.max(0, t))); shots.push(await s.shoot()); } });
-	const flat = await Promise.all(shots.map(async (b) => { const g = await ffmpeg(['-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=48:27', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], [b]); const m = g.reduce((a, v) => a + v, 0) / g.length; return Math.sqrt(g.reduce((a, v) => a + (v - m) ** 2, 0) / g.length) < 1.5; }));
+	const tones = await Promise.all(shots.map(async (b) => { const g = await ffmpeg(['-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=48:27', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], [b]); const mean = g.reduce((a, v) => a + v, 0) / g.length; return { mean, spread: Math.sqrt(g.reduce((a, v) => a + (v - mean) ** 2, 0) / g.length) }; }));
 	const cols = Math.min(4, at.length);
 	await ffmpeg(['-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=480:-2,tile=${cols}x${Math.ceil(at.length / cols)}:padding=8:color=gray`, '-frames:v', '1', '-q:v', '3', out], shots);
-	return { flat, png: out };
+	return { flat: tones.map((t) => t.spread < 1.5), dark: tones.map((t) => t.mean < 6), png: out };
 }
+
+/** Why a picture comes out black, for a model that can see that it is but not what did it. */
+const BLACK = `Most of these frames are black or nearly so. The usual reasons, likeliest first:
+- A 3D layer with a lens or effects in it (Macro, EffectComposer) lies over the others. Such a layer is not see-through and hides everything under it. Put the whole set into one <Three>, with the lens once, at its end.
+- No light reaches what should be seen: the lamps are behind it, turned away, or too weak. Metal and glass show only what they reflect, so they need an Environment with Lightformers.
+- The camera does not look at it: compare where the camera is and looks with where the things are.
+- Something dark and opaque is drawn last, over everything.`;
 
 // ---------------------------------------------------------------- the loop
 /** How long a model may think about one answer, in characters: a few minutes for a small local one. */
@@ -220,10 +241,11 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 
 	/** The question that goes with a version that works: its frames beside the direction, and any notes. */
 	const look = async (notes?: string, advice: string[] = [], wrong: string[] = []): Promise<unknown> => {
-		const { flat } = await frames(dir, id, moments, sheet, gl);
+		const { flat, dark } = await frames(dir, id, moments, sheet, gl);
 		const list = moments.map((t, i) => `${i + 1}. at ${t.toFixed(2)} s${rows[i] ? `, where the direction says (${rows[i].when}): "${rows[i].seen}"` : ''}${flat[i] ? ' [this frame is one flat colour: nothing is drawn in it]' : ''}`);
 		const text = [
 			`Your scene runs. These are ${moments.length} of its frames, left to right, then down:`, ...list, '',
+			...(dark.filter(Boolean).length > dark.length / 2 ? [BLACK, ''] : []),
 			...(wrong.length ? ['The checks found mistakes, which must be put right:', ...wrong.map((p) => `- ${p}`), ''] : []),
 			...(notes ? ['The director has looked at it and says:', '', notes.trim(), '', 'Do all of that, and keep what already works.'] : wrong.length ? ['Find the cause of each, and while you are there put right whatever else the frames show to be missing, cut off, too small or in the wrong place.'] : ['Look at every frame as a stranger would. Is each line of the direction really there to be seen? Look for things that are missing, cut off by the edge, too small, in the wrong place, on top of each other, the wrong colour, or not what they should look like. Choose the three worst and put those right, without breaking the rest.']),
 			...(advice.length ? ['', 'The checks add:', ...advice.map((a) => `- ${a}`)] : []), '',
@@ -253,7 +275,7 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 			const asked = typeof turn === 'string' ? turn : ((turn as { text?: string }[]).find((p) => p.text)?.text ?? '');
 			rounds.push({ kind, seconds: took(), lines: 0, problems: [`${placed.lost.length} of ${edits.length} corrections could not be placed`], thought: how.thought }); log();
 			say(`${scene}: ${placed.lost.length} of ${edits.length} corrections could not be placed (${took()} s)`);
-			turn = `Some of your corrections could not be placed, so none were made:\n\n${placed.lost.join('\n\n')}\n\nYou were asked:\n${asked.split(HOW)[0]}\nAnswer with the whole corrected file in one \`\`\`tsx block.`;
+			turn = `Some of your corrections could not be placed, so none were made:\n\n${placed.lost.join('\n\n')}\n\nYou were asked:\n${asked.split(HOW)[0]}\nSend all your corrections again, each old piece copied exactly as it stands in your file. ${HOW}`;
 			continue;
 		}
 		const next = placed?.code ?? codeIn(answer);
@@ -310,7 +332,7 @@ export async function outline(dir: string, o: PlanOpts & { onLine?: (line: strin
 		{ role: 'system', content: ['You plan films for mgs. You turn a written direction into video.json and answer with that JSON and nothing else.',
 			'Every shot is {"id", "type": "custom", "beats", "scene", "shows", "style"}: id and beats exactly as the direction gives them, scene the same as the id, shows one sentence on what the viewer sees (240 characters at most).',
 			'If the film changes style from shot to shot, give each shot its own "style": {"look": "<look id>"} with the look whose medium the shot is made of, and leave the film\'s own "style" as {}. A shot made of something that has no look, or of several things at once, takes {"mix": {"medium": "own", "world": "block"}}.',
-			'music: {"bpm", "mood", "score", "key"}: "score" is "picture" when the sounds come from what is seen, "beat" when the film is cut to a groove. formats: only what the direction asks for.', '', '# The looks', '', looksForOutline()].join('\n') },
+			'music: {"bpm", "mood", "score", "key"}: "score" is "picture" when the sounds come from what is seen, "beat" when the film is cut to a groove. "key" is the one the direction names; if it only gives notes, as steps above a root, the key they belong to (a 4 among them is major, a 3 is minor). formats: only what the direction asks for.', '', '# The looks', '', looksForOutline()].join('\n') },
 		{ role: 'user', content: text },
 	];
 	let problems: string[] = ['no answer yet'];

@@ -214,7 +214,7 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 			// Words that are drawn stand in the picture themselves: there it is the letters against their own ground.
 			const worst = !x.colours.length ? ratio(dark, light) : Math.min(...x.colours.map((c) => { const [cr, cg, cb] = c.match(/[\d.]+/g)!.map(Number); const l = luminance(cr, cg, cb); return Math.min(ratio(l, dark), ratio(l, light)); }));
 			const need = x.size >= 48 * tl.frame.u ? 3 : 4.5;
-			if (worst < need) say({ level: 'error', rule: 'contrast', problem: `${quote} has a contrast of ${worst.toFixed(1)}:1 against its background; it needs ${need}:1`, fix: 'change the shot\'s backdrop, or pick a brand colour that stands out more' }, x.text);
+			if (worst < need) say({ level: 'error', rule: 'contrast', problem: `${quote} has a contrast of ${(Math.floor(worst * 10) / 10).toFixed(1)}:1 against its background; it needs ${need}:1`, fix: 'change the shot\'s backdrop, or pick a brand colour that stands out more' }, x.text);
 			else if (x.colours.length && ratio(dark, light) > 1.9) say({ level: 'warning', rule: 'clutter', problem: `${quote} sits on top of other content`, fix: 'use fewer words, or give the shot another layout' }, x.text);
 		}
 	}
