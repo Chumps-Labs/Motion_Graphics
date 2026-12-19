@@ -166,7 +166,9 @@ what holds for all of it, then one part per shot, `### 2. \`sew\`, 18 beats (9 s
 - `mgs write <project> <shot>` has it write that shot's scene. It gets the direction, the exact tools of the medium with a finished example on another subject, and
   the film's other files. What it writes is type-checked, run and drawn; what is wrong goes back to it in words, and when nothing is, it sees its own frames beside
   the direction and may improve them. Every version is kept in `written/<shot>/`.
-- `--notes "..."` is the director's word on the last version. Say what is wrong on screen, not what to type.
+- `--notes "..."` is the director's word on the last version. Say what is wrong on screen, and the cause if you can find it; not what to type. Few points, the worst
+  first. When a scene gets worse with each correction, go back to its best version in `written/` and ask for less.
+- Say everything the film shares in the direction: its key (major or minor), its measures, what each scene hands to the next.
 
 ## Craft rules
 

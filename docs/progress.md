@@ -20,6 +20,15 @@ Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports fo
   thinks for ten minutes and writes nothing, so its thinking is stopped and its own notes are handed back. It rewrote 200 lines to close one bracket, so it may answer
   with corrections only. The import it forgot is put in for it, as an editor would. It can't hear that its chords are in minor under a tune in major, so it is told. And
   it sees its own mistakes well: from its first embroidery it found by itself that the window and bars were never sewn.
+- **Both films are finished**, 86 s each, outside the repo, and both pass the full check without an error. Qwen's took 105 answers, 43 rounds of notes (in words; no line of
+  code was written for it) and 7.4 hours of a laptop's model time: ten scenes, 1,985 lines. What made the difference, in this order: the exact tools with an example; its own
+  frames; a note that names the *cause* ("the tone is asked for from 0 to 1, not in px"), not only what looks wrong; and keeping every version, because a scene can get worse
+  with each correction and take 15 was better than take 19.
+- **Most of what stopped it was ours.** A lamp that went out with `shadows={0}`; stitches remembered by name, not by shape; an error without a line number; a 3D layer that
+  wanted more than a width and a height; a `null` among the sounds; letters in SVG measured in a colour they don't have, and by the box around them; single letters timed as
+  sentences; a message that said "3.0:1; it needs 3:1". Each one would have stopped a person too. All fixed, with tests. When a 3D picture comes out empty, the harness now says
+  where its parts are, and an error in a scene names the file and the line.
+- **And one was the director's:** the direction never said the film is in F *major*, so the model chose minor, and a check then told it to bend the right notes.
 - **Faults found on the way, fixed:** a rounding error in `snap` gave a sound a value that is no number, and one such value silenced a whole film (scenes now say where, at
   once); a hit without a build-up did the same; a 3D scene left hidden measuring boxes behind when parts left it, and was reported as drawn differently the second time;
   things painted on a canvas counted as standing still; words that are stitched, cut or printed could not be read by the checks (`Said` tells them); and text inside a print
