@@ -9,6 +9,9 @@ import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLigh
 import { assetUrl, track } from './assets.tsx';
 import type { Frame, Screen } from './scene.tsx';
 
+/** How large a layer is, px: the frame's `f`, or `{ w: 1920, h: 1080 }` where a component is given none. */
+export type Size = Pick<Frame, 'w' | 'h'>;
+
 extend(THREE as unknown as Parameters<typeof extend>[0]);
 
 export { THREE };
@@ -70,7 +73,7 @@ const corner = new THREE.Vector3();
  * Where each mesh lands on the screen, as hidden elements in the layer. The checks and the motion blur read the page's elements,
  * and can't see into a canvas: with these, a turning phone counts as movement, and gets blurred like anything else that moves.
  */
-function mirror(box: HTMLDivElement, scene: THREE.Scene, camera: THREE.Camera, f: Frame) {
+function mirror(box: HTMLDivElement, scene: THREE.Scene, camera: THREE.Camera, f: Size) {
 	const rects: [number, number, number, number][] = [];
 	scene.traverseVisible((o) => {
 		const m = o as THREE.Mesh;
@@ -106,7 +109,7 @@ function mirror(box: HTMLDivElement, scene: THREE.Scene, camera: THREE.Camera, f
  * set from `t` like everything else in a scene. It's transparent: put a backdrop under it and type over it, as DOM. Only with a lens or other
  * effects in it (`Macro`, `EffectComposer`) it is not, and hides what is under it. Never put one `<Three>` inside another.
  */
-export function Three({ f, t, children, exposure = 1, style }: { f: Frame; t: number; children: ReactNode; exposure?: number; style?: CSSProperties }) {
+export function Three({ f, t, children, exposure = 1, style }: { f: Size; t: number; children: ReactNode; exposure?: number; style?: CSSProperties }) {
 	const box = useRef<HTMLDivElement>(null);
 	const slot = useRef<Slot | null>(null);
 	useLayoutEffect(() => {
@@ -171,7 +174,7 @@ export const slab = (w: number, h: number, r: number, t: number, edge = 0.028): 
  * The camera, standing `at` and looking `to`. `fov` is its vertical angle in 16:9; other frames keep nearly the same width of view and
  * gain height, so one set of positions works in every format.
  */
-export function View({ f, at, to, fov = 28, roll = 0 }: { f: Frame; at: [number, number, number]; to: [number, number, number]; fov?: number; roll?: number }) {
+export function View({ f, at, to, fov = 28, roll = 0 }: { f: Size; at: [number, number, number]; to: [number, number, number]; fov?: number; roll?: number }) {
 	const up = Math.max(1, (16 / 9 / (f.w / f.h)) * 0.86);
 	const angle = (2 * Math.atan(Math.tan(((fov / 2) * Math.PI) / 180) * up) * 180) / Math.PI;
 	const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(...at), new THREE.Vector3(...to), new THREE.Vector3(0, 1, 0)));

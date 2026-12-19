@@ -351,7 +351,7 @@ export const Flap = ({ up, position, children }: { up: number; position?: V3; ch
 /**
  * One warm lamp, its bulb `size` units across: shadows are sharp where things touch and soften with distance. `power` 3 lights a table. Turn a
  * light off with `power` 0, don't take it away: a change in how many lights there are makes the graphics card rebuild every material. At most
- * nine `shadows` over all lamps.
+ * nine `shadows` over all lamps; with 0 it shines without casting any.
  */
 export function Lamp({ at, to = [0, 0, 0], power = 3, color = '#FFE3BD', size = 0.7, spread = 0.5, shadows = 6 }: { at: V3; to?: V3; power?: number; color?: string; size?: number; spread?: number; shadows?: number }) {
 	const aim = useMemo(() => new THREE.Object3D(), []);
@@ -360,13 +360,14 @@ export function Lamp({ at, to = [0, 0, 0], power = 3, color = '#FFE3BD', size = 
 	const dir = new THREE.Vector3(...to).sub(new THREE.Vector3(...at)).normalize();
 	const side = new THREE.Vector3().crossVectors(dir, Math.abs(dir.y) > 0.95 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).normalize();
 	const up = new THREE.Vector3().crossVectors(side, dir);
+	const n = Math.max(1, shadows);
 	return (
 		<>
 			<primitive object={aim} />
-			{Array.from({ length: shadows }, (_, i) => {
-				const [r, a] = [size * Math.sqrt((i + 0.5) / shadows), i * 2.4];
+			{Array.from({ length: n }, (_, i) => {
+				const [r, a] = [shadows ? size * Math.sqrt((i + 0.5) / n) : 0, i * 2.4];
 				const p = new THREE.Vector3(...at).addScaledVector(side, Math.cos(a) * r).addScaledVector(up, Math.sin(a) * r);
-				return <spotLight key={i} target={aim} position={p} color={color} intensity={power / shadows} decay={0} angle={spread} penumbra={0.9} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0005} shadow-normalBias={0.012} shadow-camera-near={2} shadow-camera-far={60} />;
+				return <spotLight key={i} target={aim} position={p} color={color} intensity={power / n} decay={0} angle={spread} penumbra={0.9} castShadow={shadows > 0} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0005} shadow-normalBias={0.012} shadow-camera-near={2} shadow-camera-far={60} />;
 			})}
 		</>
 	);

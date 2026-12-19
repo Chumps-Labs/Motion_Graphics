@@ -172,17 +172,29 @@ const said = (e: unknown) => String((e as Error).message ?? e).split('\n').filte
 /** What went wrong, with the line of the scene it happened in written out: a model can't count lines well. */
 const shown = (dir: string, text: string) => { const m = /\((scenes\/[\w.-]+):(\d+)\)/.exec(text); const line = m && existsSync(join(dir, m[1])) ? readFileSync(join(dir, m[1]), 'utf8').split('\n')[Number(m[2]) - 1]?.trim() : undefined; return line ? `${text}. That line is: ${line.slice(0, 300)}` : text; };
 
+/** Why a 3D picture is empty, from where its parts land on the screen: [x, y, w, h] of each, in px. A model can't tell "too large" from "no light" by looking at black. */
+export function whereParts(parts: number[][], f: { w: number; h: number }): string {
+	if (!parts.length) return '';
+	const seen = parts.filter(([x, y, w, h]) => x < f.w && y < f.h && x + w > 0 && y + h > 0 && w > 0);
+	const px = (v: number) => Math.round(v).toLocaleString('en-US');
+	const big = parts.reduce((a, b) => (b[2] * b[3] > a[2] * a[3] ? b : a));
+	if (big[2] > f.w * 6 || big[3] > f.h * 6) return `the largest of its ${parts.length} 3D parts is ${px(big[2])} by ${px(big[3])} px on the screen, and the frame is ${f.w} by ${f.h}: it is far too large, or the camera stands inside it. Compare your sizes: are some in px and others in units, or is a scale applied twice?`;
+	if (!seen.length) return `none of its ${parts.length} 3D parts lands in the frame: the nearest lies at x ${px(parts[0][0])}, y ${px(parts[0][1])} px. The camera looks past them`;
+	if (seen.every(([, , w, h]) => w < 6 && h < 6)) return `its ${parts.length} 3D parts are all smaller than 6 px on the screen: too small, or the camera is too far away`;
+	return `${seen.length} of its ${parts.length} 3D parts land in the frame, so they are there and not seen: no light reaches them, or something lies over them`;
+}
 /** Draws the moments that show each row of the direction, four across, and says which of them are one flat colour, and which are all but black. */
-async function frames(dir: string, id: string, at: number[], out: string, gl: Gl): Promise<{ flat: boolean[]; dark: boolean[]; png: string }> {
+async function frames(dir: string, id: string, at: number[], out: string, gl: Gl): Promise<{ flat: boolean[]; dark: boolean[]; parts: string[]; png: string }> {
 	const p = await openProject(dir, { only: [id] });
 	const tl = await timelineOf(p, p.video.formats[0]);
 	const last = tl.frames / tl.fps - 1 / tl.fps;
 	const shots: Buffer[] = [];
-	await withStage(tl, p.assets, gl, async (s) => { for (const t of at) { await s.seek(Math.min(last, Math.max(0, t))); shots.push(await s.shoot()); } });
+	const parts: string[] = [];
+	await withStage(tl, p.assets, gl, async (s) => { for (const t of at) { await s.seek(Math.min(last, Math.max(0, t))); shots.push(await s.shoot()); parts.push(whereParts((await s.page.evaluate('[...document.querySelectorAll("[data-m]")].filter((e) => e.style.visibility === "hidden").map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })')) as number[][], tl.frame)); } });
 	const tones = await Promise.all(shots.map(async (b) => { const g = await ffmpeg(['-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=48:27', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], [b]); const mean = g.reduce((a, v) => a + v, 0) / g.length; return { mean, spread: Math.sqrt(g.reduce((a, v) => a + (v - mean) ** 2, 0) / g.length) }; }));
 	const cols = Math.min(4, at.length);
 	await ffmpeg(['-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=480:-2,tile=${cols}x${Math.ceil(at.length / cols)}:padding=8:color=gray`, '-frames:v', '1', '-q:v', '3', out], shots);
-	return { flat: tones.map((t) => t.spread < 1.5), dark: tones.map((t) => t.mean < 6), png: out };
+	return { flat: tones.map((t) => t.spread < 1.5), dark: tones.map((t) => t.mean < 6), parts, png: out };
 }
 
 /** Why a picture comes out black, for a model that can see that it is but not what did it. */
@@ -243,8 +255,8 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 
 	/** The question that goes with a version that works: its frames beside the direction, and any notes. */
 	const look = async (notes?: string, advice: string[] = [], wrong: string[] = []): Promise<unknown> => {
-		const { flat, dark } = await frames(dir, id, moments, sheet, gl);
-		const list = moments.map((t, i) => `${i + 1}. at ${t.toFixed(2)} s${rows[i] ? `, where the direction says (${rows[i].when}): "${rows[i].seen}"` : ''}${flat[i] ? ' [this frame is one flat colour: nothing is drawn in it]' : ''}`);
+		const { flat, dark, parts } = await frames(dir, id, moments, sheet, gl);
+		const list = moments.map((t, i) => `${i + 1}. at ${t.toFixed(2)} s${rows[i] ? `, where the direction says (${rows[i].when}): "${rows[i].seen}"` : ''}${flat[i] ? ` [this frame is one flat colour: nothing is to be seen in it${parts[i] ? `; ${parts[i]}` : ''}]` : ''}`);
 		const text = [
 			`Your scene runs. These are ${moments.length} of its frames, left to right, then down:`, ...list, '',
 			...(dark.filter(Boolean).length > dark.length / 2 ? [BLACK, ''] : []),
@@ -299,6 +311,11 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 		const imported = await withImports(dir, `scenes/${scene}.tsx`);
 		if (imported.length) { code = readFileSync(file, 'utf8'); say(`${scene}: put in the import of ${imported.join(', ')}, which it had forgotten`); }
 		const { problems, advice, draws } = await problemsOf(dir, id, scene, gl);
+		if (!problems.length && draws) {
+			// It runs, and the checks find nothing wrong with what can't be seen.
+			const empty = (await frames(dir, id, moments, sheet, gl)).flat.filter(Boolean).length;
+			if (empty > moments.length / 2) problems.push(`${empty} of these ${moments.length} frames are one flat colour: there is nothing to be seen in them`);
+		}
 		rounds.push({ kind, seconds: thought, lines: code.split('\n').length, problems, said: words, thought: how.thought, ...(imported.length && { imported }) }); log();
 		say(`${scene}: version ${no}, ${code.split('\n').length} lines in ${thought} s, ${problems.length ? `${problems.length} problems: ${problems[0].slice(0, 160)}` : 'it runs'}`);
 		if (problems.length) {

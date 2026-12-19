@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { tempDir } from '@mgs/engine';
 import { MEDIA, type MediumId } from '@mgs/spec';
-import { chatWithin, checkProject, codeIn, corrected, directionFor, editsIn, kitCard, kitExample, kitsWithExamples, offKey, shotsIn, typeProblems, withImports } from '../src/index.ts';
+import { chatWithin, checkProject, codeIn, corrected, directionFor, editsIn, kitCard, kitExample, kitsWithExamples, offKey, shotsIn, typeProblems, whereParts, withImports } from '../src/index.ts';
 
 const DIRECTION = `# A film
 
@@ -52,6 +52,15 @@ test('the code is taken out of an answer, the last whole file in it, however the
 	assert.equal(codeIn(`\`\`\`tsx\n${file}`), `${file}\n`, 'the closing fence may be missing');
 	assert.equal(codeIn('DONE'), null);
 	assert.equal(codeIn('```tsx\nimport { scene } from \'mgs\';\nconst half ='), null, 'a file cut off before its end is no file');
+});
+
+test('an empty 3D picture is explained from where its parts are', () => {
+	const f = { w: 1920, h: 1080 };
+	assert.match(whereParts([[-60000, -36000, 120000, 72000], [10, 10, 50, 50]], f), /largest of its 2 3D parts is 120,000 by 72,000 px .*far too large, or the camera stands inside it/);
+	assert.match(whereParts([[4000, 200, 300, 300], [-900, 0, 100, 100]], f), /none of its 2 3D parts lands in the frame/);
+	assert.match(whereParts([[900, 500, 2, 3]], f), /smaller than 6 px/);
+	assert.match(whereParts([[900, 500, 200, 300], [5000, 0, 10, 10]], f), /1 of its 2 3D parts land in the frame, so they are there and not seen/);
+	assert.equal(whereParts([], f), '', 'a flat picture without 3D has other reasons');
 });
 
 test('a model may answer with corrections: each goes in exactly one place, or is sent back', () => {
