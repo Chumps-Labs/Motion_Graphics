@@ -112,8 +112,10 @@ test('letters drawn as SVG are measured in the paint they have, and an outline c
 	const svg = (ground: string, paint: string) => `import { Fill, scene } from 'mgs';\nexport default scene({ draw: ({ t }) => <Fill color="${ground}"><svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}><rect x={200 + t * 300} y={900} width={60} height={60} fill="#808080" /><text x={960} y={600} textAnchor="middle" fontSize={300} fontFamily="Anton" ${paint}>H</text></svg></Fill> });\n`;
 	// The box of such tall type reaches far above and below the letter: what lies there is not behind it.
 	const floor = svg('#FBFAF5', 'fill="#C9F25B" stroke="#1E4D2B" strokeWidth={8}').replace('<text ', '<rect x={0} y={610} width={1920} height={470} fill="#1D4236" /><text ');
-	const got = await rules([shot('bright'), shot('outlined'), shot('lost'), shot('floor'), end], { floor, bright: svg('#000000', 'fill="#E8EEF4"'), outlined: svg('#FBFAF5', 'fill="#FBFAF5" stroke="#111111" strokeWidth={12}'), lost: svg('#FBFAF5', 'fill="#E9E6DA"') });
-	assert.deepEqual(got.filter((r) => r.includes('contrast')), ['error:contrast:lost']);
+	// A letter with a second one a little beside it, as its shadow or its gleam, is one letter.
+	const twice = svg('#FBFAF5', 'fill="#1A37B4"').replace('<text ', '<text x={968} y={606} textAnchor="middle" fontSize={300} fontFamily="Anton" fill="#8A1230">H</text><text ');
+	const got = await rules([shot('bright'), shot('outlined'), shot('lost'), shot('floor'), shot('twice'), end], { twice, floor, bright: svg('#000000', 'fill="#E8EEF4"'), outlined: svg('#FBFAF5', 'fill="#FBFAF5" stroke="#111111" strokeWidth={12}'), lost: svg('#FBFAF5', 'fill="#E9E6DA"') });
+	assert.deepEqual(got.filter((r) => /contrast|overlap/.test(r)), ['error:contrast:lost']);
 });
 
 test('a 3D scene whose parts come and go looks the same when the film comes back to it', async () => {

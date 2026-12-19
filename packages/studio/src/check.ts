@@ -215,6 +215,8 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 			if (x.size < minText - 0.5) say({ level: 'error', rule: 'text-size', problem: `${quote} is ${Math.round(x.size)} px; the minimum for ${format} is ${minText} px`, fix: 'use fewer words, so the type can be larger' }, x.text);
 			for (const o of seen) {
 				if (o === x || o.text < x.text) continue;
+				// The same words twice in one place are one text: a shadow, a gleam, a second ink.
+				if (o.text === x.text && Math.hypot(o.rect.x + o.rect.w / 2 - r.x - r.w / 2, o.rect.y + o.rect.h / 2 - r.y - r.h / 2) < x.size * 0.3) continue;
 				const ix = Math.min(r.x + r.w, o.rect.x + o.rect.w) - Math.max(r.x, o.rect.x);
 				const iy = Math.min(r.y + r.h, o.rect.y + o.rect.h) - Math.max(r.y, o.rect.y);
 				if (ix > 4 && iy > Math.min(x.size, o.size) * 0.3) say({ level: 'error', rule: 'overlap', problem: `${quote} overlaps "${o.text}"`, fix: 'use fewer words in one of them' }, x.text);
