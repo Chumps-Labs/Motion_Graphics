@@ -286,10 +286,12 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 		const edits = code ? editsIn(answer) : [];
 		const placed = edits.length ? corrected(code!, edits) : undefined;
 		if (placed?.lost.length) {
-			const asked = typeof turn === 'string' ? turn : ((turn as { text?: string }[]).find((p) => p.text)?.text ?? '');
+			// What fits goes in; only the rest is asked for again.
+			code = placed.code;
 			rounds.push({ kind, seconds: took(), lines: 0, problems: [`${placed.lost.length} of ${edits.length} corrections could not be placed`], thought: how.thought }); log();
 			say(`${scene}: ${placed.lost.length} of ${edits.length} corrections could not be placed (${took()} s)`);
-			turn = `Some of your corrections could not be placed, so none were made:\n\n${placed.lost.join('\n\n')}\n\nYou were asked:\n${asked.split(HOW)[0]}\nSend all your corrections again, each old piece copied exactly as it stands in your file. ${HOW}`;
+			turn = `${edits.length - placed.lost.length} of your ${edits.length} corrections are in your file now. The others could not be placed:\n\n${placed.lost.join('\n\n')}\n\nSend only those again, each old piece copied exactly as it stands in your file now. ${HOW}`;
+			kind = 'fix';
 			continue;
 		}
 		const next = placed?.code ?? codeIn(answer);
