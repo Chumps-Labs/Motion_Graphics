@@ -103,7 +103,7 @@ const channel = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055)
 const luminance = (r: number, g: number, b: number) => 0.2126 * channel(r / 255) + 0.7152 * channel(g / 255) + 0.0722 * channel(b / 255);
 const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
-interface SeenText { shot: string; text: string; size: number; opacity: number; colours: string[]; either?: boolean; rect: { x: number; y: number; w: number; h: number } }
+interface SeenText { shot: string; text: string; size: number; opacity: number; colours: string[]; svg?: boolean; either?: boolean; rect: { x: number; y: number; w: number; h: number } }
 
 /** Goes through the custom shots ten times a second and notes when each text can be read: in the frame, opaque and almost still. */
 async function watch(tl: Timeline, stage: Stage): Promise<{ watched: Watched; findings: Finding[] }> {
@@ -159,6 +159,21 @@ async function watch(tl: Timeline, stage: Stage): Promise<{ watched: Watched; fi
 	return { watched, findings };
 }
 
+/**
+ * How well drawn letters stand out, from the frame with them and without them: the contrast of every pixel they change against what it covers.
+ * Most of them must stand out; where the letters have an outline, it is enough that the outline does.
+ */
+export function drawnContrast(front: Uint8Array, behind: Uint8Array, box: { x0: number; y0: number; x1: number; y1: number; w: number }, either = false): number {
+	const all: number[] = [];
+	for (let y = box.y0; y < box.y1; y += 2) for (let x = box.x0; x < box.x1; x += 2) {
+		const i = (y * box.w + x) * 3;
+		if (Math.max(Math.abs(front[i] - behind[i]), Math.abs(front[i + 1] - behind[i + 1]), Math.abs(front[i + 2] - behind[i + 2])) < 14) continue;
+		all.push(ratio(luminance(front[i], front[i + 1], front[i + 2]), luminance(behind[i], behind[i + 1], behind[i + 2])));
+	}
+	all.sort((a, b) => a - b);
+	return all[Math.floor(all.length * (either ? 0.93 : 0.25))] ?? 1;
+}
+
 /** Looks at real frames: once each piece of copy has arrived, and again just before it leaves. */
 /** How long before its end a shot is last at rest: a shot that leaves along a seam is moving in its last third of a second. */
 const before = (s: TShot) => (s.seam?.out ? 0.4 : 0.1);
@@ -191,6 +206,7 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 		await stage.page.evaluate('mgsInk(false)');
 		const behind = await ffmpeg(['-f', 'image2pipe', '-c:v', 'png', '-i', '-', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], [await stage.shoot('png')]);
 		await stage.page.evaluate('mgsInk(true)');
+		const front = seen.some((x) => x.svg) ? await ffmpeg(['-f', 'image2pipe', '-c:v', 'png', '-i', '-', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], [await stage.shoot('png')]) : undefined;
 		for (const x of seen) {
 			const r = x.rect;
 			const quote = `"${x.text}"`;
@@ -212,10 +228,10 @@ async function checkFrames(tl: Timeline, stage: Stage, watched: Watched): Promis
 			lum.sort((a, b) => a - b);
 			const [dark, light] = [lum[Math.floor(lum.length * 0.02)], lum[Math.floor(lum.length * 0.98)]];
 			// Words that are drawn stand in the picture themselves: there it is the letters against their own ground.
-			const worst = !x.colours.length ? ratio(dark, light) : Math[x.either ? 'max' : 'min'](...x.colours.map((c) => { const [cr, cg, cb] = c.match(/[\d.]+/g)!.map(Number); const l = luminance(cr, cg, cb); return Math.min(ratio(l, dark), ratio(l, light)); }));
+			const worst = x.svg && front ? drawnContrast(front, behind, { x0, y0, x1, y1, w }, x.either) : !x.colours.length ? ratio(dark, light) : Math[x.either ? 'max' : 'min'](...x.colours.map((c) => { const [cr, cg, cb] = c.match(/[\d.]+/g)!.map(Number); const l = luminance(cr, cg, cb); return Math.min(ratio(l, dark), ratio(l, light)); }));
 			const need = x.size >= 48 * tl.frame.u ? 3 : 4.5;
 			if (worst < need) say({ level: 'error', rule: 'contrast', problem: `${quote} has a contrast of ${(Math.floor(worst * 10) / 10).toFixed(1)}:1 against its background; it needs ${need}:1`, fix: 'change the shot\'s backdrop, or pick a brand colour that stands out more' }, x.text);
-			else if (x.colours.length && ratio(dark, light) > 1.9) say({ level: 'warning', rule: 'clutter', problem: `${quote} sits on top of other content`, fix: 'use fewer words, or give the shot another layout' }, x.text);
+			else if (x.colours.length && !x.svg && ratio(dark, light) > 1.9) say({ level: 'warning', rule: 'clutter', problem: `${quote} sits on top of other content`, fix: 'use fewer words, or give the shot another layout' }, x.text);
 		}
 	}
 	return [...out.values()];
