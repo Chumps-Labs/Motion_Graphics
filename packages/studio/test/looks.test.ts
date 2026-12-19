@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { compile, LOOKS, MEDIA, parseWith, Video } from '@mgs/spec';
-import { builtInLooks, checkTimeline, cleanMix, codex, craftGuide, followsPlan, guide, guidedPlan, holdsFor, lookMenu, looksGuide, sameAgain, shuffledLooks } from '../src/index.ts';
+import { builtInLooks, checkTimeline, cleanMix, codex, craftGuide, followsPlan, guide, guidedPlan, holdsFor, lookMenu, looksGuide, looksOf, sameAgain, shuffledLooks } from '../src/index.ts';
 
 test('the look menu has no fixed order, and a mix keeps only real options', () => {
 	let seed = 1;
@@ -49,6 +49,17 @@ test('a film that went well does not become the way films are made', () => {
 	assert.equal(sameAgain('D:/c', 'machined', MEDIA.ink.name, twice), undefined, 'the same look made of something else is another film');
 	assert.equal(sameAgain('D:/b', 'machined', MEDIA.object.name, twice), undefined, 'a film is not compared with itself');
 	assert.equal(sameAgain('D:/c', 'machined', MEDIA.object.name, [was('machined', 'D:/b'), was('gallery', 'D:/a')]), undefined);
+});
+
+test('a film of several styles counts as all of them, in the order they come', () => {
+	const shot = (id: string, style?: object) => ({ id, type: 'statement', beats: 4, lines: ['One'], ...(style && { style }) });
+	const film = (style: object, ...shots: object[]) => looksOf(parseWith(Video, { spec: 1, title: 'T', style, shots }));
+	assert.deepEqual(film({ look: 'gallery', mix: { pace: 'burst' } }, shot('a')), { look: 'gallery', mix: { pace: 'burst' } });
+	assert.equal(film({}, shot('a', { look: 'sketchbook' }), shot('b', { look: 'needlework' }), shot('c', { look: 'sketchbook' })).look, 'sketchbook + needlework');
+	assert.equal(film({ look: 'gallery' }, shot('a'), shot('b', { look: 'needlework' })).look, 'gallery + needlework');
+	const many = 'sketchbook + needlework', twice = [{ look: many, project: 'D:/b' }, { look: many, project: 'D:/a' }];
+	assert.match(sameAgain('D:/c', many, MEDIA.screen.name, twice)!, /made in these looks too \(sketchbook \+ needlework\)/);
+	assert.equal(sameAgain('D:/c', 'sketchbook', MEDIA.ink.name, twice), undefined);
 });
 
 test('any style can be made: the guide says how, and says what no plan without scenes can draw', async () => {

@@ -96,6 +96,34 @@ export function Balls({ w, h, t, balls, colours, focus = 0.4, shine = 1, style }
 	return <Shader w={w} h={h} t={t} code={BALLS.replace(/uniform vec4 b\[24\];/, list.map((_, i) => `uniform vec4 b${i};`).join('')).replace('void main(){', `void main(){vec4 b[24]=vec4[24](${list.map((_, i) => `b${i}`).join(',')});`)} u={{ c: four(colours), n: far.length, focus, shine, ...Object.fromEntries(list.map((v, i) => [`b${i}`, v])) }} style={style} />;
 }
 
+const POUR = `uniform vec3 c[4];uniform float level,seed,shine,drips,thick;
+float h1(float n){return fract(sin(n*127.1+seed*311.7)*43758.5453);}
+float smin(float a,float b,float k){float m=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,m)-k*m*(1.-m);}
+float field(vec2 p){for(float i=1.;i<5.;i++){p.x+=.5/i*sin(i*1.4*p.y+t*(.5+.1*i)+seed*i);p.y+=.4/i*cos(i*1.6*p.x-t*.3+seed*2.*i);}return p.x*.8+p.y;}
+float body(vec2 p){float y=size.y-p.y;float u=p.x/size.y;
+float top=level*size.y+size.y*(.035*sin(u*5.1+seed*3.)+.02*sin(u*11.3+t*.7+seed));float d=y-top;
+for(float i=0.;i<18.;i++){if(i>=drips)break;float w=size.x/drips;float x=(i+.5+(h1(i)-.5)*.75)*w;float r=size.y*(.018+.03*h1(i+9.));
+float run=size.y*(.06+.75*pow(h1(i+20.),1.6))*smoothstep(-.1,.55,level+.12)*(.7+.5*level);float end=top+run;
+float bx=abs(p.x-x);float s=max(y-end,0.);float neck=r*(.62+.38*smoothstep(end-size.y*.16,end,y));
+float cap=length(vec2(bx,y-end))-r*1.08;float col=y<end?bx-neck:1e4;d=smin(d,min(cap,col),size.y*.045);}
+return d;}
+void main(){vec2 p=gl_FragCoord.xy-low;float d=body(p);float e=1.5;
+vec2 g=vec2(body(p+vec2(e,0.))-body(p-vec2(e,0.)),body(p+vec2(0.,e))-body(p-vec2(0.,e)))/(2.*e);
+float depth=clamp(-d/(size.y*.05*thick),0.,1.);float slope=pow(1.-depth,2.2);
+vec2 q=(p/size.y-.5)*2.3;float f=field(q);vec2 ff=vec2(field(q+vec2(.01,0.))-f,field(q+vec2(0.,.01))-f)/.01;
+float wv=.5+.5*sin(f*2.4);vec3 k=mix(mix(c[0],c[1],smoothstep(.05,.95,wv)),mix(c[2],c[3],.5+.5*sin(f*1.1+1.)),.4*smoothstep(.2,.9,.5+.5*sin(f*1.5)));
+vec3 n=normalize(vec3(g*slope*1.7-ff*.22*cos(f*2.4)*depth,1.));
+vec3 l=normalize(vec3(-.45,.75,.62));float sp=pow(max(dot(n,normalize(l+vec3(0.,0.,1.))),0.),60.);float sp2=pow(max(dot(n,normalize(vec3(.7,-.3,.6)+vec3(0.,0.,1.))),0.),24.);
+vec3 x=k*(.6+.5*dot(n,l))+shine*(sp*1.1+sp2*.25*k+.25*slope*mix(k,vec3(1.),.4));
+float in1=smoothstep(.9,-.9,d);float sh=(1.-in1)*.42*smoothstep(size.y*.05,0.,body(p+vec2(-size.y*.012,size.y*.022)));
+o=vec4(clamp(x,0.,1.)*in1,in1+sh*(1.-in1));}`;
+/**
+ * Thick, wet liquid pouring down over whatever is behind it, in long drips: `level` is how far its edge has come, 0 at the top to 1 at the bottom (begin at -0.2
+ * and go on to 1.2, when nothing else is left). A glossy way to leave one picture for another.
+ */
+export const Pour = ({ w, h, t, level, colours, drips = 11, thick = 1, shine = 1, seed = 1, style }: { w: number; h: number; t: number; level: number; colours: string[]; drips?: number; thick?: number; shine?: number; seed?: number; style?: CSSProperties }) =>
+	level <= -0.2 ? null : <Shader w={w} h={h} t={t} code={POUR} u={{ c: four(colours), level, seed, shine, drips, thick }} style={style} />;
+
 /** Whatever you put in `fill` shows only through `children` (text or shapes in black); all around it is `around` (a light colour). For letters made of silk. */
 export const CutOut = ({ fill, around = '#FFFFFF', children, style }: { fill: ReactNode; around?: string; children: ReactNode; style?: CSSProperties }) => (
 	<div style={{ position: 'absolute', inset: 0, isolation: 'isolate', ...style }}>{fill}<div style={{ position: 'absolute', inset: 0, background: around, color: '#000', mixBlendMode: 'screen' }}>{children}</div></div>

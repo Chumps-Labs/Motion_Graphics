@@ -69,6 +69,8 @@ moment is drawn the same way twice.
   motion blur never mixes two drawings. The camera gets plain `t`.
 - Nothing a hand made is ever quite still: redraw it, nudge it, let the lamp breathe. A little.
 - Draw it, don't filter it. Build the thing from its parts (stitches, dots, tubes) and light each part.
+- Words that are not set in type (stitched, printed, cut out, standing in 3D) get a **`Said`** over them: it shows nothing, and tells the checks what they say
+  and where, so they are read and timed like any other.
 
 **Tools that exist.** Use them, mix them, or write your own next to them in the project:
 
@@ -96,6 +98,7 @@ draw: ({ now, f }) => { const t = held(now); return (
   behind them), `Shader` (your own fragment shader, in step with the film).
 - **Lens:** `Flare`, `Leak`, `Split` (colour fringes), `Smear` (a whip), `Rush` (a crash zoom), `handheld`. Each takes one strength: drive it from the hit.
 - **`wide(text, style)`** measures type as the page sets it: `size = 1700 / wide(text, style) * 100` fills the frame and never runs off it.
+- **`Pour`** is a wet sheet of it that runs down over the picture in drips (`level` 0 to 1): a way from any style into this one.
 
 ### Printed (`mgs`)
 
@@ -108,6 +111,21 @@ draw: ({ now, f }) => { const t = held(now); return (
 
 - Inks multiply: plan the overlaps, and knock light inks out from under a colour that must stay clean. `to` inks a pass from one side to the other, and
   `Roller` is what does it. A new `seed` and `misprint` for each print, 12 a second, makes it printed animation.
+- **`Torn`** is a sheet torn open from one place (`open`, px), its flaps curling towards us and whatever lies behind it showing through.
+
+### Sewn (`mgs`)
+
+```tsx
+<Sewing w={f.w} h={f.h} cloth="#23395B" paint={(g) => {
+  lay(g, satin('leaf', (q) => { q.beginPath(); q.ellipse(700, 500, 160, 60, -0.4, 0, 7); q.fill(); }, { angle: 0.5 }), { colour: '#7BC96F', when: (s) => s.x < edge });
+  crossStitch(g, 'SEW IT', 960, 900, { colour: '#FBF3E0', drawn });
+  needle(g, edge, 500, 0.3, 210);
+}} />
+```
+
+- Everything is painted on one canvas in frame pixels. `satin` finds the stitches of any shape once, under the name you give it; `lay` sews those that are there
+  yet (`when`), in a colour, under a light (`sun`). `stitch` is a single one, `running` a dashed line of them, `cord` a thread that lies loose or tight.
+- `crossStitch` writes small words, `button` sews on a button, and `needle` is the steel one that does it: put it where the next stitch is.
 
 ### Made by hand on a table (`mgs/3d`)
 
@@ -120,9 +138,35 @@ draw: ({ now, f }) => { const t = held(now); return (
 ### How each one sounds
 
 With `"score": "picture"` a film is played on what belongs to its medium (`music.palette` overrides it): `studio` (low strings, a big room), `hall` (far and wide), `glow`
-(a bright pad, good over a beat), `table` (no strings, small and dry), `tape` (narrow, warm, worn). Two sounds were made for these media: `strike` also takes
-`string` (plucked), `skin` (a drum), `paper`, `clay` and `bubble`, and **`rub(from, to, 'marker', path)`** is one thing drawn over another (`pencil`, `marker`,
+(a bright pad, good over a beat), `table` (no strings, small and dry), `stage` (a small wooden room), `cloth` (next to no room, the top taken off), `tape` (narrow,
+warm, worn). Two sounds were made for these media: `strike` also takes `string` (plucked), `skin` (a drum), `paper`, `clay`, `bubble` and `tine` (a music box), and **`rub(from, to, 'marker', path)`** is one thing drawn over another (`pencil`, `marker`,
 `chalk`, `brush`, `paper`, `cloth`): as loud and bright as it is fast, so a pen scratches exactly when you see it move.
+
+### A film that changes style
+
+Most films keep to one style. When the idea is the change itself, give each shot its own: `"style": { "look": "needlework" }` on the shot, with `colours` where it
+has inks of its own. Its pictures, its sounds and its checks follow it. Then:
+
+- **One thing stays the same** in all of them: the same character, in the same proportions, doing the same small thing. Keep its measures in one file that every
+  scene imports, and let each scene export the character and its ground, so another shot can show several styles at once.
+- **Something in the picture causes every change.** A line pulled out of a drawing is the thread that gets sewn; a roller prints over the cloth; a fist comes
+  through the paper; paint pours down over the set. No dissolves.
+- **Each style has a job** in the story that only it can do, and is judged by its own rules: what is drawn is funny, what is machined is precise.
+- **One tune, in every style's own material.** A shot's sounds are played in its own room, and the room changes with the cut. A picture made of several styles
+  gives each sound its room: `strike(t, 'string', { semi: 7, room: 'cloth' })`.
+- **The styles differ in loudness too.** In a scene's `music`: `beat: 'driving'` puts drums and bass under this shot only (`beatTo` stops them dead), `fader: [[0, 0.7],
+  [3, 1]]` sets it against the others, `hush` is silence. `mgs hear` shows the whole film; look for one summit, and a real silence before it.
+
+### Letting a model write a scene
+
+A small local model can write scenes like these when it is told exactly what exists and exactly what is wrong. Put the film into words first, in `direction.md`:
+what holds for all of it, then one part per shot, `### 2. \`sew\`, 18 beats (9 s). Thread on cloth`, with a table of when, seen and heard. Then:
+
+- `mgs outline <project>` has the model write `video.json` from it.
+- `mgs write <project> <shot>` has it write that shot's scene. It gets the direction, the exact tools of the medium with a finished example on another subject, and
+  the film's other files. What it writes is type-checked, run and drawn; what is wrong goes back to it in words, and when nothing is, it sees its own frames beside
+  the direction and may improve them. Every version is kept in `written/<shot>/`.
+- `--notes "..."` is the director's word on the last version. Say what is wrong on screen, not what to type.
 
 ## Craft rules
 

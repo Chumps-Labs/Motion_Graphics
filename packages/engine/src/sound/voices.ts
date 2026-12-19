@@ -27,6 +27,8 @@ const RINGS: Record<Exclude<Matter, Dull>, Ring> = {
 	plastic: { at: [1, 2.1, 3.4, 5.1, 7.7], level: [1, 0.6, 0.4, 0.25, 0.15], loss: 0.034, floor: 30, hard: 0.75, split: 0 },
 	// A finger plucks a short nylon string, a little off its end: warm, quick to die.
 	string: { at: Array.from({ length: 12 }, (_, i) => (i + 1) * Math.sqrt(1 + 0.00025 * (i + 1) ** 2)), level: Array.from({ length: 12 }, (_, i) => Math.abs(Math.sin((i + 1) * Math.PI * 0.23)) / (i + 1) ** 1.15), loss: 0.0042, floor: 3.4, hard: 0.42, split: 0 },
+	// The comb of a music box: a steel tooth held at one end, whose next partials lie far above it and are gone at once.
+	tine: { at: [1, 6.27, 17.55], level: [1, 0.3, 0.1], loss: 0.0011, floor: 2.1, hard: 0.75, split: 0.0002 },
 	// A hand drum: a skin's own spacing, gone at once.
 	skin: { at: [1, 1.593, 2.135, 2.295, 2.653, 2.917, 3.5], level: [1, 0.55, 0.42, 0.3, 0.25, 0.2, 0.12], loss: 0.017, floor: 9, hard: 0.3, split: 0 },
 	// A felt hammer on a string: partials a little wider than whole numbers, a soft start, a long end.
@@ -290,6 +292,8 @@ export function hit(o: { weight: number; build: number; of: Matter }, chord: num
 		const [d, pan, p0] = [0.5 / (1 + k * 0.35), rnd() - 0.5, rnd() * 6.28];
 		for (let i = 0; i < 1.6 * SR && i < x.l.length; i++) { const t = i / SR; const v = Math.sin(2 * Math.PI * f * t + p0) * Math.exp(-t / d) * Math.min(1, t / 0.001) * 0.035 * w; x.l[i] += v * (1 - pan); x.r[i] += v * (1 + pan); }
 	}
+	// Nothing gathers before a hit that comes out of nowhere.
+	if (o.build < 0.02) return { before: silence(0.01), x, low };
 	// What gathers: the same material and chord, heard backwards, with the air drawn in.
 	const n = Math.max(1, Math.round(o.build * SR));
 	const ringing = silence(o.build + 0.01);

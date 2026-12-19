@@ -67,6 +67,10 @@ model for one, and `pnpm mgs look <project> <name>` shows it from eight sides. `
 `pnpm mgs plan <project>` writes `video.json` from `brief.md` with a model: by default a local one at
 `http://127.0.0.1:8081/v1`, or any OpenAI-compatible endpoint in `MGS_MODEL_URL` (a key, if it needs one, in `MGS_MODEL_KEY`).
 
+For a film in a style of its own (drawn, printed, sewn, built on a table, wet gloss, steel, or one nobody has named), put it into words in `direction.md`, shot by
+shot. `pnpm mgs outline <project>` has the model make the shot list from it, and `pnpm mgs write <project> <shot>` has it write that shot's scene: it gets the exact
+tools of the medium, its mistakes in plain words, and its own frames to look at. `pnpm mgs guide style` explains the styles and how to direct one.
+
 ## Contributing
 
 Run `pnpm check` before a pull request: it type-checks and runs every test (about five minutes, because it renders real

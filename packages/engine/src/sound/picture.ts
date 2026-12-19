@@ -2,8 +2,9 @@
 // harmony that turns where the story turns, over low strings that only fill the room. Films that work this way (Nothing, Linear,
 // Raycast, the MacBook Neo film) have no steady pulse, a wide range from quiet to loud, few low hits and a breath before the big
 // ones: docs/research/sound.md has the measurements this follows.
-import type { Cue, Heard, SoundPalette, Timeline, Video } from '@mgs/spec';
+import type { Cue, Heard, SoundPalette, Timeline, TShot, Video } from '@mgs/spec';
 import { add, filter, filterStereo, hit as swell, midi, random, silence, SR, type Stereo } from './dsp.ts';
+import { compose } from './music.ts';
 import { balance, convolve, room } from './space.ts';
 import { air, glow, hit, reader, rub, strike, strings, tone } from './voices.ts';
 
@@ -87,24 +88,27 @@ function place(dst: Stereo, src: Stereo, at: number, gain: (t: number) => number
 export interface Stems { near: Stereo; bed: Stereo; hits: Stereo; low: Stereo; room: Stereo }
 
 /** What a score is made of and where it is played. The voices come from the picture; this is everything around them. */
-interface Palette { /** what fills the room under the sounds */ bed: 'strings' | 'pad' | 'none'; /** how long the room rings, s, and how much of it is heard */ room: number; wet: number; /** the tonal balance to lean towards, octave by octave; none leaves it alone */ tone?: number[]; /** narrow, unsteady and hissing, as a worn tape */ worn?: boolean }
-/** The palette a film is played on: the one it asks for, or the one that belongs to what it is made of. */
-export const paletteOf = (tl: Pick<Timeline, 'look'>, music: Video['music']): SoundPalette => music.palette ?? tl.look?.medium.sound ?? 'studio';
+interface Palette { /** what fills the room under the sounds */ bed: 'strings' | 'pad' | 'none'; /** how long the room rings, s, and how much of it is heard */ room: number; wet: number; /** the tonal balance to lean towards, octave by octave; none leaves it alone */ tone?: number[]; /** narrow, unsteady and hissing, as a worn tape */ worn?: boolean; /** nothing above this, Hz: cloth swallows it */ soft?: number }
+/** The palette a film is played on: the one it asks for, or the one that belongs to what it is made of. A shot with a look of its own has its own. */
+export const paletteOf = (tl: Pick<Timeline, 'look'>, music: Video['music'], s?: Pick<TShot, 'own' | 'palette'>): SoundPalette => s?.palette ?? s?.own?.medium.sound ?? music.palette ?? tl.look?.medium.sound ?? 'studio';
 export const PALETTES: Record<SoundPalette, Palette> = {
 	studio: { bed: 'strings', room: 2.9, wet: 0.9, tone: TONE_OF_FILMS },
 	hall: { bed: 'strings', room: 4.6, wet: 1.3, tone: TONE_OF_FILMS.map((v, i) => v + [-3, -2, -1, 0, 0, 1, 2, 2, 2, 2][i]) },
 	table: { bed: 'none', room: 0.45, wet: 0.55 },
+	stage: { bed: 'none', room: 0.95, wet: 0.8 },
+	cloth: { bed: 'none', room: 0.24, wet: 0.4, soft: 7800 },
 	glow: { bed: 'pad', room: 1.8, wet: 0.8, tone: TONE_OF_FILMS.map((v, i) => v + [0, 1, 0, -2, -1, 1, 3, 5, 6, 7][i]) },
 	tape: { bed: 'none', room: 0.8, wet: 0.5, worn: true },
 };
 
 const distance = (z: number) => 1 / (1 + 1.7 * Math.max(0, z));
 interface Parts { near: Stereo; bed: Stereo; hits: Stereo; low: Stereo; send: Stereo }
-/** Plays every sound the picture makes, each where it is on screen, tuned to the chord that sounds. */
-export function voices(sound: Heard[], H: Harmony, length: number, seed: number): Parts {
+/** Plays every sound the picture makes, each where it is on screen, tuned to the chord that sounds; with `mine`, only those. */
+export function voices(sound: Heard[], H: Harmony, length: number, seed: number, mine?: (i: number) => boolean): Parts {
 	const part = () => silence(length);
 	const [near, bed, hits, low, send] = [part(), part(), part(), part(), part()];
 	for (const [i, h] of sound.entries()) {
+		if (mine && !mine(i)) continue;
 		const rnd = random(seed * 101 + i * 7919 + 5); // each sound its own chance, so editing one leaves the rest alone
 		const chord = H.at(h.at + 0.02);
 		if (h.kind === 'strike') {
@@ -189,63 +193,128 @@ export function overBeat(tl: Timeline, music: Stereo, H: Harmony, o: Video['musi
 	return out;
 }
 
+/** The chord that sounds, as the beat's players want it: the bass, then four notes of it in the middle of the keyboard. */
+function voiced(chord: number[], key: number): number[] {
+	const tones = [...new Set(chord.map((n) => (((n - key) % 12) + 12) % 12))].sort((a, b) => a - b).map((n) => n + 12);
+	for (let i = 0; tones.length < 4; i++) tones.push(tones[i] + 12);
+	return [chord[0] - key, ...tones.slice(0, 5)];
+}
+/** A pulse, only under the shots that ask for one: drums, bass and chords at the film's tempo, in its own harmony, from each such stretch's first beat to its last. */
+function pulse(tl: Timeline, music: Video['music'], H: Harmony, N: number): Stereo | undefined {
+	let out: Stereo | undefined;
+	const beatOf = (s?: TShot) => (s?.type === 'custom' ? s.music.beat : undefined);
+	for (let i = 0; i < tl.shots.length; i++) {
+		const mood = beatOf(tl.shots[i]);
+		if (!mood || beatOf(tl.shots[i - 1]) === mood) continue;
+		let j = i;
+		while (beatOf(tl.shots[j + 1]) === mood) j++;
+		const last = tl.shots[j];
+		const [from, to] = [tl.shots[i].start, last.type === 'custom' && last.music.beatTo !== undefined ? Math.min(last.end, last.start + last.music.beatTo) : last.end];
+		const part = { ...tl, frames: Math.round((to - from) * tl.fps), cues: [], heard: [], shots: tl.shots.slice(i, j + 1).map((s) => ({ ...s, start: s.start - from, end: s.end - from })) } as Timeline;
+		const { music: x } = compose(part, { ...music, mood }, { key: H.key + 12, at: (t) => voiced(H.at(from + t), H.key) });
+		out ??= { l: new Float32Array(N), r: new Float32Array(N) };
+		const n = Math.round((to - from) * SR);
+		add(out, { l: x.l.slice(0, n), r: x.r.slice(0, n) }, from, BEAT);
+	}
+	return out;
+}
+/** How loud the pulse is against the sounds over it. */
+const BEAT = 0.62;
+
 /** The whole sound of a film: score and effects are one thing here. Returns the mix, and its parts for anyone who wants to look. */
 export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Stereo; stems: Stems; key: number } {
 	const total = tl.frames / tl.fps;
 	const tail = 0.4;
-	const pal = PALETTES[paletteOf(tl, music)];
 	const sound: Heard[] = [...tl.heard, ...(tl.cues as Cue[]).flatMap(fromCue)].sort((a, b) => a.at - b.at);
 	const H = harmony(tl, music);
-	const new_ = () => silence(total + tail);
-	const { near, bed, hits, low, send } = voices(sound, H, total + tail, music.seed);
-	const N = near.l.length;
+	const shotAt = (t: number) => tl.shots.findLast((v) => t >= v.start - 1e-6) ?? tl.shots[0];
+	// Every style is played in a room of its own. A film in one style has one room, and one path through all of this.
+	const roomOf = (s: TShot) => paletteOf(tl, music, s);
+	const rooms = sound.map((h) => h.room ?? roomOf(shotAt(h.at)));
+	const used = [...new Set([...tl.shots.map(roomOf), ...rooms])];
+	const N = silence(total + tail).l.length;
+	const { gate, duck, silent } = breaths(tl, sound, N);
 
-	// ---- the bed, if this palette has one, as full as each moment asks for
 	const energy = (t: number) => {
-		const s = tl.shots.findLast((v) => t >= v.start - 1e-6) ?? tl.shots[0];
-		if (s.type === 'custom') return s.music.energy?.findLast(([at]) => t >= s.start + at - 1e-6)?.[1] ?? 1;
+		const s = shotAt(t);
+		if (s.type === 'custom') return s.music.beat && t < s.start + (s.music.beatTo ?? Infinity) ? 0 : s.music.energy?.findLast(([at]) => t >= s.start + at - 1e-6)?.[1] ?? 1; // the pulse brings its own chords
 		return { statement: 1, ui: 2, 'ui-layers': 3, metric: 1, clip: 2, code: 1, device: 2, prop: 1, 'end-card': 2 }[s.type];
 	};
 	const full = reader([0, 0.22, 0.42, 0.68, 1], 1); // between two levels, something between
 	const finals = tl.shots.flatMap((s) => (s.type === 'custom' && s.music.final !== undefined ? [s.start + s.music.final] : s.type === 'end-card' ? [s.start + s.logoAt] : []));
 	const over = finals.at(-1) ?? total;
-	const open = new Float32Array(Math.ceil((total + tail) * 100) + 2);
-	for (let i = 0, v = 0; i < open.length; i++) {
-		const t = i / 100;
-		const fade = t > over + 0.4 ? Math.max(0, 1 - (t - over - 0.4) / Math.max(1, total - over - 0.5)) ** 1.5 : 1;
-		const want = full(energy(t)) * fade;
-		v += (want - v) * (want > v ? 0.012 : 0.02); // bows don't jump
-		open[i] = v;
-	}
-	const level = reader(Array.from(open), 100);
-	const edges = [...new Set([0, ...H.turns.filter((t) => t > 0.2 && t < total - 0.2)]), total + tail];
-	const rnd = random(music.seed * 77 + 1);
-	for (let k = 0; k + 1 < edges.length && pal.bed !== 'none'; k++) {
-		const [a, b] = [Math.max(0, edges[k] - 0.25), Math.min(total + tail, edges[k + 1] + 0.7)];
-		if (![...Array(20)].some((_, i) => level(a + ((b - a) * i) / 19) > 0.01)) continue;
-		const chord = H.at(edges[k] + 0.01);
-		const swelling = (t: number) => Math.max(0, level(a + t) * Math.min(1, k ? t / 0.6 : 1, k + 2 < edges.length ? (b - a - t) / 0.9 : 1));
-		const x = pal.bed === 'strings' ? strings(chord.slice(0, 5), b - a, swelling, rnd) : glow({ rate: 60, level: Array.from({ length: Math.max(2, Math.round((b - a) * 60)) }, (_, i) => 0.62 * swelling(i / 60)) }, chord.slice(0, 5).map((n) => midi(n < 47 ? n + 12 : n)), rnd);
-		add(bed, x, a, 1);
-		add(send, x, a, 0.5);
-		// the bass under them, felt more than heard
-		const n = Math.max(2, Math.round((b - a) * 100));
-		const bass = tone({ rate: 100, level: Array.from({ length: n }, (_, i) => level(a + i / 100) * Math.max(0, Math.min(1, i / 60, (n - i) / 90))), pitch: [chord[0] - H.key], edge: [0.12] }, H.key);
-		add(low, bass, a, 1.1);
-	}
 
-	// ---- one room, and the breath before each big moment: everything stops, the room too
-	const wet = convolve(filterStereo(send, 'high', 150), room(pal.room));
-	const { gate, duck, silent } = breaths(tl, sound, N);
-	// A breath stops everything but what gathers; a silence the scene asked for stops that too.
-	for (const b of [near, bed, low, wet, hits]) for (let i = 0; i < N; i++) { const g = silent[i] * (b === hits ? 1 : gate[i]) * (b === bed ? duck[i] : 1); b.l[i] *= g; b.r[i] *= g; }
+	/** Everything played in one room, as it is heard there. */
+	const playIn = (id: SoundPalette): { out: Stereo; stems: Stems } => {
+		const pal = PALETTES[id];
+		const alone = used.length === 1;
+		const { near, bed, hits, low, send } = voices(sound, H, total + tail, music.seed, alone ? undefined : (i) => rooms[i] === id);
 
-	let out = new_();
-	for (const [b, g] of [[near, 1], [bed, 1], [hits, 1], [low, 1], [wet, pal.wet]] as [Stereo, number][]) add(out, b, 0, g);
-	// ---- the master: the balance of the films it follows, a firm centre for the lows, and a clean end
-	out = filterStereo(out, 'high', 26);
-	if (pal.tone) out = balance(out, pal.tone, 4);
-	if (pal.worn) out = worn(out, random(music.seed + 9));
+		// ---- the bed, if this palette has one, as full as each moment asks for
+		const open = new Float32Array(Math.ceil((total + tail) * 100) + 2);
+		for (let i = 0, v = 0; i < open.length; i++) {
+			const t = i / 100;
+			const fade = t > over + 0.4 ? Math.max(0, 1 - (t - over - 0.4) / Math.max(1, total - over - 0.5)) ** 1.5 : 1;
+			const want = alone || roomOf(shotAt(t)) === id ? full(energy(t)) * fade : 0;
+			v += (want - v) * (want > v ? 0.012 : 0.02); // bows don't jump
+			open[i] = v;
+		}
+		const level = reader(Array.from(open), 100);
+		const edges = [...new Set([0, ...H.turns.filter((t) => t > 0.2 && t < total - 0.2)]), total + tail];
+		const rnd = random(music.seed * 77 + 1);
+		for (let k = 0; k + 1 < edges.length && pal.bed !== 'none'; k++) {
+			const [a, b] = [Math.max(0, edges[k] - 0.25), Math.min(total + tail, edges[k + 1] + 0.7)];
+			if (![...Array(20)].some((_, i) => level(a + ((b - a) * i) / 19) > 0.01)) continue;
+			const chord = H.at(edges[k] + 0.01);
+			const swelling = (t: number) => Math.max(0, level(a + t) * Math.min(1, k ? t / 0.6 : 1, k + 2 < edges.length ? (b - a - t) / 0.9 : 1));
+			const x = pal.bed === 'strings' ? strings(chord.slice(0, 5), b - a, swelling, rnd) : glow({ rate: 60, level: Array.from({ length: Math.max(2, Math.round((b - a) * 60)) }, (_, i) => 0.62 * swelling(i / 60)) }, chord.slice(0, 5).map((n) => midi(n < 47 ? n + 12 : n)), rnd);
+			add(bed, x, a, 1);
+			add(send, x, a, 0.5);
+			// the bass under them, felt more than heard
+			const n = Math.max(2, Math.round((b - a) * 100));
+			const bass = tone({ rate: 100, level: Array.from({ length: n }, (_, i) => level(a + i / 100) * Math.max(0, Math.min(1, i / 60, (n - i) / 90))), pitch: [chord[0] - H.key], edge: [0.12] }, H.key);
+			add(low, bass, a, 1.1);
+		}
+
+		// ---- one room, and the breath before each big moment: everything stops, the room too
+		const wet = convolve(filterStereo(send, 'high', 150), room(pal.room));
+		// A breath stops everything but what gathers; a silence the scene asked for stops that too.
+		for (const b of [near, bed, low, wet, hits]) for (let i = 0; i < N; i++) { const g = silent[i] * (b === hits ? 1 : gate[i]) * (b === bed ? duck[i] : 1); b.l[i] *= g; b.r[i] *= g; }
+
+		let out: Stereo = silence(total + tail);
+		for (const [b, g] of [[near, 1], [bed, 1], [hits, 1], [low, 1], [wet, pal.wet]] as [Stereo, number][]) add(out, b, 0, g);
+		// ---- the balance of the films it follows
+		out = filterStereo(out, 'high', 26);
+		if (pal.tone) out = balance(out, pal.tone, 4);
+		if (pal.soft) out = filterStereo(out, 'low', pal.soft, 0.6);
+		if (pal.worn) out = worn(out, random(music.seed + 9));
+		// A cut to another style is a cut to another room: what still rings in the old one is gone within a third of a second.
+		if (!alone) {
+			const here = tl.shots.map((s) => roomOf(s) === id || sound.some((h, i) => rooms[i] === id && h.at >= s.start - 1e-6 && h.at < s.end));
+			for (let i = 0, g = 0; i < N; i++) { const t = i / SR; if (i % 32 === 0) g = here[tl.shots.indexOf(shotAt(t))] ? 1 : Math.max(0, 1 - (t - shotAt(t).start) / 0.35) ** 2 * Number(here[tl.shots.indexOf(shotAt(t)) - 1] ?? false); out.l[i] *= g; out.r[i] *= g; }
+		}
+		return { out, stems: { near, bed, hits, low, room: wet } };
+	};
+
+	const first = playIn(used[0]);
+	const out = first.out;
+	const { stems } = first;
+	for (const id of used.slice(1)) {
+		const p = playIn(id);
+		for (const c of ['l', 'r'] as const) {
+			for (let i = 0; i < N; i++) out[c][i] += p.out[c][i];
+			for (const k of Object.keys(stems) as (keyof Stems)[]) for (let i = 0; i < N; i++) stems[k][c][i] += p.stems[k][c][i];
+		}
+	}
+	const beat = pulse(tl, music, H, N);
+	if (beat) for (const c of ['l', 'r'] as const) for (let i = 0; i < N; i++) out[c][i] += beat[c][i] * gate[i] * duck[i] * silent[i];
+
+	// ---- the master: each shot at its level, a firm centre for the lows, and a clean end
+	const faders = tl.shots.some((s) => s.type === 'custom' && s.music.fader);
+	if (faders) {
+		const want = (t: number) => { const s = shotAt(t); const f = s.type === 'custom' ? s.music.fader : undefined; if (!f?.length) return 1; const i = f.findLastIndex(([at]) => t - s.start >= at); if (i < 0) return f[0][1]; const [a, b] = [f[i], f[i + 1]]; return b ? a[1] + ((b[1] - a[1]) * (t - s.start - a[0])) / Math.max(1e-6, b[0] - a[0]) : a[1]; };
+		for (let i = 0, g = want(0), w = g; i < N; i++) { if (i % 32 === 0) w = want(i / SR); g += (w - g) * 0.0012; out.l[i] *= g; out.r[i] *= g; }
+	}
 	const side = Float32Array.from(out.l, (v, i) => (v - out.r[i]) / 2);
 	const wide = filter(side, 'high', 130);
 	let peak = 1e-9;
@@ -258,7 +327,7 @@ export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Ster
 		out.r[i] = Math.tanh(out.r[i] * drive) * g;
 	}
 	const cut = (x: Stereo): Stereo => ({ l: x.l.slice(0, Math.ceil(total * SR)), r: x.r.slice(0, Math.ceil(total * SR)) });
-	return { out: cut(out), stems: { near, bed, hits, low, room: wet }, key: H.key };
+	return { out: cut(out), stems, key: H.key };
 }
 
 /** An old tape: it runs a little unsteadily, keeps only the middle, leans to mono, and hisses. */

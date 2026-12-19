@@ -166,5 +166,44 @@
 		"harness": "each medium has its own palette (studio, hall, table, glow, tape); music.palette overrides it",
 		"evidence": "practice",
 		"sources": ["https://www.dragonframe.com/blog/mr-paper-by-beast-animation/", "https://www.cassinisound.com/casestudy-picturesoffloatingworld", "https://www.asoundeffect.com/little-prince-sound-design/", "https://www.asoundeffect.com/moomins-sound/", "docs/research/media.md"]
+	},
+	{
+		"id": "stitch-by-stitch",
+		"trade": "motion",
+		"when": ["medium", "texture", "text"],
+		"looks": ["needlework"],
+		"situation": "Something is embroidered: a badge, a word, a picture on cloth.",
+		"do": "Build every shape from single stitches and grow it row by row, with a needle where the row is being sewn. A narrow shape gets one thread from edge to edge, a wide one rows of split stitches. Give neighbouring parts threads that run in different directions, and let light pass over the finished piece. Small words go in cross-stitch, on a grid.",
+		"why": "A stitch has a length, a direction and a shine. Those three make thread; a cloth texture over a flat shape has none of them.",
+		"numbers": {"longest satin stitch, mm": 12, "pictures a second": 12},
+		"avoid": "Whole letters that fade in, one stitch as wide as the badge, or an embroidery filter over a logo.",
+		"harness": "satin finds the rows of any shape, lay sews those that are there yet, needle and cord go with them, crossStitch writes",
+		"evidence": "practice",
+		"sources": ["https://wilcom.com/resources/blog/embroidery-stitch-techniques", "docs/research/media.md"]
+	},
+	{
+		"id": "change-style-for-a-reason",
+		"trade": "story",
+		"when": ["medium", "structure", "transition"],
+		"situation": "A film that shows several styles, or changes style as it goes. Most films should keep to one.",
+		"do": "Hold one thing still through all of them: one character or object, in the same proportions, doing the same small thing. Let each style change only what it is made of, and give it a job in the story that only it can do. Let something in the picture cause every change: a line pulled out of the drawing is the thread that is sewn, a roller prints over the cloth, a fist comes through the paper.",
+		"why": "A change of style is the strongest cut there is. With one thing held still the viewer compares, and enjoys it; with everything changing at once it is a showreel of strangers.",
+		"avoid": "Styles in a row because they are there to be used, joined by dissolves, each with a subject of its own.",
+		"harness": "shots[].style gives a shot its own look, colours and room, and the checks judge each shot by them",
+		"evidence": "practice",
+		"sources": ["docs/scenes.md", "docs/progress.md"]
+	},
+	{
+		"id": "one-tune-many-rooms",
+		"trade": "sound",
+		"when": ["sound", "music"],
+		"situation": "The sound of a film that changes style as it goes.",
+		"do": "Give the film one short tune and play it in every style on what that style is made of, in a room of its size; cut the rooms with the picture. Bring it back changed, and mean something by it: slower, doubled, broken off one note early, finished at last. Set the styles against each other in loudness too, with a real silence before the loudest.",
+		"why": "The tune holds the film together while its materials change, so a new sound is heard as a new style and not as another film.",
+		"numbers": {"notes in the tune": [4, 8], "loudness range, LU": [10, 15]},
+		"avoid": "One music track under all of it, or a new piece of music for every style.",
+		"harness": "strike takes the note (semi) and the matter; a scene's music has beat, beatTo and fader to set one shot against the next; mgs hear draws the score",
+		"evidence": "practice",
+		"sources": ["docs/scenes.md", "docs/progress.md"]
 	}
 ]

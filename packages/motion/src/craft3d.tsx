@@ -152,9 +152,8 @@ const drawn = (d: string): Pt[][] => new SVGLoader().parse(`<svg xmlns="http://w
 export function cut(outline: string | Pt[] | Pt[][], thick = 0.05): THREE.BufferGeometry {
 	return memo(`cut ${thick} ${typeof outline === 'string' ? outline : JSON.stringify(outline)}`, () => press(nest(typeof outline === 'string' ? drawn(outline) : typeof outline[0][0] === 'number' ? [outline as Pt[]] : (outline as Pt[][])), thick));
 }
-function press(shapes: THREE.Shape[], thick: number): THREE.BufferGeometry {
-	const soft = Math.min(0.008, thick * 0.22);
-	return new THREE.ExtrudeGeometry(shapes, { depth: thick - soft * 2, bevelEnabled: true, bevelThickness: soft, bevelSize: soft, bevelOffset: -soft, bevelSegments: 2, curveSegments: 12 }).translate(0, 0, -thick + soft);
+function press(shapes: THREE.Shape[], thick: number, soft = Math.min(0.008, thick * 0.22)): THREE.BufferGeometry {
+	return new THREE.ExtrudeGeometry(shapes, { depth: Math.max(0.001, thick - soft * 2), bevelEnabled: true, bevelThickness: soft, bevelSize: soft, bevelOffset: -soft, bevelSegments: soft > 0.02 ? 10 : 2, curveSegments: 12 }).translate(0, 0, -thick + soft);
 }
 /** Paler, as the core of coloured card is where it is cut. */
 const core = (hex: string) => `#${new THREE.Color(hex).lerp(new THREE.Color('#FFFFFF'), 0.42).getHexString()}`;
@@ -240,9 +239,10 @@ export function setLine(text: string, font: string, weight: number, size: number
 }
 /**
  * A line of type as solid pieces, one a letter, in any font: cut from card, or of clay, wood or foil. Each is hung, stood or thrown by `each`,
- * which gives its place and turn relative to where it stands in the line, about its `pivot`.
+ * which gives its place and turn relative to where it stands in the line, about its `pivot`. `skin` is any other material for them (a `<meshPhysicalMaterial>`),
+ * and `soft` rounds their edges, in units: nearly half of `thick` makes them plump.
  */
-export function Letters({ text, font = 'Fraunces', weight = 900, size = 1, track = 0, thick = 0.08, of = 'card', color = '#F4EEE1', edge, pivot = 'base', each, glow, ...at }: Placed & { text: string; font?: string; weight?: number; size?: number; track?: number; thick?: number; of?: Stuff; color?: string | ((l: Letter) => string); edge?: string; pivot?: 'base' | 'middle' | 'top'; each?: (l: Letter) => Placed | null; glow?: number }) {
+export function Letters({ text, font = 'Fraunces', weight = 900, size = 1, track = 0, thick = 0.08, of = 'card', color = '#F4EEE1', edge, pivot = 'base', each, glow, skin: own, soft, ...at }: Placed & { skin?: ReactNode; soft?: number; text: string; font?: string; weight?: number; size?: number; track?: number; thick?: number; of?: Stuff; color?: string | ((l: Letter) => string); edge?: string; pivot?: 'base' | 'middle' | 'top'; each?: (l: Letter) => Placed | null; glow?: number }) {
 	const up = { base: 0, middle: 0.34, top: 0.72 }[pivot] * size;
 	return (
 		<group {...at}>
@@ -251,8 +251,8 @@ export function Letters({ text, font = 'Fraunces', weight = 900, size = 1, track
 				const tint = typeof color === 'string' ? color : color(l);
 				if (l.ch === ' ' || !how) return null;
 				const p = how.position ?? [0, 0, 0];
-				const g = memo(`letter ${font} ${weight} ${l.ch} ${size} ${thick} ${pivot}`, () => press(nest(trace(l.ch, font, weight).loops.map((q) => q.map(([x, y]): Pt => [(x - trace(l.ch, font, weight).w / 2) * size, y * size - up]))), thick));
-				return <mesh key={l.i} geometry={g} castShadow receiveShadow position={[l.x + p[0], up + p[1], p[2]]} rotation={how.rotation} scale={how.scale}><Made attach="material-0" of={of} color={tint} glow={glow} /><Made attach="material-1" of={of === 'card' ? 'paper' : of} color={edge ?? (of === 'card' ? core(tint) : tint)} /></mesh>;
+				const g = memo(`letter ${font} ${weight} ${l.ch} ${size} ${thick} ${pivot} ${soft}`, () => press(nest(trace(l.ch, font, weight).loops.map((q) => q.map(([x, y]): Pt => [(x - trace(l.ch, font, weight).w / 2) * size, y * size - up]))), thick, soft));
+				return <mesh key={l.i} geometry={g} castShadow receiveShadow position={[l.x + p[0], up + p[1], p[2]]} rotation={how.rotation} scale={how.scale}>{own ?? <><Made attach="material-0" of={of} color={tint} glow={glow} /><Made attach="material-1" of={of === 'card' ? 'paper' : of} color={edge ?? (of === 'card' ? core(tint) : tint)} /></>}</mesh>;
 			})}
 		</group>
 	);

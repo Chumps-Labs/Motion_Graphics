@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { z } from 'zod';
-import { DECISIONS, Format, LOOKS, SpecError, type Decision, type LookId } from '@mgs/spec';
+import { DECISIONS, Format, LOOKS, MEDIA, SpecError, type Decision, type LookId, type MediumId } from '@mgs/spec';
 import type { Gl } from '@mgs/engine';
 import { captureUrl } from './capture-url.ts';
 import type { Finding } from './check.ts';
@@ -14,6 +14,7 @@ import { fix } from './fix.ts';
 import { guide, TOPICS } from './guide.ts';
 import { makeProp, plan } from './plan.ts';
 import { guidedPlan } from './guided.ts';
+import { outline, writeScene } from './write.ts';
 import { brandReport, exportFor, init, PRESETS, preview, storyboard } from './make.ts';
 import { keep, KEPT, newId, projectDir, projects, PROJECTS, restore, save, versions } from './store.ts';
 import { KINDS, search as searchLibrary } from './library.ts';
@@ -106,6 +107,33 @@ export const COMMANDS: Command[] = [
 			if (!existsSync(file)) return { data: { file, brief: null }, text: 'no brief yet: mgs brief <project> --text "..."', code: 1 };
 			const brief = readFileSync(file, 'utf8');
 			return { data: { file, brief }, text: brief, code: 0 };
+		},
+	}),
+	command({
+		name: 'outline', summary: 'a model turns a written direction (direction.md) into video.json: custom shots, each as long as it says and in the look that suits it', args: ['project'], edits: true, long: true,
+		input: z.strictObject({ project, rounds: z.int().min(1).max(8).optional().describe('how many tries it has; the default is 4'), url: z.string().optional().describe('an OpenAI-compatible endpoint; the default is MGS_MODEL_URL, else the local model'), model: z.string().optional().describe('the model\'s name, if the server has several'), dryRun }),
+		run: async (i, ctx) => {
+			const r = await outline(projectDir(i.project), { rounds: i.rounds, url: i.url, model: i.model, dryRun: i.dryRun, onLine: ctx.progress });
+			return { data: r, text: r.problems.length ? `not written: ${r.problems.join('; ')}` : `${r.written ?? 'would write video.json'}\n  by ${r.model} in ${r.seconds} s, ${r.rounds} round${r.rounds > 1 ? 's' : ''}`, code: r.problems.length ? 1 : 0 };
+		},
+	}),
+	command({
+		name: 'write', summary: 'a model writes the scene of a custom shot, in any medium: checked, drawn, and shown its own frames until it is right', args: ['project', 'shot'], edits: true, long: true,
+		input: z.strictObject({
+			project, shot: z.string().min(1).describe('the custom shot, by id'),
+			notes: z.string().optional().describe('what you think of its last version, in words: it is revised, not begun again'),
+			rounds: z.int().min(1).max(20).optional().describe('how many times it may answer; the default is 6'), looks: z.int().min(0).max(10).optional().describe('how many of those may improve a scene that already works, after it has seen its frames; the default is 2'),
+			kits: z.string().optional().describe(`the media whose tools it gets, joined by commas; the default is the shot's own (${Object.keys(MEDIA).join(', ')})`),
+			url: z.string().optional().describe('an OpenAI-compatible endpoint; the default is MGS_MODEL_URL, else the local model'), model: z.string().optional().describe('the model\'s name, if the server has several'), software,
+			dryRun: z.boolean().optional().describe('show everything the model would be told, and ask it nothing'),
+		}),
+		run: async (i, ctx) => {
+			const kits = i.kits?.split(/[\s,]+/).filter(Boolean);
+			const wrong = kits?.filter((k) => !(k in MEDIA));
+			if (wrong?.length) throw new SpecError([{ path: 'kits', problem: `no medium called ${wrong.join(', ')}`, fix: `choose from: ${Object.keys(MEDIA).join(', ')}` }]);
+			const r = await writeScene(projectDir(i.project), i.shot, { notes: i.notes, rounds: i.rounds, looks: i.looks, kits: kits as MediumId[] | undefined, url: i.url, model: i.model, gl: glOf(i.software), dryRun: i.dryRun, onLine: ctx.progress });
+			if (r.told) return { data: r, text: r.told, code: 0 };
+			return { data: r, text: [r.ok ? r.file : `not finished: ${r.rounds.at(-1)?.problems.join('; ')}`, ...r.rounds.map((x, n) => `  ${n + 1}. ${x.kind}: ${x.said === 'DONE' ? 'it says it is done' : `${x.lines} lines in ${x.seconds} s, ${x.problems.length ? `${x.problems.length} problems` : 'runs'}`}`), r.sheet ? `  its frames: ${r.sheet}` : '', `  by ${r.model} in ${r.seconds} s`].filter(Boolean).join('\n'), code: r.ok ? 0 : 1 };
 		},
 	}),
 	command({

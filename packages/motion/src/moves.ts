@@ -31,7 +31,7 @@ export function flow(t: number, stops: [at: number, value: number][]): number {
 /** `flow` for points: `stops` are [time, x, y, ...]. */
 export const flowTo = (t: number, stops: [at: number, ...v: number[]][]): number[] => stops[0].slice(1).map((_, k) => flow(t, stops.map((s) => [s[0], s[k + 1]])));
 /** A part pulled home as by a magnet: it speeds up, touches at `at` (put the strike there) and gives by a hair. 0 to 1. */
-export const snap = (t: number, at: number, dur = 0.3): number => (t < at - dur ? 0 : t < at ? ((t - at + dur) / dur) ** 2.4 : 1 - 0.02 * Math.sin(Math.min(Math.PI, (t - at) * 24)) * Math.exp(-(t - at) * 9));
+export const snap = (t: number, at: number, dur = 0.3): number => (t < at - dur ? 0 : t < at ? clamp((t - at + dur) / dur) ** 2.4 : 1 - 0.02 * Math.sin(Math.min(Math.PI, (t - at) * 24)) * Math.exp(-(t - at) * 9));
 /** A line being drawn: nearly even, soft at both ends, so things it passes on the way come as a phrase and not all at once. */
 export const stroke: Ease = (p) => { const q = clamp(p); return 0.35 * q + 0.65 * q * q * (3 - 2 * q); };
 /**

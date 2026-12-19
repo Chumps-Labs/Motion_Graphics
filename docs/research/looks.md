@@ -96,7 +96,7 @@ comes from at least two of the 32 films or, since 2026-12-19, from a craft studi
 
 The seventh dimension, the **medium**, came last and weighs most (2026-12-19). The twelve looks below differed in six ways and still had
 one hand: crisp shapes gliding over a flat ground. [media.md](media.md) says what a film can be made of (a screen, a real object, liquid
-gloss, ink, print, a table-top set, or anything of its own), and what each does to edges, timing, light and sound.
+gloss, ink, print, thread, a table-top set, or anything of its own), and what each does to edges, timing, light and sound.
 
 ### The looks
 
@@ -120,6 +120,7 @@ Made of a screen, unless it says otherwise.
 | Sketchbook (drawn by hand) | gallery, handwritten, one take, in place, drift, clean | Notion 3.0, and drawn animation |
 | Handmade (a table-top set) | warm, cut letters, calm, on motion, drift, grain | MacBook Neo, and stop-motion |
 | Print shop (printed) | paper stock, condensed caps, steady, in place, flat, grain | risograph and screen print |
+| Needlework (sewn) | tinted, cross-stitch, calm, in place, flat, clean | embroidery, and mission patches |
 
 Gradient pop is made of liquid gloss; Hardware night and Warm material of real objects.
 
@@ -153,4 +154,6 @@ first way to end up with one style; praising one film is the second. So:
   read, stand out and stay in the frame, nothing flashes, and a moment is drawn the same way twice.
 - **The library remembers what was made.** Every finished render counts towards the looks used lately, whoever chose it. Two films in a row in one
   look and medium bring up a question (`same-again`): chosen for this brief, or only nearest to hand?
+- **A film may have several.** When the change of style is the idea, each shot takes its own look (`shots[].style`), and is drawn, heard and checked by it; the
+  film counts as all of them among the looks used lately ([scenes.md](../scenes.md#a-film-that-changes-style)).
 - **The library is not the limit.** `"medium": "own"` with `mgs guide style` is the way to a style nobody has put in yet.

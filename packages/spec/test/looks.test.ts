@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { brandHues, CAMERAS, chromaOf, compile, CUTS, LOOKS, MEDIA, PACES, parseWith, resolveLook, TEXTURES, TYPES, Video, WORLDS, worldGrounds, type LookId, type Practice } from '../src/index.ts';
+import { brandHues, CAMERAS, chromaOf, compile, CUTS, filmFor, LOOKS, lookOf, MEDIA, PACES, parseWith, resolveLook, TEXTURES, TYPES, Video, WORLDS, worldGrounds, type LookId, type Practice } from '../src/index.ts';
 
 const sheet = (film: string) => new URL(`../../../docs/research/sheets/${film}.md`, import.meta.url);
 
@@ -84,4 +84,24 @@ test('the classic look keeps the films made before looks unchanged', () => {
 	assert.deepEqual(tl.shots.map((s) => s.backdrop), ['paper', 'ink', 'brand']);
 	assert.deepEqual(tl.shots.map((s) => s.transition.kind), ['cut', 'cut', 'cut']);
 	for (const id of Object.keys(LOOKS) as LookId[]) assert.doesNotThrow(() => compile(parseWith(Video, { ...video, style: { look: id } }), '9:16', { brand, screens: {} }), id);
+});
+
+test('a film can change its style from shot to shot: a shot with a look of its own has its own medium, grounds and colours, and the others keep the film\'s', () => {
+	const brand = { name: 'Even', logo: 'logo.svg', colours: { primary: '#E8590C', accent: '#1F6FEB', ink: '#111111', paper: '#FAFAFA' }, fonts: { display: 'Instrument Sans' as const, body: 'Inter' as const } };
+	const video = parseWith(Video, { spec: 1, title: 'T', style: { look: 'gallery', mix: { pace: 'burst' } }, shots: [
+		{ id: 'a', type: 'statement', beats: 4, lines: ['One'] },
+		{ id: 'b', type: 'statement', beats: 4, lines: ['Two'], style: { look: 'print-shop', colours: { primary: '#1A37B4' }, palette: 'hall' } },
+		{ id: 'c', type: 'statement', beats: 4, lines: ['Three'], style: { mix: { world: 'void' } } },
+	] });
+	const tl = compile(video, '16:9', { brand, screens: {} });
+	const [a, b, c] = tl.shots;
+	assert.equal(a.own, undefined, 'a shot that asks for nothing is in the film\'s look');
+	assert.equal(lookOf(tl, a).id, 'gallery');
+	assert.deepEqual([lookOf(tl, b).id, lookOf(tl, b).ids.medium, lookOf(tl, b).ids.pace], ['print-shop', 'print', 'steady'], 'a look of its own is whole: the film\'s mix does not leak into it');
+	assert.deepEqual([lookOf(tl, c).id, lookOf(tl, c).ids.world, lookOf(tl, c).ids.pace], ['gallery', 'void', 'burst'], 'a mix of its own starts from the film\'s');
+	assert.equal(c.backdrop, 'ink', 'it stands on its own world\'s ground');
+	const seen = filmFor(tl, b);
+	assert.deepEqual([seen.brand.colours.primary, seen.brand.colours.accent, seen.look.id], ['#1A37B4', '#1F6FEB', 'print-shop']);
+	assert.equal(filmFor(tl, a), tl);
+	assert.equal(b.palette, 'hall');
 });

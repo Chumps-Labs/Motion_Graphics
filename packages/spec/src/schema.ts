@@ -18,6 +18,24 @@ const backdrop = z.enum(['brand', 'paper', 'ink']).optional().describe('backgrou
 const TRANSITIONS = ['cut', 'swap', 'dip', 'blur', 'glitch', 'zoom', 'push', 'wipe'] as const;
 const transition = z.enum(TRANSITIONS).optional().describe('how this shot takes over from the one before it: cut (hard, on motion), swap (in place, no movement), dip (through black), blur (defocus into it), glitch (a tear of signal), zoom (fly through), push or wipe (the whole frame slides). The default comes from the look');
 
+const look = z.enum(Object.keys(LOOKS) as [keyof typeof LOOKS, ...(keyof typeof LOOKS)[]]);
+const mix = z.strictObject({
+	medium: z.enum(Object.keys(MEDIA) as [keyof typeof MEDIA, ...(keyof typeof MEDIA)[]]).optional().describe('what the film is made of; `own` is anything not in the library, drawn by the film\'s own scenes (mgs guide style)'),
+	world: z.enum(Object.keys(WORLDS) as [keyof typeof WORLDS, ...(keyof typeof WORLDS)[]]).optional(),
+	type: z.enum(Object.keys(TYPES) as [keyof typeof TYPES, ...(keyof typeof TYPES)[]]).optional(),
+	pace: z.enum(Object.keys(PACES) as [keyof typeof PACES, ...(keyof typeof PACES)[]]).optional(),
+	cut: z.enum(Object.keys(CUTS) as [keyof typeof CUTS, ...(keyof typeof CUTS)[]]).optional(),
+	camera: z.enum(Object.keys(CAMERAS) as [keyof typeof CAMERAS, ...(keyof typeof CAMERAS)[]]).optional(),
+	texture: z.enum(Object.keys(TEXTURES) as [keyof typeof TEXTURES, ...(keyof typeof TEXTURES)[]]).optional(),
+});
+const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'use a six-digit hex colour such as #1B34E8');
+/** A shot in a look of its own, in a film that changes style as it goes. */
+const style = z.strictObject({
+	look: look.optional(), mix: mix.optional(),
+	colours: z.strictObject({ primary: colour.optional(), accent: colour.optional(), ink: colour.optional(), paper: colour.optional() }).optional().describe('this shot\'s own colours, such as the inks of a printed shot; the rest stay the brand\'s'),
+	palette: z.enum(SOUNDS).optional().describe('what this shot\'s sounds are played in; the default belongs to its medium'),
+}).optional().describe('only for a film that changes style from shot to shot: the look this one shot is made in. Its pictures, its sounds and the checks follow it. Change style for a reason the viewer can see');
+
 export const Action = z.union([
 	z.strictObject({
 		click: name('region to click, by name'),
@@ -34,13 +52,13 @@ export const Action = z.union([
 export type Action = z.infer<typeof Action>;
 
 export const Statement = z.strictObject({
-	id, type: z.literal('statement'), beats, backdrop, transition,
+	id, type: z.literal('statement'), beats, backdrop, transition, style,
 	lines: z.array(copy(40, 'one line of big type, 1-5 words')).min(1).max(3),
 	cards: z.strictObject({ screen: name('captured screen'), group: name('group whose regions stream past, e.g. the rows of a list') }).optional().describe('real pieces of the product streaming past beside the type'),
 }).describe('big kinetic type: a hook, a problem or a claim');
 
 export const Ui = z.strictObject({
-	id, type: z.literal('ui'), beats, backdrop, transition,
+	id, type: z.literal('ui'), beats, backdrop, transition, style,
 	screen: name('captured screen to show first'),
 	caption: copy(60, 'headline above the window').optional(),
 	enter: z.enum(['tilt', 'rise']).default('tilt').describe('how the window arrives'),
@@ -49,13 +67,13 @@ export const Ui = z.strictObject({
 }).describe('the real product UI in a window, with a cursor, clicks and zooms. The window arrives with the opening caption (it gets at least 4 beats), then the actions play in turn; if their beats ask for more than the shot has, they shrink to fit');
 
 export const UiLayers = z.strictObject({
-	id, type: z.literal('ui-layers'), beats, backdrop, transition,
+	id, type: z.literal('ui-layers'), beats, backdrop, transition, style,
 	screen: name('captured screen to pull apart'),
 	lines: z.array(copy(40, 'one line of type beside the layers')).min(1).max(3),
 }).describe('the screen comes apart into floating layers in 3D, one per region');
 
 export const Metric = z.strictObject({
-	id, type: z.literal('metric'), beats, backdrop, transition,
+	id, type: z.literal('metric'), beats, backdrop, transition, style,
 	value: z.number(),
 	from: z.number().default(0).describe('number the count starts at'),
 	decimals: z.int().min(0).max(2).default(0),
@@ -66,14 +84,14 @@ export const Metric = z.strictObject({
 }).describe('one number counting to its value');
 
 export const Clip = z.strictObject({
-	id, type: z.literal('clip'), beats, backdrop, transition,
+	id, type: z.literal('clip'), beats, backdrop, transition, style,
 	src: name('video file, relative to the project folder'),
 	from: z.number().min(0).default(0).describe('second of the recording to start at'),
 	caption: copy(60, 'headline above the recording').optional(),
 }).describe('a screen recording in a window');
 
 export const Code = z.strictObject({
-	id, type: z.literal('code'), beats, backdrop, transition,
+	id, type: z.literal('code'), beats, backdrop, transition, style,
 	file: z.string().min(1).max(60).optional().describe('file name shown above the code'),
 	before: z.string().min(1).max(1500).describe('the code before, lines separated by newlines; keep it short, 3-12 lines. Change 1 to 3 lines between before and after: many lines opening at once overlap'),
 	after: z.string().min(1).max(1500).describe('the code after'),
@@ -81,7 +99,7 @@ export const Code = z.strictObject({
 }).describe('a change to code: removed lines turn red and close up, added lines open in green');
 
 export const Device = z.strictObject({
-	id, type: z.literal('device'), beats, backdrop, transition,
+	id, type: z.literal('device'), beats, backdrop, transition, style,
 	screen: name('captured screen shown on the device'),
 	device: z.enum(['auto', 'phone', 'laptop']).default('auto').describe('the 3D device; auto picks a phone for a mobile screen and a laptop for a desktop one'),
 	move: z.enum(['rise', 'orbit', 'open']).default('rise').describe('rise: the device rises into the light and turns to face us. orbit: the camera circles it. open: a laptop opens, then the camera moves in (laptops only)'),
@@ -89,14 +107,14 @@ export const Device = z.strictObject({
 }).describe('3D: the real product on a 3D phone or laptop in a lit studio, with reflections and depth of field. For the hero look at the product, once or twice a film. To show clicks and zooms, use `ui`');
 
 export const PropShot = z.strictObject({
-	id, type: z.literal('prop'), beats, backdrop, transition,
+	id, type: z.literal('prop'), beats, backdrop, transition, style,
 	prop: name('a prop in the project\'s props folder, by name'),
 	move: z.enum(['turn', 'spin', 'rise', 'float', 'drop']).default('turn').describe('turn: it turns slowly to show its shape. spin: one whole turn. rise: it rises into the light. float: it bobs gently. drop: it falls into place and settles'),
 	lines: z.array(copy(40, 'one line of type beside the prop, 1-5 words')).max(3).default([]),
 }).describe('3D: one prop the project made (props/<name>.json) in a lit studio, with type beside it. For an object that stands for the idea: a reward, a lock, a gift, a key, the product itself');
 
 export const EndCard = z.strictObject({
-	id, type: z.literal('end-card'), beats, backdrop, transition,
+	id, type: z.literal('end-card'), beats, backdrop, transition, style,
 	cta: copy(50, 'the one next step, e.g. "Try it free at acme.com"'),
 	tagline: copy(60, 'short line under the logo').optional(),
 	gather: name('captured screen whose regions fly together and become the logo').optional(),
@@ -104,7 +122,7 @@ export const EndCard = z.strictObject({
 }).describe('logo sting and one clear next step; use it last');
 
 export const Custom = z.strictObject({
-	id, type: z.literal('custom'), transition,
+	id, type: z.literal('custom'), transition, style,
 	beats: z.int().min(2).max(96).describe('length in beats of the music; multiples of 4 put the next shot on a downbeat'),
 	scene: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'use lowercase letters, digits and dashes').describe('file in the project\'s scenes folder: "hook" is scenes/hook.tsx'),
 	shows: z.string().min(1).max(240).describe('what the viewer sees and what it tells them, in a sentence or two'),
@@ -120,16 +138,8 @@ export const Video = z.strictObject({
 	formats: z.array(Format).min(1).default(['16:9']),
 	fps: z.union([z.literal(24), z.literal(30), z.literal(60)]).default(30),
 	style: z.strictObject({
-		look: z.enum(Object.keys(LOOKS) as [keyof typeof LOOKS, ...(keyof typeof LOOKS)[]]).optional().describe('the look the film is made in, from the style library (mgs looks): what it is made of, its world, type, pace, cuts, camera and texture. Choose for the brief; without one the film has the plain classic look'),
-		mix: z.strictObject({
-			medium: z.enum(Object.keys(MEDIA) as [keyof typeof MEDIA, ...(keyof typeof MEDIA)[]]).optional().describe('what the film is made of; `own` is anything not in the library, drawn by the film\'s own scenes (mgs guide style)'),
-			world: z.enum(Object.keys(WORLDS) as [keyof typeof WORLDS, ...(keyof typeof WORLDS)[]]).optional(),
-			type: z.enum(Object.keys(TYPES) as [keyof typeof TYPES, ...(keyof typeof TYPES)[]]).optional(),
-			pace: z.enum(Object.keys(PACES) as [keyof typeof PACES, ...(keyof typeof PACES)[]]).optional(),
-			cut: z.enum(Object.keys(CUTS) as [keyof typeof CUTS, ...(keyof typeof CUTS)[]]).optional(),
-			camera: z.enum(Object.keys(CAMERAS) as [keyof typeof CAMERAS, ...(keyof typeof CAMERAS)[]]).optional(),
-			texture: z.enum(Object.keys(TEXTURES) as [keyof typeof TEXTURES, ...(keyof typeof TEXTURES)[]]).optional(),
-		}).optional().describe('swap any dimension of the look for another option (mgs looks lists them): your own mix'),
+		look: look.optional().describe('the look the film is made in, from the style library (mgs looks): what it is made of, its world, type, pace, cuts, camera and texture. Choose for the brief; without one the film has the plain classic look'),
+		mix: mix.optional().describe('swap any dimension of the look for another option (mgs looks lists them): your own mix'),
 		tone: z.enum(['corporate', 'saas', 'playful']).optional().describe('how much motion overshoots; the default comes from the look'),
 		transition: z.enum(TRANSITIONS).optional().describe('how shots hand over, for every shot; the default comes from the look (its cut: most cuts one way, chapter turns another)'),
 	}).prefault({}),
@@ -139,14 +149,12 @@ export const Video = z.strictObject({
 		seed: z.int().default(1).describe('change it for a different arrangement'),
 		track: z.string().min(1).optional().describe('a recorded track from music/manifest.json, by file name, instead of our own music'),
 		score: z.enum(['beat', 'picture']).default('beat').describe('beat: music with a steady pulse, and the film cut to it. picture: no steady beat; the score follows what moves, shines and touches on screen (serious, cinematic, precise)'),
-		palette: z.enum(SOUNDS).optional().describe('what the sound is made of, for sounds that come from the picture; the default belongs to the film\'s medium. studio: low strings, a big dark room. hall: the same strings far off, wide and airy. table: no strings, a small dry room close to the ear, for things drawn or made by hand. glow: a soft synthetic pad, bright and wide, good over a beat. tape: narrow, warm and worn, for print and retro looks'),
+		palette: z.enum(SOUNDS).optional().describe('what the sound is made of, for sounds that come from the picture; the default belongs to the film\'s medium. studio: low strings, a big dark room. hall: the same strings far off, wide and airy. table: no strings, a small dry room close to the ear, for things drawn by hand. stage: a small wooden room, warm, for puppets and paper sets. cloth: no room at all, soft and near, for thread and fabric. glow: a soft synthetic pad, bright and wide, good over a beat. tape: narrow, warm and worn, for print and retro looks'),
 		key: z.string().regex(/^[A-G][#b]? (major|minor)$/, 'like "D minor"').optional().describe('the key of a score written to picture'),
 	}).prefault({}),
 	shots: z.array(Shot).min(1).max(30),
 }).describe('A launch video');
 export type Video = z.infer<typeof Video>;
-
-const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'use a six-digit hex colour such as #1B34E8');
 
 export { FONTS };
 

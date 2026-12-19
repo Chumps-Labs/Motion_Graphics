@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { aimFor, ffmpeg, HOME_DIR, mix, render as renderVideo, withStage, type Gl, type RenderResult } from '@mgs/engine';
 import { brandJsonSchema, videoJsonSchema, type Format } from '@mgs/spec';
 import { check, checkTimeline, colourRules, verifyFile, type Finding } from './check.ts';
-import { noteLook } from './looks.ts';
+import { looksOf, noteLook } from './looks.ts';
 import { openProject, timelineOf } from './project.ts';
 
 export interface RenderOpts { formats?: Format[]; quality?: 'draft' | 'final'; out?: string; gl?: Gl; workers?: number; cache?: boolean; force?: boolean; onProgress?: (format: Format, done: number, total: number) => void }
@@ -29,7 +29,8 @@ export async function render(path: string, o: RenderOpts = {}): Promise<RenderRe
 		videos.push({ ...r, format, lufs: audio.lufs });
 	}
 	// A finished film counts towards the looks used lately, whoever chose it, so the next one is chosen afresh.
-	if (o.quality !== 'draft' && p.video.style.look) noteLook(p.video.style.look, p.video.style.mix, p.dir);
+	const made = looksOf(p.video);
+	if (o.quality !== 'draft' && made.look) noteLook(made.look, made.mix, p.dir);
 	return { findings, videos };
 }
 

@@ -4,7 +4,7 @@ import { compile, type Heard, type MusicMarks, type Told } from '@mgs/spec';
 import { random, SR, type Stereo } from '../src/sound/dsp.ts';
 import { harmony, paletteOf, scoreToPicture, tuned } from '../src/sound/picture.ts';
 import { convolve, octaveLevels, room } from '../src/sound/space.ts';
-import { air, rub, strike } from '../src/sound/voices.ts';
+import { air, hit, rub, strike } from '../src/sound/voices.ts';
 import { brandIn, video } from './helpers.ts';
 import { tempDir } from '../src/index.ts';
 
@@ -106,4 +106,53 @@ test('a pen scratches as fast as it is drawn, and is silent when it stops', () =
 	const [slow, fast] = [line(0.3), line(1.4)];
 	assert.ok(level(fast, 0.1, 0.4) > 1.8 * level(slow, 0.1, 0.4));
 	assert.ok(level(fast, 0.65, 0.95) < level(fast, 0.1, 0.4) / 30, 'a pen that stands still makes no sound');
+});
+
+/** A film of several custom shots, 8 beats (4 s) each, with a style, sounds and marks for each. */
+const styled = (shots: { style?: object; heard?: Heard[]; music?: MusicMarks }[], style: object = {}) => {
+	const tmp = tempDir();
+	try {
+		const { brand } = brandIn(tmp.dir);
+		const id = (i: number) => `s${i}`;
+		const v = video({ style, music: { bpm: 120, mood: 'calm', seed: 3, score: 'picture', key: 'F major' }, shots: shots.map((s, i) => ({ id: id(i), type: 'custom', beats: 8, scene: id(i), shows: 'x', ...(s.style && { style: s.style }) })) });
+		return { v, tl: compile(v, '16:9', { brand, screens: {}, told: Object.fromEntries(shots.map((s, i) => [id(i), { cues: [], music: s.music ?? { energy: [[0, 0]] }, heard: s.heard ?? [] } as Told])) }) };
+	} finally { void tmp.clean(); }
+};
+const ding = (at: number, o: object = {}): Heard => ({ kind: 'strike', at, of: 'glass', size: 0.3, force: 0.8, ring: 0.15, ...place, ...o });
+
+test('every style is played in a room of its own, and a cut to another style is a cut to another room', () => {
+	const { v, tl } = styled([{ style: { look: 'needlework' }, heard: [ding(1)] }, { style: { look: 'machined', palette: 'hall' }, heard: [ding(1), ding(3.9)] }, { style: { look: 'sketchbook' } }]);
+	assert.deepEqual(tl.shots.map((s) => paletteOf(tl, v.music, s)), ['cloth', 'hall', 'table']);
+	const { out } = scoreToPicture(tl, v.music);
+	const after = (t: number) => level(out, t + 0.5, t + 1.2) / level(out, t, t + 0.1);
+	assert.ok(after(1) < after(5) / 8, `cloth has next to no room (${after(1)}), a hall has a great one (${after(5)})`);
+	assert.ok(level(out, 8.5, 9) < level(out, 5.5, 6) / 20, 'the hall is gone soon after the film has left it');
+});
+
+test('one sound can be played in another room than its shot\'s, for a picture made of several styles at once', () => {
+	const tail = (room?: string) => { const { v, tl } = styled([{ style: { look: 'needlework' }, heard: [ding(1, room ? { room } : {})] }]); const { out } = scoreToPicture(tl, v.music); return level(out, 1.5, 2.2) / level(out, 1, 1.1); };
+	assert.ok(tail('hall') > 5 * tail(), `${tail('hall')} in a hall, ${tail()} on cloth`);
+});
+
+test('giving every shot the film\'s own style changes nothing', () => {
+	const heard = [ding(0.5), ding(2, { of: 'wood' })];
+	const [a, b] = [styled([{ heard }, { heard }], { look: 'sketchbook' }), styled([{ heard, style: { look: 'sketchbook' } }, { heard, style: { look: 'sketchbook' } }])];
+	assert.deepEqual(scoreToPicture(a.tl, a.v.music).out.l, scoreToPicture(b.tl, b.v.music).out.l);
+});
+
+test('a pulse plays only under the shot that asks for it, in the film\'s key, and stops dead where it says', () => {
+	const { v, tl } = styled([{}, { music: { beat: 'driving', energy: [[0, 4]], chords: [[0, [0, 7, 12, 16]]], beatTo: 3 } }, {}], { look: 'sketchbook' });
+	const { out } = scoreToPicture(tl, v.music);
+	const [before, under, past, next] = [level(out, 1, 3.9), level(out, 4, 6.9), level(out, 7.1, 7.9), level(out, 8.5, 11)];
+	assert.ok(under > 0.05 && before < under / 200 && past < under / 200 && next < under / 200, [before, under, past, next].join(' '));
+});
+
+test('a fader sets one shot against the others, and a hit out of nowhere is still a number', () => {
+	const heard = [ding(1), ding(2)];
+	const { v, tl } = styled([{ heard }, { heard, music: { energy: [[0, 0]], fader: [[0, 0.5]] } }], { look: 'sketchbook' });
+	const { out } = scoreToPicture(tl, v.music);
+	const ratio = level(out, 5, 5.3) / level(out, 1, 1.3);
+	assert.ok(ratio > 0.4 && ratio < 0.62, `half as loud: ${ratio}`);
+	const h = hit({ weight: 1, build: 0, of: 'glass' }, [41, 48, 53], random(1));
+	assert.ok([h.before.l, h.x.l, h.low].every((x) => x.every(Number.isFinite)));
 });

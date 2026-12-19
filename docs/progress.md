@@ -3,6 +3,28 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-19 — one film, six styles, made twice
+
+- **The owner's request:** a launch film that "shifts across all these styles", the five proof films' and the dark steel of the film before, 60 to 90 s, with sound
+  that "changes according to respective style"; and "the same film with the same direction made by qwen", guided as much as possible, with nothing done for it.
+- **Films that change style** ([scenes.md](scenes.md#a-film-that-changes-style)): any shot can have a look of its own (`shots[].style`), with its own colours. It is drawn, heard
+  and checked by that look. Before, a film had one look, and the checks would have held a poster to the rules of a white gallery.
+- **The sound follows.** Each style is played in a room of its own and the room changes with the cut; one sound can ask for another room, for a picture made of several
+  styles at once. A scene can put a pulse under itself alone, stop it dead, and set its loudness against the others. New: a music box (`tine`), and two rooms, a small
+  wooden `stage` and `cloth`.
+- **Sewing became a medium** (`thread.tsx`, look `needlework`), because a second film needed it: satin that finds its own rows, cross-stitch, cords, buttons, a steel needle.
+  Print got paper that tears open (`Torn`), gloss got a wet sheet that runs down over the picture (`Pour`).
+- **A small model writes scenes now** (`mgs outline`, `mgs write`). It gets the direction, the exact tools of one medium taken from the code, and a finished example on
+  another subject. What it writes is type-checked, run and drawn; what is wrong goes back in words; when nothing is, it sees its own frames beside the direction.
+  What we learnt doing it with the local Qwen: it invents functions when it only has prose, and hardly any when it has the declarations. Told to think little, it still
+  thinks for ten minutes and writes nothing, so its thinking is stopped and its own notes are handed back. It rewrote 200 lines to close one bracket, so it may answer
+  with corrections only. The import it forgot is put in for it, as an editor would. It can't hear that its chords are in minor under a tune in major, so it is told. And
+  it sees its own mistakes well: from its first embroidery it found by itself that the window and bars were never sewn.
+- **Faults found on the way, fixed:** a rounding error in `snap` gave a sound a value that is no number, and one such value silenced a whole film (scenes now say where, at
+  once); a hit without a build-up did the same; a 3D scene left hidden measuring boxes behind when parts left it, and was reported as drawn differently the second time;
+  things painted on a canvas counted as standing still; words that are stitched, cut or printed could not be read by the checks (`Said` tells them); and text inside a print
+  vanished while its contrast was measured. Three of our own six examples failed our own contrast rule: a test holds them to it now.
+
 ## 2026-12-19 — any style, not one
 
 - **The owner's word** on the launch film below: perfect, sound included. And: lock what we did into the engine, "but also make sure that ... every

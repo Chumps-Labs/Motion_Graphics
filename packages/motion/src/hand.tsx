@@ -210,14 +210,17 @@ export interface FigureProps extends Ink {
 	paper?: string;
 	/** something held: drawn at the right hand, in frame pixels around (0, 0) */
 	holds?: ReactNode;
+	/** how much of it is drawn, 0 to 1: every line grows, or comes undone, at once */
+	drawn?: number;
 }
 /** A stick figure: a head, a line for a body, four lines for limbs, and a face that says enough. Inside a `Sketch`. */
-export function Figure({ t, x, y, h, pose: p, face = 1, hair = 'tuft', top, paper = '#FFFFFF', holds, width = h * 0.028, color = '#16161A', tool = 'pen', wobble = h * 0.005, boil = 12, seed = 1 }: FigureProps) {
+export function Figure({ t, x, y, h, pose: p, face = 1, hair = 'tuft', top, paper = '#FFFFFF', holds, width = h * 0.028, color = '#16161A', tool = 'pen', wobble = h * 0.005, boil = 12, seed = 1, drawn = 1 }: FigureProps) {
+	if (drawn <= 0.001) return null;
 	const sq = p.squash;
 	const wide = 1 + (1 - sq) * 0.6;
 	const px = ([a, b]: P2): P2 => [x + a * h * face * wide, y - b * h * sq];
 	const { head, r: R, chest, spine, turn: turned, armL: aL, armR: aR, legL: lL, legR: lR } = bones(p);
-	const ink = { t, width, color, tool, wobble, boil };
+	const ink = { t, width, color, tool, wobble, boil, drawn };
 	const line = (pts: P2[], k: number, w = 1) => <Stroke {...ink} width={width * w} seed={seed + k} pts={pts.map(px)} />;
 	const shoe = ([, , e]: P2[], k: number) => line([[e[0] - 0.012, e[1] + 0.006], [e[0] + 0.05, e[1] + 0.004]], k, 1.25);
 	const [hx, hy] = px(head);
@@ -235,14 +238,14 @@ export function Figure({ t, x, y, h, pose: p, face = 1, hair = 'tuft', top, pape
 			{!shirt && line([p.hip, spine, chest], 4, 1.08)}
 			{line(lR, 5)}{shoe(lR, 6)}
 			{(hair === 'long' || hair === 'bob') && <path d={`M${curve([face3(-0.95, -0.45), face3(-1.22, 0.2), face3(hair === 'long' ? -1.25 : -1.1, hair === 'long' ? 1.35 : 0.85), face3(-0.35, hair === 'long' ? 1.3 : 0.8), face3(0.1, -0.2)], 8, true).map((q) => q.map(n2).join(' ')).join('L')}Z`} fill={color} />}
-			<ellipse cx={hx} cy={hy} rx={r * wide} ry={r * sq} fill={paper} />
+			{drawn > 0.95 && <ellipse cx={hx} cy={hy} rx={r * wide} ry={r * sq} fill={paper} />}
 			<Stroke {...ink} seed={seed + 7} pts={circle(hx, hy, r * wide, r * sq, -2.4 + turn)} />
 			{hair === 'tuft' && [[-0.25, -1.3, 0.35], [0.02, -1.42, 0.1], [0.3, -1.3, -0.2]].map(([a, b, c], k) => <Stroke key={k} {...ink} width={width * 0.8} seed={seed + 20 + k} pts={[face3(c * -0.2, -0.95), face3(a, b)]} />)}
 			{(hair === 'bob' || hair === 'long') && <path d={`M${curve([face3(-0.98, 0.1), face3(-0.85, -0.65), face3(0, -1.08), face3(0.85, -0.65), face3(0.98, -0.12), face3(0.25, -0.5)], 8, true).map((q) => q.map(n2).join(' ')).join('L')}Z`} fill={color} />}
 			{hair === 'bun' && <><circle cx={face3(-0.45, -1.2)[0]} cy={face3(-0.45, -1.2)[1]} r={r * 0.36} fill={color} /><path d={`M${curve([face3(-0.99, 0), face3(-0.8, -0.7), face3(0, -1.06), face3(0.8, -0.66), face3(0.4, -0.72)], 8, true).map((q) => q.map(n2).join(' ')).join('L')}Z`} fill={color} /></>}
 			{hair === 'curls' && Array.from({ length: 9 }, (_, k) => { const a = -2.95 + k * 0.335; const q = face3(Math.cos(a) * 0.98, Math.sin(a) * 1.0); return <circle key={k} cx={q[0]} cy={q[1]} r={r * (0.3 + 0.05 * waver(k, seed))} fill={color} />; })}
 			{hair === 'cap' && <><path d={`M${curve([face3(-1.02, -0.22), face3(-0.82, -0.85), face3(0, -1.14), face3(0.82, -0.85), face3(1.02, -0.26)], 8).map((q) => q.map(n2).join(' ')).join('L')}Z`} fill={color} /><Stroke {...ink} width={width * 1.5} seed={seed + 31} pts={[face3(0.2, -0.27), face3(1.55, -0.2)]} /></>}
-			{[-0.27, 0.27].map((k, i) => { const c = face3(eyes[0] + k, eyes[1]); return p.lids > 0.6 ? <Stroke key={i} {...ink} width={width * 0.65} seed={seed + 40 + i} pts={[face3(eyes[0] + k - 0.12, eyes[1]), face3(eyes[0] + k + 0.12, eyes[1])]} /> : <ellipse key={i} cx={c[0]} cy={c[1]} rx={r * 0.085} ry={r * 0.125 * (1 - p.lids * 0.8)} fill={color} />; })}
+			{[-0.27, 0.27].map((k, i) => { const c = face3(eyes[0] + k, eyes[1]); return p.lids > 0.6 ? <Stroke key={i} {...ink} width={width * 0.65} seed={seed + 40 + i} pts={[face3(eyes[0] + k - 0.12, eyes[1]), face3(eyes[0] + k + 0.12, eyes[1])]} /> : <ellipse key={i} cx={c[0]} cy={c[1]} rx={r * 0.085 * drawn} ry={r * 0.125 * (1 - p.lids * 0.8) * drawn} fill={color} />; })}
 			{Math.abs(p.brow) > 0.05 && [-0.27, 0.27].map((k, i) => <Stroke key={i} {...ink} width={width * 0.6} seed={seed + 50 + i} pts={[face3(eyes[0] + k - 0.13, eyes[1] - 0.3 - 0.12 * p.brow + (i ? 1 : -1) * Math.min(0, p.brow) * 0.1), face3(eyes[0] + k + 0.13, eyes[1] - 0.3 - 0.12 * p.brow - (i ? 1 : -1) * Math.min(0, p.brow) * 0.1)]} />)}
 			{p.mouth > 0.15 ? <ellipse cx={face3(eyes[0], eyes[1] + 0.5)[0]} cy={face3(eyes[0], eyes[1] + 0.5)[1]} rx={r * (0.12 + 0.07 * p.mouth)} ry={r * (0.06 + 0.17 * p.mouth)} fill={color} /> : <Stroke {...ink} width={width * 0.62} seed={seed + 60} pts={[face3(eyes[0] - 0.2, eyes[1] + 0.46 - 0.06 * p.mood), face3(eyes[0], eyes[1] + 0.46 + 0.1 * p.mood), face3(eyes[0] + 0.2, eyes[1] + 0.46 - 0.06 * p.mood)]} />}
 			{holds && <g transform={`translate(${px(aR[2]).map(n2).join(' ')})`}>{holds}</g>}

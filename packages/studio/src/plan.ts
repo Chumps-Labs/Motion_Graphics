@@ -101,17 +101,20 @@ export function problemsWith(raw: unknown, brand: Brand, screens: ScreenMap, pro
 }
 
 /** One answer from an OpenAI-compatible model. `schema` holds it to video.json's schema; `other` to another. Content may include pictures. */
-export async function chat(url: string, key: string | undefined, model: string, messages: { role: string; content: unknown }[], schema: boolean, other?: unknown): Promise<string> {
+export async function chat(url: string, key: string | undefined, model: string, messages: { role: string; content: unknown }[], schema: boolean, other?: unknown, o: { maxTokens?: number; temperature?: number; minutes?: number; /** how much a thinking model may think first, where the server takes it */ effort?: 'off' | 'low' | 'high'; /** stop it when it has thought this many characters and still answered nothing */ thinkMost?: number; /** hears how the answer ended, and how much of it was thinking, in characters; `notes` is what it had thought when it was stopped */ done?: (how: { cut: boolean; thought: number; notes?: string }) => void } = {}): Promise<string> {
 	// Streamed: a long answer from a slow local model can take more than the five minutes Node's fetch waits for headers.
-	const body = { model, messages, temperature: 0.4, stream: true, ...(schema || other ? { response_format: { type: 'json_object', schema: other ?? videoJsonSchema() } } : {}) };
-	const r = await fetch(`${url}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) }, body: JSON.stringify(body), signal: AbortSignal.timeout(20 * 60_000) });
+	const body = { model, messages, temperature: o.temperature ?? 0.4, ...(o.maxTokens && { max_tokens: o.maxTokens }), ...(o.effort && { reasoning_effort: o.effort }), stream: true, ...(schema || other ? { response_format: { type: 'json_object', schema: other ?? videoJsonSchema() } } : {}) };
+	const r = await fetch(`${url}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) }, body: JSON.stringify(body), signal: AbortSignal.timeout((o.minutes ?? 20) * 60_000) });
 	if (!r.ok || !r.body) throw new Error(`the model answered ${r.status}: ${(await r.text()).slice(0, 300)}`);
 	let text = '';
 	let rest = '';
+	let [cut, thinking] = [false, ''];
 	const take = (line: string) => {
 		const data = line.trim().replace(/^data:\s*/, '');
 		if (!line.trim().startsWith('data:') || data === '[DONE]') return;
-		const j = JSON.parse(data) as { choices?: { delta?: { content?: string }; message?: { content?: string } }[] };
+		const j = JSON.parse(data) as { choices?: { delta?: { content?: string; reasoning_content?: string }; message?: { content?: string }; finish_reason?: string }[] };
+		cut ||= j.choices?.[0]?.finish_reason === 'length';
+		thinking += j.choices?.[0]?.delta?.reasoning_content ?? '';
 		text += j.choices?.[0]?.delta?.content ?? j.choices?.[0]?.message?.content ?? '';
 	};
 	const decoder = new TextDecoder();
@@ -119,9 +122,29 @@ export async function chat(url: string, key: string | undefined, model: string, 
 		const lines = (rest + decoder.decode(chunk, { stream: true })).split('\n');
 		rest = lines.pop() ?? '';
 		lines.forEach(take);
+		// Leaving the loop closes the connection, which stops the model.
+		if (o.thinkMost && !text && thinking.length > o.thinkMost) { o.done?.({ cut: true, thought: thinking.length, notes: thinking }); return ''; }
 	}
 	take(rest);
+	o.done?.({ cut, thought: thinking.length });
 	return text;
+}
+
+/**
+ * An answer from a model that would think until its answer runs out. It may think for `most` characters; then its own notes are handed back to it, and it
+ * has to write. Small models given a large task need this: told to think little, they still think for ten minutes and write nothing.
+ */
+export async function chatWithin(m: { url: string; key?: string; model: string }, messages: { role: string; content: unknown }[], most: number, o: Parameters<typeof chat>[6] = {}): Promise<{ answer: string; cut: boolean; thought: number; stopped: boolean }> {
+	let how: { cut: boolean; thought: number; notes?: string } = { cut: false, thought: 0 };
+	const done = (h: typeof how) => { how = h; };
+	const first = await chat(m.url, m.key, m.model, messages, false, undefined, { ...o, thinkMost: most, done });
+	if (!how.notes) return { answer: first, cut: how.cut, thought: how.thought, stopped: false };
+	const { notes, thought } = how;
+	const more = `\n\nYou have thought about this already. Your own notes:\n\n${notes.trim()}\n\nThat is enough thinking. Answer now, complete.`;
+	const last = messages.at(-1)!;
+	const content = typeof last.content === 'string' ? last.content + more : [...(last.content as object[]), { type: 'text', text: more.trim() }];
+	const answer = await chat(m.url, m.key, m.model, [...messages.slice(0, -1), { ...last, content }], false, undefined, { ...o, effort: 'off', done });
+	return { answer, cut: how.cut, thought, stopped: true };
 }
 
 /** Plans video.json from brief.md. Writes it only once nothing is left to fix (or with what's left, listed, after the last round). */

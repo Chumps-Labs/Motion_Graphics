@@ -1,6 +1,6 @@
-# Handoff: M4.5 done, M5 (the web app) built up to its exit test
+# Handoff: M5 (the web app) built up to its exit test, M5.5 (taste) under way
 
-Updated 2026-12-15. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
+Updated 2026-12-19. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
 `KICKOFF.md` wins on scope and ground rules.
 
 ## Status
@@ -27,6 +27,12 @@ Updated 2026-12-15. Read this, then [`progress.md`](progress.md) (top entry) and
 - **M5 built up to its exit test** (2026-12-15): steps 1-5 (projects and history, the browser API, the web app, screenshots as
   screens, auth, billing and a hosted queue as interfaces, all off). Step 6, the exit test, needs the owner: from a brief to a
   downloaded video in the browser.
+- **M5.5, taste, under way since 2026-12-15** (the plan's "M5.5" section; [`progress.md`](progress.md) has each step). The harness must make films that look made by
+  top artists, whatever the model. So far: a codex of the craft, a library of looks, seven media with kits and a method for any other style, a score written to the
+  picture, and films that change style from shot to shot. The owner called the launch film of 2026-12-19 and the five style films after it perfect.
+- **M6 is on hold** until the owner is satisfied with M5.5.
+- **The end goal, in the owner's words:** "our engine or project should be able to make any of the styles, and that too very well". A film that worked is one example,
+  never the house style.
 - **To run the web app:** `pnpm mgs web`, then open http://127.0.0.1:5100. Its API is under `/v1`, as with `mgs serve`.
 - **The owner is the only judge of quality.** No AI scores or votes, from Claude or the local model.
 - **Not done:** the remaining shot types (chart, features, before-after, quote), M5's exit test, the release check (M6),
@@ -45,7 +51,8 @@ Updated 2026-12-15. Read this, then [`progress.md`](progress.md) (top entry) and
 
 `mgs guide` explains them all (`mgs --help` lists them). In short: `init`, `brief`, `brand`, `capture`, `plan`, `inspect`,
 `check`, `fix`, `storyboard`, `preview`, `still`, `sheet`, `render`, `export`, `schema`, `screenshot`, `projects`, `new`,
-`history`, `restore`, `save`, `library`, `use`, `assets`, `props`, `prop`, `make`, `look`, plus `mcp`, `serve` and `web`. Projects: `examples/tallyport` (shot types), `examples/tallyport-film`, `examples/lastgood` and `examples/even` (custom scenes,
+`history`, `restore`, `save`, `library`, `use`, `assets`, `props`, `prop`, `make`, `look`, `looks`, `craft`, `hear`, `outline`, `write`, plus `mcp`,
+`serve` and `web`. Projects: `examples/tallyport` (shot types), `examples/tallyport-film`, `examples/lastgood` and `examples/even` (custom scenes,
 both formats).
 
 ## Open questions after M2

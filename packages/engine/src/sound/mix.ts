@@ -147,7 +147,7 @@ export const aimFor = (music: Video['music'], track?: unknown): -14 | -16 => (mu
 /** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7); a score written to picture sits at -16, so its big moments keep their size. Cached by content. */
 export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
 	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
-	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, paletteOf(tl, music), tl.shots.map((s) => [s.type, s.start, s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
+	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, paletteOf(tl, music), tl.shots.map((s) => [s.type, s.start, paletteOf(tl, music, s), s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {

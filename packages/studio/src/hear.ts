@@ -104,7 +104,7 @@ export async function hear(path: string, o: { format?: Format; out: string; gl?:
 		const [before, after] = [mean(h.at - h.breath - 0.6, h.at - h.breath), mean(h.at, h.at + 0.4)];
 		if (after < before + 2) notes.push(`the big moment at ${h.at.toFixed(2)} s lands only ${(after - before).toFixed(1)} dB over what leads to it: quiet the build, or give it a breath`);
 	}
-	if (picture && beat > 0.25) notes.push('a steady beat runs through a score meant to follow the picture');
+	if (picture && beat > 0.25 && !tl.shots.some((s) => s.type === 'custom' && s.music.beat)) notes.push('a steady beat runs through a score meant to follow the picture');
 	if (picture && range < 7) notes.push(`loud and quiet are only ${range} LU apart; films scored to picture range over 8 to 13`);
 	return { out: o.out, lufs: m.lufs, range, beat, shots, notes };
 }

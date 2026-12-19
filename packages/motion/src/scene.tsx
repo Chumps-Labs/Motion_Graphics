@@ -18,6 +18,7 @@ export * from './actor.ts';
 export * from './hand.tsx';
 export * from './gloss.tsx';
 export * from './print.tsx';
+export * from './thread.tsx';
 export { contrast, fit, inks, tap, tint, wide };
 export type { Brand, Frame, LayerLook, Screen };
 
@@ -119,6 +120,9 @@ export function Title({ lines, x, y, w, h, size, t, at = -1, out, by = 'word', a
 export function Text({ children, size, color, weight = 600, font = 'Instrument Sans', track = -0.03, reads, style }: { children: string; size: number; color: string; weight?: number; font?: string; track?: number; reads?: string; style?: CSSProperties }) {
 	return <div data-text={reads ?? children} data-size={size} style={{ fontFamily: `"${font}"`, fontWeight: weight, fontSize: size, lineHeight: 1.04, letterSpacing: `${track}em`, color, whiteSpace: 'pre', fontVariantNumeric: 'tabular-nums', ...style }}>{children}</div>;
 }
+
+/** Words drawn by anything but type: stitched, printed, cut out of card, standing in 3D. It shows nothing; it tells the checks what they say, the box they stand in and how large the letters are (`size`, or the box's height), so they are read, timed and looked at like any other. Put it over them for as long as they can be read. */
+export const Said = ({ text, x, y, w, h, size = h }: { text: string; x: number; y: number; w: number; h: number; size?: number }) => <div data-text={text} data-said="" data-size={size} style={{ position: 'absolute', left: x, top: y, width: w, height: h, pointerEvents: 'none' }} />;
 
 /** Text in here is part of a picture (a mock file, a chart label), not something to read, so the reading checks skip it. */
 export const Scenery = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => <div data-scenery="" style={style}>{children}</div>;

@@ -14,9 +14,10 @@ why changing it changes everything:
 | **Liquid gloss** | soft folds, hard highlights | smooth, plus a lens that reacts | inside the material | glass, bubbles, a swell |
 | **Drawn by hand** | swells, wavers, overshoots | 12 drawings a second | none | the pen, plucked strings |
 | **Printed** | speckled, out of register | 8 to 12 prints a second | none: ink on paper | paper, wood, drum skin |
-| **Made by hand** | thick, paler than the face | 12 photographs a second, smooth camera | one warm lamp | the materials, close and dry |
+| **Made by hand** | thick, paler than the face | 12 photographs a second, smooth camera | one warm lamp | the materials, in a small wooden room |
+| **Sewn** | stitch ends, a little ragged | row after row, 12 pictures a second | a window: thread shines across its length | a needle through tight cloth, a tight thread |
 
-Launch films mostly use the first three, and those are measured from the 32 films. The last three come from older crafts. Here is what each
+Launch films mostly use the first three, and those are measured from the 32 films. The last four come from older crafts. Here is what each
 one is, from people who make it, and what our tools do about it. `mgs guide style` has the method for anything that is not on the list.
 
 ## Ink
@@ -95,21 +96,42 @@ Stop-motion and practical effects: a small set on a table, moved by hand between
 
 In the engine: `packages/motion/src/craft3d.tsx`.
 
+## Thread
+
+Embroidery: satin stitch for shapes and big letters, cross-stitch for small words, buttons, and a needle that does it while you watch.
+
+- **Stitches have a length.** Wilcom, whose software digitizes much of the world's machine embroidery, keeps a satin stitch within about 10 mm and splits
+  anything longer, because long threads lie loose and snag ([Wilcom](https://wilcom.com/resources/blog/embroidery-stitch-techniques),
+  [satin and tatami](https://wilcom.com/resources/blog/mastering-basic-stitch-types-satin-stitch-and-tatami-stitch)). So wide shapes are filled with split rows,
+  and narrow ones with single threads. A letter filled with stitches as long as itself looks wrong at once.
+- **The shine.** Satin is dense and smooth and throws light back (same source). We let a stitch shine when it lies across the light and go dull when it lies along
+  it, so two directions of one thread are two colours, and light that moves makes a finished piece answer. That part is our own observation, not a source's.
+- **The cloth is tight.** A hooped cloth should sound like a drum when it is tapped ([Needle 'n Thread](https://www.needlenthread.com/2009/07/embroidery-hoop.html),
+  [DMC](https://www.dmc.com/technique-embroidery-use-hoop)). That is the sound we give a needle going in, with the thread drawn through after it; and a thread
+  pulled tight is a string.
+- **What it means.** Sewn things are badges: every NASA crewed mission since Gemini 5 has had a patch of its own
+  ([Mission patch](https://en.wikipedia.org/wiki/Mission_patch)). It suits something earned, joined or made to last.
+
+In the engine: `packages/motion/src/thread.tsx`. It began as a film made with no tools at all, to try the method below, and became a kit when a second film needed it.
+
 ## Own
 
 Any other medium. The library will always be shorter than the world, so this one is open on purpose: the scenes make it, and the checks
 judge only what holds in every style (words can be read, stay inside the frame and stand out; nothing flashes; a moment is drawn the same way
-twice). The method, nine questions about a style's causes, is in [scenes.md](../scenes.md#any-style) and `mgs guide style`. It was tried on
-embroidery, a medium with no tools of ours: see [progress.md](../progress.md).
+twice). The method, nine questions about a style's causes, is in [scenes.md](../scenes.md#any-style) and `mgs guide style`. It was first tried on
+embroidery, when that had no tools of ours: see [progress.md](../progress.md).
 
 ## Sound palettes
 
-When a score follows the picture, the medium also picks what it is played on (`music.palette` overrides it):
+When a score follows the picture, the medium also picks what it is played on (`music.palette` overrides it). In a film that changes style from shot to
+shot (`shots[].style`), each shot is played in its own, and a cut to another style is a cut to another room:
 
 | palette | what it is | for |
 |---|---|---|
 | `studio` | low strings, a big dark room | screen, object |
 | `hall` | the same strings far off, wide and airy | by choice |
 | `glow` | a soft bright pad, good over a beat | gloss |
-| `table` | no strings under it, a small dry room close to the ear | ink, craft, own |
+| `table` | no strings under it, a small dry room close to the ear | ink, own |
+| `stage` | no strings, a small wooden room, warm | craft |
+| `cloth` | no strings and next to no room, the top taken off as fabric takes it | thread |
 | `tape` | narrow, warm, unsteady, with hiss | print |

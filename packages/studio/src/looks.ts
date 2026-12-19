@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { HOME_DIR } from '@mgs/engine';
-import { CAMERAS, CUTS, LOOKS, lookCard, MEDIA, mixCard, PACES, resolveLook, TEXTURES, TYPES, WORLDS, type LookId, type Mix } from '@mgs/spec';
+import { CAMERAS, CUTS, LOOKS, lookCard, MEDIA, mixCard, PACES, resolveLook, TEXTURES, TYPES, WORLDS, type LookId, type Mix, type Video } from '@mgs/spec';
 
 const USED = join(HOME_DIR, 'looks-used.json');
 interface Used { look: string; mix?: Mix; at: string; project?: string }
@@ -20,13 +20,20 @@ export function noteLook(look: string, mix?: Mix, project?: string): void {
 	writeFileSync(USED, `${JSON.stringify([{ look, ...(mix && Object.keys(mix).length && { mix }), at: new Date().toISOString(), ...(project && { project }) }, ...all].slice(0, 50), null, 1)}\n`);
 }
 
+/** What a film counts as among the looks used lately: its look, or where shots have their own, all of them in the order they come ("sketchbook + needlework"). */
+export function looksOf(v: Pick<Video, 'style' | 'shots'>): { look?: string; mix?: Mix } {
+	if (!v.shots.some((s) => s.style?.look)) return { look: v.style.look, mix: v.style.mix };
+	return { look: [...new Set(v.shots.flatMap((s) => s.style?.look ?? v.style.look ?? []))].join(' + ') };
+}
+
 /** How many films in a row may share a look and a medium before the checks ask whether it was chosen or only habit. */
 const RUN = 2;
 /** What to say when the last films were all made as this one is, or nothing. `used` is newest first. */
-export function sameAgain(dir: string, look: LookId | undefined, medium: string, used: { look: string; mix?: Mix; project?: string }[] = looksUsed(12)): string | undefined {
+export function sameAgain(dir: string, look: string | undefined, medium: string, used: { look: string; mix?: Mix; project?: string }[] = looksUsed(12)): string | undefined {
 	const others = used.filter((u) => !u.project || resolve(u.project) !== resolve(dir)).slice(0, RUN);
-	const same = (u: { look: string; mix?: Mix }) => u.look === (look ?? 'classic') && (u.look in LOOKS ? resolveLook({ look: u.look as LookId, mix: u.mix }).medium.name : MEDIA.screen.name) === medium;
-	return others.length === RUN && others.every(same) ? `the last ${RUN} films were made in this look too (${look ?? 'classic'}, ${medium.toLowerCase()})` : undefined;
+	const one = !!look && look in LOOKS;
+	const same = (u: { look: string; mix?: Mix }) => u.look === look && (!one || resolveLook({ look: u.look as LookId, mix: u.mix }).medium.name === medium);
+	return others.length === RUN && others.every(same) ? `the last ${RUN} films were made in ${one ? `this look too (${look}, ${medium.toLowerCase()})` : `these looks too (${look})`}` : undefined;
 }
 
 /** Every look id, shuffled. */

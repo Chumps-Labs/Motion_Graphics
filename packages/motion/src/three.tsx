@@ -86,8 +86,10 @@ function mirror(box: HTMLDivElement, scene: THREE.Scene, camera: THREE.Camera, f
 		}
 		rects.push([x0, y0, x1 - x0, y1 - y0]);
 	});
-	const marks = box.querySelectorAll<HTMLDivElement>(':scope > [data-m]');
-	for (let i = 0; i < Math.max(marks.length, rects.length); i++) {
+	// One for each part that is there now: none stays behind for a part that has left, or the same moment would not look the same twice.
+	const marks = [...box.querySelectorAll<HTMLDivElement>(':scope > [data-m]')];
+	for (const el of marks.splice(rects.length)) el.remove();
+	for (const [i, r] of rects.entries()) {
 		let el = marks[i];
 		if (!el) {
 			el = document.createElement('div');
@@ -95,8 +97,7 @@ function mirror(box: HTMLDivElement, scene: THREE.Scene, camera: THREE.Camera, f
 			Object.assign(el.style, { position: 'absolute', visibility: 'hidden', pointerEvents: 'none' });
 			box.appendChild(el);
 		}
-		const r = rects[i];
-		Object.assign(el.style, r ? { display: '', left: `${r[0]}px`, top: `${r[1]}px`, width: `${r[2]}px`, height: `${r[3]}px` } : { display: 'none' });
+		Object.assign(el.style, { left: `${r[0]}px`, top: `${r[1]}px`, width: `${r[2]}px`, height: `${r[3]}px` });
 	}
 }
 

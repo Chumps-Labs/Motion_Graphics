@@ -39,9 +39,10 @@ export function propsOf(dir: string): Record<string, Prop> {
 }
 
 /** Reads and validates everything, captures the screens and prepares the recordings. Results are cached by content. */
-export async function openProject(path: string): Promise<Project> {
+export async function openProject(path: string, o: { /** only these shots, as if the film had no others */ only?: string[] } = {}): Promise<Project> {
 	const dir = resolve(path);
-	const video = inFile('video.json', () => parseWith(Video, json(dir, 'video.json')));
+	const all = inFile('video.json', () => parseWith(Video, json(dir, 'video.json')));
+	const video = o.only ? { ...all, shots: all.shots.filter((s) => o.only!.includes(s.id)) } : all;
 	const brand = inFile('brand.json', () => parseWith(Brand, json(dir, 'brand.json')));
 	const wanted = inFile('screens.json', () => parseWith(Screens, json(dir, 'screens.json', {})));
 

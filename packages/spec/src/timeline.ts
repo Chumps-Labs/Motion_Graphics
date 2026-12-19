@@ -3,7 +3,7 @@
 import { frameFor, frameRegion, HOME, moveSeconds, phoneRect, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
 import type { Action, Brand, CueKind, Format, Shot, Video } from './schema.ts';
 import type { Prop } from './prop.ts';
-import { groundFor, resolveLook, type Look, type Transition } from './looks.ts';
+import { groundFor, resolveLook, type Look, type SoundPalette, type Transition } from './looks.ts';
 
 // ---------------------------------------------------------------- captured screens
 export interface Region { name: string; /** regions that belong together, like the rows of a list; usable as a target */ group?: string; rect: Rect; /** asset key of the region's own picture */ layer: string; /** what the picture covers: the region plus room for its shadow, within the page */ pic: Rect }
@@ -40,6 +40,8 @@ interface Base {
 	transition: { kind: Transition; dur: number };
 	/** At a cut, how motion carries across it: what leaves goes this way, and what arrives keeps going the same way. */
 	seam?: { in?: Seam; out?: Seam };
+	/** In a film that changes style: this shot's own look, the colours that differ from the brand's, and what its sounds are played in. */
+	own?: Look; colours?: Partial<Brand['colours']>; palette?: SoundPalette;
 }
 /** The direction motion takes across a cut: a short travel, towards the viewer (push) or away (pull), or a whip. */
 export type Seam = 'left' | 'right' | 'up' | 'down' | 'push' | 'pull' | 'whip';
@@ -78,14 +80,20 @@ export interface MusicMarks {
 	final?: number;
 	/** the harmony, where the story turns: from each time on, a chord as semitones above the key's root, bass first. For a score written to picture */
 	chords?: [at: number, chord: number[]][];
+	/** in a score written to picture: this shot alone has a pulse, drums and bass at the film's tempo in the chords that sound, as full as `energy` says. It begins on the shot's first beat and goes on to its end, or to `beatTo` */
+	beat?: 'bright' | 'calm' | 'driving';
+	/** when the pulse stops, dead, if not with the shot */
+	beatTo?: number;
+	/** in a score written to picture: how loud the shot is against the rest of the film, over time; 1 is as it comes, 0.5 half as loud */
+	fader?: [at: number, gain: number][];
 }
 
 /** What something on screen is made of, as the ear knows it: how the notes of its ring are spaced and how fast they die. */
-export type Matter = 'glass' | 'steel' | 'wood' | 'stone' | 'plastic' | 'felt' | 'string' | 'skin' | 'paper' | 'clay' | 'bubble';
+export type Matter = 'glass' | 'steel' | 'wood' | 'stone' | 'plastic' | 'felt' | 'string' | 'tine' | 'skin' | 'paper' | 'clay' | 'bubble';
 /** What is dragged over what: a pencil or chalk on paper, a marker, a brush, a sheet of paper, cloth. */
 export type Rub = 'pencil' | 'marker' | 'chalk' | 'brush' | 'paper' | 'cloth';
-/** Where a sound comes from: x 0 left to 1 right, z 0 near to 1 far (further is quieter, darker and more of the room). */
-interface Place { gain: number; x: number; z: number }
+/** Where a sound comes from: x 0 left to 1 right, z 0 near to 1 far (further is quieter, darker and more of the room). `room` plays this one sound in another palette than its shot's. */
+interface Place { gain: number; x: number; z: number; room?: SoundPalette }
 /**
  * A sound with its cause on screen, in a score written to picture (docs/research/sound.md). Curves are sampled from the very
  * functions the scene draws with, so the sound moves exactly as the picture does. `at` is in seconds: into the shot when a scene
@@ -95,15 +103,15 @@ export type Heard =
 	/** two things touch. size 0 (a bead) to 1 (a door); force 0..1 makes it louder and brighter; tone counts up the chord that is sounding, semi is an exact note above the key */
 	| ({ kind: 'strike'; at: number; of: Matter; size: number; force: number; tone?: number; semi?: number; /** rings longer (over 1) or shorter */ ring: number } & Place)
 	/** something moves through air: speed in frame widths a second */
-	| { kind: 'air'; at: number; rate: number; speed: number[]; x: number[]; z: number[]; size: number; gain: number }
+	| { kind: 'air'; at: number; rate: number; speed: number[]; x: number[]; z: number[]; size: number; gain: number; room?: SoundPalette }
 	/** something is drawn or dragged: the scratch of it, at its own speed */
-	| { kind: 'rub'; at: number; rate: number; of: Rub; speed: number[]; x: number[]; gain: number }
+	| { kind: 'rub'; at: number; rate: number; of: Rub; speed: number[]; x: number[]; gain: number; room?: SoundPalette }
 	/** light: the chord, opening and brightening as the light does (0..1) */
-	| { kind: 'glow'; at: number; rate: number; level: number[]; x: number[]; tones?: number[]; gain: number }
+	| { kind: 'glow'; at: number; rate: number; level: number[]; x: number[]; tones?: number[]; gain: number; room?: SoundPalette }
 	/** one held note that bends with the picture: pitch in semitones above the key; edge 0 is a pure tone, 1 is full of overtones */
-	| { kind: 'tone'; at: number; rate: number; level: number[]; pitch: number[]; x: number[]; edge: number[]; gain: number }
+	| { kind: 'tone'; at: number; rate: number; level: number[]; pitch: number[]; x: number[]; edge: number[]; gain: number; room?: SoundPalette }
 	/** a big moment: something gathers for `build` seconds, everything holds its breath for `breath`, then it lands */
-	| { kind: 'hit'; at: number; weight: number; build: number; breath: number; of: Matter; x: number; gain: number; /** false: it gathers and never lands, a promise for later */ lands?: boolean };
+	| { kind: 'hit'; at: number; weight: number; build: number; breath: number; of: Matter; x: number; gain: number; /** false: it gathers and never lands, a promise for later */ lands?: boolean; room?: SoundPalette };
 
 /** What a custom scene says about itself, asked for by running it in the browser. Times are seconds into the shot. */
 export interface Told { cues: { kind: CueKind; at: number; gain?: number; /** 0 left edge, 1 right edge */ x?: number; step?: number }[]; music: MusicMarks; heard?: Heard[] }
@@ -129,6 +137,13 @@ export interface Timeline {
 	/** the project's props, by name */
 	props?: Record<string, Prop>;
 }
+
+/** The look a shot asks for: a whole one of its own, or its own mix on top of the film's. Nothing when it asks for neither. */
+export const ownLook = (film: Video['style'], shot?: Video['shots'][number]['style']): Look | undefined => (shot?.look ? resolveLook({ look: shot.look, mix: shot.mix }) : shot?.mix ? resolveLook({ look: film.look, mix: { ...film.mix, ...shot.mix } }) : undefined);
+/** The look a shot is made in: its own, or the film's. */
+export const lookOf = (tl: Pick<Timeline, 'look'>, s: Pick<TShot, 'own'>): Look => s.own ?? tl.look;
+/** The film as one of its shots sees it: with the shot's own look and colours, if it has them. */
+export const filmFor = <T extends Pick<Timeline, 'look' | 'brand'>>(tl: T, s: Pick<TShot, 'own' | 'colours'>): T => (s.own || s.colours ? { ...tl, look: s.own ?? tl.look, brand: { ...tl.brand, colours: { ...tl.brand.colours, ...s.colours } } } : tl);
 
 export interface SceneCode { /** asset key of the script with all scenes */ key: string; /** scene name -> hash of its code */ hashes: Record<string, string> }
 /** An asset from the library, as the page loads it: `/asset/<key>/<main>`, and for a material its maps, for a font its weights. */
@@ -164,13 +179,14 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		beatAt += shot.beats;
 		const end = snap(beatAt * beat);
 		const len = end - start;
-		const backdrop = ('backdrop' in shot && shot.backdrop) || groundFor(look.world, shot.type);
+		const own = ownLook(video.style, shot.style);
+		const backdrop = ('backdrop' in shot && shot.backdrop) || groundFor((own ?? look).world, shot.type);
 		const prev = shots[i - 1];
 		// The look's cut: most hand-overs one way, and another where the ground changes, which marks a new chapter.
 		const turn = !!prev && prev.backdrop !== backdrop;
 		const kind: Transition = i === 0 ? 'cut' : shot.transition ?? video.style.transition ?? (turn ? look.cut.turn : look.cut.main);
 		const transition = { kind, dur: snap(OVERLAP[kind] ?? 0) };
-		const base: Base = { id: shot.id, start, end, until: end, backdrop: backdrop as Base['backdrop'], transition };
+		const base: Base = { id: shot.id, start, end, until: end, backdrop: backdrop as Base['backdrop'], transition, ...(own && { own }), ...(shot.style?.colours && { colours: shot.style.colours }), ...(shot.style?.palette && { palette: shot.style.palette }) };
 		if (prev) prev.until = Math.min(prev.end + transition.dur, end);
 		const cue = (t: number, k: CueKind, gain = 1, x = f.w / 2, step?: number) => cues.push({ t: start + t, kind: k, gain, step, pan: Math.round(((x / f.w) * 2 - 1) * 40) / 100 });
 		if (kind === 'push' || kind === 'wipe' || kind === 'blur' || kind === 'zoom') cue(kind === 'zoom' ? -0.1 : 0.2, 'whoosh', shot.type === 'statement' ? 0.7 : 0.85);

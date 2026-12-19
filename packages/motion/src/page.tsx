@@ -14,7 +14,7 @@ import { createRoot } from 'react-dom/client';
 import type { TCustom, Timeline, TShot } from '@mgs/spec';
 import { assetUrl, library, libraryUrl, settle, track } from './assets.tsx';
 import { Backdrop, paint, tint } from './backdrop.tsx';
-import { worldGrounds } from '@mgs/spec';
+import { filmFor, worldGrounds } from '@mgs/spec';
 import * as toolkit from './scene.tsx';
 import { Shot } from './shots.tsx';
 import { ease, prog } from './time.ts';
@@ -22,6 +22,8 @@ import { arrive, leave } from './moves.ts';
 
 const { timeline: tl, fonts } = JSON.parse(document.getElementById('data')!.textContent!) as { timeline: Timeline; fonts: { family: string; weight: string; key: string; style?: string; stretch?: string }[] };
 const { w, h } = tl.frame;
+/** The film as each shot sees it: with the shot's own look and colours, in a film that changes style. */
+const film = tl;
 
 // Custom scenes arrive in a script of their own, loaded after this one, and find the toolkit and React here.
 const scenes: Record<string, { default: toolkit.Scene }> = {};
@@ -32,6 +34,7 @@ Object.assign(window, {
 	mgsBanned: new Proxy({}, { get: (_, what) => function banned() { throw new Error(`a scene can't use ${String(what).replace('_', '.')}: its picture may depend only on the time it's given. For fixed variety use rand(n) from 'mgs'`); } }),
 });
 function setting(shot: TCustom): toolkit.Setting {
+	const tl = filmFor(film, shot);
 	const b = (n: number) => Math.round((shot.start + (n * 60) / tl.bpm) * tl.fps) / tl.fps - shot.start;
 	// A scene paints with the world's grounds: its paper and ink (a warm oat, a tinted navy...) and the brand's colours.
 	const g = worldGrounds(tl.brand.colours, tl.look.world);
@@ -51,6 +54,7 @@ const Custom = ({ shot, t }: { shot: TCustom; t: number }) => <div data-free="" 
  * (with leave and arrive) is left alone.
  */
 function seamStyle(shot: TShot, local: number): CSSProperties {
+	const tl = filmFor(film, shot);
 	const len = shot.end - shot.start;
 	// A held 2D shot keeps breathing: the camera pushes in slowly, as in top films (measured: about 1% of the frame a second).
 	// Shots with a camera of their own (ui, devices, props, 3D, custom scenes) are left to it.
@@ -104,6 +108,7 @@ function Ground({ kind, ground }: { kind: 'dots' | 'lines'; ground: string }) {
 
 /** One shot on its own full-screen panel. The next shot's transition decides how it leaves. */
 function Panel({ shot, next, t }: { shot: TShot; next?: TShot; t: number }) {
+	const tl = filmFor(film, shot);
 	const local = t - shot.start;
 	const { kind, dur } = shot.transition;
 	const p = dur ? prog(t, shot.start, dur, ease.push) : 1;
@@ -213,21 +218,31 @@ function covered(el: Element, r: { x0: number; y0: number; x1: number; y1: numbe
 /** What a shot looks like, as text. The order in which styles were set doesn't matter, nor do the names of filters and clips, which React makes up afresh. */
 const looks = (shot: string) => document.querySelector(`[data-shot="${shot}"]`)!.innerHTML.replace(/(\sid="|url\((?:&quot;)?#|href="#)[^")&]*/g, '$1').replace(/style="([^"]*)"/g, (_, s: string) => s.split(/; ?/).filter(Boolean).sort().join(';'));
 
+/** What a canvas shows, as 32 by 18 patches of colour: thread, silk and dots of ink are no elements, but they move. */
+const tiny = Object.assign(document.createElement('canvas'), { width: 32, height: 18 }).getContext('2d', { willReadFrequently: true })!;
+function painted(c: HTMLCanvasElement): string {
+	if (!c.width || !c.height || !c.getContext('2d')) return ''; // a 3D canvas: its parts have elements of their own
+	tiny.clearRect(0, 0, 32, 18);
+	tiny.drawImage(c, 0, 0, 32, 18);
+	return String.fromCharCode(...tiny.getImageData(0, 0, 32, 18).data.map((v) => v >> 4));
+}
 /** Where everything in a shot stands, to 2 px. Two moments with the same answer look the same to a viewer. */
 const stand = (shot: string) => [...document.querySelectorAll<HTMLElement>(`[data-shot="${shot}"] *`)].map((el) => {
 	const r = el.getBoundingClientRect();
 	if (r.right < 0 || r.bottom < 0 || r.left > w || r.top > h) return '';
 	const s = getComputedStyle(el);
-	return [...[r.x, r.y, r.width, r.height].map((v) => Math.round(v / 2)), Math.round(Number(s.opacity) * 10), s.backgroundColor, s.color, s.stroke, s.filter, el.childElementCount ? '' : el.textContent].join();
+	return [...[r.x, r.y, r.width, r.height].map((v) => Math.round(v / 2)), Math.round(Number(s.opacity) * 10), s.backgroundColor, s.color, s.stroke, s.filter, el instanceof HTMLCanvasElement ? painted(el) : el.childElementCount ? '' : el.textContent].join();
 }).join('|');
 
 /** Scenes may draw text without the toolkit's components. Every element with letters of its own counts as one text. */
 const loose = () => [...document.querySelectorAll<HTMLElement>('[data-free] *')].filter((el) => !el.closest('[data-text],[data-scenery]') && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()));
 
-export interface SeenText { shot: string; text: string; size: number; opacity: number; colours: string[]; rect: { x: number; y: number; w: number; h: number } }
+export interface SeenText { shot: string; text: string; size: number; opacity: number; /** none for words that are drawn, not set in type: see `Said` */ colours: string[]; rect: { x: number; y: number; w: number; h: number } }
 function texts(): SeenText[] {
 	return [...document.querySelectorAll<HTMLElement>('[data-text]')].filter((el) => !el.closest('[data-scenery]')).concat(loose()).flatMap((el) => {
 		const free = !!el.closest('[data-free]');
+		const about = { shot: el.closest<HTMLElement>('[data-shot]')!.dataset.shot!, text: el.dataset.text ?? el.textContent!.trim() };
+		if ('said' in el.dataset) { const q = el.getBoundingClientRect(); return q.width ? [{ ...about, size: Number(el.dataset.size) * scaleOf(el), opacity: opacityOf(el), colours: [], rect: { x: q.x, y: q.y, w: q.width, h: q.height } }] : []; }
 		const leaves = [el, ...el.querySelectorAll<HTMLElement>('*')].filter((x) => !x.closest('[data-scenery]') && [...x.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()));
 		// Measure the letters, not the boxes around them.
 		const r = leaves.reduce((a, x) => {
@@ -247,7 +262,7 @@ function texts(): SeenText[] {
 		}, { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
 		if (r.x1 <= r.x0) return []; // all of it is behind a mask
 		return [{
-			shot: el.closest<HTMLElement>('[data-shot]')!.dataset.shot!, text: el.dataset.text ?? el.textContent!.trim(),
+			...about,
 			// A scene can scale its text, so there the size on screen counts.
 			size: (el.dataset.size ? Number(el.dataset.size) : parseFloat(getComputedStyle(el).fontSize)) * (free ? scaleOf(el) : 1), opacity: free && covered(el, r) ? 0 : opacityOf(el),
 			colours: [...new Set(leaves.map((x) => getComputedStyle(x).color))], rect: { x: r.x0, y: r.y0, w: r.x1 - r.x0, h: r.y1 - r.y0 },
@@ -261,7 +276,9 @@ function scaleOf(el: HTMLElement): number {
 	return Math.sqrt(Math.abs(m.a * m.d - m.b * m.c));
 }
 const noInk = document.createElement('style');
-noInk.textContent = '[data-text],[data-text] *{color:transparent!important}[data-free] :not([data-scenery],[data-scenery] *){-webkit-text-fill-color:transparent!important}';
+noInk.textContent = '[data-text],[data-text] *{color:transparent!important}[data-free] :not([data-scenery],[data-scenery] *){-webkit-text-fill-color:transparent!important}'
+	// what is part of the picture stays, and does not take the hiding over from what it lies in
+	+ '[data-free] [data-scenery]{-webkit-text-fill-color:currentcolor!important}';
 
 Object.assign(window, {
 	mgsTexts: texts,

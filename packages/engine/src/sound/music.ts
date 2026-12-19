@@ -36,13 +36,14 @@ const ENERGY: Record<TShot['type'], number> = { custom: 3, code: 2, statement: 1
 
 export interface Score { key: number; /** the root sounding at time t, MIDI */ rootAt: (t: number) => number; /** the whole chord, MIDI, bass first; a recorded track only knows its key */ chordAt?: (t: number) => number[]; music: Stereo }
 
-export function compose(tl: Timeline, opt: Video['music']): Score {
+/** `given` plays the arrangement in a harmony that is not its own: the key (MIDI, around the third octave) and the chord at a time, as [bass, ...voicing] above it. */
+export function compose(tl: Timeline, opt: Video['music'], given?: { key: number; at: (t: number) => number[] }): Score {
 	const total = tl.frames / tl.fps;
 	const beat = 60 / tl.bpm;
 	const bar = beat * 4;
 	const six = beat / 4;
 	const rnd = random(opt.seed * 7919 + 13);
-	const key = KEYS[Math.floor(rnd() * KEYS.length)];
+	const key = given?.key ?? KEYS[Math.floor(rnd() * KEYS.length)];
 	const song = SONGS[opt.mood][Math.floor(rnd() * 2)];
 	const card = tl.shots.findLast((s) => s.type === 'end-card');
 	const finals = tl.shots.flatMap((s) => (s.type === 'custom' && s.music.final !== undefined ? [s.start + s.music.final] : []));
@@ -51,7 +52,7 @@ export function compose(tl: Timeline, opt: Video['music']): Score {
 	const homeBar = song.findIndex((c) => c[0] === 0);
 	const homes = tl.shots.flatMap((s) => (s.type === 'custom' && s.music.home !== undefined ? [Math.round((s.start + s.music.home) / bar)] : []));
 	const songBar = (n: number) => { const h = homes.find((x) => x >= n) ?? homes.at(-1) ?? homeBar; return (((n - h + homeBar) % song.length) + song.length) % song.length; };
-	const chordAt = (t: number) => (t >= end - 1e-6 ? SONGS[opt.mood][0].find((c) => c[0] === 0)! : song[songBar(Math.floor(t / bar + 1e-6))]);
+	const chordAt = (t: number) => given ? given.at(t) : (t >= end - 1e-6 ? SONGS[opt.mood][0].find((c) => c[0] === 0)! : song[songBar(Math.floor(t / bar + 1e-6))]);
 	const levelAt = (t: number) => {
 		const i = Math.max(0, tl.shots.findLastIndex((s) => t >= s.start - 1e-6));
 		const shot = tl.shots[i];

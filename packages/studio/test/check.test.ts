@@ -8,7 +8,7 @@ import { checkProject, fix, openProject, timelineOf } from '../src/index.ts';
 
 const EXAMPLE = join(import.meta.dirname, '../../../examples/tallyport');
 
-async function rules(shots: object[], scenes: Record<string, string> = {}, sounds?: object[]): Promise<string[]> {
+async function rules(shots: object[], scenes: Record<string, string> = {}, sounds?: object[], style?: object): Promise<string[]> {
 	const tmp = tempDir();
 	try {
 		const dir = join(tmp.dir, 'p');
@@ -17,7 +17,7 @@ async function rules(shots: object[], scenes: Record<string, string> = {}, sound
 		mkdirSync(join(dir, 'scenes'));
 		if (sounds) { mkdirSync(join(dir, 'sounds')); writeFileSync(join(dir, 'sounds', 'manifest.json'), JSON.stringify(sounds)); }
 		for (const [name, code] of Object.entries(scenes)) writeFileSync(join(dir, 'scenes', `${name}.tsx`), code);
-		writeFileSync(join(dir, 'video.json'), JSON.stringify({ spec: 1, title: 'T', shots }));
+		writeFileSync(join(dir, 'video.json'), JSON.stringify({ spec: 1, title: 'T', ...(style && { style }), shots }));
 		return (await checkProject(dir)).map((f) => `${f.level}:${f.rule}:${f.shot ?? ''}`);
 	} finally {
 		await tmp.clean();
@@ -87,6 +87,29 @@ test('a creeping title, a long standstill, an empty first frame and a missing re
 		stands: scene(title()),
 	}, [{ kind: 'pop', file: 'gone.wav', source: 'somewhere', licence: 'CC0' }]);
 	assert.deepEqual(got.filter((r) => /title-creeps|still-stretch|first-frame|sound-missing/.test(r)).sort(), ['warning:first-frame:creeps', 'warning:sound-missing:', 'warning:still-stretch:stands', 'warning:title-creeps:creeps']);
+});
+
+test('in a film that changes style, every shot is judged by its own look and its own colours', async () => {
+	const shot = (id: string, style: object) => ({ id, type: 'custom', beats: 4, scene: id, shows: 'x', style });
+	// The same sweep of colour on the same flat page: dots and light in a print, a slop gradient in a gallery.
+	const sweep = "import { scene } from 'mgs';\nexport default scene({ draw: ({ t }) => <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, #E4573D, #2A7FB8)' }}><div style={{ position: 'absolute', left: 300 + 200 * t, top: 300, width: 80, height: 80, background: '#222' }} /></div> });\n";
+	const got = await rules([shot('printed', { look: 'print-shop' }), shot('gallery', { look: 'gallery' }), shot('slop', { look: 'machined', colours: { primary: '#6D28FF', accent: '#00FFC2' } })], {
+		printed: sweep, gallery: sweep, slop: "import { Fill, scene } from 'mgs';\nexport default scene({ draw: ({ t }) => <Fill color=\"#111\"><div style={{ position: 'absolute', left: 300 + 200 * t, top: 300, width: 80, height: 80, background: '#222' }} /></Fill> });\n",
+	});
+	const colour = got.filter((r) => /^error:(gradient|palette)|no-look/.test(r)).sort();
+	assert.deepEqual([...new Set(colour)], ['error:gradient:', 'error:gradient:gallery', 'error:palette:slop'], 'the file and the frames of the gallery shot, and the violet-and-neon pair; nothing of the print, and no missing look');
+});
+
+test('words that are drawn, not set in type, are read by the checks, and things painted on a canvas count as moving', async () => {
+	const shot = (id: string) => ({ id, type: 'custom', beats: 8, scene: id, shows: 'x' });
+	const sewn = (colour: string, size: number) => `import { crossStitch, crossWide, Said, scene, Sewing } from 'mgs';\nexport default scene({ draw: ({ t, f }) => <div style={{ position: 'absolute', inset: 0 }}><Sewing w={f.w} h={f.h} cloth="#1D4236" paint={(g) => { crossStitch(g, 'HELLO', 960, 500, { cell: ${size}, colour: '${colour}' }); g.fillStyle = '#fff'; g.fillRect(300 + t * 200, 800, 120, 120); }} /><Said text="HELLO" x={960 - crossWide('HELLO', ${size}) / 2} y={500} w={crossWide('HELLO', ${size})} h={${size} * 7} /></div> });\n`;
+	const got = await rules([shot('clear'), shot('faint'), shot('small'), end], { clear: sewn('#FBF3E0', 14), faint: sewn('#21493C', 14), small: sewn('#FBF3E0', 3) });
+	assert.deepEqual(got.filter((r) => /contrast|text-size|clutter|overlap|still-stretch/.test(r)).sort(), ['error:contrast:faint', 'error:text-size:small']);
+});
+
+test('a 3D scene whose parts come and go looks the same when the film comes back to it', async () => {
+	const parts = "import { scene } from 'mgs';\nimport { Three, View } from 'mgs/3d';\nexport default scene({ draw: ({ t, f }) => <div style={{ position: 'absolute', inset: 0, background: '#123' }}>{t > 0.3 && <Three f={f} t={t}><View f={f} at={[0, 0, 10]} to={[0, 0, 0]} /><ambientLight intensity={3} />{Array.from({ length: t > 2 ? 2 : 6 }, (_, i) => <mesh key={i} position={[i - 3 + t * 0.2, 0, 0]}><boxGeometry args={[0.6, 0.6, 0.6]} /><meshStandardMaterial color=\"#fff\" /></mesh>)}</Three>}</div> });\n";
+	assert.ok(!(await rules([{ id: 'parts', type: 'custom', beats: 8, scene: 'parts', shows: 'x' }, end], { parts })).some((r) => r.includes('repeatable')));
 });
 
 test('the repair loop adds beats where copy is rushed and moves reveals onto the downbeat, and keeps the old file', async () => {

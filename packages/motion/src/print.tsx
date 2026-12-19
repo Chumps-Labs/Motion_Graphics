@@ -43,7 +43,8 @@ export function Pass({ ink, children, off = [0, 0, 0], to, seed = 1, worn = 1, s
 	if (to && to[1] - to[0] < 0.002) return null;
 	const [r, g, b] = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16) / 255);
 	return (
-		<div style={{ position: 'absolute', inset: 0, mixBlendMode: 'multiply', transform: `translate(${off[0]}px, ${off[1]}px) rotate(${off[2] ?? 0}deg)`, filter: `url(#p${id})`, clipPath: to && `inset(0 ${((1 - to[1]) * 100).toFixed(2)}% 0 ${(to[0] * 100).toFixed(2)}%)`, ...style }}>
+		// Its black and white are ink and no ink, not colours, and a word may be printed in two inks: the checks read words from `Said` instead.
+		<div data-scenery="" style={{ position: 'absolute', inset: 0, mixBlendMode: 'multiply', transform: `translate(${off[0]}px, ${off[1]}px) rotate(${off[2] ?? 0}deg)`, filter: `url(#p${id})`, clipPath: to && `inset(0 ${((1 - to[1]) * 100).toFixed(2)}% 0 ${(to[0] * 100).toFixed(2)}%)`, ...style }}>
 			<svg width={0} height={0} style={{ position: 'absolute' }}><filter id={`p${id}`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
 				<feColorMatrix in="SourceGraphic" values={`0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  -0.3334 -0.3334 -0.3334 1 0`} result="i" />
 				<feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves={2} seed={seed} result="fine" />
@@ -100,4 +101,66 @@ export function Roller({ x, h, ink, r = 105 }: { x: number; h: number; ink: stri
 			<div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${grit})`, backgroundPositionX: `${(x * 1.02) % 512}px`, opacity: 0.75, maskImage: 'linear-gradient(90deg, transparent, #000 20% 80%, transparent)' }} />
 		</div>
 	);
+}
+
+/** A ragged hole round (x, y), as points: `r` how far it reaches, with `n` cracks running further than the rest. The same `seed` tears the same way at every size. */
+export function tear(x: number, y: number, r: number, o: { n?: number; seed?: number; wide?: number } = {}): [number, number][] {
+	const { n = 9, seed = 1, wide = 1.35 } = o;
+	return Array.from({ length: n * 8 }, (_, i): [number, number] => {
+		const a = (i / (n * 8)) * Math.PI * 2;
+		const q = (i / 8) % 1;
+		const far = 0.8 + 0.45 * rnd(Math.floor(i / 8 + 0.5) * 3.7 + seed); // each crack has a length of its own
+		const k = (0.5 + 0.5 * Math.abs(q - 0.5) * 2 * far) * (0.94 + 0.12 * rnd(i * 1.7 + seed * 9));
+		return [x + Math.cos(a) * r * wide * k, y + Math.sin(a) * r * k];
+	});
+}
+/**
+ * A sheet, its picture given as children, torn open from (x, y). `open` is how far, in px; the tear shows the paper's white core, and flaps of it curl towards us.
+ * `fall` (0 to 1) drops what is left of the sheet out of the frame in two halves. Whatever lies behind it shows through. Step the time (`held`).
+ */
+export function Torn({ w, h, x = w / 2, y = h / 2, open, fall = 0, seed = 1, children }: { w: number; h: number; x?: number; y?: number; open: number; fall?: number; seed?: number; children: ReactNode }) {
+	const id = useId().replace(/[^a-z0-9]/gi, '');
+	if (fall >= 1) return null;
+	const hole = (r: number) => tear(x, y, Math.max(0, r), { seed });
+	const line = (p: [number, number][]) => p.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join('L');
+	const [out, inner] = [hole(open), hole(open - 16 - open * 0.03)];
+	// The sheet is split down the middle once it falls, along a ragged line.
+	const seam = Array.from({ length: 25 }, (_, i): [number, number] => [x + (rnd(i * 2.3 + seed) - 0.5) * 60, -40 + (i / 24) * (h + 80)]);
+	const half = (s: 1 | -1) => `M${line(seam)}L${s > 0 ? w + 80 : -80} ${h + 40}L${s > 0 ? w + 80 : -80} -40Z`;
+	const flaps = open > 4 ? Array.from({ length: 9 }, (_, k) => {
+		const i = k * 8 + 4; // between two cracks, where the hole is narrowest
+		const [a, b, m] = [out[(i + 68) % 72], out[(i + 4) % 72], out[i % 72]];
+		const d = Math.hypot(m[0] - x, m[1] - y) || 1;
+		const long = Math.min(260, open * 0.5) * (0.6 + 0.6 * rnd(k + seed * 5));
+		const tip: [number, number] = [m[0] + ((m[0] - x) / d) * long, m[1] + ((m[1] - y) / d) * long];
+		return { a, b, tip, k };
+	}) : [];
+	const piece = (s: 1 | -1 | 0) => {
+		const drop = s ? fall ** 2 * h * 1.5 : 0;
+		const at = s ? `translate(${(s * (fall ** 1.2) * 360).toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${(s * fall * 26).toFixed(2)}deg)` : undefined;
+		const clip = `c${id}${s + 1}`;
+		const part = s ? half(s) : `M-80 -80H${w + 80}V${h + 80}H-80Z`;
+		return (
+			<div key={s} style={{ position: 'absolute', inset: 0, transform: at, transformOrigin: `${x + s * w * 0.3}px ${y}px`, filter: 'drop-shadow(0 18px 22px rgb(0 0 0 / .5))' }}>
+				<svg width={w} height={h} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+					<defs>
+						{/* the print stops a little before the torn edge, where the white core shows */}
+						<clipPath id={clip}><path clipRule="evenodd" d={`${part}M${line(out)}Z`} /></clipPath>
+						<clipPath id={`${clip}h`}><path d={part} /></clipPath>
+					</defs>
+					<path fillRule="evenodd" clipPath={`url(#${clip}h)`} d={`M-80 -80H${w + 80}V${h + 80}H-80ZM${line(inner)}Z`} fill="#FBF8F1" />
+				</svg>
+				<div style={{ position: 'absolute', inset: 0, clipPath: `url(#${clip})` }}>{children}</div>
+				<svg width={w} height={h} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+					{flaps.filter((f) => !s || (f.tip[0] - x) * s > 0).map(({ a, b, tip, k }) => (
+						<g key={k}>
+							<linearGradient id={`g${id}${s + 1}${k}`} gradientUnits="userSpaceOnUse" x1={(a[0] + b[0]) / 2} y1={(a[1] + b[1]) / 2} x2={tip[0]} y2={tip[1]}><stop offset="0" stopColor="#B9B1A1" /><stop offset="0.3" stopColor="#FFFDF8" /><stop offset="1" stopColor="#DDD6C8" /></linearGradient>
+							<path d={`M${line([a, b])}Q${(b[0] + tip[0]) / 2 + (tip[1] - b[1]) * 0.12} ${(b[1] + tip[1]) / 2 - (tip[0] - b[0]) * 0.12} ${line([tip])}Q${(a[0] + tip[0]) / 2 - (tip[1] - a[1]) * 0.12} ${(a[1] + tip[1]) / 2 + (tip[0] - a[0]) * 0.12} ${line([a])}Z`} fill={`url(#g${id}${s + 1}${k})`} style={{ filter: 'drop-shadow(0 10px 8px rgb(0 0 0 / .4))' }} />
+						</g>
+					))}
+				</svg>
+			</div>
+		);
+	};
+	return <>{fall > 0 ? [piece(-1), piece(1)] : piece(0)}</>;
 }
