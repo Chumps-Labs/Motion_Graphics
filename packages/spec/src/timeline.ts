@@ -24,7 +24,7 @@ export interface ClipInfo { key: string; width: number; height: number; frames: 
 // ---------------------------------------------------------------- timeline
 export type { CueKind } from './schema.ts';
 /** `t` is where the sound's peak lands, in seconds. */
-export interface Cue { t: number; kind: CueKind; gain: number; pan: number; /** for notes: how far up the scale; for drops: how far down */ step?: number; recording?: Pick<Spot, 'action' | 'distance' | 'duration' | 'take'> }
+export interface Cue { t: number; kind: CueKind; gain: number; pan: number; /** for notes: how far up the scale; for drops: how far down */ step?: number; recording?: Omit<Spot, 'at' | 'x' | 'gain'> }
 export interface Run { text: string; em: boolean }
 export interface Caption { at: number; runs: Run[] }
 export interface CameraMove { at: number; dur: number; from: Camera; to: Camera; /** regions that stay lit while the rest dims */ spot?: string[] }

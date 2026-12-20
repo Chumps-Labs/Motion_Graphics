@@ -2,7 +2,7 @@
 // sounds/manifest.json for recordings.
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
-import { buildScenes, bundle, CACHE, fileHash, prepareClip, sha, whereInScene, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
+import { buildScenes, bundle, CACHE, collection, fileHash, prepareClip, sha, whereInScene, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
 import { Brand, checkReferences, Prop, type LibraryAsset, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 import { libraryOf } from './assets.ts';
@@ -63,7 +63,11 @@ export async function openProject(path: string, o: { /** only these shots, as if
 	}
 	// A recording that's missing isn't an error: its licence may keep it out of a shared folder, and our own effect steps in.
 	const listed = inFile('sounds/manifest.json', () => parseWith(Sounds, json(dir, 'sounds/manifest.json', []))).map((s) => ({ ...s, path: join(dir, 'sounds', s.file) }));
-	const sounds = listed.filter((s) => existsSync(s.path)).map(({ kind, action, syncMs, loop, path, gain, length }) => ({ kind, action, syncMs, loop, path, gain, length }));
+	const sounds: SoundFile[] = listed.filter((s) => existsSync(s.path)).map(({ kind, action, syncMs, loop, path, gain, length }) => ({ kind, action, syncMs, loop, path, gain, length }));
+	if (video.music.score === 'auto') {
+		const overrides = new Set(sounds.map(s => s.action));
+		for (const sound of collection()) if (!overrides.has(sound.action)) sounds.push(sound);
+	}
 	const missingSounds = listed.filter((s) => !existsSync(s.path)).map((s) => s.file);
 	let track: Track | undefined;
 	if (video.music.track) {

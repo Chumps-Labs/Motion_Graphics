@@ -4,7 +4,7 @@ import type { CueKind } from '@mgs/spec';
 import { ffmpeg } from '../env.ts';
 import { SR, type Stereo } from './dsp.ts';
 
-export interface SoundFile { kind?: CueKind; action?: string; syncMs?: number; loop?: boolean; path: string; /** against our own effect's level */ gain?: number; /** cut after this many seconds */ length?: number }
+export interface SoundFile { collection?: { source: string; licence: string; name: string }; kind?: CueKind; action?: string; syncMs?: number; loop?: boolean; path: string; /** against our own effect's level */ gain?: number; /** cut after this many seconds */ length?: number }
 export interface Recording { kind: CueKind; x: Stereo; /** seconds from the start to the moment that lands on the cue */ hit: number; level: number; gain: number }
 
 /** Loudness in 10 ms steps. */

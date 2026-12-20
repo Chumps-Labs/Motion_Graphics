@@ -137,8 +137,8 @@ draw: ({ now, f }) => { const t = held(now); return (
 
 ### How each one sounds
 
-For a real object, first read **Recorded sounds** in `mgs guide scenes`. Choose a recording of the action you can
-see before choosing the material of the graphics. For a spot built around the mechanism use `"music": {"score":"foley"}`.
+For a real object, first read **Recorded sounds** in `mgs guide scenes`. Use `"music":{"score":"auto"}` to
+describe movement in English. Use `"music":{"score":"foley"}` for precise recording IDs.
 
 **Choose the action you want people to hear.** Let one contact, gesture or musical phrase lead. A background shape can
 move quietly. Give a drawing its actual path, a lock its contact time and a heavy object its size. The engine uses
@@ -417,7 +417,32 @@ in numbers; every number is checked, and the result always looks finished.
 
 ## Recorded sounds
 
-**Physical product films.** Listen for what actually happens. Use `"music": {"score":"foley","bpm":120}` in video.json
+**Automatic product sound.** Set `"music":{"score":"auto","bpm":120}` in video.json. Import `foley` from
+`mgs` and return events in your scene's `cues`. Describe each visible physical action in plain English.
+Reuse the animation times. The engine picks a recording, variation and mix. Skip decorative cuts and text.
+
+```ts
+cues: () => [
+  foley(0.35, 'small plastic button clicks in'),
+  foley(0.42, 'motor spins up', { duration: 2.6, motion: [0, 0.65, 1, 1, 0.4, 0] }),
+]
+```
+
+Give a continuing action a `duration` in seconds. Optional `motion` is speed or intensity at evenly spaced points in
+that interval from 0 (stopped) to 1 (full). Other optional controls are `x` (left to right), `distance` (close to far),
+`energy` (gentle to forceful), each 0 to 1, and `role` (`detail`, `hero` or `bed`). For JSON use
+`style.foley` with `at` and `action` on each event. Use one action per event. Check `mgs soundtrack --json`
+for choices and gaps. Keep silent objects out of the cue sheet. One cue per stop keeps a ratchet in sync.
+If the scene already reports timed `strike` or `rub` gestures, auto can reuse their contact times, material and
+speed. A directed physical cue sheet takes priority in its shot. Auto adds a low room bed unless the film already
+has one. Use `foley(0, 'room.quiet', { gain: 0 })` to suppress it.
+
+The matcher uses words and mechanisms. For a new product, describe what physically happens, including the
+material and the type of sound when useful. An unrecognised action stays silent with a warning. A film with
+no matches stops for review. Auto runs offline and does not inspect the rendered pixels. Add a shared
+[collection](research/automatic-foley.md) under `MGS_HOME/sounds` to cover new mechanisms.
+
+**Exact recordings.** Listen for what actually happens. Use `"music": {"score":"foley","bpm":120}` in video.json
 for recordings alone. This mode ignores automatic swishes, generated tones, `sound()` synthesis and music. It needs recorded
 cues. You can also add the same recorded actions to a `picture` or `beat` score. Keep the recording at its natural pitch.
 

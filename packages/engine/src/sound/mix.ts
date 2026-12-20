@@ -144,14 +144,16 @@ export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 export interface MixResult { path: string; lufs: number; peakDb: number }
 
 /** Leave extra headroom for a sparse recording of a mechanical action. */
-export const aimFor = (music: Video['music'], track?: unknown) => music.score === 'foley' ? -20 : music.score === 'picture' && !track ? -16 : -14;
+export const aimFor = (music: Video['music'], track?: unknown) => music.score === 'foley' || music.score === 'auto' ? -20 : music.score === 'picture' && !track ? -16 : -14;
 
 /** Music and effects for one timeline. Measure the WAV and AAC output, cache by content. */
 export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
 	const { cues, events } = spot(tl, music, sounds, !!(track || music.track));
-	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space', 'design', 'foley', 'production'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
+	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space', 'design', 'foley', 'production', 'actions', 'performance'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
 	code.push(...sourceBytes(events));
-	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, paletteOf(tl, music), tl.shots.map((s) => [s.type, s.start, s.end, paletteOf(tl, music, s), directionFor(tl, music, s), s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
+	const selected = music.score === 'auto' ? [...new Set(events.flatMap(e => e.own ? [e.own] : []))] : sounds;
+	const plan = music.score === 'auto' ? events.map(e => [e.key, e.take?.file, e.own && selected.indexOf(e.own), e.cue, e.treatment]) : undefined;
+	const id = sha(...code, ...selected.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, selected.map(({ path: _, ...s }) => s), plan, tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, paletteOf(tl, music), tl.shots.map((s) => [s.type, s.start, s.end, paletteOf(tl, music, s), directionFor(tl, music, s), s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {
@@ -159,7 +161,7 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 		const total = tl.frames / tl.fps;
 		const aim = aimFor(music, track);
 		const base = { ...tl, cues };
-		const out = music.score === 'foley' ? silence(total)
+		const out = music.score === 'foley' || music.score === 'auto' ? silence(total)
 			: aim === -16 ? scoreToPicture(base, music).out
 			: await overTrack(base, music, total, sounds.filter(s => !s.action), track);
 		await dub(out, events, tl, music);
@@ -173,7 +175,12 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 			writeWav(raw, out);
 			// One gain for the whole piece, with lookahead only where the peaks need it.
 			const m = loudness(raw);
-			let gain = aim - m.lufs;
+			// A video with only a small click or distant ambience should stay
+			// quiet. Never turn a silent or background-only project into a loud bed.
+			const foreground = events.some(e => e.treatment?.role === 'hero' && e.cue.gain > 0 &&
+				(!e.cue.recording?.motion || e.cue.recording.motion.some(v => v > 0)));
+			const maxGain = music.score !== 'auto' ? Infinity : foreground ? 18 : 5;
+			let gain = Math.min(maxGain, aim - m.lufs);
 			let ceiling = -1.6;
 			for (let tries = 0; tries < 8; tries++) {
 				const loud = gain > ceiling - m.peakDb;
@@ -189,7 +196,7 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 					const excess = peak + 1.2;
 					ceiling -= excess;
 					if (tries >= 5) gain -= excess + 0.4;
-				} else if (tries < 5 && m.lufs > -70 && heard.lufs < aim - 0.3) gain += aim - heard.lufs;
+				} else if (tries < 5 && gain < maxGain && m.lufs > -70 && heard.lufs < aim - 0.3) gain = Math.min(maxGain, gain + aim - heard.lufs);
 				else break;
 			}
 			if (!existsSync(path)) renameSync(part, path);

@@ -330,7 +330,12 @@ export async function check(p: Project, formats: Format[] = p.video.formats, gl:
 	const all = await Promise.all(formats.map(async (f) => {
 		const tl = await timelineOf(p, f);
 		const sound: Finding[] = [];
-		try { spot(tl, p.video.music, p.sounds); }
+		try {
+			for (const u of spot(tl, p.video.music, p.sounds).unmatched) sound.push({
+				level: 'warning', rule: 'recording', format: f, at: u.at, problem: `No match for "${u.description}", left silent`,
+				fix: 'Describe the physical action or load a licensed collection.',
+			});
+		}
 		catch (error) {
 			sound.push({ level: 'error', rule: 'recording', format: f, problem: (error as Error).message,
 				fix: 'Check the action, take and project recordings. See Recorded sounds in mgs guide scenes.' });

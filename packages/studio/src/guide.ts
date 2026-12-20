@@ -181,7 +181,7 @@ function overview(): string {
 		'   `mgs direct <project>` edits the timing to the look\'s pace (lengths that vary, no dead holds) and says why.',
 		'8. Look at the motion: `mgs storyboard <project> --strip 5` (frames across every shot; `--shots a,b` for the ones you',
 		'   changed), `mgs sheet --cuts` (every cut), or `mgs preview <project>` to watch it play. Look at every picture you make.',
-		'9. For physical products use real recordings. See Recorded sounds in `mgs guide scenes` for `foley()` and the available actions.',
+		'9. For physical products use music.score `auto` and describe actions at their animation times. See Recorded sounds in `mgs guide scenes` for `foley()`.',
 		'   Audition `mgs soundtrack <project> -o mix.wav` or inspect `mgs hear <project> -o sound.png`. See `mgs guide style` for mix controls.',
 		'10. `mgs render <project>`, then `mgs export <project> --preset <where>` for each place it will be posted.',
 		'',

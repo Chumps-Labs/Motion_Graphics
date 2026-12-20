@@ -44,7 +44,11 @@ export const SoundDesign = z.strictObject({
 export type SoundDesign = z.infer<typeof SoundDesign>;
 const actionId = z.string().regex(/^[a-z][a-z0-9_-]*(?:\.[a-z0-9_-]+)+$/, 'use object.action, for example clock.tick');
 export const Spot = z.strictObject({
-	action: actionId, at: z.number().nonnegative(), gain: z.number().min(0).max(4).optional(),
+	action: z.string().trim().min(1).max(220).describe('object.action or, in auto, one physical action in plain English'),
+	role: z.enum(['hero', 'detail', 'bed']).optional(),
+	energy: z.number().min(0).max(1).optional(),
+	motion: z.array(z.number().min(0).max(1)).min(2).max(4096).optional(),
+	at: z.number().nonnegative(), gain: z.number().min(0).max(4).optional(),
 	x: z.number().min(0).max(1).optional(), distance: z.number().min(0).max(1).optional(),
 	duration: z.number().positive().max(600).optional(), take: z.int().nonnegative().optional(),
 });
@@ -55,7 +59,7 @@ const style = z.strictObject({
 	colours: z.strictObject({ primary: colour.optional(), accent: colour.optional(), ink: colour.optional(), paper: colour.optional() }).optional().describe('this shot\'s own colours, such as the inks of a printed shot; the rest stay the brand\'s'),
 	palette: z.enum(SOUNDS).optional().describe('what this shot\'s sounds are played in; the default belongs to its medium'),
 	design: SoundDesign.optional().describe('override selected music.design controls on this shot'),
-	foley: z.array(Spot).optional().describe('place recordings by object.action at seconds into this shot, independent of visual style'),
+	foley: z.array(Spot).optional().describe('place recorded actions by name or description at seconds into this shot, independent of visual style'),
 }).optional().describe('only for a film that changes style from shot to shot: the look this one shot is made in. Its pictures, its sounds and the checks follow it. Change style for a reason the viewer can see');
 
 export const Action = z.union([
@@ -170,7 +174,7 @@ export const Video = z.strictObject({
 		mood: z.enum(['bright', 'calm', 'driving']).default('bright'),
 		seed: z.int().default(1).describe('change it for a different arrangement'),
 		track: z.string().min(1).optional().describe('a recorded track from music/manifest.json, by file name, instead of our own music'),
-		score: z.enum(['beat', 'picture', 'foley']).default('beat').describe('beat for a groove, picture for a motion-led score, foley for recorded product actions alone without synthesized cues or music'),
+		score: z.enum(['beat', 'picture', 'foley', 'auto']).default('beat').describe('beat for a groove, picture for a motion-led score, foley for explicit recordings, auto for physical descriptions and a motion-controlled mix'),
 		design: z.union([SoundDesign, z.literal(false)]).optional().describe('automatic material sound design for both scores. Set false to use the original sound design'),
 		palette: z.enum(SOUNDS).optional().describe('what the sound is made of, for sounds that come from the picture; the default belongs to the film\'s medium. studio: low strings, a big dark room. hall: the same strings far off, wide and airy. table: no strings, a small dry room close to the ear, for things drawn by hand. stage: a small wooden room, warm, for puppets and paper sets. cloth: no room at all, soft and near, for thread and fabric. glow: a soft synthetic pad, bright and wide, good over a beat. tape: narrow, warm and worn, for print and retro looks'),
 		key: z.string().regex(/^[A-G][#b]? (major|minor)$/, 'like "D minor"').optional().describe('the key of a score written to picture'),

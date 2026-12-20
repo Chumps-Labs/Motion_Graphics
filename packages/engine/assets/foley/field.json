@@ -1,0 +1,599 @@
+{
+  "collection": "PDSounds.org, volunteer field recordings, March 2009 archive",
+  "license": "Public domain",
+  "terms": "https://pdsounds.tuxfamily.org/license.txt",
+  "index": "https://pdsounds.tuxfamily.org/",
+  "format": "PCM16 mono, 48 kHz. Source intervals in seconds. Bandpassed, edge fades and peak matching. Loops have soft peak control. Sync in samples.",
+  "sources": {
+    "447": {
+      "title": "Pumpspray *pfft*",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/pumpspray.mp3"
+    },
+    "165": {
+      "title": "Deodorant spray (short)",
+      "author": "ezwa",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/deodorant_spray_short.mp3"
+    },
+    "11": {
+      "title": "Air Duster Short",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/air%20duster%20short.mp3"
+    },
+    "436": {
+      "title": "Popping Lid of Lipbalm Stick",
+      "author": "Starlite",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/pop_ehl.mp3"
+    },
+    "168": {
+      "title": "dipswitch on off",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/dipswitch_ON_OFF.mp3"
+    },
+    "1": {
+      "title": "*clickick* Switch",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/clickclick.mp3"
+    },
+    "464": {
+      "title": "Retractable Pen clicking",
+      "author": "Stilgar",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/penclicks.flac"
+    },
+    "76": {
+      "title": "buckling on seatbelt, clattering",
+      "author": "Natalie",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/STE-017.mp3"
+    },
+    "449": {
+      "title": "putting down thin metal object",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/laying%20down%20a%20metal%20thing.mp3"
+    },
+    "49": {
+      "title": "Binging Glass",
+      "author": "hugh",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/glassbing.mp3"
+    },
+    "621": {
+      "title": "wooden desk drawer",
+      "author": "hugh",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/drawer.mp3"
+    },
+    "472": {
+      "title": "Russian dolls closing",
+      "author": "ezwa",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/russian_dolls_closing.mp3"
+    },
+    "527": {
+      "title": "Softcover Books dropped on Floor",
+      "author": "Stilgar",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/sc-bookdrop.flac"
+    },
+    "195": {
+      "title": "Electric Beater",
+      "author": "ezwa",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/electric-beater.mp3"
+    },
+    "558": {
+      "title": "table ventilator",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/table_ventilator.mp3"
+    },
+    "144": {
+      "title": "Cooker hood",
+      "author": "ezwa",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/cooker_hood.mp3"
+    },
+    "127": {
+      "title": "Coffee Grinder",
+      "author": "smijen",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/coffee_grinder.mp3"
+    },
+    "624": {
+      "title": "writing with inkpen",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/pen01.mp3"
+    },
+    "623": {
+      "title": "writing with feltpen",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/pen03.mp3"
+    },
+    "415": {
+      "title": "Pencil Scratchings",
+      "author": "gypsygirl",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/pencil_scratchings.mp3"
+    },
+    "273": {
+      "title": "Hanging laundry",
+      "author": "ezwa",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/hanginglaundry.mp3"
+    },
+    "586": {
+      "title": "turning a page",
+      "author": "planish",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/page_turn.mp3"
+    },
+    "235": {
+      "title": "Food Wrapper crumpling",
+      "author": "Stilgar",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/foilwrap.flac"
+    },
+    "439": {
+      "title": "pouring particles like grain",
+      "author": "Stephan",
+      "url": "https://downloads.tuxfamily.org/pdsounds/sounds/pouring_particles_6_times.mp3"
+    }
+  },
+  "takes": [
+    {
+      "action": "pump.spray",
+      "file": "pump-spray-1.wav",
+      "source": "447",
+      "start": 0.244,
+      "end": 0.83,
+      "highpass": 580,
+      "lowpass": 14500,
+      "sync": 816,
+      "level": 0.52,
+      "loop": false
+    },
+    {
+      "action": "pump.spray",
+      "file": "pump-spray-2.wav",
+      "source": "447",
+      "start": 2.713,
+      "end": 3.35,
+      "highpass": 580,
+      "lowpass": 14500,
+      "sync": 816,
+      "level": 0.52,
+      "loop": false
+    },
+    {
+      "action": "pump.spray",
+      "file": "pump-spray-3.wav",
+      "source": "447",
+      "start": 10.637,
+      "end": 11.28,
+      "highpass": 580,
+      "lowpass": 14500,
+      "sync": 816,
+      "level": 0.52,
+      "loop": false
+    },
+    {
+      "action": "aerosol.hiss",
+      "file": "aerosol-hiss-1.wav",
+      "source": "165",
+      "start": 0.205,
+      "end": 0.94,
+      "highpass": 300,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.32,
+      "loop": false
+    },
+    {
+      "action": "air.jet",
+      "file": "air-jet-1.wav",
+      "source": "11",
+      "start": 1.45,
+      "end": 3.27,
+      "highpass": 340,
+      "lowpass": 14000,
+      "sync": 0,
+      "level": 0.22,
+      "loop": true
+    },
+    {
+      "action": "cap.pop",
+      "file": "cap-pop-1.wav",
+      "source": "436",
+      "start": 0.48,
+      "end": 0.71,
+      "highpass": 180,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.44,
+      "loop": false
+    },
+    {
+      "action": "cap.pop",
+      "file": "cap-pop-2.wav",
+      "source": "436",
+      "start": 1.355,
+      "end": 1.64,
+      "highpass": 180,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.44,
+      "loop": false
+    },
+    {
+      "action": "cap.pop",
+      "file": "cap-pop-3.wav",
+      "source": "436",
+      "start": 2.097,
+      "end": 2.31,
+      "highpass": 180,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.44,
+      "loop": false
+    },
+    {
+      "action": "switch.click",
+      "file": "switch-click-1.wav",
+      "source": "168",
+      "start": 0.149,
+      "end": 0.308,
+      "highpass": 185,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.4,
+      "loop": false
+    },
+    {
+      "action": "switch.click",
+      "file": "switch-click-2.wav",
+      "source": "168",
+      "start": 2.322,
+      "end": 2.64,
+      "highpass": 185,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.4,
+      "loop": false
+    },
+    {
+      "action": "switch.snap",
+      "file": "switch-snap-1.wav",
+      "source": "1",
+      "start": 0.024,
+      "end": 0.43,
+      "highpass": 130,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.48,
+      "loop": false
+    },
+    {
+      "action": "spring.click",
+      "file": "spring-click-1.wav",
+      "source": "464",
+      "start": 2.405,
+      "end": 2.68,
+      "highpass": 300,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.48,
+      "loop": false
+    },
+    {
+      "action": "spring.click",
+      "file": "spring-click-2.wav",
+      "source": "464",
+      "start": 2.896,
+      "end": 3.13,
+      "highpass": 300,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.48,
+      "loop": false
+    },
+    {
+      "action": "spring.click",
+      "file": "spring-click-3.wav",
+      "source": "464",
+      "start": 3.393,
+      "end": 3.63,
+      "highpass": 300,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.48,
+      "loop": false
+    },
+    {
+      "action": "spring.click",
+      "file": "spring-click-4.wav",
+      "source": "464",
+      "start": 3.943,
+      "end": 4.21,
+      "highpass": 300,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.48,
+      "loop": false
+    },
+    {
+      "action": "clasp.latch",
+      "file": "clasp-latch-1.wav",
+      "source": "76",
+      "start": 0.587,
+      "end": 0.98,
+      "highpass": 130,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.58,
+      "loop": false
+    },
+    {
+      "action": "clasp.latch",
+      "file": "clasp-latch-2.wav",
+      "source": "76",
+      "start": 1.772,
+      "end": 2.08,
+      "highpass": 130,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.58,
+      "loop": false
+    },
+    {
+      "action": "metal.tap",
+      "file": "metal-tap-1.wav",
+      "source": "449",
+      "start": 0.133,
+      "end": 0.46,
+      "highpass": 160,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.38,
+      "loop": false
+    },
+    {
+      "action": "glass.clink",
+      "file": "glass-clink-1.wav",
+      "source": "49",
+      "start": 10.78,
+      "end": 11.55,
+      "highpass": 260,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.26,
+      "loop": false
+    },
+    {
+      "action": "glass.clink",
+      "file": "glass-clink-2.wav",
+      "source": "49",
+      "start": 12.785,
+      "end": 13.55,
+      "highpass": 260,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.26,
+      "loop": false
+    },
+    {
+      "action": "wood.knock",
+      "file": "wood-knock-1.wav",
+      "source": "621",
+      "start": 2.517,
+      "end": 2.93,
+      "highpass": 70,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.65,
+      "loop": false
+    },
+    {
+      "action": "wood.snap",
+      "file": "wood-snap-1.wav",
+      "source": "472",
+      "start": 7.758,
+      "end": 8.14,
+      "highpass": 150,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.42,
+      "loop": false
+    },
+    {
+      "action": "surface.land",
+      "file": "surface-land-1.wav",
+      "source": "527",
+      "start": 0.932,
+      "end": 1.27,
+      "highpass": 55,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.68,
+      "loop": false
+    },
+    {
+      "action": "surface.land",
+      "file": "surface-land-2.wav",
+      "source": "527",
+      "start": 1.833,
+      "end": 2.28,
+      "highpass": 55,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.68,
+      "loop": false
+    },
+    {
+      "action": "motor.rotate",
+      "file": "motor-rotate-1.wav",
+      "source": "195",
+      "start": 7.8,
+      "end": 11.2,
+      "highpass": 55,
+      "lowpass": 9000,
+      "sync": 0,
+      "level": 0.21,
+      "loop": true
+    },
+    {
+      "action": "rotor.whir",
+      "file": "rotor-whir-1.wav",
+      "source": "558",
+      "start": 20.0,
+      "end": 23.7,
+      "highpass": 68,
+      "lowpass": 3100,
+      "sync": 0,
+      "level": 0.121,
+      "loop": true
+    },
+    {
+      "action": "air.flow",
+      "file": "air-flow-1.wav",
+      "source": "144",
+      "start": 3.1,
+      "end": 6.7,
+      "highpass": 109,
+      "lowpass": 10600,
+      "sync": 0,
+      "level": 0.165,
+      "loop": true
+    },
+    {
+      "action": "mill.grind",
+      "file": "mill-grind-1.wav",
+      "source": "127",
+      "start": 3.0,
+      "end": 5.7,
+      "highpass": 65,
+      "lowpass": 10000,
+      "sync": 0,
+      "level": 0.225,
+      "loop": true
+    },
+    {
+      "action": "ink.write",
+      "file": "ink-write-1.wav",
+      "source": "624",
+      "start": 11.1,
+      "end": 15.8,
+      "highpass": 1430,
+      "lowpass": 12000,
+      "sync": 0,
+      "level": 0.152,
+      "loop": true
+    },
+    {
+      "action": "ink.write",
+      "file": "ink-write-2.wav",
+      "source": "624",
+      "start": 3.3,
+      "end": 7.1,
+      "highpass": 1430,
+      "lowpass": 12000,
+      "sync": 0,
+      "level": 0.152,
+      "loop": true
+    },
+    {
+      "action": "felt.draw",
+      "file": "felt-draw-1.wav",
+      "source": "623",
+      "start": 0.06,
+      "end": 1.53,
+      "highpass": 330,
+      "lowpass": 17500,
+      "sync": 0,
+      "level": 0.205,
+      "loop": true
+    },
+    {
+      "action": "graphite.scratch",
+      "file": "graphite-scratch-1.wav",
+      "source": "415",
+      "start": 1.29,
+      "end": 2.72,
+      "highpass": 380,
+      "lowpass": 17500,
+      "sync": 0,
+      "level": 0.205,
+      "loop": true
+    },
+    {
+      "action": "fabric.rustle",
+      "file": "fabric-rustle-1.wav",
+      "source": "273",
+      "start": 2.06,
+      "end": 2.85,
+      "highpass": 390,
+      "lowpass": 8200,
+      "sync": 0,
+      "level": 0.045,
+      "loop": true
+    },
+    {
+      "action": "surface.tap",
+      "file": "surface-tap-1.wav",
+      "source": "624",
+      "start": 5.899,
+      "end": 6.008,
+      "highpass": 240,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.38,
+      "loop": false
+    },
+    {
+      "action": "surface.tap",
+      "file": "surface-tap-2.wav",
+      "source": "624",
+      "start": 8.064,
+      "end": 8.17,
+      "highpass": 240,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.38,
+      "loop": false
+    },
+    {
+      "action": "paper.turn",
+      "file": "paper-turn-1.wav",
+      "source": "586",
+      "start": 1.481,
+      "end": 2.71,
+      "highpass": 130,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.4,
+      "loop": false
+    },
+    {
+      "action": "foil.crinkle",
+      "file": "foil-crinkle-1.wav",
+      "source": "235",
+      "start": 0.38,
+      "end": 1.12,
+      "highpass": 180,
+      "lowpass": 17500,
+      "sync": 144,
+      "level": 0.43,
+      "loop": false
+    },
+    {
+      "action": "foil.crinkle",
+      "file": "foil-crinkle-2.wav",
+      "source": "235",
+      "start": 2.73,
+      "end": 3.43,
+      "highpass": 180,
+      "lowpass": 17500,
+      "sync": 816,
+      "level": 0.43,
+      "loop": false
+    },
+    {
+      "action": "grain.pour",
+      "file": "grain-pour-1.wav",
+      "source": "439",
+      "start": 2.99,
+      "end": 5.12,
+      "highpass": 180,
+      "lowpass": 17500,
+      "sync": 0,
+      "level": 0.22,
+      "loop": true
+    }
+  ]
+}

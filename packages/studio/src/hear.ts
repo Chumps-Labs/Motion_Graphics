@@ -23,15 +23,18 @@ export async function soundtrack(path: string, o: { format?: Format; out: string
 	const master = await mix(tl, music, p.sounds, p.track);
 	mkdirSync(dirname(o.out), { recursive: true });
 	copyFileSync(master.path, o.out);
+	const dry = music.score === 'foley' || music.score === 'auto';
 	const shots = tl.shots.map(s => ({
-		id: s.id, from: s.start, to: s.end, room: music.score === 'foley' ? null : paletteOf(tl, music, s),
-		design: music.score === 'foley' ? false as const : directionFor(tl, music, s) ?? false as const,
+		id: s.id, from: s.start, to: s.end, room: dry ? null : paletteOf(tl, music, s),
+		design: dry ? false as const : directionFor(tl, music, s) ?? false as const,
 	}));
-	const recordings = spot(tl, music, p.sounds).events.map(({ cue, key, take, own }) => ({
-		action: key, at: cue.t, duration: cue.recording?.duration, file: take?.file ?? own?.path, source: take ? 'library' : 'project',
+	const { events, unmatched } = spot(tl, music, p.sounds);
+	const recordings = events.map(({ cue, key, take, own, treatment }) => ({
+		treatment, motion: cue.recording?.motion,
+		action: key, at: cue.t, duration: cue.recording?.duration, file: take?.file ?? own?.path, source: take ? 'library' : own?.collection ? 'collection' : 'project', collection: own?.collection,
 		syncMs: take ? take.sync * 1000 / SR : own?.syncMs, gain: cue.gain, distance: cue.recording?.distance ?? 0,
 	}));
-	return { out: o.out, lufs: master.lufs, peakDb: master.peakDb, score: music.score, shots, recordings, missingSounds: p.missingSounds };
+	return { out: o.out, lufs: master.lufs, peakDb: master.peakDb, score: music.score, shots, recordings, unmatched, missingSounds: p.missingSounds };
 }
 
 export async function hear(path: string, o: { format?: Format; out: string; gl?: Gl }): Promise<Hearing> {
@@ -88,7 +91,7 @@ export async function hear(path: string, o: { format?: Format; out: string; gl?:
 	}
 
 	// ---- what made each sound
-	const recordedOnly = p.video.music.score === 'foley';
+	const recordedOnly = p.video.music.score === 'foley' || p.video.music.score === 'auto';
 	const generated = recordedOnly ? [] : tl.heard;
 	const audibleCues = recordedOnly ? spot(tl, p.video.music, p.sounds).events.map(e => e.cue) : tl.cues;
 	const heard: { kind: (typeof LANES)[number]; what: string; from: number; to: number; gain: number }[] = [

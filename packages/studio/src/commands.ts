@@ -25,7 +25,7 @@ export async function render(path: string, o: RenderOpts = {}): Promise<RenderRe
 		const audio = await mix(tl, p.video.music, p.sounds, p.track);
 		const out = join(dir, `${slug(p.video.title)}-${format.replace(':', 'x')}${o.quality === 'draft' ? '-draft' : ''}.mp4`);
 		const r = await renderVideo({ timeline: tl, assets: p.assets, out, audio: audio.path, quality: o.quality, gl: o.gl, workers: o.workers, cache: o.cache, onProgress: (d, t) => o.onProgress?.(format, d, t) });
-		findings.push(...(await verifyFile(out, tl, aimFor(p.video.music, p.track))));
+		findings.push(...(await verifyFile(out, tl, p.video.music.score === 'auto' ? audio.lufs : aimFor(p.video.music, p.track))));
 		videos.push({ ...r, format, lufs: audio.lufs });
 	}
 	// A finished film counts towards the looks used lately, whoever chose it, so the next one is chosen afresh.
