@@ -37,10 +37,32 @@ test('visible contacts keep their order across cuts and clock takes advance inde
 		{ kind: 'click', at: 1.5, recording: { action: 'clock.tick' } },
 	]);
 	const { events } = spot(tl, music, []);
-	assert.deepEqual(events.map(e => e.take?.file), ['clock-tick-1.wav', 'washer-detent-1.wav', 'clock-tick-2.wav']);
+	assert.deepEqual(events.map(e => e.take?.file), ['clock-tick-1.wav', 'washer-dial-1.wav', 'clock-tick-2.wav']);
 	assert.deepEqual(events.map(e => e.cue.t), [0.5, 0.61, 1.5]);
 	assert.deepEqual(spot(tl, { ...music, score: 'picture' }, []).cues, []);
 	assert.deepEqual(spot(tl, { ...music, score: 'beat' }, []).cues, []);
+});
+
+test('a dial has separate travel and five short, distinct catches with no movement at rest', async () => {
+	const stops = [0.25, 0.58, 0.9, 1.2, 1.68];
+	const { tl, music } = film(stops.flatMap(at => [
+		{ action: 'washer.turn', at: at - 0.18, duration: 0.18 }, { action: 'washer.detent', at },
+	]));
+	const { events } = spot(tl, music, []);
+	const clicks = events.filter(e => e.key === 'washer.detent');
+	assert.equal(new Set(clicks.map(e => e.file)).size, 5);
+	for (const e of clicks) {
+		const a = readWav(e.file).l;
+		const peak = a.reduce((j, v, i) => Math.abs(v) > Math.abs(a[j]) ? i : j, 0);
+		assert.ok(Math.abs(peak - e.take!.sync) <= 0.003 * SR);
+		assert.ok(a.subarray(e.take!.sync + Math.round(0.09 * SR)).every(s => Math.abs(s) < 0.02));
+	}
+	const out = silence(2);
+	await dub(out, events, tl, music);
+	assert.ok(out.l.slice(SR * 0.13, SR * 0.18).some(v => Math.abs(v) > 0.001));
+	assert.ok(out.l.slice(SR * 1.35, SR * 1.49).every(v => v === 0));
+	const heavy = film([{ action: 'washer.ratchet', at: 0.4 }]);
+	assert.equal(spot(heavy.tl, heavy.music, []).events[0].take?.file, 'washer-detent-1.wav');
 });
 
 test('a missing mechanism, invalid take and a silent Foley brief cannot produce substitute music', () => {

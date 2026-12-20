@@ -425,11 +425,15 @@ Import `foley` from `mgs` in a custom scene. Return it in `cues`, using the same
 For example, for a mechanism that has three stops at unequal intervals, share one list of times with the motion.
 
 ```tsx
-const stops = [0.48, 0.65, 0.94]
+const stops = [0.48, 0.75, 1.04]
+const travel = [0.22, 0.15, 0.18]
 // inside scene({ ... })
 cues: ({ len }) => [
   foley(0, 'room.quiet', { duration: len, gain: 0.65 }),
-  ...stops.map(at => foley(at, 'washer.detent', { x: 0.62 })),
+  ...stops.flatMap((at, i) => [
+    foley(at - travel[i], 'washer.turn', { duration: travel[i], gain: 0.5, x: 0.62 }),
+    foley(at, 'washer.detent', { gain: [0.9, 0.75, 0.95][i], x: 0.62 }),
+  ]),
 ]
 ```
 
@@ -438,7 +442,9 @@ Included field recordings
 | Action | Play it when |
 | --- | --- |
 | `clock.tick` | A stepped clock hand advances. Use the same instant as the visible step. Alternating real takes. A smooth sweep needs no ticks. |
-| `washer.detent` | The selector passes a physical notch. One event per notch, no events as it rests. |
+| `washer.turn` | Quiet handling texture over the actual turn. Give it the duration of the movement. Use one continuous cue if the hand turns through several positions in one motion. |
+| `washer.detent` | A modern program selector settles. Five short variations. Place one at each visible index change. |
+| `washer.ratchet` | A heavier, older mechanical program control steps. This is the original pair of selector recordings. |
 | `washer.start` | A firm mechanical start switch latches. |
 | `washer.door` | The loading door closes. |
 | `washer.spin` | The drum starts turning. Set duration in seconds. |

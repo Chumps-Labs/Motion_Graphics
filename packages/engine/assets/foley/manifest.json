@@ -62,6 +62,13 @@
       "title": "Pouring water bottles.ogg",
       "licence": "Public domain",
       "audio": "https://upload.wikimedia.org/wikipedia/commons/3/30/Pouring_water_bottles.ogg"
+    },
+    "172": {
+      "author": "stephan",
+      "source": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+      "title": "Metal rotary knob on an oven (PDSounds 172)",
+      "licence": "Public domain",
+      "audio": "https://downloads.tuxfamily.org/pdsounds/sounds/turn_knob.mp3"
     }
   },
   "takes": [
@@ -154,7 +161,7 @@
       "loop": false
     },
     {
-      "action": "washer.detent",
+      "action": "washer.ratchet",
       "file": "washer-detent-1.wav",
       "source": "11575",
       "start": 0.032,
@@ -165,7 +172,7 @@
       "loop": false
     },
     {
-      "action": "washer.detent",
+      "action": "washer.ratchet",
       "file": "washer-detent-2.wav",
       "source": "11575",
       "start": 0.261,
@@ -284,6 +291,211 @@
       "sync": 1680,
       "level": 0.56,
       "loop": false
+    },
+    {
+      "action": "washer.detent",
+      "file": "washer-dial-1.wav",
+      "source": "11575",
+      "start": 0.0641,
+      "end": 0.1821,
+      "highpass": 210,
+      "sync": 2592,
+      "level": 0.361,
+      "loop": false,
+      "layers": [
+        {
+          "source": "172",
+          "start": 7.579,
+          "end": 7.748
+        },
+        {
+          "source": "595829",
+          "start": 13.974,
+          "end": 14.042
+        },
+        {
+          "source": "595829",
+          "start": 17.236,
+          "end": 17.304
+        }
+      ],
+      "edit": "Washer selector plus damped appliance spindle, washer control and a quieter return. Natural speed, dominant contact at 54 ms."
+    },
+    {
+      "action": "washer.detent",
+      "file": "washer-dial-2.wav",
+      "source": "11575",
+      "start": 0.263,
+      "end": 0.381,
+      "highpass": 210,
+      "sync": 2592,
+      "level": 0.361,
+      "loop": false,
+      "layers": [
+        {
+          "source": "172",
+          "start": 9.23,
+          "end": 9.399
+        },
+        {
+          "source": "595829",
+          "start": 17.236,
+          "end": 17.304
+        },
+        {
+          "source": "595829",
+          "start": 14.478,
+          "end": 14.546
+        }
+      ],
+      "edit": "Washer selector plus damped appliance spindle, washer control and a quieter return. Natural speed, dominant contact at 54 ms."
+    },
+    {
+      "action": "washer.detent",
+      "file": "washer-dial-3.wav",
+      "source": "11575",
+      "start": 0.0641,
+      "end": 0.1821,
+      "highpass": 210,
+      "sync": 2592,
+      "level": 0.361,
+      "loop": false,
+      "layers": [
+        {
+          "source": "172",
+          "start": 4.65,
+          "end": 4.819
+        },
+        {
+          "source": "595829",
+          "start": 14.478,
+          "end": 14.546
+        },
+        {
+          "source": "595829",
+          "start": 16.772,
+          "end": 16.84
+        }
+      ],
+      "edit": "Washer selector plus damped appliance spindle, washer control and a quieter return. Natural speed, dominant contact at 54 ms."
+    },
+    {
+      "action": "washer.detent",
+      "file": "washer-dial-4.wav",
+      "source": "11575",
+      "start": 0.263,
+      "end": 0.381,
+      "highpass": 210,
+      "sync": 2592,
+      "level": 0.361,
+      "loop": false,
+      "layers": [
+        {
+          "source": "172",
+          "start": 1.529,
+          "end": 1.698
+        },
+        {
+          "source": "595829",
+          "start": 16.772,
+          "end": 16.84
+        },
+        {
+          "source": "595829",
+          "start": 18.422,
+          "end": 18.49
+        }
+      ],
+      "edit": "Washer selector plus damped appliance spindle, washer control and a quieter return. Natural speed, dominant contact at 54 ms."
+    },
+    {
+      "action": "washer.detent",
+      "file": "washer-dial-5.wav",
+      "source": "11575",
+      "start": 0.0641,
+      "end": 0.1821,
+      "highpass": 210,
+      "sync": 2592,
+      "level": 0.361,
+      "loop": false,
+      "layers": [
+        {
+          "source": "172",
+          "start": 10.909,
+          "end": 11.078
+        },
+        {
+          "source": "595829",
+          "start": 18.422,
+          "end": 18.49
+        },
+        {
+          "source": "595829",
+          "start": 13.974,
+          "end": 14.042
+        }
+      ],
+      "edit": "Washer selector plus damped appliance spindle, washer control and a quieter return. Natural speed, dominant contact at 54 ms."
+    },
+    {
+      "action": "washer.turn",
+      "file": "washer-turn-1.wav",
+      "source": "595829",
+      "start": 3.59,
+      "end": 3.92,
+      "highpass": 170,
+      "sync": 0,
+      "level": 0.023,
+      "loop": true,
+      "edit": "Handling texture from the washer setup. Band-limited to 170-3900 Hz, soft peak compression. Fade with travel duration."
+    },
+    {
+      "action": "washer.turn",
+      "file": "washer-turn-2.wav",
+      "source": "595829",
+      "start": 3.74,
+      "end": 4.07,
+      "highpass": 170,
+      "sync": 0,
+      "level": 0.023,
+      "loop": true,
+      "edit": "Handling texture from the washer setup. Band-limited to 170-3900 Hz, soft peak compression. Fade with travel duration."
+    },
+    {
+      "action": "washer.turn",
+      "file": "washer-turn-3.wav",
+      "source": "595829",
+      "start": 3.96,
+      "end": 4.29,
+      "highpass": 170,
+      "sync": 0,
+      "level": 0.023,
+      "loop": true,
+      "edit": "Handling texture from the washer setup. Band-limited to 170-3900 Hz, soft peak compression. Fade with travel duration."
+    },
+    {
+      "action": "washer.turn",
+      "file": "washer-turn-4.wav",
+      "source": "595829",
+      "start": 4.085,
+      "end": 4.415,
+      "highpass": 170,
+      "sync": 0,
+      "level": 0.023,
+      "loop": true,
+      "edit": "Handling texture from the washer setup. Band-limited to 170-3900 Hz, soft peak compression. Fade with travel duration."
+    },
+    {
+      "action": "washer.turn",
+      "file": "washer-turn-5.wav",
+      "source": "595829",
+      "start": 4.27,
+      "end": 4.6,
+      "highpass": 170,
+      "sync": 0,
+      "level": 0.023,
+      "loop": true,
+      "edit": "Handling texture from the washer setup. Band-limited to 170-3900 Hz, soft peak compression. Fade with travel duration."
     }
   ]
 }

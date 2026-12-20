@@ -26,7 +26,9 @@ The [machine-readable manifest](../../packages/engine/assets/foley/manifest.json
 | Action | Recording | Use in this library |
 | --- | --- | --- |
 | `clock.tick` | [natalie, Clock ticking](https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg), public domain | Eight consecutive impulses from one close recording of a plastic clock, high-passed to reduce the knock of the case. |
-| `washer.detent` | [samplecat, washmachine regulate](https://freesound.org/people/samplecat/sounds/11575/), CC0 | Two distinct contacts on a real program control. |
+| `washer.detent` | [samplecat, washmachine regulate](https://freesound.org/people/samplecat/sounds/11575/) and [binxa, washer controls](https://freesound.org/people/binxa/sounds/595829/), both CC0, with [stephan, metal rotary knob](https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg), public domain | Five edited combinations of a short washer control contact, a damped oven selector and the light return of an appliance control. |
+| `washer.turn` | [binxa, Setting Up Washing Machine](https://freesound.org/people/binxa/sounds/595829/), CC0 | Five handling textures, shaped by the duration of visible travel. |
+| `washer.ratchet` | [samplecat, washmachine regulate](https://freesound.org/people/samplecat/sounds/11575/), CC0 | The original two heavier program control contacts. |
 | `washer.start` | [binxa, Setting Up Washing Machine](https://freesound.org/people/binxa/sounds/595829/), CC0 | A washer control press and release, used as the start key. The recordist did not identify the individual button. |
 | `washer.door` | [samplecat, washmachine start](https://freesound.org/people/samplecat/sounds/11576/), CC0 | The earlier contact leads into the door catching. |
 | `washer.spin` | [afnan808, washing machine Slow Spin](https://freesound.org/people/afnan808/sounds/384119/), CC0 | Drum motion and load movement. |

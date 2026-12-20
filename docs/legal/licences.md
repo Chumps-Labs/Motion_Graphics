@@ -28,7 +28,7 @@ Studio (9 Dec 2026, read-only).
 ## Fonts, sound, pictures
 
 The [product Foley library](../../packages/engine/assets/foley/manifest.json) includes edited recordings from
-PDSounds via Wikimedia Commons (public domain) and Freesound (CC0 1.0). The manifest identifies each source,
+PDSounds via Wikimedia Commons and the PDSounds archive (public domain) and Freesound (CC0 1.0). The manifest identifies each source,
 author, licence, edit, and contact point. See the [source notes](../research/product-foley.md#source-ledger).
 Project recordings supplied separately need their own permissions.
 
