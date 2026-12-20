@@ -137,6 +137,42 @@ draw: ({ now, f }) => { const t = held(now); return (
 
 ### How each one sounds
 
+**Choose the action you want people to hear.** Let one contact, gesture or musical phrase lead. A background shape can
+move quietly. Give a drawing its actual path, a lock its contact time and a heavy object its size. The engine uses
+these events to play the material in either score. Custom code still needs `sound` or `cues` for actions to make sound.
+
+The default follows the shot's medium. Choices are `ink`, `thread`, `print`, `craft`, `liquid`, `mechanical` and
+`interface`. An `own` medium uses evidence in the shot such as cloth or a pencil, then falls back to the room.
+For a new style, start with the closest action and tune it. For example, a miniature paper city with a heavy gate
+could use this block in `video.json`.
+
+```json
+"music": {
+  "score": "picture",
+  "palette": "table",
+  "design": { "character": "print", "body": 0.8, "detail": 1.25, "space": 0.5 }
+}
+```
+
+On the gate shot, merge this into its `style`. The visual look stays in place.
+
+```json
+"style": {
+  "palette": "stage",
+  "design": { "character": "mechanical", "body": 1.4, "resonanceHz": 125, "decayMs": 60, "textureHz": 1500 }
+}
+```
+
+Each field is optional. Shot settings override individual film settings. `character: "auto"` restores inference.
+`body` controls weight, `detail` controls texture, `focus` makes music dip for firm contacts and softens rapid repeats,
+and `space` controls the room send. All four accept 0 to 2 and default to 1. A custom surface can set
+`resonanceHz` (65–1200 before object size), `decayMs` (4–160, the time for resonance to fall to about 37%),
+and `textureHz` (300–9000, the centre of the contact texture). The pitched note keeps its key.
+
+Run `pnpm mgs soundtrack examples/six-ways -o mix.wav` for the stereo master and each shot's character and room.
+Use `--json` for the controls, `--original` to compare the earlier treatment, or `"design": false` in `music` to
+keep that treatment. See [the listening guide](research/sound-design.md) for what to check.
+
 With `"score": "picture"` a film is played on what belongs to its medium (`music.palette` overrides it): `studio` (low strings, a big room), `hall` (far and wide), `glow`
 (a bright pad, good over a beat), `table` (no strings, small and dry), `stage` (a small wooden room), `cloth` (next to no room, the top taken off), `tape` (narrow,
 warm, worn). Two sounds were made for these media: `strike` also takes `string` (plucked), `skin` (a drum), `paper`, `clay`, `bubble` and `tine` (a music box), and **`rub(from, to, 'marker', path)`** is one thing drawn over another (`pencil`, `marker`,
@@ -240,7 +276,7 @@ but pictures may run under them. `mgs check` and `mgs sheet --format 9:16` cover
 | `c`, `brand`, `screens` | brand colours (`c.primary`, `c.accent`, `c.ink`, `c.paper`), the brand, and the captured product screens |
 
 A scene is `scene({ draw, cues?, sound?, music? })`. `cues` returns sounds: `{ kind, at, gain?, x?, step? }` (`x` 0 left to 1 right).
-`music` returns `{ energy?: [at, level][], hush?: [from, to][], home?: at, final?: at }`. Times are seconds into the shot.
+`music` returns `{ energy?: [at, level][], hush?: [from, to][], silence?: [from, to][], home?: at, final?: at }`. Times are seconds into the shot.
 
 `Title` takes `lines` (a string, or a list of lines, with `*stars*` for emphasis), a box (`x`, `y`, `w`, `h`), `size` (the
 largest it may be; it shrinks to fit), `t`, `at` (when it arrives, or one time per line), `out` (when it leaves), `enter` (`rise`,
@@ -265,7 +301,7 @@ largest it may be; it shrinks to fit), `t`, `at` (when it arrives, or one time p
   `alert`, `drop` (falls with `step`). `at` is when the sound is loudest.
 - **Sound from the picture** (with `"score": "picture"`): `strike`, `air`, `glow`, `tone`, `notches`, `hit`, `gather`; see
   [A score written to picture](#a-score-written-to-picture).
-- **Music:** `energy` (0 sparse to 4 full, over time), `hush` (silences), `home` (the home chord lands here; use a downbeat) and
+- **Music:** `energy` (0 sparse to 4 full, over time), `hush` (pause the backing on a beat, or everything on a picture score), `silence` (pause all audio), `home` (land the home chord on a downbeat) and
   `final` (the last chord, at the end of the video).
 
 ## 2D or 3D: how to choose
@@ -417,7 +453,8 @@ export default scene({
 - **`chords`** are semitones above the key, bass first. Turn them where the story turns, and come home once, on the peak.
 - **Look at it:** `mgs hear <project> -o sound.png` draws the sound under the film's own frames (its notes, its loudness, what made each
   sound) and names what numbers can find: a landing no louder than its build, a silence nobody asked for, a beat where there should be none.
-- **`hush`** is true silence, room included. `gather` builds towards a moment and is cut off: a promise for a later `hit`.
+- **`hush`** pauses everything on a picture score. With a beat or a recorded track, it leaves the foreground effects playing.
+  Use `music: () => ({ silence: [[1.3, 1.5]] })` to pause the whole mix in either mode. `gather` builds towards a later `hit`.
 
 ## Recorded music
 

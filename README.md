@@ -25,6 +25,7 @@ The first run downloads a headless Chrome (about 120 MB). So far it has only bee
 pnpm install
 pnpm mgs check examples/tallyport      # finds problems before rendering
 pnpm mgs render examples/tallyport     # 16:9 and 9:16 videos; prints where they are
+pnpm mgs soundtrack examples/six-ways -o mix.wav  # audition the master without rendering frames
 pnpm mgs still examples/tallyport --at 5 -o frame.jpg
 pnpm mgs sheet examples/tallyport -o sheet.jpg   # the whole video in one picture
 pnpm mgs --help
@@ -39,6 +40,10 @@ the shot types. Tallyport is a fictional product.
 
 **When the built-in shots can't show an idea,** a shot can be drawn by code in the project folder:
 [`docs/scenes.md`](docs/scenes.md) is the guide.
+
+**Sound design** follows the material in each shot. [Shape the sound of a new style](docs/scenes.md#how-each-one-sounds)
+or listen to the same project with `soundtrack --original`. [Research and listening notes](docs/research/sound-design.md)
+explain the choices and how to check a mix.
 
 ![Frames from the example video](docs/assets/m1-tallyport.jpg)
 

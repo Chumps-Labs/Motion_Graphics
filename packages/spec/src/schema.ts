@@ -29,11 +29,25 @@ const mix = z.strictObject({
 	texture: z.enum(Object.keys(TEXTURES) as [keyof typeof TEXTURES, ...(keyof typeof TEXTURES)[]]).optional(),
 });
 const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'use a six-digit hex colour such as #1B34E8');
+/** Mix direction is independent of the room. Keep every field optional for shot overrides. */
+const amount = z.number().min(0).max(2).optional();
+export const SoundDesign = z.strictObject({
+	character: z.enum(['auto', 'interface', 'mechanical', 'liquid', 'ink', 'print', 'craft', 'thread']).optional().describe('sound of the action, inferred from the medium by default. auto restores inference on an individual shot'),
+	detail: amount.describe('contact, release and motion textures, 0 to 2, default 1'),
+	body: amount.describe('physical weight of the contact, 0 to 2, default 1'),
+	space: amount.describe('send to the room, 0 dry, 1 normal, 2 distant'),
+	focus: amount.describe('clear space in the score for action and soften crowded repeats, 0 off to 2 strong, default 1'),
+	resonanceHz: z.number().min(65).max(1200).optional().describe('base resonance of the surface under a contact, before scaling for object size'),
+	decayMs: z.number().min(4).max(160).optional().describe('decay time constant of the surface resonance in milliseconds'),
+	textureHz: z.number().min(300).max(9000).optional().describe('centre frequency of the contact texture, also colours motion'),
+});
+export type SoundDesign = z.infer<typeof SoundDesign>;
 /** A shot in a look of its own, in a film that changes style as it goes. */
 const style = z.strictObject({
 	look: look.optional(), mix: mix.optional(),
 	colours: z.strictObject({ primary: colour.optional(), accent: colour.optional(), ink: colour.optional(), paper: colour.optional() }).optional().describe('this shot\'s own colours, such as the inks of a printed shot; the rest stay the brand\'s'),
 	palette: z.enum(SOUNDS).optional().describe('what this shot\'s sounds are played in; the default belongs to its medium'),
+	design: SoundDesign.optional().describe('override selected music.design controls on this shot'),
 }).optional().describe('only for a film that changes style from shot to shot: the look this one shot is made in. Its pictures, its sounds and the checks follow it. Change style for a reason the viewer can see');
 
 export const Action = z.union([
@@ -149,6 +163,7 @@ export const Video = z.strictObject({
 		seed: z.int().default(1).describe('change it for a different arrangement'),
 		track: z.string().min(1).optional().describe('a recorded track from music/manifest.json, by file name, instead of our own music'),
 		score: z.enum(['beat', 'picture']).default('beat').describe('beat: music with a steady pulse, and the film cut to it. picture: no steady beat; the score follows what moves, shines and touches on screen (serious, cinematic, precise)'),
+		design: z.union([SoundDesign, z.literal(false)]).optional().describe('automatic material sound design for both scores. Set false to use the original sound design'),
 		palette: z.enum(SOUNDS).optional().describe('what the sound is made of, for sounds that come from the picture; the default belongs to the film\'s medium. studio: low strings, a big dark room. hall: the same strings far off, wide and airy. table: no strings, a small dry room close to the ear, for things drawn by hand. stage: a small wooden room, warm, for puppets and paper sets. cloth: no room at all, soft and near, for thread and fabric. glow: a soft synthetic pad, bright and wide, good over a beat. tape: narrow, warm and worn, for print and retro looks'),
 		key: z.string().regex(/^[A-G][#b]? (major|minor)$/, 'like "D minor"').optional().describe('the key of a score written to picture'),
 	}).prefault({}),

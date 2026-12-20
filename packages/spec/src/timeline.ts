@@ -1,7 +1,7 @@
 // compile(): spec + brand + screens + format -> timeline. The timeline has exact times (seconds, snapped to frames),
 // camera moves and sound cues. The renderer, the sound mixer and the checker all read this one object.
 import { frameFor, frameRegion, HOME, moveSeconds, phoneRect, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
-import type { Action, Brand, CueKind, Format, Shot, Video } from './schema.ts';
+import type { Action, Brand, CueKind, Format, Shot, SoundDesign, Video } from './schema.ts';
 import type { Prop } from './prop.ts';
 import { groundFor, resolveLook, type Look, type SoundPalette, type Transition } from './looks.ts';
 
@@ -41,7 +41,7 @@ interface Base {
 	/** At a cut, how motion carries across it: what leaves goes this way, and what arrives keeps going the same way. */
 	seam?: { in?: Seam; out?: Seam };
 	/** In a film that changes style: this shot's own look, the colours that differ from the brand's, and what its sounds are played in. */
-	own?: Look; colours?: Partial<Brand['colours']>; palette?: SoundPalette;
+	own?: Look; colours?: Partial<Brand['colours']>; palette?: SoundPalette; design?: SoundDesign;
 }
 /** The direction motion takes across a cut: a short travel, towards the viewer (push) or away (pull), or a whip. */
 export type Seam = 'left' | 'right' | 'up' | 'down' | 'push' | 'pull' | 'whip';
@@ -72,8 +72,10 @@ export const is3d = (s: TShot) => s.type === 'device' || s.type === 'prop' || (s
 export interface MusicMarks {
 	/** how full the arrangement is from each time on: 0 sparse, 1 quiet, 2 building, 3 full, 4 everything */
 	energy?: [at: number, level: number][];
-	/** silences, each from one time to another; effects still play */
+	/** Pause the backing music over a beat. On a picture score this pauses the entire score. */
 	hush?: [from: number, to: number][];
+	/** Silence every bus, including effects and room tails, in either score. */
+	silence?: [from: number, to: number][];
 	/** the progression arrives at its home chord here; use a downbeat */
 	home?: number;
 	/** the last chord lands here and rings out; for the end of the video */
@@ -187,6 +189,7 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		const kind: Transition = i === 0 ? 'cut' : shot.transition ?? video.style.transition ?? (turn ? look.cut.turn : look.cut.main);
 		const transition = { kind, dur: snap(OVERLAP[kind] ?? 0) };
 		const base: Base = { id: shot.id, start, end, until: end, backdrop: backdrop as Base['backdrop'], transition, ...(own && { own }), ...(shot.style?.colours && { colours: shot.style.colours }), ...(shot.style?.palette && { palette: shot.style.palette }) };
+		if (shot.style?.design) base.design = shot.style.design;
 		if (prev) prev.until = Math.min(prev.end + transition.dur, end);
 		const cue = (t: number, k: CueKind, gain = 1, x = f.w / 2, step?: number) => cues.push({ t: start + t, kind: k, gain, step, pan: Math.round(((x / f.w) * 2 - 1) * 40) / 100 });
 		if (kind === 'push' || kind === 'wipe' || kind === 'blur' || kind === 'zoom') cue(kind === 'zoom' ? -0.1 : 0.2, 'whoosh', shot.type === 'statement' ? 0.7 : 0.85);

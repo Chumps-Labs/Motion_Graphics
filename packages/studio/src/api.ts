@@ -9,7 +9,7 @@ import type { Gl } from '@mgs/engine';
 import { captureUrl } from './capture-url.ts';
 import type { Finding } from './check.ts';
 import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
-import { hear } from './hear.ts';
+import { hear, soundtrack } from './hear.ts';
 import { fix } from './fix.ts';
 import { guide, TOPICS } from './guide.ts';
 import { makeProp, plan } from './plan.ts';
@@ -211,6 +211,21 @@ export const COMMANDS: Command[] = [
 		run: async (i) => {
 			const r = await still(projectDir(i.project), i.at, { format: i.format, out: resolve(i.out), gl: glOf(i.software) });
 			return { data: r, text: `${r.out} (shot "${r.shot}" at ${r.at.toFixed(2)} s)`, code: 0 };
+		},
+	}),
+	command({
+		name: 'soundtrack', summary: 'export a 48 kHz stereo WAV and inspect the sound direction of each shot', args: ['project'], long: true,
+		input: z.strictObject({
+			project, format, out: z.string().regex(/\.wav$/i).describe('where to write the 24-bit master WAV'),
+			original: z.boolean().optional().describe('audition the original sound design without editing the project'),
+		}),
+		run: async i => {
+			const r = await soundtrack(projectDir(i.project), { ...i, out: resolve(i.out) });
+			return { data: r, text: [
+				`${r.out} (${r.lufs} LUFS, ${r.peakDb} dBTP)`,
+				...r.shots.map(s => `  ${s.from.toFixed(2)}-${s.to.toFixed(2)} s  ${s.id}  ${s.design ? s.design.character : 'original'} / ${s.room}`),
+				...r.missingSounds.map(file => `Missing recording: ${file}`),
+			].join('\n'), code: 0 };
 		},
 	}),
 	command({

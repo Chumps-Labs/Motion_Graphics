@@ -1,9 +1,9 @@
 // The sound of a film as a picture, for anyone who can't hear it: most of the models that drive this can only look. Frames of the film
 // on top; under them its spectrogram, its loudness, and what made each sound. And in words, what numbers can tell: how far loud is from
 // quiet, whether a beat runs through it, and the mistakes that show (docs/research/sound.md has the films it is set against).
-import { mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { ffmpeg, ffmpegLog, fft, mix, SR, withStage, type Gl } from '@mgs/engine';
+import { directionFor, ffmpeg, ffmpegLog, fft, mix, paletteOf, SR, withStage, type Gl } from '@mgs/engine';
 import type { Cue, Format, Heard } from '@mgs/spec';
 import { openProject, timelineOf } from './project.ts';
 
@@ -14,6 +14,20 @@ type Rgb = [number, number, number];
 const TINT: Record<(typeof LANES)[number], Rgb> = { strike: [225, 230, 240], air: [120, 190, 255], rub: [230, 170, 200], glow: [215, 255, 58], tone: [255, 190, 120], hit: [255, 110, 100], cue: [190, 190, 190] };
 
 export interface Hearing { out: string; lufs: number; /** loud against quiet, LU */ range: number; /** 0 no steady beat, towards 1 a machine's */ beat: number; shots: { id: string; from: number; to: number; level: number; sounds: string }[]; notes: string[] }
+
+/** Audition the same master used by render, without encoding the picture. */
+export async function soundtrack(path: string, o: { format?: Format; out: string; original?: boolean }) {
+	const p = await openProject(path);
+	const tl = await timelineOf(p, o.format ?? p.video.formats[0]);
+	const music = o.original ? { ...p.video.music, design: false as const } : p.video.music;
+	const master = await mix(tl, music, p.sounds, p.track);
+	mkdirSync(dirname(o.out), { recursive: true });
+	copyFileSync(master.path, o.out);
+	const shots = tl.shots.map(s => ({
+		id: s.id, from: s.start, to: s.end, room: paletteOf(tl, music, s), design: directionFor(tl, music, s) ?? false as const,
+	}));
+	return { out: o.out, lufs: master.lufs, peakDb: master.peakDb, shots, missingSounds: p.missingSounds };
+}
 
 export async function hear(path: string, o: { format?: Format; out: string; gl?: Gl }): Promise<Hearing> {
 	const p = await openProject(path);
@@ -94,7 +108,7 @@ export async function hear(path: string, o: { format?: Format; out: string; gl?:
 	});
 	const notes: string[] = [];
 	const picture = p.video.music.score === 'picture' && !p.track;
-	const asked = tl.shots.flatMap((s) => (s.type === 'custom' ? (s.music.hush ?? []).map(([a, b]) => [s.start + a, s.start + b]) : []));
+	const asked = tl.shots.flatMap((s) => (s.type === 'custom' ? [...s.music.hush ?? [], ...s.music.silence ?? []].map(([a, b]) => [s.start + a, s.start + b]) : []));
 	for (let i = 0, from = -1; i <= levels.length; i++) {
 		const quiet = i < levels.length && levels[i] < loudest - 50;
 		if (quiet && from < 0) from = i;

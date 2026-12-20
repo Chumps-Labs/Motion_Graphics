@@ -137,7 +137,7 @@ async function problemsOf(dir: string, id: string, scene: string, gl: Gl): Promi
 	const shot = tl.shots[0];
 	const len = shot.end - shot.start;
 	const out: string[] = [];
-	if (!tl.heard.length) out.push('the scene makes no sound: return strikes, rubs, air or glow from `sound`, one for each thing that touches, moves or lights up');
+	if (!tl.heard.length && !tl.cues.length) out.push('no foreground sound: if the quiet is unintentional, choose the important action and follow it with a strike, rub, air or glow from `sound`. Leave secondary motion quiet.');
 	const late = tl.heard.filter((h) => h.at < -0.01 || h.at > len + 0.01);
 	if (late.length) out.push(`${late.length} sounds are outside the shot, which runs from 0 to ${len.toFixed(1)} s (the first is at ${late[0].at.toFixed(2)} s)`);
 	const wrong = [...new Set(tl.heard.flatMap((h) => [...(h.kind === 'strike' && !STRUCK.includes(h.of) ? [`there is no matter '${h.of}' to strike: ${STRUCK.join(', ')}`] : []), ...(h.kind === 'rub' && !rubbed().includes(h.of) ? [`nothing is rubbed with '${h.of}': ${rubbed().join(', ')}`] : []), ...(h.room && !(h.room in PALETTES) ? [`there is no room '${h.room}': ${Object.keys(PALETTES).join(', ')}`] : [])]))];

@@ -1,11 +1,12 @@
 // Cues -> effects, effects + music -> one mastered WAV. Each effect's loudest moment lands on its cue (craft B-5).
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Cue, CueKind, Timeline, Video } from '@mgs/spec';
 import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
 import { add, filter, hit, limit, midi, noise, random, readWav, reverb, shape, silence, SR, writeWav, type Stereo } from './dsp.ts';
 import { bell, compose } from './music.ts';
-import { overBeat, scoreToPicture, paletteOf } from './picture.ts';
+import { directionFor, shotAt } from './design.ts';
+import { fromCue, overBeat, scoreToPicture, paletteOf } from './picture.ts';
 import { envelope, loadRecording, pitched, type Recording, type SoundFile } from './recordings.ts';
 import { trackBed, type Track } from './track.ts';
 
@@ -146,8 +147,8 @@ export const aimFor = (music: Video['music'], track?: unknown): -14 | -16 => (mu
 
 /** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7); a score written to picture sits at -16, so its big moments keep their size. Cached by content. */
 export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
-	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
-	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, paletteOf(tl, music), tl.shots.map((s) => [s.type, s.start, paletteOf(tl, music, s), s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
+	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space', 'design', 'foley'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
+	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, paletteOf(tl, music), tl.shots.map((s) => [s.type, s.start, s.end, paletteOf(tl, music, s), directionFor(tl, music, s), s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
 	if (!existsSync(path)) {
@@ -156,27 +157,38 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 		const aim = aimFor(music, track);
 		const out = aim === -16 ? scoreToPicture(tl, music).out : await overTrack(tl, music, total, sounds, track);
 		limit(out, 0.89);
-		const raw = join(dir, `${id}.raw.wav`);
-		writeWav(raw, out);
-		// Two passes: measure, then one constant gain (linear), so nothing pumps.
-		const m = loudness(raw);
-		const part = join(dir, `${id}.part.wav`);
-		let gain = aim - m.lufs;
-		// AAC makes sharp peaks higher, by up to 2 dB. So listen to the encoded sound, and lower the ceiling until it passes.
-		const probe = join(dir, `${id}.probe.m4a`);
-		// The limiter takes loudness away from dense music, so the level is checked again too.
-		for (let ceiling = -1.6, tries = 0; tries < 6; tries++) {
-			const loud = gain > ceiling - m.peakDb;
-			await ffmpeg(['-y', '-i', raw, '-af', loud ? `volume=${gain}dB,alimiter=limit=${10 ** (ceiling / 20)}:attack=3:release=60:level=disabled` : `volume=${gain}dB`, '-ar', String(SR), '-c:a', 'pcm_s24le', part]);
-			await ffmpeg(['-y', '-i', part, ...AAC, probe]);
-			const heard = loudness(probe);
-			const over = heard.peakDb + 1.1;
-			if (over > 0) ceiling -= over + 0.1;
-			else if (heard.lufs < aim - 0.5) gain += aim - heard.lufs;
-			else break;
+		// Different requests for the same mix may be in flight in one studio process.
+		const work = mkdtempSync(join(dir, 'mix-'));
+		try {
+			const raw = join(work, 'input.wav');
+			const part = join(work, 'master.wav');
+			const probe = join(work, 'encoded.m4a');
+			writeWav(raw, out);
+			// One gain for the whole piece, with lookahead only where the peaks need it.
+			const m = loudness(raw);
+			let gain = aim - m.lufs;
+			let ceiling = -1.6;
+			for (let tries = 0; tries < 8; tries++) {
+				const loud = gain > ceiling - m.peakDb;
+				const limiter = loud ? `,alimiter=limit=${10 ** (ceiling / 20)}:attack=3:release=60:level=disabled:latency=1` : '';
+				await ffmpeg(['-y', '-i', raw, '-af', `volume=${gain}dB${limiter}`, '-ar', String(SR), '-c:a', 'pcm_s24le', part]);
+				await ffmpeg(['-y', '-i', part, ...AAC, probe]);
+				const heard = loudness(probe);
+				const peak = Math.max(heard.peakDb, loudness(part).peakDb);
+				if (Number.isNaN(peak) || !Number.isFinite(heard.lufs)) throw new Error('Could not measure the audio master');
+				// Reserve a final pass for headroom. Prefer a slightly quieter master to an unsafe peak.
+				if (peak > -1.1) {
+					if (tries === 7) throw new Error(`Master exceeds the true peak target (${peak} dBTP)`);
+					const excess = peak + 1.2;
+					ceiling -= excess;
+					if (tries >= 5) gain -= excess + 0.4;
+				} else if (tries < 5 && m.lufs > -70 && heard.lufs < aim - 0.3) gain += aim - heard.lufs;
+				else break;
+			}
+			if (!existsSync(path)) renameSync(part, path);
+		} finally {
+			rmSync(work, { recursive: true, force: true });
 		}
-		rmSync(probe, { force: true });
-		renameSync(part, path);
 	}
 	const { lufs, peakDb } = loudness(path);
 	return { path, lufs, peakDb };
@@ -187,22 +199,53 @@ async function overTrack(tl: Timeline, music: Video['music'], total: number, sou
 	const own = await Promise.all(sounds.map(loadRecording));
 	const score = track ? await trackBed(tl, track) : compose(tl, music);
 	const out = silence(total);
-	if (tl.heard.length) {
+	// Recorded replacements take priority. Send stock gestures through the same rooms,
+	// material voices and faders that custom shots use, even over a supplied track.
+	const heard = [...tl.heard];
+	const dry: Cue[] = [];
+	for (const c of tl.cues) {
+		const d = directionFor(tl, music, shotAt(tl, c.t));
+		if (!d || own.some(r => r.kind === c.kind) || ['alert', 'riser', 'drop'].includes(c.kind)) {
+			dry.push(c);
+			continue;
+		}
+		const gestures = fromCue(c, d);
+		for (const h of gestures) {
+			// The beat already leads into a cut. Avoid double risers and repeated sub hits.
+			if (h.kind === 'hit') {
+				h.build = 0;
+				h.breath = 0;
+				h.gain = c.gain * 0.55;
+			}
+			heard.push(h);
+		}
+	}
+	if (heard.length) {
 		// Sounds the picture makes can ride on a beat too: in tune with it, and it stops for their big moments.
 		const chord = score.chordAt ?? ((t: number) => [score.rootAt(t) - 12, score.rootAt(t) - 5, score.rootAt(t)]);
 		const bar = 240 / tl.bpm;
 		const turns = Array.from({ length: Math.ceil(total / bar) }, (_, i) => i * bar).filter((t, i) => i === 0 || chord(t + 0.01).join() !== chord(t - 0.01).join());
-		const made = overBeat(tl, score.music, { key: score.key - 12, at: chord, turns }, music);
+		const made = overBeat({ ...tl, heard: heard.sort((a, b) => a.at - b.at) }, score.music, { key: score.key - 12, at: chord, turns }, music);
 		add(out, made, 0, 1);
 	}
 	add(out, score.music, 0, 0.8);
 	const rnd = random(music.seed + 101);
 	const count: Partial<Record<CueKind, number>> = {};
-	for (const c of tl.cues as Cue[]) {
+	for (const c of dry) {
 		const n = (count[c.kind] = (count[c.kind] ?? -1) + 1);
 		// A riser leads into the next chord; everything else belongs to the chord that is sounding.
 		const s = effect(c.kind, n, c.kind === 'note' ? score.key : score.rootAt(c.t), rnd, c.step, own);
 		add(out, s.x, c.t - s.peak, LEVEL[c.kind] * c.gain, c.pan);
+	}
+	// 'hush' leaves room for a foreground performance over a muted track.
+	// 'silence' also closes the dry path, including the project's recorded effects.
+	for (const s of tl.shots) if (s.type === 'custom') for (const [from, to] of s.music.silence ?? []) {
+		const a = Math.round((s.start + from) * SR), b = Math.round((s.start + to) * SR);
+		for (let i = Math.max(0, a - 576); i < Math.min(b + 144, out.l.length); i++) {
+			const g = Math.max(0, (a - i) / 576, (i - b) / 144);
+			out.l[i] *= g;
+			out.r[i] *= g;
+		}
 	}
 	return out;
 }
@@ -211,5 +254,6 @@ async function overTrack(tl: Timeline, music: Video['music'], total: number, sou
 export function loudness(path: string): { lufs: number; peakDb: number } {
 	const log = ffmpegLog(['-i', path, '-map', '0:a:0', '-af', 'ebur128=peak=true', '-f', 'null', '-']);
 	const sum = log.slice(log.lastIndexOf('Summary:'));
-	return { lufs: Number(/I:\s+(-?[\d.]+)/.exec(sum)?.[1]), peakDb: Number(/Peak:\s+(-?[\d.]+)/.exec(sum)?.[1]) };
+	const peak = /Peak:\s+(-?[\d.]+|-inf)/.exec(sum)?.[1];
+	return { lufs: Number(/I:\s+(-?[\d.]+)/.exec(sum)?.[1]), peakDb: peak === '-inf' ? -Infinity : Number(peak) };
 }
