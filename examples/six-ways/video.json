@@ -1,0 +1,157 @@
+{
+ "spec": 1,
+ "title": "launch it",
+ "formats": [
+  "16:9"
+ ],
+ "fps": 30,
+ "style": {},
+ "music": {
+  "bpm": 120,
+  "mood": "bright",
+  "seed": 7,
+  "score": "picture",
+  "key": "F major"
+ },
+ "shots": [
+  {
+   "id": "open",
+   "type": "custom",
+   "beats": 6,
+   "scene": "open",
+   "style": {
+    "mix": {
+     "medium": "own",
+     "world": "block"
+    }
+   },
+   "shows": "One face across six upright strips, each in another style; it sings six notes, one in each material."
+  },
+  {
+   "id": "draw",
+   "type": "custom",
+   "beats": 24,
+   "scene": "draw",
+   "style": {
+    "look": "sketchbook"
+   },
+   "shows": "A stick figure pushes in an empty window and draws it alive, two eyes and six bars; then the whole drawing is pulled out into one tight line."
+  },
+  {
+   "id": "sew",
+   "type": "custom",
+   "beats": 18,
+   "scene": "sew",
+   "style": {
+    "look": "needlework"
+   },
+   "shows": "The tight line is sewn down on dark green cloth, and a round mission patch grows out of it with the Thing inside; its bars are sewn on the tune, its eyes are buttons."
+  },
+  {
+   "id": "print",
+   "type": "custom",
+   "beats": 18,
+   "scene": "print",
+   "style": {
+    "look": "print-shop",
+    "colours": {
+     "primary": "#1A37B4",
+     "accent": "#FFC400",
+     "ink": "#22242A",
+     "paper": "#F3EDE0"
+    }
+   },
+   "shows": "Three rollers print a space poster over the cloth; then the press runs, the Thing leaps off its moon, turns over, falls at us and knocks on the paper from behind."
+  },
+  {
+   "id": "build",
+   "type": "custom",
+   "beats": 24,
+   "scene": "build",
+   "style": {
+    "look": "handmade",
+    "colours": {
+     "primary": "#E4573D",
+     "accent": "#E7AE3F",
+     "ink": "#22262E",
+     "paper": "#F4EEE1"
+    }
+   },
+   "shows": "The Thing bursts out of the poster as solid card, is built into a rocket on a table-top set, counts down, and goes pffft; a fin falls off, and pink pours down over it all."
+  },
+  {
+   "id": "pour",
+   "type": "custom",
+   "beats": 18,
+   "scene": "pour",
+   "style": {
+    "look": "gradient-pop",
+    "colours": {
+     "primary": "#FF1F8F",
+     "accent": "#FF8A3D",
+     "ink": "#1F1419",
+     "paper": "#FFF4F8"
+    }
+   },
+   "shows": "Pink silk with a beat. The Thing is a glossy balloon whose six bars are tanks that fill with fuel on the tune; the pressure rises until the light goes out."
+  },
+  {
+   "id": "machine",
+   "type": "custom",
+   "beats": 20,
+   "scene": "machine",
+   "style": {
+    "look": "machined",
+    "colours": {
+     "primary": "#D7FF3A",
+     "accent": "#D7FF3A",
+     "ink": "#0E0E10",
+     "paper": "#F3F3EE"
+    }
+   },
+   "shows": "Steel in the dark: a strip of light, six bars dropping into their slots on the tune, two lenses that light up, and the finished rocket head on."
+  },
+  {
+   "id": "launch",
+   "type": "custom",
+   "beats": 8,
+   "scene": "launch",
+   "style": {
+    "mix": {
+     "medium": "own",
+     "world": "block"
+    }
+   },
+   "shows": "The same six strips, with fins; the bars turn into the letters L A U N C H, then they are counted off from the right."
+  },
+  {
+   "id": "ascent",
+   "type": "custom",
+   "beats": 20,
+   "scene": "ascent",
+   "style": {
+    "mix": {
+     "medium": "own",
+     "world": "block"
+    }
+   },
+   "shows": "Lift-off from the ink, then up through all six worlds, remade at every edge; in silent space it lets everything go until only two eyes are left."
+  },
+  {
+   "id": "logo",
+   "type": "custom",
+   "beats": 16,
+   "scene": "logo",
+   "style": {
+    "look": "machined",
+    "colours": {
+     "primary": "#D7FF3A",
+     "accent": "#D7FF3A",
+     "ink": "#0E0E10",
+     "paper": "#F3F3EE"
+    }
+   },
+   "shows": "The eyes light up and are the logo. Launch films in any style you can name."
+  }
+ ]
+}

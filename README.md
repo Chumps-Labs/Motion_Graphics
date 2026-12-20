@@ -12,6 +12,10 @@ Two front doors:
 > **Status:** one JSON file becomes a finished launch video with sound, in 2D and 3D; any agent can drive it (M4), and the web
 > app is built up to its exit test, which waits for the owner (M5, 2026-12-15). See [`docs/plan.md`](docs/plan.md) and [`docs/progress.md`](docs/progress.md).
 
+## Latest showcase
+
+[Watch the December 2026 launch films and style studies](docs/showcase.md), with editable source projects and an index of earlier experiments.
+
 ## Try it
 
 You need [Node.js 24 or newer](https://nodejs.org), [pnpm](https://pnpm.io) and [FFmpeg](https://ffmpeg.org) on your PATH.

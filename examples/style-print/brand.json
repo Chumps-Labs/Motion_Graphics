@@ -1,0 +1,15 @@
+{
+ "name": "chumps motion",
+ "logo": "logo.svg",
+ "owned": true,
+ "colours": {
+  "primary": "#1A37B4",
+  "accent": "#FFC400",
+  "ink": "#22242A",
+  "paper": "#F3EDE0"
+ },
+ "fonts": {
+  "display": "Inter",
+  "body": "Inter"
+ }
+}

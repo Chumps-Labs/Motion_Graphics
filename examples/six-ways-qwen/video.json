@@ -1,0 +1,121 @@
+{
+  "spec": 1,
+  "title": "Launch it",
+  "shots": [
+    {
+      "id": "open",
+      "type": "custom",
+      "beats": 6,
+      "scene": "open",
+      "shows": "One huge Thing's face fills the frame, cut into six upright strips — ink, thread, print, card, gloss, steel — each its own world; it sings, blinks, then looks up.",
+      "style": {
+        "mix": {
+          "medium": "own",
+          "world": "block"
+        }
+      }
+    },
+    {
+      "id": "draw",
+      "type": "custom",
+      "beats": 24,
+      "scene": "draw",
+      "shows": "Black pen on off-white paper: a stick-figure Maker pushes an empty window in, draws two eyes and six bars, and the whole drawing proves to be one line a steel needle pulls taut.",
+      "style": {
+        "look": "sketchbook"
+      }
+    },
+    {
+      "id": "sew",
+      "type": "custom",
+      "beats": 18,
+      "scene": "sew",
+      "shows": "Lime and cream thread on dark green cloth: a needle runs a stitch along the line, a round mission patch grows around the Thing, buttons become its eyes, and something heavy rolls in from the left.",
+      "style": {
+        "look": "needlework"
+      }
+    },
+    {
+      "id": "print",
+      "type": "custom",
+      "beats": 18,
+      "scene": "print",
+      "shows": "Yellow, pink and blue rollers print a space poster on cream paper; the Thing leaps over the sun in twelve drawings a second, then falls at us until the sheet cracks.",
+      "style": {
+        "look": "print-shop"
+      }
+    },
+    {
+      "id": "build",
+      "type": "custom",
+      "beats": 24,
+      "scene": "build",
+      "shows": "A card-and-lamp night set: the Thing bursts through torn poster paper onto a launch pad, card fins and a foil nozzle stick on, tower lamps light on the tune, then a fin drops off.",
+      "style": {
+        "look": "handmade"
+      }
+    },
+    {
+      "id": "pour",
+      "type": "custom",
+      "beats": 18,
+      "scene": "pour",
+      "shows": "Hot pink silk floods the frame with the words POUR IT.; the Thing bounces on the beat as its six bars fill with fuel, swells, holds its breath, and the light dies.",
+      "style": {
+        "look": "gradient-pop"
+      }
+    },
+    {
+      "id": "machine",
+      "type": "custom",
+      "beats": 20,
+      "scene": "machine",
+      "shows": "In the dark a strip of acid light slides along steel edges; six steel bars drop into their slots, two lenses turn and lock, and the camera draws back on a full steel rocket.",
+      "style": {
+        "look": "machined"
+      }
+    },
+    {
+      "id": "launch",
+      "type": "custom",
+      "beats": 8,
+      "scene": "launch",
+      "shows": "The same six-strip picture returns with fins: each bar turns into a letter of L A U N C H in its own material, the letters drop away right to left, and only the L and the eyes stay.",
+      "style": {
+        "mix": {
+          "medium": "own",
+          "world": "block"
+        }
+      }
+    },
+    {
+      "id": "ascent",
+      "type": "custom",
+      "beats": 20,
+      "scene": "ascent",
+      "shows": "The Thing lifts off and climbs while six worlds fall past behind it — ink, thread, print, card, gloss, then black steel — remaking it as each edge passes, until only two eyes are left.",
+      "style": {
+        "mix": {
+          "medium": "own",
+          "world": "block"
+        }
+      }
+    },
+    {
+      "id": "logo",
+      "type": "custom",
+      "beats": 16,
+      "scene": "logo",
+      "shows": "On black, two acid-green eyes light up, their pupils drop into place, and the name chumps motion with the line Launch films in any style you can name. rises beneath them.",
+      "style": {
+        "look": "night-ui"
+      }
+    }
+  ],
+  "style": {},
+  "music": {
+    "bpm": 120,
+    "score": "picture",
+    "key": "F major"
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "spec": 1,
+ "title": "once upon a launch",
+ "formats": [
+  "16:9"
+ ],
+ "fps": 30,
+ "style": {
+  "look": "handmade"
+ },
+ "music": {
+  "bpm": 100,
+  "mood": "calm",
+  "seed": 4,
+  "score": "picture",
+  "key": "G major"
+ },
+ "shots": [
+  {
+   "id": "book",
+   "type": "custom",
+   "beats": 24,
+   "scene": "book",
+   "shows": "A pop-up book opens on a desk: a paper workshop and a rocket stand up, and the rocket climbs its wire into a sky of backlit pinholes where the name hangs on threads."
+  }
+ ]
+}

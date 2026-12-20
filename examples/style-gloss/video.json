@@ -1,0 +1,27 @@
+{
+ "spec": 1,
+ "title": "this one does not whisper",
+ "formats": [
+  "16:9"
+ ],
+ "fps": 30,
+ "style": {
+  "look": "gradient-pop"
+ },
+ "music": {
+  "bpm": 124,
+  "mood": "driving",
+  "seed": 5,
+  "score": "beat",
+  "palette": "glow"
+ },
+ "shots": [
+  {
+   "id": "shine",
+   "type": "custom",
+   "beats": 26,
+   "scene": "shine",
+   "shows": "A whisper in pale pink, then a flood of wet pink silk, giant words, lens flares and glossy balls."
+  }
+ ]
+}

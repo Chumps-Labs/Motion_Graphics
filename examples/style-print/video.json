@@ -1,0 +1,27 @@
+{
+ "spec": 1,
+ "title": "twelve a second",
+ "formats": [
+  "16:9"
+ ],
+ "fps": 30,
+ "style": {
+  "look": "print-shop"
+ },
+ "music": {
+  "bpm": 96,
+  "mood": "bright",
+  "seed": 3,
+  "score": "picture",
+  "key": "F major"
+ },
+ "shots": [
+  {
+   "id": "press",
+   "type": "custom",
+   "beats": 22,
+   "scene": "press",
+   "shows": "Three inks make a diver, one roller at a time: nothing much, a mistake, a picture. Then the press runs and every print is the next drawing of the dive."
+  }
+ ]
+}

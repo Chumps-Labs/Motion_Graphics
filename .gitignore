@@ -60,3 +60,6 @@ examples/*/sounds/*
 # CC0 music: free to share, but heavy. music/manifest.json says where each track comes from.
 examples/*/music/*
 !examples/*/music/manifest.json
+
+# Small public showcase previews only
+!docs/assets/showcase/*.mp4

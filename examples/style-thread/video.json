@@ -1,0 +1,32 @@
+{
+ "spec": 1,
+ "title": "pull one thread",
+ "formats": [
+  "16:9"
+ ],
+ "fps": 30,
+ "style": {
+  "look": "sketchbook",
+  "mix": {
+   "medium": "own",
+   "world": "ink",
+   "camera": "push"
+  }
+ },
+ "music": {
+  "bpm": 120,
+  "mood": "bright",
+  "seed": 6,
+  "score": "picture",
+  "key": "E major"
+ },
+ "shots": [
+  {
+   "id": "thread",
+   "type": "custom",
+   "beats": 18,
+   "scene": "thread",
+   "shows": "A tangle of thread is pulled into a straight line, and two words are sewn up and down from it in satin stitch."
+  }
+ ]
+}

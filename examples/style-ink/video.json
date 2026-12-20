@@ -1,0 +1,27 @@
+{
+ "spec": 1,
+ "title": "give it legs",
+ "formats": [
+  "16:9"
+ ],
+ "fps": 30,
+ "style": {
+  "look": "sketchbook"
+ },
+ "music": {
+  "bpm": 120,
+  "mood": "bright",
+  "seed": 7,
+  "score": "picture",
+  "key": "F major"
+ },
+ "shots": [
+  {
+   "id": "legs",
+   "type": "custom",
+   "beats": 33,
+   "scene": "legs",
+   "shows": "A stick figure carries its product in, nobody looks, so it draws legs on it, and the product runs off with everyone watching."
+  }
+ ]
+}
