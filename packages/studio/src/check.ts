@@ -1,6 +1,6 @@
 // Finds what a viewer would notice: text that can't be read in time, is too small, runs out of the safe area, sits on
 // clutter or lacks contrast. Most rules read the timeline; the rest look at real frames. Every finding says how to fix it.
-import { ffmpeg, loudness, probe, withStage, type Gl, type Stage } from '@mgs/engine';
+import { ffmpeg, loudness, probe, spot, withStage, type Gl, type Stage } from '@mgs/engine';
 import { brandHues, chroma, COLOUR, filmFor, frameRegion, hue, hueGradients, hueSpread, is3d, lookOf, oklab, ownLook, paletteProblems, plain, resolveLook, toStage, union, type Brand, type Look, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -329,10 +329,16 @@ async function checkColour(tl: Timeline, stage: Stage): Promise<Finding[]> {
 export async function check(p: Project, formats: Format[] = p.video.formats, gl: Gl = 'gpu'): Promise<Finding[]> {
 	const all = await Promise.all(formats.map(async (f) => {
 		const tl = await timelineOf(p, f);
+		const sound: Finding[] = [];
+		try { spot(tl, p.video.music, p.sounds); }
+		catch (error) {
+			sound.push({ level: 'error', rule: 'recording', format: f, problem: (error as Error).message,
+				fix: 'Check the action, take and project recordings. See Recorded sounds in mgs guide scenes.' });
+		}
 		return withStage(tl, p.assets, gl, async (s) => {
 			const { watched, findings } = await watch(tl, s);
 			// Colour is the same in every format: read it once, in the first.
-			return [...checkTimeline(tl, watched), ...findings, ...(await checkFrames(tl, s, watched)), ...(f === formats[0] ? await checkColour(tl, s) : [])];
+			return [...sound, ...checkTimeline(tl, watched), ...findings, ...(await checkFrames(tl, s, watched)), ...(f === formats[0] ? await checkColour(tl, s) : [])];
 		});
 	}));
 	all.push(colourRules(p));

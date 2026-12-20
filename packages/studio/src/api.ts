@@ -223,7 +223,8 @@ export const COMMANDS: Command[] = [
 			const r = await soundtrack(projectDir(i.project), { ...i, out: resolve(i.out) });
 			return { data: r, text: [
 				`${r.out} (${r.lufs} LUFS, ${r.peakDb} dBTP)`,
-				...r.shots.map(s => `  ${s.from.toFixed(2)}-${s.to.toFixed(2)} s  ${s.id}  ${s.design ? s.design.character : 'original'} / ${s.room}`),
+				...r.shots.map(s => `  ${s.from.toFixed(2)}-${s.to.toFixed(2)} s  ${s.id}  ${r.score === 'foley' ? 'recorded sound' : (s.design ? s.design.character : 'original') + ' / ' + s.room}`),
+				...r.recordings.map(e => `  ${e.at.toFixed(3)} s  ${e.action}  ${e.file}`),
 				...r.missingSounds.map(file => `Missing recording: ${file}`),
 			].join('\n'), code: 0 };
 		},

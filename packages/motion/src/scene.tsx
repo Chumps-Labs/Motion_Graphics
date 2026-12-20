@@ -1,7 +1,7 @@
 // The toolkit for custom scenes, imported as 'mgs'. A scene is a pure function: the same time always gives the same picture.
 // The engine adds what surrounds it: music, sound effects on the cues, motion blur, every format, and the checks.
 import { Children, cloneElement, createContext, createElement, forwardRef, Fragment, isValidElement, memo, useContext, useMemo, type CSSProperties, type ReactNode } from 'react';
-import type { Brand, CueKind, Frame, MusicMarks, Run, Screen, ScreenMap, Told } from '@mgs/spec';
+import type { Brand, Frame, MusicMarks, Run, Screen, ScreenMap, Told } from '@mgs/spec';
 import { runs } from '@mgs/spec';
 import { assetUrl, library, libraryUrl, Pic } from './assets.tsx';
 import { contrast, inks, tint } from './backdrop.tsx';
@@ -46,7 +46,12 @@ export interface Moment extends Setting {
 	/** t, held for a whole frame: use it for things that change but don't move, like digits, or motion blur smears them */
 	now: number;
 }
-export interface Cue { kind: CueKind; /** second at which the sound is loudest */ at: number; gain?: number; /** 0 left, 1 right */ x?: number; /** for notes: how far up the scale; for drops: how far down */ step?: number }
+export type Cue = Told['cues'][number];
+/** A real recording, synchronised at the point of contact. Use in cues(), alongside the motion's own times. */
+export function foley(at: number, action: string, options: Omit<import('@mgs/spec').Spot, 'action' | 'at'> = {}): Cue {
+	const { gain, x, ...shape } = options;
+	return { kind: 'click', at, gain, x, recording: { action, ...shape } };
+}
 export interface Scene {
 	draw: (m: Moment) => ReactNode;
 	/** sounds, on the same times the picture uses */

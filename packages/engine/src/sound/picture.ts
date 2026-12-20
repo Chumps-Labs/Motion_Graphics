@@ -281,7 +281,7 @@ const BEAT = 0.62;
 export function scoreToPicture(tl: Timeline, music: Video['music']): { out: Stereo; stems: Stems; key: number } {
 	const total = tl.frames / tl.fps;
 	const tail = 0.4;
-	const sound: Heard[] = [...tl.heard, ...(tl.cues as Cue[]).flatMap(c => fromCue(c, directionFor(tl, music, findShot(tl, c.t))))].sort((a, b) => a.at - b.at);
+	const sound: Heard[] = [...tl.heard, ...(tl.cues as Cue[]).filter(c => !c.recording).flatMap(c => fromCue(c, directionFor(tl, music, findShot(tl, c.t))))].sort((a, b) => a.at - b.at);
 	const plans = treatments(tl, music, sound);
 	const H = harmony(tl, music);
 	const shotAt = (t: number) => tl.shots.findLast((v) => t >= v.start - 1e-6) ?? tl.shots[0];

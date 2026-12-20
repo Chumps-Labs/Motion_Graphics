@@ -137,6 +137,9 @@ draw: ({ now, f }) => { const t = held(now); return (
 
 ### How each one sounds
 
+For a real object, first read **Recorded sounds** in `mgs guide scenes`. Choose a recording of the action you can
+see before choosing the material of the graphics. For a spot built around the mechanism use `"music": {"score":"foley"}`.
+
 **Choose the action you want people to hear.** Let one contact, gesture or musical phrase lead. A background shape can
 move quietly. Give a drawing its actual path, a lock its contact time and a heavy object its size. The engine uses
 these events to play the material in either score. Custom code still needs `sound` or `cues` for actions to make sound.
@@ -413,6 +416,49 @@ in numbers; every number is checked, and the result always looks finished.
 - Writing on a thing: `label` on its front face.
 
 ## Recorded sounds
+
+**Physical product films.** Listen for what actually happens. Use `"music": {"score":"foley","bpm":120}` in video.json
+for recordings alone. This mode ignores automatic swishes, generated tones, `sound()` synthesis and music. It needs recorded
+cues. You can also add the same recorded actions to a `picture` or `beat` score. Keep the recording at its natural pitch.
+
+Import `foley` from `mgs` in a custom scene. Return it in `cues`, using the same times that drive the drawing.
+For example, for a mechanism that has three stops at unequal intervals, share one list of times with the motion.
+
+```tsx
+const stops = [0.48, 0.65, 0.94]
+// inside scene({ ... })
+cues: ({ len }) => [
+  foley(0, 'room.quiet', { duration: len, gain: 0.65 }),
+  ...stops.map(at => foley(at, 'washer.detent', { x: 0.62 })),
+]
+```
+
+Included field recordings
+
+| Action | Play it when |
+| --- | --- |
+| `clock.tick` | A stepped clock hand advances. Use the same instant as the visible step. Alternating real takes. A smooth sweep needs no ticks. |
+| `washer.detent` | The selector passes a physical notch. One event per notch, no events as it rests. |
+| `washer.start` | A firm mechanical start switch latches. |
+| `washer.door` | The loading door closes. |
+| `washer.spin` | The drum starts turning. Set duration in seconds. |
+| `room.quiet` | Very quiet indoor air, one long duration across the edit. Already attenuated. |
+| `keyboard.key` | A physical key goes down and springs back. Use on presses, including deliberate spaces. |
+| `bottle.pour` | A short pour from a bottle, with the air bubbling back in. |
+
+`foley(at, action, { gain, x, distance, duration, take })` takes seconds into this shot. Position x and distance run
+from 0 to 1. Distance 0 is a macro close-up, 1 is across the room. Gain 1 is normal. Duration is mainly for continuous
+sounds. Take is a zero-based variation, automatic by default. For any shot type, a JSON alternative is
+`"style":{"foley":[{"at":0.6,"action":"washer.start"}]}`. Use either form once for each event.
+Keep room tone continuous across a camera cut. Frame a meaningful change with quiet. Avoid an effect on every word.
+
+For a different product, add your recording in `sounds/` and a row in `sounds/manifest.json` with
+`{"action":"camera.shutter","file":"shutter.wav","syncMs":23,"source":"own field session","licence":"own"}`.
+Use the true source and licence. `syncMs` gives the exact contact in the file. Omit it for automatic onset detection.
+Use `loop:true` for sustained textures. A named project recording takes priority over a bundled recording.
+An unknown action stops the render so it can be corrected.
+
+**Generic replacements**
 
 `sounds/manifest.json` replaces our effects with recordings, kind by kind. Each entry names its source and licence. The engine trims
 them, matches their loudness and puts their hit on the cue. If a file is missing, our own effect plays and the checker says so, so

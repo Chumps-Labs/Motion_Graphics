@@ -1,7 +1,7 @@
 // compile(): spec + brand + screens + format -> timeline. The timeline has exact times (seconds, snapped to frames),
 // camera moves and sound cues. The renderer, the sound mixer and the checker all read this one object.
 import { frameFor, frameRegion, HOME, moveSeconds, phoneRect, through, toStage, union, windowRect, type Camera, type Frame, type Rect } from './layout.ts';
-import type { Action, Brand, CueKind, Format, Shot, SoundDesign, Video } from './schema.ts';
+import type { Action, Brand, CueKind, Format, Shot, SoundDesign, Spot, Video } from './schema.ts';
 import type { Prop } from './prop.ts';
 import { groundFor, resolveLook, type Look, type SoundPalette, type Transition } from './looks.ts';
 
@@ -24,7 +24,7 @@ export interface ClipInfo { key: string; width: number; height: number; frames: 
 // ---------------------------------------------------------------- timeline
 export type { CueKind } from './schema.ts';
 /** `t` is where the sound's peak lands, in seconds. */
-export interface Cue { t: number; kind: CueKind; gain: number; pan: number; /** for notes: how far up the scale; for drops: how far down */ step?: number }
+export interface Cue { t: number; kind: CueKind; gain: number; pan: number; /** for notes: how far up the scale; for drops: how far down */ step?: number; recording?: Pick<Spot, 'action' | 'distance' | 'duration' | 'take'> }
 export interface Run { text: string; em: boolean }
 export interface Caption { at: number; runs: Run[] }
 export interface CameraMove { at: number; dur: number; from: Camera; to: Camera; /** regions that stay lit while the rest dims */ spot?: string[] }
@@ -116,7 +116,7 @@ export type Heard =
 	| { kind: 'hit'; at: number; weight: number; build: number; breath: number; of: Matter; x: number; gain: number; /** false: it gathers and never lands, a promise for later */ lands?: boolean; room?: SoundPalette };
 
 /** What a custom scene says about itself, asked for by running it in the browser. Times are seconds into the shot. */
-export interface Told { cues: { kind: CueKind; at: number; gain?: number; /** 0 left edge, 1 right edge */ x?: number; step?: number }[]; music: MusicMarks; heard?: Heard[] }
+export interface Told { cues: { kind: CueKind; at: number; gain?: number; /** 0 left edge, 1 right edge */ x?: number; step?: number; recording?: Cue['recording'] }[]; music: MusicMarks; heard?: Heard[] }
 
 export interface Timeline {
 	frame: Frame;
@@ -181,6 +181,10 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 		beatAt += shot.beats;
 		const end = snap(beatAt * beat);
 		const len = end - start;
+		for (const { at, x = 0.5, gain = 1, ...recording } of shot.style?.foley ?? []) {
+			if (at >= len) throw new Error(`${shot.id}: ${recording.action} at ${at}s is outside the shot`);
+			cues.push({ kind: 'click', t: start + at, pan: (x * 2 - 1) * 0.4, gain, recording });
+		}
 		const own = ownLook(video.style, shot.style);
 		const backdrop = ('backdrop' in shot && shot.backdrop) || groundFor((own ?? look).world, shot.type);
 		const prev = shots[i - 1];
@@ -296,7 +300,13 @@ export function compile(video: Video, format: Format, src: Sources): Timeline {
 			}
 			case 'custom': {
 				const told = src.told?.[shot.id];
-				for (const c of told?.cues ?? []) cue(c.at, c.kind, c.gain, (c.x ?? 0.5) * f.w, c.step);
+				for (const c of told?.cues ?? []) {
+					if (!c.recording) cue(c.at, c.kind, c.gain, (c.x ?? 0.5) * f.w, c.step);
+					else {
+						if (!Number.isFinite(c.at) || c.at < 0 || c.at >= len) throw new Error(`${shot.id}: ${c.recording.action} at ${c.at}s is outside the shot`);
+						cues.push({ kind: c.kind, t: start + c.at, pan: ((c.x ?? 0.5) * 2 - 1) * 0.4, gain: c.gain ?? 1, recording: c.recording });
+					}
+				}
 				for (const h of told?.heard ?? []) heard.push({ ...h, at: start + h.at });
 				shots.push({ ...base, backdrop: 'none', type: 'custom', scene: shot.scene, code: src.scenes?.hashes[shot.scene] ?? '', music: told?.music ?? {} });
 				break;

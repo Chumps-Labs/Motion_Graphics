@@ -6,6 +6,7 @@ import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
 import { add, filter, hit, limit, midi, noise, random, readWav, reverb, shape, silence, SR, writeWav, type Stereo } from './dsp.ts';
 import { bell, compose } from './music.ts';
 import { directionFor, shotAt } from './design.ts';
+import { dub, sourceBytes, spot } from './production.ts';
 import { fromCue, overBeat, scoreToPicture, paletteOf } from './picture.ts';
 import { envelope, loadRecording, pitched, type Recording, type SoundFile } from './recordings.ts';
 import { trackBed, type Track } from './track.ts';
@@ -142,12 +143,14 @@ export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 
 export interface MixResult { path: string; lufs: number; peakDb: number }
 
-/** How loud a film is made, in LUFS: -14 as the platforms play it, or -16 when its score follows the picture, so its big moments keep their size. */
-export const aimFor = (music: Video['music'], track?: unknown): -14 | -16 => (music.score === 'picture' && !track ? -16 : -14);
+/** Leave extra headroom for a sparse recording of a mechanical action. */
+export const aimFor = (music: Video['music'], track?: unknown) => music.score === 'foley' ? -20 : music.score === 'picture' && !track ? -16 : -14;
 
-/** Music and effects for one timeline, at -14 LUFS with peaks under -1 dBTP (craft B-7); a score written to picture sits at -16, so its big moments keep their size. Cached by content. */
+/** Music and effects for one timeline. Measure the WAV and AAC output, cache by content. */
 export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
-	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space', 'design', 'foley'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
+	const { cues, events } = spot(tl, music, sounds, !!(track || music.track));
+	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space', 'design', 'foley', 'production'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
+	code.push(...sourceBytes(events));
 	const id = sha(...code, ...sounds.map((s) => readFileSync(s.path)), ...(track ? [readFileSync(track.path)] : []), JSON.stringify([track && { ...track, path: undefined }, sounds.map(({ path: _, ...s }) => s), tl.cues, tl.heard, tl.frames, tl.fps, tl.bpm, music, paletteOf(tl, music), tl.shots.map((s) => [s.type, s.start, s.end, paletteOf(tl, music, s), directionFor(tl, music, s), s.type === 'end-card' ? s.logoAt : s.type === 'custom' ? s.music : 0])]));
 	const dir = join(CACHE, 'audio');
 	const path = join(dir, `${id}.wav`);
@@ -155,7 +158,11 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 		mkdirSync(dir, { recursive: true });
 		const total = tl.frames / tl.fps;
 		const aim = aimFor(music, track);
-		const out = aim === -16 ? scoreToPicture(tl, music).out : await overTrack(tl, music, total, sounds, track);
+		const base = { ...tl, cues };
+		const out = music.score === 'foley' ? silence(total)
+			: aim === -16 ? scoreToPicture(base, music).out
+			: await overTrack(base, music, total, sounds.filter(s => !s.action), track);
+		await dub(out, events, tl, music);
 		limit(out, 0.89);
 		// Different requests for the same mix may be in flight in one studio process.
 		const work = mkdtempSync(join(dir, 'mix-'));

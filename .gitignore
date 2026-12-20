@@ -49,6 +49,7 @@ tmp/
 
 # CC0 sound effects that ship with the engine (see packages/engine/assets/sfx/manifest.json)
 !packages/engine/assets/sfx/*.wav
+!packages/engine/assets/foley/*.wav
 
 # Recordings whose licence allows use in videos but not sharing the files. sounds/manifest.json says where to get them.
 examples/*/sounds/*

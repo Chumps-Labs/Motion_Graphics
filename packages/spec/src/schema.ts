@@ -42,12 +42,20 @@ export const SoundDesign = z.strictObject({
 	textureHz: z.number().min(300).max(9000).optional().describe('centre frequency of the contact texture, also colours motion'),
 });
 export type SoundDesign = z.infer<typeof SoundDesign>;
+const actionId = z.string().regex(/^[a-z][a-z0-9_-]*(?:\.[a-z0-9_-]+)+$/, 'use object.action, for example clock.tick');
+export const Spot = z.strictObject({
+	action: actionId, at: z.number().nonnegative(), gain: z.number().min(0).max(4).optional(),
+	x: z.number().min(0).max(1).optional(), distance: z.number().min(0).max(1).optional(),
+	duration: z.number().positive().max(600).optional(), take: z.int().nonnegative().optional(),
+});
+export type Spot = z.infer<typeof Spot>;
 /** A shot in a look of its own, in a film that changes style as it goes. */
 const style = z.strictObject({
 	look: look.optional(), mix: mix.optional(),
 	colours: z.strictObject({ primary: colour.optional(), accent: colour.optional(), ink: colour.optional(), paper: colour.optional() }).optional().describe('this shot\'s own colours, such as the inks of a printed shot; the rest stay the brand\'s'),
 	palette: z.enum(SOUNDS).optional().describe('what this shot\'s sounds are played in; the default belongs to its medium'),
 	design: SoundDesign.optional().describe('override selected music.design controls on this shot'),
+	foley: z.array(Spot).optional().describe('place recordings by object.action at seconds into this shot, independent of visual style'),
 }).optional().describe('only for a film that changes style from shot to shot: the look this one shot is made in. Its pictures, its sounds and the checks follow it. Change style for a reason the viewer can see');
 
 export const Action = z.union([
@@ -162,7 +170,7 @@ export const Video = z.strictObject({
 		mood: z.enum(['bright', 'calm', 'driving']).default('bright'),
 		seed: z.int().default(1).describe('change it for a different arrangement'),
 		track: z.string().min(1).optional().describe('a recorded track from music/manifest.json, by file name, instead of our own music'),
-		score: z.enum(['beat', 'picture']).default('beat').describe('beat: music with a steady pulse, and the film cut to it. picture: no steady beat; the score follows what moves, shines and touches on screen (serious, cinematic, precise)'),
+		score: z.enum(['beat', 'picture', 'foley']).default('beat').describe('beat for a groove, picture for a motion-led score, foley for recorded product actions alone without synthesized cues or music'),
 		design: z.union([SoundDesign, z.literal(false)]).optional().describe('automatic material sound design for both scores. Set false to use the original sound design'),
 		palette: z.enum(SOUNDS).optional().describe('what the sound is made of, for sounds that come from the picture; the default belongs to the film\'s medium. studio: low strings, a big dark room. hall: the same strings far off, wide and airy. table: no strings, a small dry room close to the ear, for things drawn by hand. stage: a small wooden room, warm, for puppets and paper sets. cloth: no room at all, soft and near, for thread and fabric. glow: a soft synthetic pad, bright and wide, good over a beat. tape: narrow, warm and worn, for print and retro looks'),
 		key: z.string().regex(/^[A-G][#b]? (major|minor)$/, 'like "D minor"').optional().describe('the key of a score written to picture'),
@@ -207,13 +215,16 @@ export type CueKind = z.infer<typeof CueKind>;
 
 /** sounds/manifest.json: recordings that replace our own effects, each with a record of where it's from. */
 export const Sounds = z.array(z.strictObject({
-	kind: CueKind.describe('the effect it replaces; several recordings of one kind take turns'),
+	kind: CueKind.optional().describe('the generic effect it replaces, or specify an action instead'),
+	action: actionId.optional().describe('a recording for one specific action, e.g. camera.shutter'),
+	syncMs: z.number().min(0).max(10000).optional().describe('exact contact in the original recording in ms, before trimming'),
+	loop: z.boolean().optional().describe('allow this ambience or motor to repeat for a duration'),
 	file: name('audio file in the sounds folder'),
 	gain: z.number().min(0).max(4).optional().describe('louder or softer than our own effect'),
 	length: z.number().min(0.05).max(10).optional().describe('cut after this many seconds'),
 	source: name('where it comes from'),
 	licence: name('its licence'),
-}));
+}).refine(s => !!s.kind !== !!s.action, 'give exactly one of kind or action'));
 export type Sounds = z.infer<typeof Sounds>;
 
 /** music/manifest.json: recorded tracks a video may use, each with what the engine needs to fit it, and where it's from. */

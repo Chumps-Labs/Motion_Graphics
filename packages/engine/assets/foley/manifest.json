@@ -1,0 +1,289 @@
+{
+  "checked": "2026-12-20",
+  "format": "48000 Hz mono PCM16. Trim, high pass, edge fades and level match. Clock also has a high shelf. Sync in samples.",
+  "sources": {
+    "clock": {
+      "author": "natalie",
+      "source": "https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg",
+      "title": "Clock, ticking (PDSounds 216)",
+      "licence": "Public domain",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/5/56/Clock_ticking.ogg"
+    },
+    "11575": {
+      "author": "samplecat",
+      "source": "https://freesound.org/people/samplecat/sounds/11575/",
+      "title": "Freesound - washmachine regulate.WAV by samplecat",
+      "licence": "CC0-1.0",
+      "terms": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "audio": "https://cdn.freesound.org/previews/11/11575_31600-hq.ogg"
+    },
+    "11576": {
+      "author": "samplecat",
+      "source": "https://freesound.org/people/samplecat/sounds/11576/",
+      "title": "Freesound - washmachine start.WAV by samplecat",
+      "licence": "CC0-1.0",
+      "terms": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "audio": "https://cdn.freesound.org/previews/11/11576_31600-hq.ogg"
+    },
+    "595829": {
+      "author": "binxa",
+      "source": "https://freesound.org/people/binxa/sounds/595829/",
+      "title": "Freesound - Setting Up Washing Machine.mp3 by binxa",
+      "licence": "CC0-1.0",
+      "terms": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "audio": "https://cdn.freesound.org/previews/595/595829_9109192-hq.ogg"
+    },
+    "384119": {
+      "author": "afnan808",
+      "source": "https://freesound.org/people/afnan808/sounds/384119/",
+      "title": "Freesound - washing machine Slow Spin .wav by afnan808",
+      "licence": "CC0-1.0",
+      "terms": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "audio": "https://cdn.freesound.org/previews/384/384119_6184330-hq.ogg"
+    },
+    "637808": {
+      "author": "kyles",
+      "source": "https://freesound.org/people/kyles/sounds/637808/",
+      "title": "Freesound - room tone small space quiet.flac by kyles",
+      "licence": "CC0-1.0",
+      "terms": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "audio": "https://cdn.freesound.org/previews/637/637808_612689-hq.ogg"
+    },
+    "keys": {
+      "author": "teto_yasha",
+      "source": "https://commons.wikimedia.org/wiki/File:Typing_hunt_and_peck.ogg",
+      "title": "Typing hunt and peck.ogg",
+      "licence": "Public domain",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Typing_hunt_and_peck.ogg"
+    },
+    "bottle": {
+      "author": "stephan",
+      "source": "https://commons.wikimedia.org/wiki/File:Pouring_water_bottles.ogg",
+      "title": "Pouring water bottles.ogg",
+      "licence": "Public domain",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/3/30/Pouring_water_bottles.ogg"
+    }
+  },
+  "takes": [
+    {
+      "action": "clock.tick",
+      "file": "clock-tick-1.wav",
+      "source": "clock",
+      "start": 0.082229,
+      "end": 0.324,
+      "highpass": 765,
+      "sync": 1681,
+      "level": 0.59,
+      "loop": false
+    },
+    {
+      "action": "clock.tick",
+      "file": "clock-tick-2.wav",
+      "source": "clock",
+      "start": 1.058,
+      "end": 1.329,
+      "highpass": 765,
+      "sync": 2423,
+      "level": 0.55,
+      "loop": false
+    },
+    {
+      "action": "clock.tick",
+      "file": "clock-tick-3.wav",
+      "source": "clock",
+      "start": 2.077333,
+      "end": 2.324,
+      "highpass": 765,
+      "sync": 1681,
+      "level": 0.59,
+      "loop": false
+    },
+    {
+      "action": "clock.tick",
+      "file": "clock-tick-4.wav",
+      "source": "clock",
+      "start": 3.058,
+      "end": 3.329,
+      "highpass": 765,
+      "sync": 2265,
+      "level": 0.55,
+      "loop": false
+    },
+    {
+      "action": "clock.tick",
+      "file": "clock-tick-5.wav",
+      "source": "clock",
+      "start": 4.082792,
+      "end": 4.324,
+      "highpass": 765,
+      "sync": 1681,
+      "level": 0.59,
+      "loop": false
+    },
+    {
+      "action": "clock.tick",
+      "file": "clock-tick-6.wav",
+      "source": "clock",
+      "start": 5.08875,
+      "end": 5.329,
+      "highpass": 765,
+      "sync": 1681,
+      "level": 0.55,
+      "loop": false
+    },
+    {
+      "action": "clock.tick",
+      "file": "clock-tick-7.wav",
+      "source": "clock",
+      "start": 6.075521,
+      "end": 6.324,
+      "highpass": 765,
+      "sync": 1681,
+      "level": 0.59,
+      "loop": false
+    },
+    {
+      "action": "clock.tick",
+      "file": "clock-tick-8.wav",
+      "source": "clock",
+      "start": 7.089104,
+      "end": 7.329,
+      "highpass": 765,
+      "sync": 1681,
+      "level": 0.55,
+      "loop": false
+    },
+    {
+      "action": "washer.detent",
+      "file": "washer-detent-1.wav",
+      "source": "11575",
+      "start": 0.032,
+      "end": 0.262,
+      "highpass": 105,
+      "sync": 2019,
+      "level": 0.68,
+      "loop": false
+    },
+    {
+      "action": "washer.detent",
+      "file": "washer-detent-2.wav",
+      "source": "11575",
+      "start": 0.261,
+      "end": 0.527,
+      "highpass": 105,
+      "sync": 576,
+      "level": 0.71,
+      "loop": false
+    },
+    {
+      "action": "washer.door",
+      "file": "washer-door-1.wav",
+      "source": "11576",
+      "start": 0.135,
+      "end": 1.099,
+      "highpass": 58,
+      "sync": 12182,
+      "level": 0.98,
+      "loop": false
+    },
+    {
+      "action": "washer.start",
+      "file": "washer-start-1.wav",
+      "source": "595829",
+      "start": 10.974271,
+      "end": 11.38,
+      "highpass": 105,
+      "sync": 1681,
+      "level": 0.84,
+      "loop": false
+    },
+    {
+      "action": "washer.spin",
+      "file": "washer-spin-1.wav",
+      "source": "384119",
+      "start": 0.0,
+      "end": 8.83,
+      "highpass": 37,
+      "sync": 0,
+      "level": 0.245,
+      "loop": true
+    },
+    {
+      "action": "room.quiet",
+      "file": "room-quiet-1.wav",
+      "source": "637808",
+      "start": 14.0,
+      "end": 20.5,
+      "highpass": 72,
+      "sync": 0,
+      "level": 0.011,
+      "loop": true
+    },
+    {
+      "action": "keyboard.key",
+      "file": "keyboard-key-1.wav",
+      "source": "keys",
+      "start": 3.431,
+      "end": 3.694,
+      "highpass": 150,
+      "sync": 1588,
+      "level": 0.39,
+      "loop": false
+    },
+    {
+      "action": "keyboard.key",
+      "file": "keyboard-key-2.wav",
+      "source": "keys",
+      "start": 4.312,
+      "end": 4.575,
+      "highpass": 150,
+      "sync": 2357,
+      "level": 0.41,
+      "loop": false
+    },
+    {
+      "action": "keyboard.key",
+      "file": "keyboard-key-3.wav",
+      "source": "keys",
+      "start": 5.718,
+      "end": 5.981,
+      "highpass": 150,
+      "sync": 2321,
+      "level": 0.35,
+      "loop": false
+    },
+    {
+      "action": "keyboard.key",
+      "file": "keyboard-key-4.wav",
+      "source": "keys",
+      "start": 5.977,
+      "end": 6.24,
+      "highpass": 150,
+      "sync": 2334,
+      "level": 0.385,
+      "loop": false
+    },
+    {
+      "action": "bottle.pour",
+      "file": "bottle-pour-1.wav",
+      "source": "bottle",
+      "start": 0.101,
+      "end": 2.106,
+      "highpass": 63,
+      "sync": 1680,
+      "level": 0.55,
+      "loop": false
+    },
+    {
+      "action": "bottle.pour",
+      "file": "bottle-pour-2.wav",
+      "source": "bottle",
+      "start": 2.563104,
+      "end": 4.13,
+      "highpass": 63,
+      "sync": 1680,
+      "level": 0.56,
+      "loop": false
+    }
+  ]
+}

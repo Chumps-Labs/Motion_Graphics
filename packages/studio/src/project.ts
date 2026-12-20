@@ -63,7 +63,7 @@ export async function openProject(path: string, o: { /** only these shots, as if
 	}
 	// A recording that's missing isn't an error: its licence may keep it out of a shared folder, and our own effect steps in.
 	const listed = inFile('sounds/manifest.json', () => parseWith(Sounds, json(dir, 'sounds/manifest.json', []))).map((s) => ({ ...s, path: join(dir, 'sounds', s.file) }));
-	const sounds = listed.filter((s) => existsSync(s.path)).map(({ kind, path, gain, length }) => ({ kind, path, gain, length }));
+	const sounds = listed.filter((s) => existsSync(s.path)).map(({ kind, action, syncMs, loop, path, gain, length }) => ({ kind, action, syncMs, loop, path, gain, length }));
 	const missingSounds = listed.filter((s) => !existsSync(s.path)).map((s) => s.file);
 	let track: Track | undefined;
 	if (video.music.track) {

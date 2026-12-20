@@ -3,7 +3,7 @@
 // quiet, whether a beat runs through it, and the mistakes that show (docs/research/sound.md has the films it is set against).
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { directionFor, ffmpeg, ffmpegLog, fft, mix, paletteOf, SR, withStage, type Gl } from '@mgs/engine';
+import { directionFor, ffmpeg, ffmpegLog, fft, mix, paletteOf, spot, SR, withStage, type Gl } from '@mgs/engine';
 import type { Cue, Format, Heard } from '@mgs/spec';
 import { openProject, timelineOf } from './project.ts';
 
@@ -24,9 +24,14 @@ export async function soundtrack(path: string, o: { format?: Format; out: string
 	mkdirSync(dirname(o.out), { recursive: true });
 	copyFileSync(master.path, o.out);
 	const shots = tl.shots.map(s => ({
-		id: s.id, from: s.start, to: s.end, room: paletteOf(tl, music, s), design: directionFor(tl, music, s) ?? false as const,
+		id: s.id, from: s.start, to: s.end, room: music.score === 'foley' ? null : paletteOf(tl, music, s),
+		design: music.score === 'foley' ? false as const : directionFor(tl, music, s) ?? false as const,
 	}));
-	return { out: o.out, lufs: master.lufs, peakDb: master.peakDb, shots, missingSounds: p.missingSounds };
+	const recordings = spot(tl, music, p.sounds).events.map(({ cue, key, take, own }) => ({
+		action: key, at: cue.t, duration: cue.recording?.duration, file: take?.file ?? own?.path, source: take ? 'library' : 'project',
+		syncMs: take ? take.sync * 1000 / SR : own?.syncMs, gain: cue.gain, distance: cue.recording?.distance ?? 0,
+	}));
+	return { out: o.out, lufs: master.lufs, peakDb: master.peakDb, score: music.score, shots, recordings, missingSounds: p.missingSounds };
 }
 
 export async function hear(path: string, o: { format?: Format; out: string; gl?: Gl }): Promise<Hearing> {
@@ -83,9 +88,12 @@ export async function hear(path: string, o: { format?: Format; out: string; gl?:
 	}
 
 	// ---- what made each sound
+	const recordedOnly = p.video.music.score === 'foley';
+	const generated = recordedOnly ? [] : tl.heard;
+	const audibleCues = recordedOnly ? spot(tl, p.video.music, p.sounds).events.map(e => e.cue) : tl.cues;
 	const heard: { kind: (typeof LANES)[number]; what: string; from: number; to: number; gain: number }[] = [
-		...tl.heard.map((h: Heard) => ({ kind: h.kind, what: h.kind === 'strike' ? h.of : h.kind === 'hit' ? (h.lands === false ? 'promise' : 'big moment') : h.kind === 'rub' ? h.of : { air: 'air', glow: 'light', tone: 'tone' }[h.kind], from: h.at, to: h.at + ('speed' in h ? h.speed.length / h.rate : 'level' in h ? h.level.length / h.rate : 0), gain: 'force' in h ? h.force : 'weight' in h ? h.weight : 1 })),
-		...(tl.cues as Cue[]).map((c) => ({ kind: 'cue' as const, what: c.kind, from: c.t, to: c.t, gain: c.gain })),
+		...generated.map((h: Heard) => ({ kind: h.kind, what: h.kind === 'strike' ? h.of : h.kind === 'hit' ? (h.lands === false ? 'promise' : 'big moment') : h.kind === 'rub' ? h.of : { air: 'air', glow: 'light', tone: 'tone' }[h.kind], from: h.at, to: h.at + ('speed' in h ? h.speed.length / h.rate : 'level' in h ? h.level.length / h.rate : 0), gain: 'force' in h ? h.force : 'weight' in h ? h.weight : 1 })),
+		...(audibleCues as Cue[]).map((c) => ({ kind: 'cue' as const, what: c.recording?.action ?? c.kind, from: c.t, to: Math.min(total, c.t + (c.recording?.duration ?? 0)), gain: c.gain })),
 	];
 	for (const h of heard) {
 		const y0 = ROWS.frames + ROWS.spectrum + ROWS.level + LANES.indexOf(h.kind) * ROWS.lane;
@@ -114,7 +122,7 @@ export async function hear(path: string, o: { format?: Format; out: string; gl?:
 		if (quiet && from < 0) from = i;
 		if (!quiet && from >= 0) { const [a, b] = [from / 20, i / 20]; if (b - a > 1.2 && b < total - 0.5 && !asked.some(([c, d]) => a >= c - 0.6 && a <= d)) notes.push(`silent from ${a.toFixed(1)} to ${b.toFixed(1)} s, and no scene asked for it`); from = -1; }
 	}
-	for (const h of tl.heard) if (h.kind === 'hit' && h.lands !== false && h.at < total - 0.5) {
+	for (const h of generated) if (h.kind === 'hit' && h.lands !== false && h.at < total - 0.5) {
 		const [before, after] = [mean(h.at - h.breath - 0.6, h.at - h.breath), mean(h.at, h.at + 0.4)];
 		if (after < before + 2) notes.push(`the big moment at ${h.at.toFixed(2)} s lands only ${(after - before).toFixed(1)} dB over what leads to it: quiet the build, or give it a breath`);
 	}

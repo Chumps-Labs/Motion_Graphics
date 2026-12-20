@@ -45,6 +45,10 @@ the shot types. Tallyport is a fictional product.
 or listen to the same project with `soundtrack --original`. [Research and listening notes](docs/research/sound-design.md)
 explain the choices and how to check a mix.
 
+**Physical product ads** can use [field recordings](docs/scenes.md#recorded-sounds) at the precise time an object moves.
+Set `music.score` to `foley` for recordings alone. Set `cues: () => [foley(0.4, 'clock.tick')]` in a scene, or use
+the shot's `style.foley` array. [How to choose the right recording](docs/research/product-foley.md).
+
 ![Frames from the example video](docs/assets/m1-tallyport.jpg)
 
 ## The web app

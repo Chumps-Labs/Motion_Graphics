@@ -4,7 +4,7 @@ import type { CueKind } from '@mgs/spec';
 import { ffmpeg } from '../env.ts';
 import { SR, type Stereo } from './dsp.ts';
 
-export interface SoundFile { kind: CueKind; path: string; /** against our own effect's level */ gain?: number; /** cut after this many seconds */ length?: number }
+export interface SoundFile { kind?: CueKind; action?: string; syncMs?: number; loop?: boolean; path: string; /** against our own effect's level */ gain?: number; /** cut after this many seconds */ length?: number }
 export interface Recording { kind: CueKind; x: Stereo; /** seconds from the start to the moment that lands on the cue */ hit: number; level: number; gain: number }
 
 /** Loudness in 10 ms steps. */
@@ -16,6 +16,7 @@ export function envelope(x: Stereo): number[] {
 const SWELLS: CueKind[] = ['whoosh', 'swish', 'riser', 'bloom'];
 
 export async function loadRecording(f: SoundFile): Promise<Recording> {
+	if (!f.kind) throw new Error(`${f.path}: use the action recording mixer for named recordings`);
 	const raw = await ffmpeg(['-i', f.path, '-f', 'f32le', '-ac', '2', '-ar', String(SR), '-']);
 	const all = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
 	const x: Stereo = { l: all.filter((_, i) => i % 2 === 0), r: all.filter((_, i) => i % 2 === 1) };
@@ -23,7 +24,8 @@ export async function loadRecording(f: SoundFile): Promise<Recording> {
 	const max = Math.max(...env);
 	if (!(max > 0)) throw new Error(`${f.path}: no sound in this file`);
 	const start = Math.max(0, env.findIndex((v) => v >= max * 0.03) / 100 - 0.01);
-	const strong = env.findIndex((v) => v >= max * (SWELLS.includes(f.kind) ? 0.999 : 0.5)) / 100;
+	const threshold = max * (SWELLS.includes(f.kind) ? 0.999 : 0.5);
+	const strong = env.findIndex((v) => v >= threshold) / 100;
 	const end = Math.min(x.l.length / SR, start + (f.length ?? 4));
 	const cut = (c: Float32Array) => {
 		const y = c.slice(Math.round(start * SR), Math.round(end * SR));
