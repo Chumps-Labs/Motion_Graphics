@@ -28,14 +28,14 @@ interface Placement {
 
 /** Keep a separate take counter for each action. A clock stays in phase when
  * something else happens in the middle of the shot. */
-export function spot(tl: Timeline, music: Video['music'], sounds: SoundFile[], track: boolean = !!music.track) {
+export function spot(tl: Timeline, music: Video['music'], sounds: SoundFile[], track: boolean = !!music.track, prepared?: { input: Cue[]; found: Map<Cue, SoundFile> }) {
 	const auto = music.score === 'auto';
 	if ((auto || music.score === 'foley') && track) throw new Error('Remove the music track for a Foley-only score, or select beat to mix recordings over the track.');
 	const events: Placement[] = [];
 	const cues: Cue[] = [];
 	const next = new Map<string, number>();
 	const unmatched: { at: number; description: string }[] = [];
-	const input = auto ? physicalCues(tl) : tl.cues;
+	const input = prepared?.input ?? (auto ? physicalCues(tl) : tl.cues);
 	const addLayer = (cue: Cue, key: string, level: number, role: Treatment['role'], duration?: number, motion?: number[]) => {
 		const own = sounds.find(s => s.action === key);
 		const take = own ? undefined : takes.find(t => t.action === key)!;
@@ -46,11 +46,12 @@ export function spot(tl: Timeline, music: Video['music'], sounds: SoundFile[], t
 	};
 	const plan = input.map(cue => {
 		const r = cue.recording;
-		const action = auto && r ? resolveAction(r.action, ACTIONS, sounds) : r?.action;
+		const discovered = prepared?.found.get(cue);
+		const action = discovered?.action ?? (auto && r ? resolveAction(r.action, ACTIONS, sounds) : r?.action);
 		const motion = auto && r && action ? speedCurve(r, action) : undefined;
-		return { action, cue: motion && r ? { ...cue, recording: { ...r, motion } } : cue };
+		return { action, discovered, cue: motion && r ? { ...cue, recording: { ...r, motion } } : cue };
 	});
-	for (const { cue, action } of plan) {
+	for (const { cue, action, discovered } of plan) {
 		const r = cue.recording;
 		if (r) Spot.parse({ ...r, at: cue.t, x: cue.pan / 0.8 + 0.5, gain: cue.gain });
 		if (auto && r && !action) {
@@ -63,7 +64,7 @@ export function spot(tl: Timeline, music: Video['music'], sounds: SoundFile[], t
 			cues.push(cue);
 			continue;
 		}
-		const own = sounds.filter(s => action ? s.action === action : !s.action && s.kind === cue.kind);
+		const own = discovered ? [discovered] : sounds.filter(s => action ? s.action === action : !s.action && s.kind === cue.kind);
 		const library = action && !own.length ? takes.filter(t => t.action === action) : [];
 		const count = own.length || library.length;
 		if (!count) {

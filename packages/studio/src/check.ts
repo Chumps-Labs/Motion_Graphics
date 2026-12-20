@@ -1,6 +1,6 @@
 // Finds what a viewer would notice: text that can't be read in time, is too small, runs out of the safe area, sits on
 // clutter or lacks contrast. Most rules read the timeline; the rest look at real frames. Every finding says how to fix it.
-import { ffmpeg, loudness, probe, spot, withStage, type Gl, type Stage } from '@mgs/engine';
+import { ffmpeg, loudness, probe, prepareSound, withStage, type Gl, type Stage } from '@mgs/engine';
 import { brandHues, chroma, COLOUR, filmFor, frameRegion, hue, hueGradients, hueSpread, is3d, lookOf, oklab, ownLook, paletteProblems, plain, resolveLook, toStage, union, type Brand, type Look, type Format, type Run, type Timeline, type TShot } from '@mgs/spec';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -331,9 +331,10 @@ export async function check(p: Project, formats: Format[] = p.video.formats, gl:
 		const tl = await timelineOf(p, f);
 		const sound: Finding[] = [];
 		try {
-			for (const u of spot(tl, p.video.music, p.sounds).unmatched) sound.push({
+			const plan = await prepareSound(tl, p.video.music, p.sounds);
+			for (const u of plan.unmatched) sound.push({
 				level: 'warning', rule: 'recording', format: f, at: u.at, problem: `No match for "${u.description}", left silent`,
-				fix: 'Describe the physical action or load a licensed collection.',
+				fix: plan.searches.find(s => s.description === u.description)?.reason ?? 'Describe the physical action or load a licensed collection.',
 			});
 		}
 		catch (error) {

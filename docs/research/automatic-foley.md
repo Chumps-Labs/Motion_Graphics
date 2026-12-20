@@ -43,6 +43,54 @@ A motor described as starting up or coasting down gets a short ramp if it has a 
 - Auto and exact Foley scores use recordings alone. Beat and picture scores still accept named recordings.
   Keep exact IDs and the original `foley` score when the source and its natural pitch must remain fixed.
 
+## Find a missing sound
+
+Automatic discovery applies only to `music.score` set to `auto`. There is no API key or per-object manifest to maintain.
+Keep the description short and put the important device or action first. These are ordinary shot cues.
+
+```json
+{
+  "music": { "score": "auto", "discovery": "online" },
+  "shots": [
+    {
+      "id": "test", "type": "statement", "lines": ["Machine room"], "beats": 12,
+      "style": {
+        "foley": [
+          { "at": 0.4, "action": "stapler stapling pages", "role": "hero" },
+          { "at": 1.1, "action": "electric drill drilling into wood", "duration": 2.7, "motion": [0, 0.7, 1, 1, 0] },
+          { "at": 4.2, "action": "typewriter ding", "role": "hero" }
+        ]
+      }
+    }
+  ]
+}
+```
+
+The example is an excerpt from video.json. Keep the project's other keys. Choose one search policy.
+
+| music.discovery | What happens after local matching |
+| --- | --- |
+| `archive` (default) | Check the cached take, then download the [PDSounds archive index](https://pdsounds.tuxfamily.org/list.html) and its [licence notice](https://pdsounds.tuxfamily.org/license.txt). Search locally. No cue text is sent. A request for the selected audio reveals its filename to the host. |
+| `online` | Also ask Wikimedia Commons for CC0 audio if the archive has no usable match. Only the first retained keyword is sent in the search, so omit brand names and confidential details. |
+| `offline` | Only installed recordings, project sounds and verified cached takes. Set `MGS_SOUND_DISCOVERY=offline` to force this policy even for a project that requests network searches. |
+
+Local matches always win. The archive notice must match the reviewed March 2009 declaration. Commons results need matching
+CC0 licensing fields and an approved audio URL with no declared attribution requirement or restrictions. The matcher skips
+common indicators of music and speech. It checks metadata, not chain of title. Keep the report and review the actual
+recording and its provenance before publication, especially for voices, music or distinctive third-party content.
+[Creative Commons explains the scope of CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
+
+The engine tries up to two candidates per source for up to six distinct misses per pass. It limits download size to
+16 MB per sound and decodes up to 45 seconds. Short events align to a prominent onset. Longer cues of at least 0.45 seconds
+select a sustained interval with a high geometric mean of short-window energy. Playback then follows the same
+motion, energy, position and distance controls as other product sounds. An unusable or missing match stays in the report.
+If nothing can play, the command returns an error.
+
+`pnpm mgs soundtrack <project> -o mix.wav --json` reports `searches` with the source, author, licence, original
+URL, retrieval time, cut interval, sync point and SHA-256 of the source and edited WAV. Cache entries live under
+`MGS_HOME/cache/mgs/found-sounds`. Copy the matching WAV and JSON pairs when moving a project to an offline machine.
+The engine checks the edited file's digest before reuse. Changing an action or duration can require a new cut.
+
 ## Share recordings across products
 
 Make a folder for each licensed pack inside `MGS_HOME/sounds`. Place clean, individual WAV, FLAC, OGG, MP3
@@ -76,7 +124,7 @@ Run `pnpm mgs soundtrack <project> -o mix.wav --json`. Inspect `recordings` for 
 matched file, source, timing, role, level trim, brightness and motion curve. Review `unmatched` for gaps
 and listen to the master alongside the picture. `pnpm mgs check <project>` flags missing actions too.
 For a gap, describe a physically plausible sound such as a dry metal rattle. If the action remains
-unmatched, add an appropriate collection or leave it silent. A match only means a candidate exists.
+unmatched after discovery, add an appropriate collection or leave it silent. A match only means a candidate exists.
 
 This mode consumes timed descriptions and existing physical gestures. It does not read video pixels,
 infer all motion from a shot summary or generate audio for every possible object. Negation, uncommon

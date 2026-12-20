@@ -8,6 +8,7 @@ export * from './sound/music.ts';
 export { PALETTES, paletteOf, scoreToPicture } from './sound/picture.ts';
 export { directionFor } from './sound/design.ts';
 export { collection } from './sound/collection.ts';
+export { prepareSound } from './sound/discovery.ts';
 export { ACTIONS, spot } from './sound/production.ts';
 export { rubbed, STRUCK } from './sound/voices.ts';
 export { fft } from './sound/space.ts';

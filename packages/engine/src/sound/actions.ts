@@ -26,7 +26,7 @@ function family(text: string) {
 	}
 	if (has('cap lid stopper cork cover') && (contact || has('lift remove open uncap pull off fit out extract unscrew'))) return 'cap.pop';
 	if (has('door hatch') && has('shut close slam latch')) return 'washer.door';
-	if (has('buckle clasp clip latch dock fasten plug connector carabiner') && (contact || has('insert attach connect fasten'))) return 'clasp.latch';
+	if (has('buckle clasp clip latch dock plug connector carabiner') && (contact || has('insert attach connect fasten'))) return 'clasp.latch';
 	if (has('pen ballpoint spring plunger clicker nib') && contact && !has('paper land touch')) return 'spring.click';
 	if (has('button switch toggle trigger') && contact && !has('squeeze spray spritz')) {
 		if (has('washer washing') && has('start power')) return 'washer.start';
@@ -62,7 +62,7 @@ function family(text: string) {
 		if (has('tap touch') && has('pen tip paper nib tiny small')) return 'surface.tap';
 		return 'surface.land';
 	}
-	if (contact) {
+	if (contact && has('click clicker clack tick snap lock unlock latch press button switch toggle')) {
 		if (has('wood wooden')) return 'wood.snap';
 		if (has('start power') && has('washer washing')) return 'washer.start';
 		if (has('snap hard heavy')) return 'switch.snap';
@@ -107,7 +107,7 @@ export function direct(r: NonNullable<Cue['recording']>, action: string, loop: b
 	const words = roots(r.action);
 	const has = (list: string) => list.split(' ').some(s => words.has(s));
 	const profile = action === 'room.quiet' ? 'room'
-		: /\.(spin|rotate|whir|grind)$/.test(action) || (loop && has('motor engine')) ? 'drive'
+		: /\.(spin|rotate|whir|grind)$/.test(action) || (loop && has('motor engine machine drill turbine rotor')) ? 'drive'
 		: /^(air|bottle|aerosol|pump|grain)\./.test(action) ? 'flow'
 		: loop || /^(paper|foil)\./.test(action) || has('creak scrape zip squeak rasp rub scratch') ? 'texture'
 		: /\.(land|knock|door|latch|clink)$/.test(action) ? 'body' : 'click';
@@ -128,7 +128,7 @@ export function direct(r: NonNullable<Cue['recording']>, action: string, loop: b
 /** Infer a short change of speed only if the description gives a direction.
  * Sampled animation data always wins. */
 export function speedCurve(r: NonNullable<Cue['recording']>, action: string) {
-	if (!r.duration || r.motion || !/\.(spin|whir|rotate|flow|grind|jet)$/.test(action)) return r.motion;
+	if (!r.duration || r.motion || (!/\.(spin|whir|rotate|flow|grind|jet)$/.test(action) && !action.startsWith('found.'))) return r.motion;
 	const up = /\b(spin\w* up|start\w*|accelerat\w*|ramp\w* up|power\w* on)\b/i.test(r.action);
 	const down = /\b(stop\w*|slow\w* down|coast\w*|decelerat\w*|fad\w*|power\w* off|wind\w* down)\b/i.test(r.action);
 	if (!up && !down) return undefined;

@@ -225,6 +225,7 @@ export const COMMANDS: Command[] = [
 				`${r.out} (${r.lufs} LUFS, ${r.peakDb} dBTP)`,
 				...r.shots.map(s => `  ${s.from.toFixed(2)}-${s.to.toFixed(2)} s  ${s.id}  ${s.room === null ? 'recorded sound' : (s.design ? s.design.character : 'original') + ' / ' + s.room}`),
 				...r.recordings.map(e => `  ${e.at.toFixed(3)} s  ${e.action}  ${e.file}`),
+				...r.searches.map(s => s.receipt ? `  ${s.result}  ${s.receipt.title}  ${s.receipt.licence}  ${s.receipt.page}` : `  ${s.description}  ${s.reason}`),
 				...r.unmatched.map(e => `  ${e.at.toFixed(3)} s  No match for "${e.description}", left silent`),
 				...r.missingSounds.map(file => `Missing recording: ${file}`),
 			].join('\n'), code: 0 };

@@ -6,7 +6,8 @@ import { CACHE, ffmpeg, ffmpegLog, sha } from '../env.ts';
 import { add, filter, hit, limit, midi, noise, random, readWav, reverb, shape, silence, SR, writeWav, type Stereo } from './dsp.ts';
 import { bell, compose } from './music.ts';
 import { directionFor, shotAt } from './design.ts';
-import { dub, sourceBytes, spot } from './production.ts';
+import { dub, sourceBytes } from './production.ts';
+import { prepareSound } from './discovery.ts';
 import { fromCue, overBeat, scoreToPicture, paletteOf } from './picture.ts';
 import { envelope, loadRecording, pitched, type Recording, type SoundFile } from './recordings.ts';
 import { trackBed, type Track } from './track.ts';
@@ -141,14 +142,15 @@ export function effect(kind: CueKind, n: number, root: number, rnd: () => number
 /** How a video's sound is encoded. */
 export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 
-export interface MixResult { path: string; lufs: number; peakDb: number }
+export interface MixResult { path: string; lufs: number; peakDb: number; plan: Awaited<ReturnType<typeof prepareSound>> }
 
 /** Leave extra headroom for a sparse recording of a mechanical action. */
 export const aimFor = (music: Video['music'], track?: unknown) => music.score === 'foley' || music.score === 'auto' ? -20 : music.score === 'picture' && !track ? -16 : -14;
 
 /** Music and effects for one timeline. Measure the WAV and AAC output, cache by content. */
 export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
-	const { cues, events } = spot(tl, music, sounds, !!(track || music.track));
+	const prepared = await prepareSound(tl, music, sounds, !!(track || music.track));
+	const { cues, events } = prepared;
 	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space', 'design', 'foley', 'production', 'actions', 'performance'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
 	code.push(...sourceBytes(events));
 	const selected = music.score === 'auto' ? [...new Set(events.flatMap(e => e.own ? [e.own] : []))] : sounds;
@@ -205,7 +207,7 @@ export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile
 		}
 	}
 	const { lufs, peakDb } = loudness(path);
-	return { path, lufs, peakDb };
+	return { path, lufs, peakDb, plan: prepared };
 }
 
 /** Music with a beat, and an effect on each cue. */

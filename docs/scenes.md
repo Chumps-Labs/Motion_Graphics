@@ -438,9 +438,12 @@ speed. A directed physical cue sheet takes priority in its shot. Auto adds a low
 has one. Use `foley(0, 'room.quiet', { gain: 0 })` to suppress it.
 
 The matcher uses words and mechanisms. For a new product, describe what physically happens, including the
-material and the type of sound when useful. An unrecognised action stays silent with a warning. A film with
-no matches stops for review. Auto runs offline and does not inspect the rendered pixels. Add a shared
-[collection](research/automatic-foley.md) under `MGS_HOME/sounds` to cover new mechanisms.
+material and the type of sound when useful. A missing action can trigger [automatic discovery](research/automatic-foley.md#find-a-missing-sound).
+Auto searches installed recordings first. The default `archive` mode checks the public-domain PDSounds
+catalogue locally, then downloads the selected clip. Set `music.discovery` to `online` to also search
+Wikimedia Commons for CC0 recordings using an action keyword. Use `offline` for installed and cached
+sounds only. Check `searches` in the soundtrack report for licences, cuts and failures. An unmatched
+action stays silent with a warning. A film with no matches stops for review. Auto does not inspect pixels.
 
 **Exact recordings.** Listen for what actually happens. Use `"music": {"score":"foley","bpm":120}` in video.json
 for recordings alone. This mode ignores automatic swishes, generated tones, `sound()` synthesis and music. It needs recorded

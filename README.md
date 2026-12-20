@@ -47,7 +47,9 @@ explain the choices and how to check a mix.
 
 **Physical product ads** can use [automatic sound](docs/scenes.md#recorded-sounds). Set `music.score` to `auto`
 and describe the action at the instant it happens, e.g. `foley(0.4, 'small dial clicks into a notch')`.
-The engine selects field recordings and follows changes in speed, emphasis and distance. Use `foley` as the
+The engine selects field recordings and follows changes in speed, emphasis and distance. Missing sounds
+trigger a public-domain archive search. Set `music.discovery` to `online` for additional CC0 searches
+on Commons or `offline` to prevent network requests for sound discovery. Use `foley` as the
 score for exact recording IDs. [How it works and how to add a collection](docs/research/automatic-foley.md).
 
 ![Frames from the example video](docs/assets/m1-tallyport.jpg)
