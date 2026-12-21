@@ -164,6 +164,8 @@ function overview(): string {
 		'',
 		'## The way to work',
 		'',
+		'For an original 10 to 15 second ad from one model, use `mgs solo <new-folder> --about "brief" --seconds 12`. The model writes a fresh scene, sees checks and can review frames. `mgs solo-verify <project>` compares the files with the saved replies. `mgs solo-review <project>` makes a separate blind visual check.',
+		'',
 		'For a physical product film, start with `mgs products` and `mgs guide products`. Use `mgs product` in a fresh folder for a matching mechanism or a transparent PNG. It includes finished scenes, so go directly to sheet and check.',
 		'',
 		'1. `mgs init <project> --name <Product>`: a folder with a brief, a brand kit, a placeholder logo and a video that renders.',

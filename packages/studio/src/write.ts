@@ -12,6 +12,8 @@ import { chat, chatWithin, jsonIn, modelAt, type PlanOpts } from './plan.ts';
 import { openProject, timelineOf } from './project.ts';
 
 export interface WriteOpts extends PlanOpts {
+	/** No demonstrations, human notes, prewritten scene files or automatic import repairs. Keep a record of each model exchange. */
+	independent?: boolean;
 	/** how many times it may answer, first draft included */
 	rounds?: number;
 	/** how many of those may be spent improving a scene that already works, after seeing its frames */
@@ -123,7 +125,7 @@ Copy the old lines exactly, and enough of them to be found in one place only. If
 // ---------------------------------------------------------------- is it right?
 const RELEVANT = new Set(['reading-time', 'text-size', 'safe-area', 'contrast', 'overlap', 'repeatable', 'gradient']); // how much colour a film may spend is a question for the whole film, not for one shot of it
 /** Everything that is wrong with a scene, worst first and in words: it stops at the first kind, because one mistake causes the next. `draws` is set once there are frames to look at. */
-async function problemsOf(dir: string, id: string, scene: string, gl: Gl): Promise<{ problems: string[]; advice: string[]; tl?: Timeline; draws?: boolean }> {
+export async function problemsOf(dir: string, id: string, scene: string, gl: Gl): Promise<{ problems: string[]; advice: string[]; tl?: Timeline; draws?: boolean }> {
 	const types = await typeProblems(dir, [`scenes/${scene}.tsx`]);
 	if (types.length) return { problems: types.slice(0, 12), advice: [] };
 	let p: Awaited<ReturnType<typeof openProject>>;
@@ -226,7 +228,9 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 	const moments = rows.length ? rows.map((r) => r.at) : Array.from({ length: 8 }, (_, i) => seconds * (0.06 + (0.88 * i) / 7));
 
 	const kits = o.kits ?? [mediumOf(dir, id)];
-	const system = `${RULES}\n\n${await kitCard(kits)}`;
+	if (o.independent && (o.notes || existsSync(join(dir,'workshop.md')) || (existsSync(join(dir,'scenes')) && readdirSync(join(dir,'scenes')).length)))
+		throw new Error('Independent writing requires an empty scene directory and no manual notes.');
+	const system = `${RULES}\n\n${await kitCard(kits, { examples: !o.independent })}`;
 	const files = offered(dir, `${scene}.tsx`);
 	const ask = [
 		'# The film', '', directed.film, '',
@@ -241,6 +245,8 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 	if (o.dryRun) return { file, ok: false, rounds: [], seconds: 0, model: o.model ?? '', told: [system, ask, ...(o.notes ? [`# What the director says\n\n${o.notes.trim()}`] : [])].join('\n\n') };
 	const m = await modelAt(o);
 	const kept = join(dir, 'written', scene);
+	const audit = join(dir, 'authorship');
+	if (o.independent) mkdirSync(audit, { recursive:true });
 	mkdirSync(kept, { recursive: true });
 	mkdirSync(join(dir, 'scenes'), { recursive: true });
 	const rounds: WriteRound[] = [];
@@ -284,7 +290,18 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 		const start = performance.now();
 		const messages = code && turn ? [...base, { role: 'assistant', content: `\`\`\`tsx\n${code}\`\`\`` }, { role: 'user', content: turn }] : base;
 		say(`${scene}: ${kind}, round ${n + 1}, asking`);
-		const { answer, ...how } = await chatWithin(m, messages, kind === 'fix' ? THINK / 3 : THINK, { maxTokens: 18_000, temperature: 0.7, minutes: 45, effort: 'low' });
+		if (o.independent) {
+			// The JSON points at the exact JPEG sent, without duplicating it as base64.
+			const request = JSON.stringify(messages, (_key, value) => {
+				if (typeof value !== 'string' || !value.startsWith('data:image/jpeg;base64,')) return value;
+				const frame = 'scene-' + n + '-input.jpg';
+				writeFileSync(join(audit,frame),Buffer.from(value.slice(value.indexOf(',')+1),'base64'),{flag:'wx'});
+				return frame;
+			},2);
+			writeFileSync(join(audit,'scene-' + n + '-request.json'),request+'\n',{flag:'wx'});
+		}
+		const { answer, ...how } = await chatWithin(m, messages, kind === 'fix' ? THINK / 3 : THINK, { maxTokens: 18_000, temperature: o.independent ? .4 : 0.7, minutes: 45, effort: o.independent ? 'off' : 'low' });
+		if(o.independent) writeFileSync(join(audit,'scene-' + n + '-answer.txt'),answer.replace(/<think>[\s\S]*?<\/think>/g,''),{flag:'wx'});
 		const took = () => Math.round((performance.now() - start) / 1000);
 		const edits = code ? editsIn(answer) : [];
 		const placed = edits.length ? corrected(code!, edits) : undefined;
@@ -313,7 +330,7 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 		writeFileSync(join(kept, `${String(no).padStart(2, '0')}.tsx`), code);
 		writeFileSync(file, code);
 		const thought = took();
-		const imported = await withImports(dir, `scenes/${scene}.tsx`);
+		const imported = o.independent ? [] : await withImports(dir, `scenes/${scene}.tsx`);
 		if (imported.length) { code = readFileSync(file, 'utf8'); say(`${scene}: put in the import of ${imported.join(', ')}, which it had forgotten`); }
 		const { problems, advice, draws } = await problemsOf(dir, id, scene, gl);
 		if (!problems.length && draws) {

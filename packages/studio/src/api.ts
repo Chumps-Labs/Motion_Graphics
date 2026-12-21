@@ -11,6 +11,8 @@ import type { Finding } from './check.ts';
 import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
 import { hear, soundtrack } from './hear.ts';
 import { fix } from './fix.ts';
+import { blindReview } from './solo-review.ts';
+import { solo, verifySolo } from './solo.ts';
 import { makeProduct, productFields, productList } from './products.ts';
 import { guide, TOPICS } from './guide.ts';
 import { makeProp, plan } from './plan.ts';
@@ -45,8 +47,8 @@ export interface Command<S extends z.ZodObject = z.ZodObject> {
 }
 /** A command. One that edits keeps the project's version before it changes anything, so every edit can be undone. */
 const command = <S extends z.ZodObject>(c: Command<S>) => {
-	// Product generation only creates projects. It rejects occupied folders without touching their history.
-	if (!c.edits || c.name === 'product') return c as unknown as Command;
+	// Generators only create projects. They reject occupied folders without touching their history.
+	if (!c.edits || c.name === 'product' || c.name === 'solo' || c.name === 'solo-review') return c as unknown as Command;
 	const run = c.run;
 	return { ...c, run: (i, ctx) => {
 		const v = i as { project?: string; dryRun?: boolean; file?: string };
@@ -78,6 +80,32 @@ const failed = (fs: Finding[]) => fs.some((f) => f.level === 'error');
 export const listFindings = (fs: Finding[]) => fs.map((f) => `${f.level === 'error' ? 'ERROR  ' : 'warning'} ${f.format}  ${f.shot ? `${f.shot}${f.at !== undefined ? ` at ${f.at.toFixed(1)} s` : ''}: ` : ''}${f.problem}\n        fix: ${f.fix}`).join('\n');
 
 export const COMMANDS: Command[] = [
+	command({
+		name:'solo-review',summary:'let a vision model describe the finished film without its brief, then check the observations against its intended actions',args:['project'],edits:true,long:true,
+		input:z.strictObject({project,dryRun}),
+		run:async i=>{
+			const r=await blindReview(projectDir(i.project),i.dryRun);
+			return {data:r,text:JSON.stringify(r,null,2),code:r.status==='review'?1:0};
+		},
+	}),
+	command({
+		name:'solo', summary:'let one model direct, code, review and render an original 10 to 15 second ad from a brief in a new folder. No product template', args:['project'], edits:true, long:true,
+		input:z.strictObject({project,about:z.string().trim().min(5).max(2000).describe('the creative brief'),seconds:z.int().min(10).max(15).optional().describe('duration in seconds, default 12'),model:z.string().min(1).optional().describe('model at the configured endpoint'),software,draft:z.boolean().optional().describe('render without motion blur'),workers:z.int().min(1).max(12).optional().describe('render workers, default 2'),dryRun}),
+		run:async(i,ctx)=>{
+			const r=await solo(projectDir(i.project),{about:i.about,seconds:i.seconds,draft:i.draft,workers:i.workers,model:i.model,gl:glOf(i.software),dryRun:i.dryRun,onLine:ctx.progress});
+			const text='videos' in r ? [listFindings(r.findings),...r.videos.map(v=>v.out),r.contact].filter(Boolean).join('\n') :
+				r.problems ? ['No accepted scene',...r.problems].join('\n') : 'Would create an original '+r.seconds+' s film in '+r.dir;
+			return {data:r,text,code:r.ok?0:1};
+		},
+	}),
+	command({
+		name:'solo-verify',summary:'rebuild scene text from recorded model answers and compare against the saved film, offline',args:['project'],
+		input:z.strictObject({project}),
+		run:async i=>{
+			const r=verifySolo(projectDir(i.project));
+			return {data:r,text:JSON.stringify(r,null,2),code:r.ok?0:1};
+		},
+	}),
 	command({
 		name: 'products', summary: 'list editable product films, supported mechanisms, finishes and default copy',
 		input: z.strictObject({}),

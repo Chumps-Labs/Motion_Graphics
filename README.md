@@ -16,6 +16,15 @@ Two front doors:
 
 [Watch the December 2026 launch films and style studies](docs/showcase.md), with editable source projects and an index of earlier experiments.
 
+## Original product ads from a brief
+
+[Use one model to direct, code, review and render an unfamiliar product](docs/solo.md). Independent mode starts in a fresh project and records the replies and visual reviews for inspection.
+
+```sh
+pnpm mgs solo films/first --seconds 12 --about "Make a 12-second commercial for a fictional instant camera. Show its moving parts in action."
+pnpm mgs solo-verify films/first
+```
+
 ## Product films
 
 [How the fan, washer, perfume and pen were drawn](docs/product-films.md) includes the original contact sheets, shot timings and a local Qwen example. Run `pnpm mgs products` for the catalogue. Use an empty folder for a new project.

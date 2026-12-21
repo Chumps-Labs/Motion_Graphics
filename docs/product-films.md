@@ -2,6 +2,8 @@
 
 The four original films used Chumps Motion's custom scenes. Each shot is a function of time drawn by the engine in a browser. The extra work went into building each object, designing how light travels over it and deciding which detail deserves a close-up. No finished video is used as a background in the new projects. You get editable scenes, material sources, camera moves and sound cues.
 
+For a new mechanism with no supplied scene or product photograph, [let a model design and code an original film](solo.md) with `pnpm mgs solo`. The following examples use the separate family-based workflow.
+
 ## Give an agent a small job
 
 Run `pnpm mgs products` from the repository root. Pick a matching mechanism, or use a transparent photo. Start in a new or empty directory. The generator already writes the brand, brief, timeline and scenes. Go straight to reviewing the result.

@@ -149,7 +149,7 @@ function declared(): Promise<Library> {
 
 /** Tools every scene uses, whatever it is made of. */
 const ALWAYS = ['clamp', 'lerp', 'ease', 'prog', 'flow', 'flowTo', 'held', 'spring', 'stroke', 'snap', 'rand', 'wide', 'scene', 'Scene', 'Setting', 'Moment', 'Text'];
-const SOUND = ['strike', 'air', 'rub', 'passes', 'glow', 'tone', 'notches', 'gather', 'hit', 'Path', 'Matter', 'Rub', 'MusicMarks'];
+const SOUND = ['foley', 'Cue', 'strike', 'air', 'rub', 'passes', 'glow', 'tone', 'notches', 'gather', 'hit', 'Path', 'Matter', 'Rub', 'MusicMarks'];
 /** What a medium's kit needs that its list of components doesn't say. */
 const ALSO: Partial<Record<MediumId, string[]>> = {
 	ink: ['curve', 'walk', 'box', 'circle', 'P2', 'Pose', 'POSES', 'STAND', 'between', 'reach', 'handAt', 'Standing', 'footfalls', 'Tool', 'penAlong', 'written', 'writtenBy', 'Writing', 'Hair'],
@@ -188,7 +188,7 @@ export async function kitCard(ids: MediumId[], o: { examples?: boolean } = {}): 
 		...ids.flatMap((id) => [`# ${of(id).name} (${id})`, '', `${of(id).about}.`, `- Believable when: ${of(id).tells}.`, `- Fake when: ${of(id).breaks}.`, `- What is drawn or moved by hand changes ${of(id).hand} times a second${of(id).hand < 30 ? ': give it held(now)' : ''}.`, `- Heard in: ${of(id).heard}.`, '']),
 		'# What you can import from \'mgs\'', '', block(pick(lib.mgs, names2d)), '',
 		...(deep ? ['# What you can import from \'mgs/3d\'', '', IN_3D, '', block(pick(lib['mgs/3d'], names3d)), ''] : []),
-		'# Sound, from \'mgs\' too', '', 'A scene returns its sounds from `sound`. Give them the functions you draw with.', '', block([...pick(lib.mgs, SOUND), ...pick(lib.spec, ['Matter', 'Rub', 'MusicMarks'])]), '',
+		'# Sound, from \'mgs\' too', '', 'A scene returns its sounds from `sound`. Give them the functions you draw with. Recorded physical actions go in cues: () => [foley(at, action)].', '', block([...pick(lib.mgs, SOUND), ...pick(lib.spec, ['Matter', 'Rub', 'MusicMarks'])]), '',
 		...(o.examples === false ? [] : ids.flatMap((id) => { const x = kitExample(id); return x ? [`# A finished example in ${of(id).name.toLowerCase()}, on another subject. Learn how it is built; don't copy what it shows`, '', '```tsx', x.trim(), '```', ''] : []; })),
 	].join('\n');
 }
