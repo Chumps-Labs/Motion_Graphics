@@ -1,0 +1,51 @@
+{
+  "spec": 1,
+  "title": "Front-loading washer",
+  "formats": [
+    "16:9"
+  ],
+  "fps": 30,
+  "style": {
+    "look": "warm-material",
+    "mix": {
+      "medium": "own",
+      "pace": "calm",
+      "texture": "clean"
+    },
+    "transition": "cut"
+  },
+  "music": {
+    "bpm": 120,
+    "score": "auto"
+  },
+  "shots": [
+    {
+      "id": "dial",
+      "type": "custom",
+      "beats": 10,
+      "scene": "dial",
+      "shows": "A long lens moves from the knurling to five detents on the illuminated program dial."
+    },
+    {
+      "id": "switch",
+      "type": "custom",
+      "beats": 4,
+      "scene": "switch",
+      "shows": "The start switch presses in and the Wool program engages."
+    },
+    {
+      "id": "glass",
+      "type": "custom",
+      "beats": 5,
+      "scene": "glass",
+      "shows": "Reflections roll across the glass as the steel drum starts turning."
+    },
+    {
+      "id": "hero",
+      "type": "custom",
+      "beats": 7,
+      "scene": "hero",
+      "shows": "The W1 under a bank of warm lights beside the wordmark."
+    }
+  ]
+}

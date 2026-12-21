@@ -1,0 +1,56 @@
+{
+  "spec": 1,
+  "title": "Crystal eau de parfum",
+  "formats": [
+    "16:9"
+  ],
+  "fps": 24,
+  "style": {
+    "look": "warm-material",
+    "mix": {
+      "medium": "own",
+      "world": "warm",
+      "type": "serif",
+      "pace": "calm",
+      "cut": "in-place",
+      "texture": "clean"
+    },
+    "transition": "cut"
+  },
+  "music": {
+    "score": "auto",
+    "discovery": "offline",
+    "bpm": 120,
+    "mood": "calm"
+  },
+  "shots": [
+    {
+      "id": "rouge",
+      "type": "custom",
+      "beats": 5,
+      "scene": "rouge",
+      "shows": "A moving light crosses the carved crystal and the gilt plaque."
+    },
+    {
+      "id": "lift",
+      "type": "custom",
+      "beats": 4,
+      "scene": "lift",
+      "shows": "The black cap lifts above the spring-loaded atomizer."
+    },
+    {
+      "id": "mist",
+      "type": "custom",
+      "beats": 8,
+      "scene": "mist",
+      "shows": "Two sprays of fine perfume shimmer in the raking light."
+    },
+    {
+      "id": "soir",
+      "type": "custom",
+      "beats": 8,
+      "scene": "soir",
+      "shows": "The bottle touches down and the cap snaps back into place."
+    }
+  ]
+}

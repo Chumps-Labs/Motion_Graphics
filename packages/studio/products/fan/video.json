@@ -1,0 +1,50 @@
+{
+  "spec": 1,
+  "title": "Desk fan",
+  "formats": [
+    "16:9"
+  ],
+  "fps": 30,
+  "style": {
+    "look": "warm-material",
+    "transition": "cut",
+    "mix": {
+      "texture": "clean",
+      "camera": "drift"
+    }
+  },
+  "music": {
+    "score": "auto",
+    "bpm": 120
+  },
+  "shots": [
+    {
+      "id": "speed",
+      "type": "custom",
+      "beats": 4,
+      "scene": "speed",
+      "shows": "The knurled selector indexes through three speeds."
+    },
+    {
+      "id": "rotor",
+      "type": "custom",
+      "beats": 6,
+      "scene": "rotor",
+      "shows": "The five petals accelerate behind the nickel grille."
+    },
+    {
+      "id": "silk",
+      "type": "custom",
+      "beats": 7,
+      "scene": "silk",
+      "shows": "The side of the fan and silk lifting into the air."
+    },
+    {
+      "id": "portrait",
+      "type": "custom",
+      "beats": 7,
+      "scene": "portrait",
+      "shows": "The whole fan turns into the light next to the wordmark and category."
+    }
+  ]
+}

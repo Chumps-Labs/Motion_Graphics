@@ -57,6 +57,7 @@ Rules
 4. Write each moment once, as a constant at the top (seconds into the shot), and use that name in both \`sound\` and \`draw\`. Put motion into small functions of time, and give the same functions to the sounds. \`sound\` and \`music\` are called once, before anything is drawn: they get \`len\` and \`f\`, never \`t\`.
 5. Things must exist before they appear: if a thing arrives at 2.4, draw nothing of it before. Things that leave must be gone. Nothing pops in without a move.
 6. Paint your own ground over the whole frame first.
+For a physical product, keep the same geometry across shots. Show one working detail, its visible consequence, then the whole silhouette with a readable name. Use broad diffuse light plus a narrow glint on the bevel. Brand paint changes only the enamel. Keep chrome, paper and glass separate. Anchor a tight contact shadow and a softer cast shadow to the same base. The contact time also drives indicator changes, material response and audio. When listed below, StudioLight and TurnedPart go inside SVG. Use spinUp for continuous motors and dialStep for selectors.
 7. Write the complete file, finished: no "...", no TODO, no left-out parts. 80 to 260 lines. Prefer simple shapes placed exactly over clever code.`;
 
 /** What a file of the film offers the others: whole if it is short, else its exported lines. */

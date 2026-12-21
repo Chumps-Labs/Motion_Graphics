@@ -8,7 +8,7 @@ import { templates } from './props.ts';
 import { craftGuide } from './craft.ts';
 import { looksGuide } from './looks.ts';
 
-export const TOPICS = ['spec', 'looks', 'style', '3d', 'scenes', 'assets', 'props', 'craft', 'checks', 'all'] as const;
+export const TOPICS = ['spec', 'looks', 'style', '3d', 'scenes', 'products', 'assets', 'props', 'craft', 'checks', 'all'] as const;
 export type Topic = (typeof TOPICS)[number];
 
 // ---------------------------------------------------------------- from the schemas
@@ -164,6 +164,8 @@ function overview(): string {
 		'',
 		'## The way to work',
 		'',
+		'For a physical product film, start with `mgs products` and `mgs guide products`. Use `mgs product` in a fresh folder for a matching mechanism or a transparent PNG. It includes finished scenes, so go directly to sheet and check.',
+		'',
 		'1. `mgs init <project> --name <Product>`: a folder with a brief, a brand kit, a placeholder logo and a video that renders.',
 		'2. `mgs brief <project> --text "..."`: what the product is, who it is for, and the facts the video may use. Invent nothing.',
 		'3. The brand: edit `brand.json` and the logo (an SVG is best: a 3D end card raises it), or `mgs brand <project> --from <url>`.',
@@ -232,9 +234,10 @@ export function guide(topic?: Topic): string {
 		case '3d': return chapters('2D or 3D', '3D');
 		case 'assets': return chapters('The asset library');
 		case 'props': return props();
+		case 'products': return readFileSync(new URL('../../../docs/product-films.md', import.meta.url), 'utf8');
 		case 'scenes': return chapters('', 'The rules', 'What `draw` gets', 'The toolkit', 'Colour', 'Every format', 'Recorded sounds', 'Recorded music', 'Look at it');
 		case 'craft': return ['# The craft: what top editors and motion designers do, and why', '', 'Each entry is one decision: when it applies, what top artists do, why, the numbers, and the mistake to avoid. `mgs craft <decision>` gives only the entries for one decision.', '', craftGuide()].join('\n');
 		case 'checks': return ['# What the checks mean', '', 'Errors stop a render (unless `--force`); warnings are advice. Each finding names the shot, the time and a fix.', '', ...CHECKS.map(([r, m]) => `- \`${r}\`: ${m}.`)].join('\n');
-		case 'all': return [overview(), spec(), guide('looks'), guide('style'), guide('3d'), guide('scenes'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
+		case 'all': return [overview(), spec(), guide('looks'), guide('style'), guide('3d'), guide('scenes'), guide('products'), guide('assets'), guide('props'), guide('craft'), guide('checks')].join('\n\n');
 	}
 }

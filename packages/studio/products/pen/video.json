@@ -1,0 +1,11 @@
+{
+ "spec": 1, "title": "The rollerball", "formats":["16:9"], "fps": 30,
+ "style": { "look": "warm-material", "mix":{"medium":"own","texture":"clean","type":"quiet"}, "transition":"cut" },
+ "music":{"bpm":120,"score":"auto","discovery":"offline"},
+ "shots":[
+   {"type":"custom","id":"crown","beats":4,"scene":"crown","shows":"Travel along the pocket clip to the lacquered push button."},
+   {"type":"custom","id":"point","beats":3,"scene":"point","shows":"A click sends the tip out of its steel seat."},
+   {"type":"custom","id":"sign","beats":10,"scene":"sign","shows":"The ball signs the brand name in black ink and touches down for a finishing dot."},
+   {"type":"custom","id":"end","beats":7,"scene":"end","shows":"The point withdraws. The pen settles underneath the signature on paper."}
+ ]
+}

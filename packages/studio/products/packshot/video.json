@@ -1,0 +1,21 @@
+{
+  "spec": 1,
+  "title": "Studio packshot",
+  "formats": ["16:9", "9:16"],
+  "fps": 30,
+  "style": {
+    "look": "warm-material",
+    "transition": "cut",
+    "mix": { "medium": "own", "world": "block", "texture": "clean", "type": "quiet", "pace": "one-take" }
+  },
+  "music": { "bpm": 120, "score": "picture", "palette": "studio", "mood": "calm", "key": "D major" },
+  "shots": [
+    {
+      "id": "portrait",
+      "type": "custom",
+      "beats": 16,
+      "scene": "portrait",
+      "shows": "Light travels across the product. The lens pulls back to a fluted plinth, then settles on the photograph, name and short line."
+    }
+  ]
+}

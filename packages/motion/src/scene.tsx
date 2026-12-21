@@ -13,13 +13,15 @@ import { fit, Kinetic, wide, type Fitted, type KineticProps } from './type.tsx';
 
 export { bezier, clamp, ease, lerp, pop, prog, type Ease } from './time.ts';
 export * from './moves.ts';
+export * from './product.ts';
+export * from './materials.tsx';
 export * from './heard.ts';
 export * from './actor.ts';
 export * from './hand.tsx';
 export * from './gloss.tsx';
 export * from './print.tsx';
 export * from './thread.tsx';
-export { contrast, fit, inks, tap, tint, wide };
+export { contrast, fit, inks, Pic, tap, tint, wide };
 export type { Brand, Frame, LayerLook, Screen };
 
 // ---------------------------------------------------------------- what a scene is

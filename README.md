@@ -16,6 +16,18 @@ Two front doors:
 
 [Watch the December 2026 launch films and style studies](docs/showcase.md), with editable source projects and an index of earlier experiments.
 
+## Product films
+
+[How the fan, washer, perfume and pen were drawn](docs/product-films.md) includes the original contact sheets, shot timings and a local Qwen example. Run `pnpm mgs products` for the catalogue. Use an empty folder for a new project.
+
+```sh
+pnpm mgs product films/vela --kind fan --name VELA --line "THE DESK FAN" --finish ocean --intensity 1.1
+pnpm mgs sheet films/vela -o vela.jpg
+pnpm mgs check films/vela
+```
+
+For a different product, `pnpm mgs product films/radio --image radio.png --name ARCO --line "Pocket radio"` makes a landscape and portrait studio reveal from a transparent PNG.
+
 ## Try it
 
 You need [Node.js 24 or newer](https://nodejs.org), [pnpm](https://pnpm.io) and [FFmpeg](https://ffmpeg.org) on your PATH.

@@ -11,6 +11,7 @@ import type { Finding } from './check.ts';
 import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
 import { hear, soundtrack } from './hear.ts';
 import { fix } from './fix.ts';
+import { makeProduct, productFields, productList } from './products.ts';
 import { guide, TOPICS } from './guide.ts';
 import { makeProp, plan } from './plan.ts';
 import { guidedPlan } from './guided.ts';
@@ -44,7 +45,8 @@ export interface Command<S extends z.ZodObject = z.ZodObject> {
 }
 /** A command. One that edits keeps the project's version before it changes anything, so every edit can be undone. */
 const command = <S extends z.ZodObject>(c: Command<S>) => {
-	if (!c.edits) return c as unknown as Command;
+	// Product generation only creates projects. It rejects occupied folders without touching their history.
+	if (!c.edits || c.name === 'product') return c as unknown as Command;
 	const run = c.run;
 	return { ...c, run: (i, ctx) => {
 		const v = i as { project?: string; dryRun?: boolean; file?: string };
@@ -76,6 +78,20 @@ const failed = (fs: Finding[]) => fs.some((f) => f.level === 'error');
 export const listFindings = (fs: Finding[]) => fs.map((f) => `${f.level === 'error' ? 'ERROR  ' : 'warning'} ${f.format}  ${f.shot ? `${f.shot}${f.at !== undefined ? ` at ${f.at.toFixed(1)} s` : ''}: ` : ''}${f.problem}\n        fix: ${f.fix}`).join('\n');
 
 export const COMMANDS: Command[] = [
+	command({
+		name: 'products', summary: 'list editable product films, supported mechanisms, finishes and default copy',
+		input: z.strictObject({}),
+		run: async () => ({ data: productList, text: productList.map(p => p.kind + '  ' + p.description).join('\n') + '\nFinishes  ' + productList[0].finishes.join(', ') + '\nSee mgs guide products for examples.', code: 0 }),
+	}),
+	command({
+		name: 'product', summary: 'create a polished physical product film in an empty folder, from a family, a transparent PNG or a brief. Run products first', args: ['project'], edits: true, long: true,
+		input: z.strictObject({ project, ...productFields, dryRun }),
+		run: async (i) => {
+			const { project, ...options } = i;
+			const r = await makeProduct(projectDir(project), options);
+			return { data: r, text: [(r.written ? 'Created ' : 'Would create ') + r.dir, JSON.stringify(r.recipe), r.model && 'Directed by ' + r.model, r.written && 'Review with mgs sheet "' + r.dir + '" -o review.jpg'].filter(Boolean).join('\n'), code: 0 };
+		},
+	}),
 	command({
 		name: 'init', summary: 'a starter project: a brief to fill in, a brand kit, a logo and a short video that renders as it is', args: ['project'], edits: true,
 		input: z.strictObject({ project, name: z.string().min(1).max(40).optional().describe('the product\'s name'), dryRun }),

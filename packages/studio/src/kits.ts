@@ -136,7 +136,7 @@ function declared(): Promise<Library> {
 			});
 		};
 		const all: Library = {
-			mgs: ['time', 'moves', 'type', 'scene', 'actor', 'hand', 'gloss', 'print', 'thread', 'heard'].flatMap((m) => read(m)),
+			mgs: ['time', 'moves', 'type', 'scene', 'actor', 'hand', 'gloss', 'print', 'thread', 'heard', 'product', 'materials', 'assets'].flatMap((m) => read(m)),
 			'mgs/3d': ['three', 'craft3d', 'devices3d'].flatMap((m) => read(m)),
 			spec: existsSync(join(out, 'packages/spec/src/timeline.d.ts')) ? read('timeline', 'spec') : statements(readFileSync(join(ROOT, 'packages/spec/src/timeline.ts'), 'utf8')).map((d) => ({ ...d, text: d.text.replace(/export /g, '') })),
 		};
@@ -180,7 +180,8 @@ export const kitsWithExamples = (): MediumId[] => readdirSync(KITS).filter((f) =
 export async function kitCard(ids: MediumId[], o: { examples?: boolean } = {}): Promise<string> {
 	const lib = await declared();
 	const of = (id: MediumId): Medium => MEDIA[id];
-	const names2d = [...ALWAYS, ...ids.flatMap((id) => [...of(id).kit, ...(ALSO[id] ?? [])])];
+	const product = ids.some(id => ['own', 'object', 'gloss', 'craft'].includes(id)) ? ['StudioLight', 'TurnedPart', 'spinUp', 'dialStep', 'Pic'] : [];
+	const names2d = [...ALWAYS, ...product, ...ids.flatMap((id) => [...of(id).kit, ...(ALSO[id] ?? [])])];
 	const names3d = ids.flatMap((id) => [...(of(id).kit3d ?? []), ...(ALSO[id] ?? [])]);
 	const deep = ids.some((id) => of(id).kit3d);
 	return [
