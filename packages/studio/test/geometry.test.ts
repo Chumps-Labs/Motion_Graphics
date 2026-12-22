@@ -4,7 +4,7 @@ import { mkdirSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tempDir } from '@mgs/engine';
 import { Design,readAssembly } from '@mgs/spec';
-import { assemblyFiles,commandNamed,makeGeometry,modelSchema,sampleTimes,verifyGeometry,visibility,unpackDrawing,validateGeometryFile } from '../src/index.ts';
+import { assemblyFiles,commandNamed,makeGeometry,modelSchema,sampleTimes,verifyGeometry,visibility,unpackDrawing,validateGeometryFile,closingHold } from '../src/index.ts';
 import { readTreatment } from '../src/self-direct.ts';
 
 const fixture=()=>readAssembly({
@@ -24,6 +24,13 @@ test('local decoder gets fixed-size vectors, without unsupported tuple constrain
 	const size=schema.properties.parts.items.properties.size;
 	assert.equal(size.maxItems,3);assert.equal(size.minItems,3);
 	assert.equal(size.items.minimum,.01);
+});
+test('closing copy reserves enough time for both lines and the reveal',()=>{
+	const d=fixture().design;
+	const short=closingHold(d);
+	assert.ok(short>=2.3);
+	d.line='A longer line of copy with many words';
+	assert.ok(closingHold(d)>short);
 });
 test('named model dimensions transfer exactly to the renderer in local face coordinates',()=>{
 	const a=fixture();

@@ -6,7 +6,7 @@ import { type Gl } from '@mgs/engine';
 import { Assembly, Design, Edit, Piece, designIssues, readAssembly } from '@mgs/spec';
 import { chat, jsonIn, modelAt } from './plan.ts';
 import { projectFiles, type Treatment } from './self-direct.ts';
-import { inspectGeometry } from './geometry-check.ts';
+import { inspectGeometry,closingHold } from './geometry-check.ts';
 import { render, sheet, checkProject } from './commands.ts';
 
 const json=(x:unknown)=>JSON.stringify(x,null,2)+'\n';
@@ -153,7 +153,9 @@ export async function makeGeometry(dir:string,o:Options){
 			// Let the model see detached parts during its visual revision.
 			return d;
 		});
-		a=await ask('edit',directingGuide,design,Edit,async raw=>readAssembly({version:1,seconds,design,edit:raw}));
+		const hold=closingHold(design);
+		const timing=directingGuide+' For this copy the final shot needs '+hold+' seconds. The last cut should be at or before '+(seconds-hold).toFixed(1)+'s.';
+		a=await ask('edit',timing,design,Edit,async raw=>readAssembly({version:1,seconds,design,edit:raw}));
 	}
 	write(a);
 	const evaluate=async(label:string)=>{
@@ -165,13 +167,14 @@ export async function makeGeometry(dir:string,o:Options){
 		return {audit,images:[orbit,board]};
 	};
 	let result=await evaluate('original');
-	if(model && (model.vision||!result.audit.ok)){
+	if(model && (model.vision||!result.audit.ok||result.audit.warnings.length)){
 		const {errors,warnings,evidence}=result.audit;
+		const travel=result.audit.geometry.travel.filter(m=>m.subtle).slice(0,10);
 		const prompt=[modellingGuide,directingGuide,
-			'Review your own design. The images, if present, are a rest turntable and 12 film frames. Check shape, mounting, identity, clear movement, legibility and staging. Measurements are visible pixel counts in a 480 by 270 depth pass. Overlapping envelopes are advisory. Correct only actual problems. Return replace as an empty array if appropriate. Each replacement is a complete existing part with unchanged id. Include edit only if changing cuts or motion, then return it in full.'].join('\n');
+			'Review your own design. The images, if present, are a rest turntable and 12 film frames. Check shape, mounting, identity, clear movement, legibility and staging. Measurements are visible pixel counts in a 480 by 270 depth pass. Travel reports estimated joint movement in 1080p pixels with camera motion removed. If important movement is subtle, check axis, pivot and distance. Keep a clear reading hold. Overlapping envelopes are advisory. Correct only actual problems. Return replace as an empty array if appropriate. Each replacement is a complete existing part with unchanged id. Include edit only if changing cuts or motion, then return it in full.'].join('\n');
 		const prior=meta.revision;
 		try {
-			const candidate=await ask('revision',prompt,{assembly:a,errors,warnings,evidence},Revision,async raw=>revise(a,raw),model.vision?result.images:[]);
+			const candidate=await ask('revision',prompt,{assembly:a,errors,warnings,evidence,travel},Revision,async raw=>revise(a,raw),model.vision?result.images:[]);
 			if(json(candidate)!==json(a)){
 				write(candidate);
 				const next=await evaluate('revised');

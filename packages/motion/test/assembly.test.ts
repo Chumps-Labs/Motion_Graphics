@@ -4,6 +4,7 @@ import { Vector3, Box3 } from 'three';
 import { Piece,readAssembly, type Assembly } from '@mgs/spec';
 import { auditAssembly, framing, place, progress } from '../src/rig.ts';
 import { surface,buildSurface } from '../src/surfaces.ts';
+import { screenTravel } from '../src/travel.ts';
 
 const fixture=():Assembly=>readAssembly({
 	version:1,seconds:10,
@@ -82,6 +83,16 @@ test('primitives have finite positions and normals, with a planar optical disc',
 		const obj=buildSurface({...p,detail});
 		assert.ok(!new Box3().setFromObject(obj).isEmpty(),detail);
 	}
+});
+test('projected travel distinguishes a long-axis twist from a swing under the same moving camera',()=>{
+	const a=fixture();
+	a.design.parts.pop();a.design.parts[1].size=[1,60,1];
+	const m=a.edit.moves[0];m.to=25;
+	m.joint='tilt-y';
+	const twist=screenTravel(a)[0];
+	m.joint='spin';
+	const swing=screenTravel(a)[0];
+	assert.ok(twist.subtle && !swing.subtle && swing.rmsPixels>twist.rmsPixels*20);
 });
 test('through holes stay clear, solid faces occlude',async()=>{
 	const {Mesh,Raycaster}=await import('three');

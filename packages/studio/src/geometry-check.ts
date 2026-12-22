@@ -2,16 +2,26 @@
 // The public command can be run again after an external agent changes geometry.json.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ffmpeg, inspectRig, withStage, type Gl } from '@mgs/engine';
+import { ffmpeg, inspectRig, measureTravel, withStage, type Gl } from '@mgs/engine';
 import { readAssembly, type Assembly } from '@mgs/spec';
 import { openProject, timelineOf } from './project.ts';
+import { readingTime } from './check.ts';
+
+export const closingHold=(design:Assembly['design'])=>Math.ceil((readingTime(design.brand)+readingTime(design.line)+.32)*10)/10;
 
 export const loadGeometry=(dir:string)=>readAssembly(JSON.parse(readFileSync(join(dir,'geometry.json'),'utf8')));
 /** File-only front end for incremental editing. Never builds or runs scene code. */
 export async function validateGeometryFile(file:string){
-	const a=readAssembly(JSON.parse(readFileSync(file,'utf8')));
+	return assess(readAssembly(JSON.parse(readFileSync(file,'utf8'))));
+}
+async function assess(a:Assembly){
 	const audit=await inspectRig(a);
-	return {ok:!audit.errors.length,...audit,shots:a.edit.shots.length,joints:[...new Set(a.edit.moves.map(m=>m.part+'.'+m.joint))]};
+	const travel=await measureTravel(a);
+	const subtle=new Set(travel.filter(m=>m.subtle).map(m=>m.part));
+	for(const name of subtle)audit.warnings.push(name+' has motion below 6 projected pixels in at least one action. Check its axis and camera.');
+	const hold=closingHold(a.design);
+	if(a.seconds-a.edit.shots.at(-1)!.at<hold-.01)audit.warnings.push('Final copy needs '+hold+'s. Start the last shot no later than '+(a.seconds-hold).toFixed(1)+'s.');
+	return {ok:!audit.errors.length,...audit,travel,shots:a.edit.shots.length,joints:[...new Set(a.edit.moves.map(m=>m.part+'.'+m.joint))]};
 }
 export type Sample={t:number; px:Record<string,number>};
 export function sampleTimes(a:Assembly) {
@@ -51,7 +61,7 @@ export function visibility(a:Assembly, samples:Sample[]){
 }
 export async function inspectGeometry(dir:string, gl:Gl='gpu',orbit?:string){
 	const a=loadGeometry(dir);
-	const geometry=await inspectRig(a);
+	const geometry=await assess(a);
 	const project=await openProject(dir);
 	const tl=await timelineOf(project,'16:9');
 	const samples:Sample[]=[];
@@ -79,6 +89,6 @@ export async function inspectGeometry(dir:string, gl:Gl='gpu',orbit?:string){
 		}
 	});
 	const v=visibility(a,samples);
-	const errors=[...geometry.errors,...v.errors],warnings=[...geometry.warnings,...v.warnings];
+	const errors=[...geometry.errors,...v.errors],warnings=[...new Set([...geometry.warnings,...v.warnings])];
 	return {ok:!errors.length,errors,warnings,geometry,evidence:v.evidence,samples};
 }

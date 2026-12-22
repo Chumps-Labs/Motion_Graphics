@@ -1,6 +1,7 @@
 export * from './env.ts';
 /** Same kinematics as the browser, with no WebGL dependency during validation. */
 export async function inspectRig(a:import('@mgs/spec').Assembly) { return (await import('@mgs/motion/rig')).auditAssembly(a); }
+export async function measureTravel(a:import('@mgs/spec').Assembly) { return (await import('@mgs/motion/travel')).screenTravel(a); }
 export * from './stage.ts';
 export * from './render.ts';
 export * from './clip.ts';

@@ -7,7 +7,8 @@
     ".": "./src/types.ts",
     "./page": "./src/page.tsx",
     "./three": "./src/kit3d.tsx",
-    "./rig": "./src/rig.ts"
+    "./rig": "./src/rig.ts",
+    "./travel": "./src/travel.ts"
   },
   "dependencies": {
     "@mgs/spec": "workspace:*",
