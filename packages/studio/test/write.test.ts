@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import test from 'node:test';
 import { tempDir } from '@mgs/engine';
 import { MEDIA, type MediumId } from '@mgs/spec';
-import { chatWithin, checkProject, codeIn, corrected, directionFor, editsIn, kitCard, kitExample, kitsWithExamples, offKey, shotsIn, typeProblems, whereParts, withImports } from '../src/index.ts';
+import { chatWithin, checkProject, codeIn, corrected, directionFor, editsIn, kitCard, kitExample, kitsWithExamples, offKey, shotsIn, typeProblems, whereParts, withImports, writeScene } from '../src/index.ts';
 
 const DIRECTION = `# A film
 
@@ -141,6 +141,32 @@ test('every medium made of custom scenes has an example, and every example is fr
 		mkdirSync(join(tmp.dir, 'scenes'));
 		for (const id of have) writeFileSync(join(tmp.dir, 'scenes', `${id}.tsx`), kitExample(id)!);
 		assert.deepEqual(await typeProblems(tmp.dir, have.map((id) => `scenes/${id}.tsx`)), []);
+	} finally { await tmp.clean(); }
+});
+
+test('the example films are free of type errors, in the terms their scenes are written in', async () => {
+	const examples = join(import.meta.dirname, '../../../examples');
+	const files = readdirSync(examples).flatMap((film) => { const dir = join(examples, film, 'scenes'); return existsSync(dir) ? readdirSync(dir).filter((f) => /\.tsx?$/.test(f)).map((f) => `${film}/scenes/${f}`) : []; });
+	assert.ok(files.length > 30 && files.some((f) => f.startsWith('six-ways-qwen/')), 'the film a small model wrote is checked here, as it is not in tsconfig.json');
+	assert.deepEqual(await typeProblems(examples, files), []);
+});
+
+test('advice on filming a product goes to scenes of real objects, and to no others', async () => {
+	const tmp = tempDir();
+	const told = async (medium: string) => {
+		writeFileSync(join(tmp.dir, 'video.json'), JSON.stringify({ spec: 1, title: 'T', style: { mix: { medium } }, shots: [{ id: 'a', type: 'custom', beats: 8, scene: 'a', shows: 'x' }] }));
+		return (await writeScene(tmp.dir, 'a', { dryRun: true })).told!;
+	};
+	try {
+		writeFileSync(join(tmp.dir, 'direction.md'), '# T\n\n### 1. `a`, 8 beats (4 s). x\n\n| s | seen | heard |\n|---|---|---|\n| 1 | a line | a scratch |\n');
+		const object = await told('object');
+		assert.match(object, /physical product/);
+		assert.match(object, /function StudioLight|StudioLight\(/);
+		for (const medium of ['ink', 'print', 'thread', 'craft', 'gloss']) {
+			const text = await told(medium);
+			assert.doesNotMatch(text, /physical product|StudioLight|TurnedPart|spinUp|dialStep/, medium);
+			assert.match(text, /`clock\.tick` a clock ticking/, 'the recordings a scene may name are listed');
+		}
 	} finally { await tmp.clean(); }
 });
 

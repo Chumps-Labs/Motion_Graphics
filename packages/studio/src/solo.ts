@@ -27,7 +27,9 @@ export function verifySolo(dir:string) {
 	if(!plans.length || !turns.length) throw new Error('Incomplete model record');
 	const plan = readTreatment(jsonIn(audit('direction-'+plans.at(-1)+'-answer.txt')),meta.seconds);
 	const expected = projectFiles(plan,meta.brief,meta.seconds);
-	const changed = Object.entries(expected).filter(([name,value])=>read(name)!==value).map(([name])=>name);
+	// Films recorded before the sound design was written into video.json are the same films without it.
+	const before = (value:string) => value.replace(/,\n\s*"design": \{\}/,'');
+	const changed = Object.entries(expected).filter(([name,value])=>{const saved=read(name);return saved!==value&&!(name==='video.json'&&saved===before(value));}).map(([name])=>name);
 	if(audit('treatment.json')!==json(plan)) changed.push('authorship/treatment.json');
 	const final = read('scenes/film.tsx');
 	const {matched,drafts,repairs,complete:repairsComplete}=replayScene(dir,final);

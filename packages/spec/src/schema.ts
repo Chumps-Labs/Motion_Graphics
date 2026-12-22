@@ -58,7 +58,7 @@ const style = z.strictObject({
 	look: look.optional(), mix: mix.optional(),
 	colours: z.strictObject({ primary: colour.optional(), accent: colour.optional(), ink: colour.optional(), paper: colour.optional() }).optional().describe('this shot\'s own colours, such as the inks of a printed shot; the rest stay the brand\'s'),
 	palette: z.enum(SOUNDS).optional().describe('what this shot\'s sounds are played in; the default belongs to its medium'),
-	design: SoundDesign.optional().describe('override selected music.design controls on this shot'),
+	design: SoundDesign.optional().describe('override selected music.design controls on this shot, in a film that has music.design'),
 	foley: z.array(Spot).optional().describe('place recorded actions by name or description at seconds into this shot, independent of visual style'),
 }).optional().describe('only for a film that changes style from shot to shot: the look this one shot is made in. Its pictures, its sounds and the checks follow it. Change style for a reason the viewer can see');
 
@@ -175,8 +175,8 @@ export const Video = z.strictObject({
 		seed: z.int().default(1).describe('change it for a different arrangement'),
 		track: z.string().min(1).optional().describe('a recorded track from music/manifest.json, by file name, instead of our own music'),
 		score: z.enum(['beat', 'picture', 'foley', 'auto']).default('beat').describe('beat for a groove, picture for a motion-led score, foley for explicit recordings, auto for physical descriptions and a motion-controlled mix'),
-		discovery: z.enum(['offline', 'archive', 'online']).optional().describe('auto score only. Default archive searches public-domain metadata locally. Online also sends action keywords to Wikimedia Commons. Offline uses installed and cached audio only.'),
-		design: z.union([SoundDesign, z.literal(false)]).optional().describe('automatic material sound design for both scores. Set false to use the original sound design'),
+		discovery: z.enum(['offline', 'archive', 'online']).optional().describe('auto score only: how far `mgs sounds <project> --find` may look for a sound nothing matches. archive (the default) downloads from the public-domain PDSounds archive, online also asks Wikimedia Commons with a keyword, offline looks only on this computer. Rendering and checking never go online'),
+		design: z.union([SoundDesign, z.literal(false)]).default(false).describe('sound design that follows the material of each shot, for beat and picture scores: {} turns it on with its defaults, and new projects start with it. A film that says nothing keeps the sound it was made with'),
 		palette: z.enum(SOUNDS).optional().describe('what the sound is made of, for sounds that come from the picture; the default belongs to the film\'s medium. studio: low strings, a big dark room. hall: the same strings far off, wide and airy. table: no strings, a small dry room close to the ear, for things drawn by hand. stage: a small wooden room, warm, for puppets and paper sets. cloth: no room at all, soft and near, for thread and fabric. glow: a soft synthetic pad, bright and wide, good over a beat. tape: narrow, warm and worn, for print and retro looks'),
 		key: z.string().regex(/^[A-G][#b]? (major|minor)$/, 'like "D minor"').optional().describe('the key of a score written to picture'),
 	}).prefault({}),

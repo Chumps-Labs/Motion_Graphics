@@ -18,7 +18,7 @@ export function init(dir: string, o: { name?: string; dryRun?: boolean } = {}): 
 		'brand.json': `${JSON.stringify({ name, logo: 'logo.svg', colours: { primary: '#2440D8', accent: '#9DB0FF', ink: '#0F1115', paper: '#F6F6F4' }, fonts: { display: 'Instrument Sans', body: 'Inter' } }, null, 2)}\n`,
 		'logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="400" height="400"><rect x="3" y="3" width="34" height="34" rx="9" fill="#2440D8"/><circle cx="20" cy="20" r="8" fill="#F6F6F4"/></svg>\n',
 		'video.json': `${JSON.stringify({
-			spec: 1, title: `${name} launch`, formats: ['16:9', '9:16'], music: { bpm: 120, mood: 'bright' },
+			spec: 1, title: `${name} launch`, formats: ['16:9', '9:16'], music: { bpm: 120, mood: 'bright', design: {} },
 			shots: [
 				{ id: 'hook', type: 'statement', beats: 6, lines: ['The old way', 'is *slow*.'] },
 				{ id: 'promise', type: 'statement', beats: 6, backdrop: 'ink', lines: [`${name} makes it`, '*one step.*'] },

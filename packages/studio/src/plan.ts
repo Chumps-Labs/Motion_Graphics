@@ -52,6 +52,13 @@ export function ask(brief: string, brand: Brand, screens: ScreenMap): string {
 	].join('\n');
 }
 
+/** A new film starts with the sound design that follows its materials, written into its own file so that it keeps that sound. */
+export function withDesign<T>(film: T): T {
+	const f = film as { music?: { design?: unknown } };
+	f.music = { ...f.music, design: f.music?.design || {} };
+	return film;
+}
+
 /** The first JSON object in an answer, without fences or reasoning around it. */
 /** The JSON object in a model's answer, past any thinking and code fences. */
 export function jsonIn(text: string): unknown {
@@ -198,7 +205,7 @@ export async function plan(dir: string, o: PlanOpts = {}): Promise<PlanResult> {
 	if (best.video && !o.dryRun) {
 		const file = join(dir, 'video.json');
 		if (existsSync(file)) copyFileSync(file, (backup = join(dir, 'video.before-plan.json')));
-		writeFileSync(file, `${JSON.stringify(best.raw, null, 2)}\n`);
+		writeFileSync(file, `${JSON.stringify(withDesign(best.raw), null, 2)}\n`);
 		written = file;
 	}
 	return { written, backup, rounds, video: best.video, model, seconds: Math.round((performance.now() - t0) / 100) / 10 };

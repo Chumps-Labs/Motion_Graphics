@@ -19,6 +19,7 @@ export * from './direct.ts';
 export * from './guided.ts';
 export * from './looks.ts';
 export * from './hear.ts';
+export * from './sounds.ts';
 export * from './kits.ts';
 export * from './write.ts';
 export * from './products.ts';

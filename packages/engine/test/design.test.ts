@@ -19,7 +19,7 @@ function example(heard: Heard[], opt: { marks?: MusicMarks; design?: SoundDesign
 	const tmp = tempDir();
 	try {
 		const base = { type: 'custom', beats: 4, scene: 'demo', shows: 'A latch closes.' };
-		const v = video({ style: opt.style, music: { bpm: 120, design: opt.design }, shots: [
+		const v = video({ style: opt.style, music: { bpm: 120, design: opt.design === undefined ? {} : opt.design }, shots: [
 			{ ...base, id: 'first', style: opt.shot }, ...(opt.next ? [{ ...base, id: 'next', style: opt.next }] : []),
 		] });
 		const told = { cues: [], music: opt.marks ?? {}, heard };
@@ -39,6 +39,15 @@ test('sound direction follows a shot; the actual materials inform an unregistere
 	assert.equal(directionFor(tl, { ...music, design: false }, tl.shots[0]), undefined);
 	assert.throws(() => example([], { design: { body: 2.1 } }));
 	assert.throws(() => example([], { shot: { design: { focus: -0.1 } } }));
+});
+
+test('a film that says nothing about sound design keeps the sound it was made with', () => {
+	const { tl, music } = example([tap(0.4), tap(1.2)], { style: { look: 'sketchbook' }, design: false });
+	const silent = video({ music: { bpm: 120 }, shots: [{ id: 'a', type: 'statement', beats: 4, lines: ['Hello'] }] }).music;
+	assert.equal(silent.design, false);
+	assert.equal(directionFor(tl, silent, tl.shots[0]), undefined);
+	assert.deepEqual(scoreToPicture(tl, { ...silent, score: 'picture' }).out.l, scoreToPicture(tl, { ...music, score: 'picture' }).out.l);
+	assert.notDeepEqual(scoreToPicture(tl, { ...silent, score: 'picture', design: {} }).out.l, scoreToPicture(tl, { ...silent, score: 'picture' }).out.l);
 });
 
 test('a custom surface can change its resonance and decay independently of the room and note', () => {

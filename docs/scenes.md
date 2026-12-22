@@ -137,8 +137,11 @@ draw: ({ now, f }) => { const t = held(now); return (
 
 ### How each one sounds
 
-For a real object, first read **Recorded sounds** in `mgs guide scenes`. Use `"music":{"score":"auto"}` to
-describe movement in English. Use `"music":{"score":"foley"}` for precise recording IDs.
+A film of real objects can run on recorded sounds alone: read **Recorded sounds** in `mgs guide scenes`. What follows is for
+films with a beat or a score written to picture.
+
+**`"design": {}` in `music` turns this on.** New projects start with it. A film without it keeps the sound it was made with, so
+opening an old film with a newer engine never changes how it sounds.
 
 **Choose the action you want people to hear.** Let one contact, gesture or musical phrase lead. A background shape can
 move quietly. Give a drawing its actual path, a lock its contact time and a heavy object its size. The engine uses
@@ -166,15 +169,15 @@ On the gate shot, merge this into its `style`. The visual look stays in place.
 }
 ```
 
-Each field is optional. Shot settings override individual film settings. `character: "auto"` restores inference.
+Each field is optional. Shot settings override individual film settings, in a film that has `music.design`. `character: "auto"` restores inference.
 `body` controls weight, `detail` controls texture, `focus` makes music dip for firm contacts and softens rapid repeats,
 and `space` controls the room send. All four accept 0 to 2 and default to 1. A custom surface can set
 `resonanceHz` (65–1200 before object size), `decayMs` (4–160, the time for resonance to fall to about 37%),
 and `textureHz` (300–9000, the centre of the contact texture). The pitched note keeps its key.
 
 Run `pnpm mgs soundtrack examples/six-ways -o mix.wav` for the stereo master and each shot's character and room.
-Use `--json` for the controls, `--original` to compare the earlier treatment, or `"design": false` in `music` to
-keep that treatment. See [the listening guide](research/sound-design.md) for what to check.
+Use `--json` for the controls. `--designed` lets you hear a film with the design on and `--original` with it off, and neither
+changes the project. See [the listening guide](research/sound-design.md) for what to check.
 
 With `"score": "picture"` a film is played on what belongs to its medium (`music.palette` overrides it): `studio` (low strings, a big room), `hall` (far and wide), `glow`
 (a bright pad, good over a beat), `table` (no strings, small and dry), `stage` (a small wooden room), `cloth` (next to no room, the top taken off), `tape` (narrow,
@@ -418,8 +421,9 @@ in numbers; every number is checked, and the result always looks finished.
 ## Recorded sounds
 
 **Automatic product sound.** Set `"music":{"score":"auto","bpm":120}` in video.json. Import `foley` from
-`mgs` and return events in your scene's `cues`. Describe each visible physical action in plain English.
-Reuse the animation times. The engine picks a recording, variation and mix. Skip decorative cuts and text.
+`mgs` and return events in your scene's `cues`, at the animation's own times. Name the recording if one of them is right:
+**`mgs sounds` lists all 35 and says what each really is.** Otherwise describe the physical action in plain English and the
+engine picks the nearest. Then run `mgs sounds <project>`: it says what every action really plays. Skip decorative cuts and text.
 
 ```ts
 cues: () => [
@@ -438,12 +442,13 @@ speed. A directed physical cue sheet takes priority in its shot. Auto adds a low
 has one. Use `foley(0, 'room.quiet', { gain: 0 })` to suppress it.
 
 The matcher uses words and mechanisms. For a new product, describe what physically happens, including the
-material and the type of sound when useful. A missing action can trigger [automatic discovery](research/automatic-foley.md#find-a-missing-sound).
-Auto searches installed recordings first. The default `archive` mode checks the public-domain PDSounds
-catalogue locally, then downloads the selected clip. Set `music.discovery` to `online` to also search
-Wikimedia Commons for CC0 recordings using an action keyword. Use `offline` for installed and cached
-sounds only. Check `searches` in the soundtrack report for licences, cuts and failures. An unmatched
-action stays silent with a warning. A film with no matches stops for review. Auto does not inspect pixels.
+material and the type of sound when useful. It is a word matcher, in English only, so the check warns about two things: an action that
+plays only the nearest recording there is ("car door slams" plays a washing machine door), and one that matches nothing and stays silent.
+A film with no matches at all stops for review. Auto does not inspect pixels.
+
+**Rendering and checking never go online.** `mgs sounds <project> --find` looks for the silent ones, in the public-domain PDSounds
+archive and, with `--sources online`, among CC0 sounds on Wikimedia Commons. What it finds is kept in the project, in `sounds/found`, with its
+licence and source, so the film sounds the same on every computer and next year. [How it looks](research/automatic-foley.md#find-a-missing-sound).
 
 **Exact recordings.** Listen for what actually happens. Use `"music": {"score":"foley","bpm":120}` in video.json
 for recordings alone. This mode ignores automatic swishes, generated tones, `sound()` synthesis and music. It needs recorded
@@ -465,7 +470,7 @@ cues: ({ len }) => [
 ]
 ```
 
-Included field recordings
+Some of the included field recordings (`mgs sounds` lists every one)
 
 | Action | Play it when |
 | --- | --- |

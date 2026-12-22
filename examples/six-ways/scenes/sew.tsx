@@ -1,6 +1,6 @@
 // 2. Thread on cloth. The tight line is sewn down, and a mission patch grows out of it row by row, two needles at work; its bars are sewn on the notes of
 // the tune, and its eyes are buttons.
-import { air, button, clamp, cord, crosses, crossStitch, crossWide, ease, flow, held, lay, lerp, needle, type P2, passes, rand, rub, running, Said, satin, scene, Sewing, type Sewn, stitch, strike, tone } from 'mgs';
+import { air, button, clamp, cord, crosses, crossStitch, crossWide, ease, flow, held, lay, lerp, needle, type P2, passes, rand, rub, Said, satin, scene, Sewing, type Sewn, stitch, strike, tone } from 'mgs';
 import { barX, blink, CORNER, EYE, FIN, FOOT, HIGH, looks, NOTE, singing, TALL, THICK, WHEN, type ThingProps } from './thing.ts';
 
 export const CLOTH = '#1D4236', LIME = '#CBF53A', CREAM = '#FBF3E0', FIELD = '#2F7358', DARK = '#12281F';

@@ -45,7 +45,8 @@ A motor described as starting up or coasting down gets a short ramp if it has a 
 
 ## Find a missing sound
 
-Automatic discovery applies only to `music.score` set to `auto`. There is no API key or per-object manifest to maintain.
+Rendering and checking use only what is in the project and on this computer. Looking for a missing sound is a step of its own, `pnpm mgs sounds <project> --find`, for films with `music.score` set to `auto`. There is no API key or per-object manifest to maintain.
+
 Keep the description short and put the important device or action first. These are ordinary shot cues.
 
 ```json
@@ -66,13 +67,13 @@ Keep the description short and put the important device or action first. These a
 }
 ```
 
-The example is an excerpt from video.json. Keep the project's other keys. Choose one search policy.
+The example is an excerpt from video.json. Keep the project's other keys. `music.discovery` says how far `--find` may look, and `--sources` overrides it for one run.
 
-| music.discovery | What happens after local matching |
+| Sources | Where `mgs sounds --find` looks, after local matching |
 | --- | --- |
-| `archive` (default) | Check the cached take, then download the [PDSounds archive index](https://pdsounds.tuxfamily.org/list.html) and its [licence notice](https://pdsounds.tuxfamily.org/license.txt). Search locally. No cue text is sent. A request for the selected audio reveals its filename to the host. |
+| `archive` (default) | Check what this computer found before, then download the [PDSounds archive index](https://pdsounds.tuxfamily.org/list.html) and its [licence notice](https://pdsounds.tuxfamily.org/license.txt). Search locally. No cue text is sent. A request for the selected audio reveals its filename to the host. |
 | `online` | Also ask Wikimedia Commons for CC0 audio if the archive has no usable match. Only the first retained keyword is sent in the search, so omit brand names and confidential details. |
-| `offline` | Only installed recordings, project sounds and verified cached takes. Set `MGS_SOUND_DISCOVERY=offline` to force this policy even for a project that requests network searches. |
+| `offline` | Only what this computer found before. Set `MGS_SOUND_DISCOVERY=offline` to force this even for a project that asks for more. |
 
 Local matches always win. The archive notice must match the reviewed March 2009 declaration. Commons results need matching
 CC0 licensing fields and an approved audio URL with no declared attribution requirement or restrictions. The matcher skips
@@ -80,16 +81,15 @@ common indicators of music and speech. It checks metadata, not chain of title. K
 recording and its provenance before publication, especially for voices, music or distinctive third-party content.
 [Creative Commons explains the scope of CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
 
-The engine tries up to two candidates per source for up to six distinct misses per pass. It limits download size to
+It tries up to two candidates per source for every missing sound, for at most five minutes. It limits download size to
 16 MB per sound and decodes up to 45 seconds. Short events align to a prominent onset. Longer cues of at least 0.45 seconds
 select a sustained interval with a high geometric mean of short-window energy. Playback then follows the same
 motion, energy, position and distance controls as other product sounds. An unusable or missing match stays in the report.
 If nothing can play, the command returns an error.
 
-`pnpm mgs soundtrack <project> -o mix.wav --json` reports `searches` with the source, author, licence, original
-URL, retrieval time, cut interval, sync point and SHA-256 of the source and edited WAV. Cache entries live under
-`MGS_HOME/cache/mgs/found-sounds`. Copy the matching WAV and JSON pairs when moving a project to an offline machine.
-The engine checks the edited file's digest before reuse. Changing an action or duration can require a new cut.
+Each sound is kept in the project as a WAV and a JSON record in `sounds/found`: its source, author, licence, original URL, retrieval
+time, cut interval, sync point and the SHA-256 of the source and the edited WAV. Move the folder and the film sounds the same there.
+The engine checks the digest before every use. Changing an action's words or duration can require a new cut.
 
 ## Share recordings across products
 

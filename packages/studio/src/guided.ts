@@ -15,7 +15,7 @@ import { builtInLooks, cleanMix, lookMenu, noteLook } from './looks.ts';
 import { direct } from './direct.ts';
 import { guide } from './guide.ts';
 import { storyboard } from './make.ts';
-import { ask, chat, jsonIn, modelAt, problemsWith, repair, type PlanOpts } from './plan.ts';
+import { ask, chat, jsonIn, modelAt, problemsWith, repair, type PlanOpts, withDesign } from './plan.ts';
 import { propsOf } from './project.ts';
 import { propFrom, templates } from './props.ts';
 
@@ -139,7 +139,7 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 	stages.push({ name: 'director', seconds: 0, output: [...directed.changes, ...directed.grounds], notes: [] });
 	keepLog();
 	const file = join(dir, 'video.json');
-	if (!o.dryRun) writeFileSync(file, `${JSON.stringify(video, null, 2)}\n`);
+	if (!o.dryRun) writeFileSync(file, `${JSON.stringify(withDesign(video), null, 2)}\n`);
 
 	// 4. A look: the model sees its storyboard strip and proposes changes.
 	if (o.look !== false && m.vision && !o.dryRun) {
@@ -167,7 +167,7 @@ export async function guidedPlan(dir: string, o: PlanOpts & { look?: boolean; st
 		}
 		const checked = problemsWith(next, brand, screens, propNames(), brief);
 		const kept = checked.video && !checked.problems.length;
-		if (kept) { video = direct(checked.video!, src).video; writeFileSync(file, `${JSON.stringify(video, null, 2)}\n`); }
+		if (kept) { video = direct(checked.video!, src).video; writeFileSync(file, `${JSON.stringify(withDesign(video), null, 2)}\n`); }
 		stages.push({ name: 'look', seconds: Math.round((performance.now() - t0) / 1000), output: look, notes: kept ? applied : [`changes not kept: ${checked.problems.join('; ') || 'none valid'}`] });
 		keepLog();
 	}

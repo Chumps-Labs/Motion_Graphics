@@ -27,12 +27,12 @@ See [How each one sounds](../scenes.md#how-each-one-sounds) for shot and project
 ## Review routine
 
 ```sh
-pnpm mgs soundtrack examples/six-ways --original -o previous.wav
-pnpm mgs soundtrack examples/six-ways -o mix.wav --json
+pnpm mgs soundtrack examples/six-ways -o previous.wav
+pnpm mgs soundtrack examples/six-ways --designed -o mix.wav --json
 pnpm mgs hear examples/six-ways -o levels.png
 ```
 
-Keep the picture, seed and listening level fixed. Switch at the same point in the phrase. The original option selects the earlier sound treatment while keeping the current master stage.
+Keep the picture, seed and listening level fixed. Switch at the same point in the phrase. The example films keep the sound they were made with, so `--designed` lets you hear the new treatment on them. The master stage is the same for both.
 
 1. At 0:03, follow the pencil. Does it stop when the line stops? At 0:15, can you still follow the motif through the switch to cloth?
 2. Listen to the transitions at 0:24, 0:33, 0:45 and 0:54. The press, set, liquid and machine should feel different even without a picture.
@@ -68,7 +68,7 @@ cues: () => [
 
 ## Reference export checks
 
-These are measurements of the updated 16:9 audio paired with the existing showcase pictures. Each picture stream matched its source byte for byte. The largest difference between audio and video stream lengths was 0.67 ms. The Tallyport check used the current 29-second WAV.
+These are measurements, with `music.design` on, of the updated 16:9 audio paired with the existing showcase pictures. Each picture stream matched its source byte for byte. The largest difference between audio and video stream lengths was 0.67 ms. The Tallyport check used the current 29-second WAV.
 
 | Example | Integrated LUFS | True peak dBTP |
 | --- | ---: | ---: |

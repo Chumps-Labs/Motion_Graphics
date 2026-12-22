@@ -142,14 +142,14 @@ export function effect(kind: CueKind, n: number, root: number, rnd: () => number
 /** How a video's sound is encoded. */
 export const AAC = ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 
-export interface MixResult { path: string; lufs: number; peakDb: number; plan: Awaited<ReturnType<typeof prepareSound>> }
+export interface MixResult { path: string; lufs: number; peakDb: number; plan: ReturnType<typeof prepareSound> }
 
 /** Leave extra headroom for a sparse recording of a mechanical action. */
 export const aimFor = (music: Video['music'], track?: unknown) => music.score === 'foley' || music.score === 'auto' ? -20 : music.score === 'picture' && !track ? -16 : -14;
 
 /** Music and effects for one timeline. Measure the WAV and AAC output, cache by content. */
 export async function mix(tl: Timeline, music: Video['music'], sounds: SoundFile[] = [], track?: Track): Promise<MixResult> {
-	const prepared = await prepareSound(tl, music, sounds, !!(track || music.track));
+	const prepared = prepareSound(tl, music, sounds, !!(track || music.track));
 	const { cues, events } = prepared;
 	const code = ['dsp', 'music', 'mix', 'recordings', 'track', 'picture', 'voices', 'space', 'design', 'foley', 'production', 'actions', 'performance'].map((f) => readFileSync(join(import.meta.dirname, `${f}.ts`)));
 	code.push(...sourceBytes(events));

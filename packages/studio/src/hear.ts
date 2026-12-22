@@ -16,10 +16,10 @@ const TINT: Record<(typeof LANES)[number], Rgb> = { strike: [225, 230, 240], air
 export interface Hearing { out: string; lufs: number; /** loud against quiet, LU */ range: number; /** 0 no steady beat, towards 1 a machine's */ beat: number; shots: { id: string; from: number; to: number; level: number; sounds: string }[]; notes: string[] }
 
 /** Audition the same master used by render, without encoding the picture. */
-export async function soundtrack(path: string, o: { format?: Format; out: string; original?: boolean }) {
+export async function soundtrack(path: string, o: { format?: Format; out: string; original?: boolean; designed?: boolean }) {
 	const p = await openProject(path);
 	const tl = await timelineOf(p, o.format ?? p.video.formats[0]);
-	const music = o.original ? { ...p.video.music, design: false as const } : p.video.music;
+	const music = o.original ? { ...p.video.music, design: false as const } : o.designed ? { ...p.video.music, design: p.video.music.design || {} } : p.video.music;
 	const master = await mix(tl, music, p.sounds, p.track);
 	mkdirSync(dirname(o.out), { recursive: true });
 	copyFileSync(master.path, o.out);
@@ -28,13 +28,13 @@ export async function soundtrack(path: string, o: { format?: Format; out: string
 		id: s.id, from: s.start, to: s.end, room: dry ? null : paletteOf(tl, music, s),
 		design: dry ? false as const : directionFor(tl, music, s) ?? false as const,
 	}));
-	const { events, unmatched, searches } = master.plan;
+	const { events, unmatched, near, searches } = master.plan;
 	const recordings = events.map(({ cue, key, take, own, treatment }) => ({
 		treatment, motion: cue.recording?.motion,
 		action: key, at: cue.t, duration: cue.recording?.duration, file: take?.file ?? own?.path, source: take ? 'library' : own?.receipt ? 'discovery' : own?.collection ? 'collection' : 'project', collection: own?.collection,
 		syncMs: take ? take.sync * 1000 / SR : own?.syncMs, gain: cue.gain, distance: cue.recording?.distance ?? 0,
 	}));
-	return { out: o.out, lufs: master.lufs, peakDb: master.peakDb, score: music.score, shots, recordings, unmatched, searches, missingSounds: p.missingSounds };
+	return { out: o.out, lufs: master.lufs, peakDb: master.peakDb, score: music.score, shots, recordings, unmatched, near, searches, missingSounds: p.missingSounds };
 }
 
 export async function hear(path: string, o: { format?: Format; out: string; gl?: Gl }): Promise<Hearing> {

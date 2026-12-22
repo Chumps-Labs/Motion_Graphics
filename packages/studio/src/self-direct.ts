@@ -46,7 +46,7 @@ export function projectFiles(plan: Treatment, brief: string, seconds: number) {
 	const { name, primary, accent, ink, paper, medium, title, score, key, mood, summary } = plan;
 	const brand = parseWith(Brand,{ name, colours:{primary,accent,ink,paper}, logo:'logo.svg' });
 	const video = { spec:1, title, formats:['16:9'], fps:30, style:{ mix:{ medium }, transition:'cut' },
-		music:{ bpm:120, key, mood, score, discovery:'offline' },
+		music:{ bpm:120, key, mood, score, discovery:'offline', design:{} },
 		shots:[{ id:'film', type:'custom', scene:'film', beats:seconds*2, shows:summary }] };
 	parseWith(Video, video);
 	const line = (s:string) => s.replace(/[\r\n|]/g, ' ');

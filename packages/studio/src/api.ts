@@ -10,6 +10,7 @@ import { captureUrl } from './capture-url.ts';
 import type { Finding } from './check.ts';
 import { checkProject, inspect, render, schemas, sheet, still } from './commands.ts';
 import { hear, soundtrack } from './hear.ts';
+import { recordings, sounds } from './sounds.ts';
 import { fix } from './fix.ts';
 import { blindReview } from './solo-review.ts';
 import { solo, verifySolo } from './solo.ts';
@@ -112,12 +113,12 @@ export const COMMANDS: Command[] = [
 		run: async () => ({ data: productList, text: productList.map(p => p.kind + '  ' + p.description).join('\n') + '\nFinishes  ' + productList[0].finishes.join(', ') + '\nSee mgs guide products for examples.', code: 0 }),
 	}),
 	command({
-		name: 'product', summary: 'create a polished physical product film in an empty folder, from a family, a transparent PNG or a brief. Run products first', args: ['project'], edits: true, long: true,
+		name: 'product', summary: 'a ready-made film of a fan, washer, perfume, pen or product photo in an empty folder: the same shots for every film of its kind, with your name, line, colour and energy', args: ['project'], edits: true, long: true,
 		input: z.strictObject({ project, ...productFields, dryRun }),
 		run: async (i) => {
 			const { project, ...options } = i;
 			const r = await makeProduct(projectDir(project), options);
-			return { data: r, text: [(r.written ? 'Created ' : 'Would create ') + r.dir, JSON.stringify(r.recipe), r.model && 'Directed by ' + r.model, r.written && 'Review with mgs sheet "' + r.dir + '" -o review.jpg'].filter(Boolean).join('\n'), code: 0 };
+			return { data: r, text: [(r.written ? 'Created ' : 'Would create ') + r.dir, JSON.stringify(r.recipe), r.model && 'Directed by ' + r.model, r.written && `Every ${r.recipe.kind} film has these shots, cameras and timing. For one of its own, start with mgs init.`, r.written && 'Review with mgs sheet "' + r.dir + '" -o review.jpg'].filter(Boolean).join('\n'), code: 0 };
 		},
 	}),
 	command({
@@ -261,7 +262,8 @@ export const COMMANDS: Command[] = [
 		name: 'soundtrack', summary: 'export a 48 kHz stereo WAV and inspect the sound direction of each shot', args: ['project'], long: true,
 		input: z.strictObject({
 			project, format, out: z.string().regex(/\.wav$/i).describe('where to write the 24-bit master WAV'),
-			original: z.boolean().optional().describe('audition the original sound design without editing the project'),
+			original: z.boolean().optional().describe('hear it without music.design, without editing the project'),
+			designed: z.boolean().optional().describe('hear it with music.design on, without editing the project'),
 		}),
 		run: async i => {
 			const r = await soundtrack(projectDir(i.project), { ...i, out: resolve(i.out) });
@@ -270,8 +272,28 @@ export const COMMANDS: Command[] = [
 				...r.shots.map(s => `  ${s.from.toFixed(2)}-${s.to.toFixed(2)} s  ${s.id}  ${s.room === null ? 'recorded sound' : (s.design ? s.design.character : 'original') + ' / ' + s.room}`),
 				...r.recordings.map(e => `  ${e.at.toFixed(3)} s  ${e.action}  ${e.file}`),
 				...r.searches.map(s => s.receipt ? `  ${s.result}  ${s.receipt.title}  ${s.receipt.licence}  ${s.receipt.page}` : `  ${s.description}  ${s.reason}`),
+				...r.near.map(e => `  ${e.at.toFixed(3)} s  "${e.description}" plays ${e.plays}: the nearest there is`),
 				...r.unmatched.map(e => `  ${e.at.toFixed(3)} s  No match for "${e.description}", left silent`),
 				...r.missingSounds.map(file => `Missing recording: ${file}`),
+			].join('\n'), code: 0 };
+		},
+	}),
+	command({
+		name: 'sounds', summary: 'what each recorded action of a film really plays; --find looks for the missing ones and keeps them in the project. Without a project: every recording there is', args: ['project'], edits: true, long: true,
+		input: z.strictObject({
+			project: project.optional().describe('the project; leave it out to list every recording'), dryRun,
+			find: z.boolean().optional().describe('look online for the sounds nothing matches, public domain and CC0 only, and keep them in sounds/found with their licence. The only step that goes online'),
+			sources: z.enum(['archive', 'online', 'offline']).optional().describe('how far to look: the PDSounds archive, also Wikimedia Commons, or only what this computer found before. The default is the film\'s music.discovery, else archive'),
+		}),
+		run: async (i, ctx) => {
+			if (!i.project) { const all = recordings(); return { data: { recordings: all }, text: [...all.map((r) => `${r.action.padEnd(18)} ${r.is}`), '', 'Use one by name: foley(at, \'clock.tick\'). In a film with "score": "auto", plain English works too: mgs sounds <project> says what it plays.'].join('\n'), code: 0 }; }
+			const r = await sounds(projectDir(i.project), { find: i.find, sources: i.sources, dryRun: i.dryRun, onLine: ctx.progress });
+			const says = { right: 'plays', nearest: 'NEAREST', found: 'found', silent: 'SILENT' };
+			return { data: r, text: [
+				...r.heard.map((h) => `${h.at.toFixed(2).padStart(7)} s  ${says[h.how].padEnd(8)} "${h.description}"${h.action ? `  ${h.action}` : ''}${h.note ? `, really ${h.note}` : ''}`),
+				...(r.heard.length ? [] : ['This film plays no recorded actions.']),
+				...r.found.filter((f) => f.result === 'missing').map((f) => `not found: "${f.description}" (${f.reason})`),
+				...(!i.find && r.heard.some((h) => h.how === 'silent') ? ['', 'mgs sounds <project> --find looks for the silent ones.'] : []),
 			].join('\n'), code: 0 };
 		},
 	}),

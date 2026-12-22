@@ -331,7 +331,11 @@ export async function check(p: Project, formats: Format[] = p.video.formats, gl:
 		const tl = await timelineOf(p, f);
 		const sound: Finding[] = [];
 		try {
-			const plan = await prepareSound(tl, p.video.music, p.sounds);
+			const plan = prepareSound(tl, p.video.music, p.sounds);
+			for (const n of plan.near) sound.push({
+				level: 'warning', rule: 'recording', format: f, at: n.at, problem: `"${n.description}" plays ${n.plays}: the nearest recording there is, not the thing itself`,
+				fix: `listen to it (mgs soundtrack). If it passes, name it "${n.action}"; if not, add your own recording to sounds/, or leave it silent`,
+			});
 			for (const u of plan.unmatched) sound.push({
 				level: 'warning', rule: 'recording', format: f, at: u.at, problem: `No match for "${u.description}", left silent`,
 				fix: plan.searches.find(s => s.description === u.description)?.reason ?? 'Describe the physical action or load a licensed collection.',

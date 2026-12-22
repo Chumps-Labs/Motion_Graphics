@@ -8,7 +8,7 @@ import { tempDir } from '../src/env.ts';
 import { filter, peakOf, silence, SR, writeWav } from '../src/sound/dsp.ts';
 import { ACTIONS, dub, spot } from '../src/sound/production.ts';
 import { collection } from '../src/sound/collection.ts';
-import { resolveAction } from '../src/sound/actions.ts';
+import { recordings, resolveAction, standIn } from '../src/sound/actions.ts';
 import { mix } from '../src/sound/mix.ts';
 
 function film(events: Spot[], heard: Heard[] = []) {
@@ -50,6 +50,22 @@ test('physical action wins over brand or material, decorative changes and unknow
 	for (const text of ['noiseless dial turn', 'a drop of serum spreads across a glass slide', 'lens darkens',
 		'camera rotates around the bottle', 'logo moves down', 'a glowing ribbon of light', 'flux.cap', 'silicone tray flexes'])
 		assert.equal(resolveAction(text, ACTIONS, []), undefined, text);
+});
+
+test('a sound that is only the nearest there is says what it really is, and a hopeless one stays silent', () => {
+	assert.deepEqual(recordings().map(r => r.action).sort(), [...ACTIONS].sort(), 'every recording says what it is');
+	// Asked for by name, or for the very thing that was recorded.
+	const right = ['clock.tick', 'small clock hand ticks', 'desk fan spins up', 'coffee pours into a cup', 'dial clicks into a notch', 'pages turn', 'keyboard typing', 'book lands on the table'];
+	for (const text of right) assert.equal(standIn(text, resolveAction(text, ACTIONS, [])!), undefined, text);
+	// Something else plays: close enough at times, but never without saying so.
+	for (const [text, is] of Object.entries({ 'car door slams': 'a washing machine door closing', 'camera shutter clicks': 'a small switch', 'basketball hits the floor': 'a paperback dropped on a floor', 'rocket engine starts': 'an electric hand mixer running' }))
+		assert.equal(standIn(text, resolveAction(text, ACTIONS, [])!), is, text);
+	for (const text of ['live stream starts', 'fans cheer as the match starts', 'a new type of shoe', 'laptop lid closes', 'rain hits the window', 'burst of confetti'])
+		assert.equal(resolveAction(text, ACTIONS, []), undefined, text);
+	const { tl, music } = film([event('car door slams'), event('washer.door', 0.8), event('small clock hand ticks', 1.2)]);
+	assert.deepEqual(spot(tl, music, []).near, [{ at: 0.2, description: 'car door slams', action: 'washer.door', plays: 'a washing machine door closing' }]);
+	// A project's own recording is what it asked for.
+	assert.deepEqual(spot(tl, music, [{ action: 'washer.door', path: 'own.wav' }]).near, []);
 });
 
 test('unknowns are listed, muted controls stay silent, contact counters are independent', () => {

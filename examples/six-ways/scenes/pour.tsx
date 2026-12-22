@@ -1,8 +1,8 @@
 // 5. Fuel. The pink that came down over everything turns out to be silk, and there is a beat. The Thing is a balloon now; its six bars are tanks, and they
 // fill on the tune. Then they are full, and the pressure goes on rising until somebody turns out the light.
 import { air, Balls, clamp, CutOut, ease, Flare, flow, gather, glow, handheld, hit, Leak, lerp, prog, rand, Rush, scene, Silk, Smear, Split, strike, tone, wide, type Ball } from 'mgs';
-import { Environment, Lightformer, memo, roundedRect, THREE, Three, View } from 'mgs/3d';
-import { barX, blink, CORNER, EYE, FIN, FOOT, HIGH, looks, NOTE, TALL, THICK, WHEN, type Look, type ThingProps } from './thing.ts';
+import { Environment, Lightformer, memo, THREE, Three, View } from 'mgs/3d';
+import { barX, blink, EYE, FIN, FOOT, HIGH, looks, NOTE, THICK, WHEN, type Look, type ThingProps } from './thing.ts';
 
 export const HOT = ['#E0107C', '#FF4FA8', '#FF7A3C', '#A30B66'];
 export const FUEL = '#D22400';

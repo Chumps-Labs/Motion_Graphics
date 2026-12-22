@@ -16,27 +16,6 @@ Two front doors:
 
 [Watch the December 2026 launch films and style studies](docs/showcase.md), with editable source projects and an index of earlier experiments.
 
-## Original product ads from a brief
-
-[Use one model to direct, code, review and render an unfamiliar product](docs/solo.md). Independent mode starts in a fresh project and records the replies and visual reviews for inspection.
-
-```sh
-pnpm mgs solo films/first --seconds 12 --about "Make a 12-second commercial for a fictional instant camera. Show its moving parts in action."
-pnpm mgs solo-verify films/first
-```
-
-## Product films
-
-[How the fan, washer, perfume and pen were drawn](docs/product-films.md) includes the original contact sheets, shot timings and a local Qwen example. Run `pnpm mgs products` for the catalogue. Use an empty folder for a new project.
-
-```sh
-pnpm mgs product films/vela --kind fan --name VELA --line "THE DESK FAN" --finish ocean --intensity 1.1
-pnpm mgs sheet films/vela -o vela.jpg
-pnpm mgs check films/vela
-```
-
-For a different product, `pnpm mgs product films/radio --image radio.png --name ARCO --line "Pocket radio"` makes a landscape and portrait studio reveal from a transparent PNG.
-
 ## Try it
 
 You need [Node.js 24 or newer](https://nodejs.org), [pnpm](https://pnpm.io) and [FFmpeg](https://ffmpeg.org) on your PATH.
@@ -63,17 +42,24 @@ the shot types. Tallyport is a fictional product.
 [`docs/scenes.md`](docs/scenes.md) is the guide.
 
 **Sound design** follows the material in each shot. [Shape the sound of a new style](docs/scenes.md#how-each-one-sounds)
-or listen to the same project with `soundtrack --original`. [Research and listening notes](docs/research/sound-design.md)
+or listen to an older project with it using `soundtrack --designed`. [Research and listening notes](docs/research/sound-design.md)
 explain the choices and how to check a mix.
 
 **Physical product ads** can use [automatic sound](docs/scenes.md#recorded-sounds). Set `music.score` to `auto`
 and describe the action at the instant it happens, e.g. `foley(0.4, 'small dial clicks into a notch')`.
-The engine selects field recordings and follows changes in speed, emphasis and distance. Missing sounds
-trigger a public-domain archive search. Set `music.discovery` to `online` for additional CC0 searches
-on Commons or `offline` to prevent network requests for sound discovery. Use `foley` as the
-score for exact recording IDs. [How it works and how to add a collection](docs/research/automatic-foley.md).
+The engine selects field recordings and follows changes in speed, emphasis and distance. `mgs sounds <project>` says what each
+action really plays, and with `--find` it looks for the missing ones and keeps them in the project. Rendering
+never goes online. Use `foley` as the score for exact recording IDs. [How it works and how to add a collection](docs/research/automatic-foley.md).
 
 ![Frames from the example video](docs/assets/m1-tallyport.jpg)
+
+## Two experiments
+
+[Finished product films](docs/product-films.md) of a fan, a washer, a perfume and a pen, to study or to rename: `pnpm mgs product films/vela --kind fan --name VELA`.
+Every film of one kind has the same shots and timing.
+
+[One model, alone](docs/solo.md), writes a single 10 to 15 second scene from a brief: `pnpm mgs solo films/first --seconds 12 --about "..."`. It keeps every
+reply for inspection. Its first local trial did not reach a usable film.
 
 ## The web app
 

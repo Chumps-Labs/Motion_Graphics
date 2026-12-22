@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { z } from 'zod';
@@ -25,6 +26,19 @@ test('the command line reads flags of the right kind from each schema', () => {
 	assert.deepEqual(kinds.workers, ['number', false]);
 	assert.deepEqual(kinds.draft, ['boolean', false]);
 	assert.deepEqual(fieldsOf(COMMANDS.find((c) => c.name === 'export')!).find((f) => f.name === 'preset')!.choices!.slice(0, 2), ['youtube', 'x']);
+});
+
+test('a new film writes its sound design down, and the recordings can be listed without a project', async () => {
+	const dir = mkdtempSync(join(tmpdir(), 'mgs-new-'));
+	try {
+		init(dir, { name: 'Halo' });
+		assert.deepEqual(JSON.parse(readFileSync(join(dir, 'video.json'), 'utf8')).music.design, {});
+		const list = COMMANDS.find((c) => c.name === 'sounds')!;
+		assert.match((await list.run(list.input.parse({}), {})).text, /clock\.tick +a clock ticking/);
+		// This film has no recorded actions, so there is nothing to look for and nothing goes online.
+		const { data } = await list.run(list.input.parse({ project: dir, find: true }), {});
+		assert.deepEqual(data, { score: 'beat', heard: [], found: [] });
+	} finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('init never overwrites, and the brand report says when emphasis would get lost', () => {

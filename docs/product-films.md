@@ -4,6 +4,12 @@ The four original films used Chumps Motion's custom scenes. Each shot is a funct
 
 For a new mechanism with no supplied scene or product photograph, [let a model design and code an original film](solo.md) with `pnpm mgs solo`. The following examples use the separate family-based workflow.
 
+## When to use these
+
+Every film of one kind has the same shots, cameras and timing. Only the name, line, colour and energy change, so two fan films look like the same
+film twice. Use them for a quick study, or as examples of how light, contact and timing are built. A film that should be its own starts with
+`pnpm mgs init` and the way of working in `pnpm mgs guide`.
+
 ## Give an agent a small job
 
 Run `pnpm mgs products` from the repository root. Pick a matching mechanism, or use a transparent photo. Start in a new or empty directory. The generator already writes the brand, brief, timeline and scenes. Go straight to reviewing the result.

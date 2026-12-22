@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { Spot, type Cue, type Timeline, type Video } from '@mgs/spec';
 import { ffmpeg } from '../env.ts';
 import { add, filterStereo, readWav, silence, SR, type Stereo } from './dsp.ts';
-import { direct, physicalCues, resolveAction, speedCurve, support, type Treatment } from './actions.ts';
+import { direct, physicalCues, resolveAction, speedCurve, standIn, support, type Treatment } from './actions.ts';
 import { perform, valueAt } from './performance.ts';
 import type { SoundFile } from './recordings.ts';
 
@@ -16,6 +16,15 @@ const { takes } = JSON.parse(manifest.toString()) as { takes: Take[] };
 const field = readFileSync(join(dir, 'field.json'));
 takes.push(...(JSON.parse(field.toString()) as { takes: Take[] }).takes);
 export const ACTIONS = [...new Set(takes.map(t => t.action))];
+
+/** A film of recorded actions in which nothing matches: a render stops, and a report can still say what is missing. */
+export class NothingToPlay extends Error {
+	unmatched: { at: number; description: string }[];
+	constructor(unmatched: { at: number; description: string }[]) {
+		super('No matching recorded actions. Describe the physical movement in foley(at, description). ' + unmatched.map(u => u.description).join(', '));
+		this.unmatched = unmatched;
+	}
+}
 
 interface Placement {
 	cue: Cue;
@@ -35,6 +44,8 @@ export function spot(tl: Timeline, music: Video['music'], sounds: SoundFile[], t
 	const cues: Cue[] = [];
 	const next = new Map<string, number>();
 	const unmatched: { at: number; description: string }[] = [];
+	/** played by the nearest recording there is, which is of something else */
+	const near: { at: number; description: string; action: string; plays: string }[] = [];
 	const input = prepared?.input ?? (auto ? physicalCues(tl) : tl.cues);
 	const addLayer = (cue: Cue, key: string, level: number, role: Treatment['role'], duration?: number, motion?: number[]) => {
 		const own = sounds.find(s => s.action === key);
@@ -72,6 +83,8 @@ export function spot(tl: Timeline, music: Video['music'], sounds: SoundFile[], t
 			if (music.score !== 'foley') cues.push(cue);
 			continue;
 		}
+		const plays = auto && r && !own.length ? standIn(r.action, key) : undefined;
+		if (plays && cue.gain > 0) near.push({ at: cue.t, description: r!.action, action: key, plays });
 		const n = r?.take ?? (next.get(key) ?? 0) % count;
 		if (n >= count) throw new Error(`${key}: take ${n} is unavailable. Number takes from 0 to ${count - 1}.`);
 		next.set(key, n + 1);
@@ -84,12 +97,12 @@ export function spot(tl: Timeline, music: Video['music'], sounds: SoundFile[], t
 		}
 	}
 	if (music.score === 'foley' && !events.length) throw new Error('This Foley score has no recordings. Add foley(at, action) in cues or put recorded actions in shot.style.foley.');
-	if (auto && !events.length) throw new Error('No matching recorded actions. Describe the physical movement in foley(at, description). ' + unmatched.map(u => u.description).join(', '));
+	if (auto && !events.length) throw new NothingToPlay(unmatched);
 	if (auto && !events.some(e => e.key === 'room.quiet') && events.some(e => e.cue.gain > 0 && (!e.cue.recording?.motion || e.cue.recording.motion.some(v => v > 0)))) {
 		addLayer({ t: 0, kind: 'click', gain: 1, pan: 0 }, 'room.quiet', 0.49, 'bed', tl.frames / tl.fps);
 		events.sort((a, b) => a.cue.t - b.cue.t);
 	}
-	return { cues, events, unmatched };
+	return { cues, events, unmatched, near };
 }
 
 export function sourceBytes(events: Placement[]) {

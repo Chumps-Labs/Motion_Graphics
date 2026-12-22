@@ -8,7 +8,7 @@ import { ffmpeg, PALETTES, rubbed, STRUCK, withStage, type Gl } from '@mgs/engin
 import { LOOKS, MEDIA, parseWith, SpecError, Video, type Heard, type MediumId, type Timeline } from '@mgs/spec';
 import { check } from './check.ts';
 import { kitCard, typeProblems, withImports } from './kits.ts';
-import { chat, chatWithin, jsonIn, modelAt, type PlanOpts } from './plan.ts';
+import { chat, chatWithin, jsonIn, modelAt, withDesign, type PlanOpts } from './plan.ts';
 import { openProject, timelineOf } from './project.ts';
 
 export interface WriteOpts extends PlanOpts {
@@ -59,8 +59,16 @@ Rules
 4. Write each moment once, as a constant at the top (seconds into the shot), and use that name in both \`sound\` and \`draw\`. Put motion into small functions of time, and give the same functions to the sounds. \`sound\` and \`music\` are called once, before anything is drawn: they get \`len\` and \`f\`, never \`t\`.
 5. Things must exist before they appear: if a thing arrives at 2.4, draw nothing of it before. Things that leave must be gone. Nothing pops in without a move.
 6. Paint your own ground over the whole frame first.
-For a physical product, keep the same geometry across shots. Show one working detail, its visible consequence, then the whole silhouette with a readable name. Use broad diffuse light plus a narrow glint on the bevel. Brand paint changes only the enamel. Keep chrome, paper and glass separate. Anchor a tight contact shadow and a softer cast shadow to the same base. The contact time also drives indicator changes, material response and audio. When listed below, StudioLight and TurnedPart go inside SVG. Use spinUp for continuous motors and dialStep for selectors.
 7. Write the complete file, finished: no "...", no TODO, no left-out parts. 80 to 260 lines. Prefer simple shapes placed exactly over clever code.`;
+
+/** Only for a scene made of real objects: how an object keeps its shape, its light and its contact. Which shots, which order and which angles is the film's own. */
+const OBJECT_RULES = `
+
+If the thing on screen is a physical product
+- Keep the same geometry in every view of it, and the same light: broad and diffuse, with one narrow glint on an edge.
+- Its shadows, a tight one where it touches and a softer one it casts, start from the same base.
+- The moment of contact also drives what it changes: a lamp, a digit, the sound.
+- StudioLight and TurnedPart go inside an SVG. spinUp is for motors, dialStep for selectors.`;
 
 /** What a file of the film offers the others: whole if it is short, else its exported lines. */
 function offered(dir: string, skip: string): string {
@@ -230,7 +238,7 @@ export async function writeScene(dir: string, id: string, o: WriteOpts = {}): Pr
 	const kits = o.kits ?? [mediumOf(dir, id)];
 	if (o.independent && (o.notes || existsSync(join(dir,'workshop.md')) || (existsSync(join(dir,'scenes')) && readdirSync(join(dir,'scenes')).length)))
 		throw new Error('Independent writing requires an empty scene directory and no manual notes.');
-	const system = `${RULES}\n\n${await kitCard(kits, { examples: !o.independent })}`;
+	const system = `${RULES}${kits.includes('object') ? OBJECT_RULES : ''}\n\n${await kitCard(kits, { examples: !o.independent })}`;
 	const files = offered(dir, `${scene}.tsx`);
 	const ask = [
 		'# The film', '', directed.film, '',
@@ -394,7 +402,7 @@ export async function outline(dir: string, o: PlanOpts & { onLine?: (line: strin
 		o.onLine?.(`outline: ${problems.length ? problems.slice(0, 3).join('; ') : 'done'}`);
 		if (!problems.length) {
 			const file = join(dir, 'video.json');
-			if (!o.dryRun) writeFileSync(file, `${JSON.stringify(raw, null, 2)}\n`);
+			if (!o.dryRun) writeFileSync(file, `${JSON.stringify(withDesign(raw), null, 2)}\n`);
 			return { written: o.dryRun ? null : file, problems, rounds: n, model: m.model, seconds: Math.round((performance.now() - t0) / 1000) };
 		}
 		messages.push({ role: 'assistant', content: answer }, { role: 'user', content: `That has these problems:\n${problems.map((p) => `- ${p}`).join('\n')}\n\nAnswer with the whole corrected video.json, and nothing else.` });

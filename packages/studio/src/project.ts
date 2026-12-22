@@ -2,7 +2,7 @@
 // sounds/manifest.json for recordings.
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
-import { buildScenes, bundle, CACHE, collection, fileHash, prepareClip, sha, whereInScene, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
+import { buildScenes, bundle, CACHE, collection, fileHash, foundSounds, prepareClip, sha, whereInScene, withStage, type Assets, type SoundFile, type Track } from '@mgs/engine';
 import { Brand, checkReferences, Prop, type LibraryAsset, clipFrames, compile, parseWith, Screens, Sounds, SpecError, Tracks, Video, type ClipInfo, type Format, type SceneCode, type ScreenMap, type Timeline, type Told } from '@mgs/spec';
 import { captureScreens } from './capture.ts';
 import { libraryOf } from './assets.ts';
@@ -67,6 +67,7 @@ export async function openProject(path: string, o: { /** only these shots, as if
 	if (video.music.score === 'auto') {
 		const overrides = new Set(sounds.map(s => s.action));
 		for (const sound of collection()) if (!overrides.has(sound.action)) sounds.push(sound);
+		sounds.push(...foundSounds(dir));
 	}
 	const missingSounds = listed.filter((s) => !existsSync(s.path)).map((s) => s.file);
 	let track: Track | undefined;

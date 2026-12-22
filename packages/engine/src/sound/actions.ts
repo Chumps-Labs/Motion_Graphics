@@ -8,23 +8,78 @@ const roots = (text: string) => new Set(text.toLowerCase().match(/[a-z]+/g)?.fla
 	return [w, root, root.replace(/(.)\1$/, '$1'), root + 'e', w.replace(/(ss|ch|sh|x)es$/, '$1')];
 }) ?? []);
 
+const LIQUID = 'water coffee tea milk juice wine beer soda oil drink liquid syrup sauce perfume serum paint';
+
+/** What each bundled recording really is, the words that make it the right one, and the words that rule it out.
+ * A description that matches without any of `when` gets the nearest recording there is, and is told so. */
+const TRUE_OF: Record<string, { is: string; when: string; not?: string }> = {
+	'clock.tick': { is: 'a clock ticking', when: 'clock watch timepiece metronome' },
+	'washer.ratchet': { is: 'the heavy selector of an old washing machine', when: 'washer washing ratchet' },
+	'washer.door': { is: 'a washing machine door closing', when: 'washer washing' },
+	'washer.start': { is: 'the start switch of a washing machine', when: 'washer washing' },
+	'washer.spin': { is: 'a washing machine drum turning', when: 'washer washing laundry' },
+	'washer.detent': { is: 'a dial clicking into its notch', when: 'dial selector knob detent notch' },
+	'washer.turn': { is: 'a hand turning a dial', when: 'dial selector knob' },
+	'room.quiet': { is: 'a small quiet room', when: 'room ambience ambiance roomtone' },
+	'keyboard.key': { is: 'a computer key', when: 'keyboard key keypress keystroke' },
+	'bottle.pour': { is: 'water poured from a bottle', when: LIQUID + ' bottle' },
+	'grain.pour': { is: 'grain poured out', when: 'beans bean rice seed sand grains grain particle pellet cereal' },
+	'pump.spray': { is: 'one press of a pump spray', when: 'spray spritz mist sprayer atomizer' },
+	'aerosol.hiss': { is: 'a deodorant can spraying', when: 'aerosol deodorant spray' },
+	'air.jet': { is: 'a burst from a can of compressed air', when: 'air gas pneumatic pressure steam' },
+	'cap.pop': { is: 'a lip balm lid popping off', when: 'cap stopper cork jar tube bottle' },
+	'switch.click': { is: 'a small switch', when: 'button switch toggle mouse' },
+	'switch.snap': { is: 'a larger switch snapping over', when: 'switch toggle rocker' },
+	'spring.click': { is: 'a retractable pen clicking', when: 'pen ballpoint plunger' },
+	'clasp.latch': { is: 'a seatbelt buckle closing', when: 'buckle clasp belt clip seatbelt' },
+	'metal.tap': { is: 'a thin metal object put down', when: 'metal metallic steel brass chrome aluminum aluminium copper titanium' },
+	'glass.clink': { is: 'a glass struck lightly', when: 'glass crystal' },
+	'wood.knock': { is: 'a wooden drawer knocking shut', when: 'wood wooden timber bamboo oak' },
+	'wood.snap': { is: 'two halves of a wooden doll closing', when: 'wood wooden' },
+	'surface.land': { is: 'a paperback dropped on a floor', when: 'book table desk surface floor shelf counter ground', not: 'ball basketball football glass metal' },
+	'surface.tap': { is: 'a pen tip touching paper', when: 'pen tip paper nib' },
+	'motor.rotate': { is: 'an electric hand mixer running', when: 'motor mixer beater' },
+	'rotor.whir': { is: 'a table fan', when: 'fan blade rotor ventilator' },
+	'air.flow': { is: 'air drawn through a cooker hood', when: 'air airflow breeze draft fan' },
+	'mill.grind': { is: 'a coffee grinder', when: 'grind grinder mill burr coffee pepper' },
+	'ink.write': { is: 'an ink pen writing', when: 'pen ink nib ballpoint write writing handwriting signature' },
+	'felt.draw': { is: 'a felt pen writing', when: 'felt marker' },
+	'graphite.scratch': { is: 'a pencil scratching on paper', when: 'pencil graphite' },
+	'fabric.rustle': { is: 'laundry being hung up', when: 'fabric cloth ribbon silk textile linen cotton wool fleece laundry curtain sleeve flag' },
+	'paper.turn': { is: 'a page turning', when: 'page paper book sheet', not: 'web website app screen browser' },
+	'foil.crinkle': { is: 'a food wrapper crumpling', when: 'foil wrapper wrap crinkle' },
+};
+/** Every bundled recording by the name `foley()` takes, and what it really is. */
+export const recordings = () => Object.entries(TRUE_OF).map(([action, { is }]) => ({ action, is }));
+
+/** What plays, when it is only the nearest thing to what was asked for. Exact names and a project's own recordings are never that. */
+export function standIn(text: string, action: string): string | undefined {
+	const known = TRUE_OF[action];
+	if (!known || text === action) return undefined;
+	const words = roots(text);
+	const has = (list?: string) => !!list?.split(' ').some(s => words.has(s));
+	return has(known.when) && !has(known.not) ? undefined : known.is;
+}
+
 function family(text: string) {
 	const words = roots(text);
 	const has = (list: string) => list.split(' ').some(s => words.has(s));
+	// Things with a sound of their own that nothing here comes near. Silence and a warning beat a wrong sound.
+	if (has('cheer crowd applause applaud audience rain hail thunder')) return undefined;
 	const dial = has('dial selector knob bezel crown ratchet detent notch');
 	const move = has('turn rotate sweep twist travel roll slide spin move wind tighten');
 	const contact = has('click clicker tick clack snap tap press push depress engage retract extend release pop lock unlock latch catch seat close switch toggle flick button');
 	const hard = has('metal metallic steel brass chrome aluminum aluminium copper titanium');
 	if (has('room ambience ambiance roomtone') && !contact && !has('motor whir grind')) return 'room.quiet';
 	if (has('dial crown wheel') && has('wind tick tighten')) return 'washer.detent';
-	if (has('keyboard type keypress keystroke')) return 'keyboard.key';
+	if (has('keyboard keypress keystroke') || /\b(typing|typed|types (on|in|out))\b/i.test(text)) return 'keyboard.key';
 	if (has('clock timepiece metronome watch second') && has('tick tock')) return 'clock.tick';
 	if (dial) {
 		if (has('ratchet') || (has('heavy') && (move || contact))) return has('tiny small light plastic') ? 'washer.detent' : 'washer.ratchet';
 		if (contact || has('detent notch stop')) return 'washer.detent';
 		if (move) return 'washer.turn';
 	}
-	if (has('cap lid stopper cork cover') && (contact || has('lift remove open uncap pull off fit out extract unscrew'))) return 'cap.pop';
+	if (has('cap lid stopper cork cover') && !has('laptop notebook computer piano suitcase car') && (contact || has('lift remove open uncap pull off fit out extract unscrew'))) return 'cap.pop';
 	if (has('door hatch') && has('shut close slam latch')) return 'washer.door';
 	if (has('buckle clasp clip latch dock plug connector carabiner') && (contact || has('insert attach connect fasten'))) return 'clasp.latch';
 	if (has('pen ballpoint spring plunger clicker nib') && contact && !has('paper land touch')) return 'spring.click';
@@ -32,12 +87,12 @@ function family(text: string) {
 		if (has('washer washing') && has('start power')) return 'washer.start';
 		return has('heavy toggle rocker') ? 'switch.snap' : 'switch.click';
 	}
-	if (has('spray spritz mist atomize atomise squirt sprayer puff burst aerosol')) {
+	if (has('spray spritz mist atomize atomise squirt sprayer aerosol') || (has('puff burst') && has('air gas powder ' + LIQUID))) {
 		if (has('compress gas air pneumatic')) return 'air.jet';
 		return has('aerosol continuous sustained hiss') ? 'aerosol.hiss' : 'pump.spray';
 	}
 	if (has('hiss steam pneumatic decompress jet') || (has('air gas pressure') && has('release escape vent deflate'))) return 'air.jet';
-	if (has('pour trickle glug stream')) return has('beans bean rice seed sand grains grain particle pellet cereal') ? 'grain.pour' : 'bottle.pour';
+	if (has('pour trickle glug') || (has('stream') && has(LIQUID))) return has('beans bean rice seed sand grains grain particle pellet cereal') ? 'grain.pour' : 'bottle.pour';
 	if (has('write writing scribble scrawl sketch sign trace draw stroke scratch glide drag ink letter underline') && !has('tap land touch')) {
 		if (has('pencil graphite chalk')) return 'graphite.scratch';
 		if (has('felt marker brush')) return 'felt.draw';
@@ -49,8 +104,8 @@ function family(text: string) {
 	if (has('grind crush') || (has('grinder mill burr') && has('run start spin turn whir'))) return 'mill.grind';
 	if (has('airflow breeze whoosh wind blow draft') && !has('motor rotor spin blade')) return 'air.flow';
 	if (has('whir whirr hum buzz vibration vibrate rev') ||
-		(has('motor rotor ventilator compressor engine washer drum blade turbine impeller spindle propeller fan') && has('spin rotate run turn accelerate coast start stop spool power ramp slow')) ||
-		(has('fan turbine machine impeller') && has('on start run slow speed stop'))) {
+		(has('motor rotor ventilator compressor engine washer drum blade turbine impeller spindle propeller') && has('spin rotate run turn accelerate coast start stop spool power ramp slow')) ||
+		(has('turbine machine impeller') && has('on start run slow speed stop')) || (/\bfan\b/i.test(text) && has('spin rotate run turn on accelerate coast start stop spool power ramp slow speed')) || (has('fan') && has('spin rotate'))) {
 		if (has('washer washing drum laundry tumble')) return 'washer.spin';
 		return has('rotor fan blade ventilator impeller propeller turbine') ? 'rotor.whir' : 'motor.rotate';
 	}

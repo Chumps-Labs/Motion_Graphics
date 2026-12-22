@@ -104,6 +104,10 @@ test('a full answer and a later patch reconstruct the source, subsequent manual 
 		put('scenes/film.tsx','export default 7;\n');
 		assert.equal(verifySolo(tmp.dir).matchedRound,3);
 		assert.ok(verifySolo(tmp.dir).ok);
+		const video=projectFiles(plan,brief,12)['video.json'];
+		assert.match(video,/"design": \{\}/);
+		put('video.json',video.replace(/,\n\s*"design": \{\}/,''));
+		assert.ok(verifySolo(tmp.dir).ok,'a film recorded before the setting was written down still matches its record');
 		put('scenes/film.tsx','export default 3;\n');
 		assert.ok(!verifySolo(tmp.dir).ok);
 		put('video.json','{}');

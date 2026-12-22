@@ -3,6 +3,32 @@
 Newest first. Phases are defined in [`../KICKOFF.md`](../KICKOFF.md); reports for the owner are in
 [`reports/`](reports/).
 
+## 2026-12-22 — a review of the three days before, and what it changed
+
+The owner asked for a hard look at 20 and 21 December's work, for a project that has to last. Five things worked that day and would not have lasted. All are fixed, with tests.
+
+- **A render depends on the project's files alone.** Films on recorded sounds looked for missing ones online during a render, six at a time, so the same film could sound
+  different the second time. Now `mgs sounds <project> --find` looks, and what it finds is kept in `sounds/found` with its licence.
+- **A sound that is only the nearest says so.** "Live stream starts" poured water. Each recording now says what it really is, the check names every stand-in, and
+  descriptions that nothing suits stay silent. Scene writers get the list of recordings to choose from.
+- **A film keeps the sound it was made with.** The sound design of 20 December was on for every film ever made. It is now `"design": {}` in the film's own file, and new
+  films start with it. The approved launch film is the approved one again (0.99999 the same, and 3 ms earlier: the limiter's delay was a fault).
+- **The type check runs again.** 48 errors had come in with the example films and `pnpm check` stopped there. The scenes are held to the terms they are written in, wherever
+  the film's folder is, and every push runs the types and the fast tests ([check.yml](../.github/workflows/check.yml)).
+- **Templates are a shortcut, not the way in.** The guide began with ready-made product films, and one paragraph on filming products was told to every scene in every style.
+  Both now apply only where they belong.
+- **Also:** two jobs at once could crash each other over a temp folder.
+
+## 2026-12-20 and 21 — recorded sounds, product films, one model alone
+
+- **Sound design by material** (`packages/engine/src/sound/design.ts`, `foley.ts`): a contact has a body, a texture and a release that belong to what it is made of, and the
+  music makes room for it. [How it works](research/sound-design.md).
+- **Recorded actions** (`production.ts`, `actions.ts`): 35 kinds of field recording, public domain or CC0, played by name or by description, following the speed of what
+  moves. Two scores use them alone: `foley` and `auto`. [How it works](research/automatic-foley.md).
+- **Product films** (`mgs product`): a fan, a washer, a perfume, a pen and a photo on a plinth, each a finished film to rename or to learn from ([product-films.md](product-films.md)).
+- **One model, alone** (`mgs solo`): it plans, writes, checks and renders one short scene, and keeps every reply ([solo.md](solo.md)). The first local trial, an instant camera,
+  did not reach a usable film.
+
 ## 2026-12-19 — one film, six styles, made twice
 
 - **The owner's request:** a launch film that "shifts across all these styles", the five proof films' and the dark steel of the film before, 60 to 90 s, with sound

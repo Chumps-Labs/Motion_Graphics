@@ -8,7 +8,7 @@
     "transition": "cut",
     "mix": { "medium": "own", "world": "block", "texture": "clean", "type": "quiet", "pace": "one-take" }
   },
-  "music": { "bpm": 120, "score": "picture", "palette": "studio", "mood": "calm", "key": "D major" },
+  "music": { "bpm": 120, "score": "picture", "palette": "studio", "mood": "calm", "key": "D major", "design": {} },
   "shots": [
     {
       "id": "portrait",

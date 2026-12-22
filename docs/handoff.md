@@ -1,6 +1,6 @@
 # Handoff: M5 (the web app) built up to its exit test, M5.5 (taste) under way
 
-Updated 2026-12-19. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
+Updated 2026-12-22. Read this, then [`progress.md`](progress.md) (top entry) and [`plan.md`](plan.md). The plan wins on design;
 `KICKOFF.md` wins on scope and ground rules.
 
 ## Status
@@ -30,6 +30,10 @@ Updated 2026-12-19. Read this, then [`progress.md`](progress.md) (top entry) and
 - **M5.5, taste, under way since 2026-12-15** (the plan's "M5.5" section; [`progress.md`](progress.md) has each step). The harness must make films that look made by
   top artists, whatever the model. So far: a codex of the craft, a library of looks, seven media with kits and a method for any other style, a score written to the
   picture, and films that change style from shot to shot. The owner called the launch film of 2026-12-19 and the five style films after it perfect.
+- **Added 20 to 22 December:** sound that follows each material (`music.design`), recorded sounds (`foley()`, `mgs sounds`), ready-made product films (`mgs product`) and one
+  model alone (`mgs solo`). The last two are experiments: don't start a film from them unless the job is exactly theirs.
+- **Three rules those days taught:** a render reads the project's files and nothing else; a new default never changes a finished film, it goes into new films' own files; and
+  what the engine guesses, it says.
 - **M6 is on hold** until the owner is satisfied with M5.5.
 - **The end goal, in the owner's words:** "our engine or project should be able to make any of the styles, and that too very well". A film that worked is one example,
   never the house style.
@@ -51,7 +55,7 @@ Updated 2026-12-19. Read this, then [`progress.md`](progress.md) (top entry) and
 
 `mgs guide` explains them all (`mgs --help` lists them). In short: `init`, `brief`, `brand`, `capture`, `plan`, `inspect`,
 `check`, `fix`, `storyboard`, `preview`, `still`, `sheet`, `render`, `export`, `schema`, `screenshot`, `projects`, `new`,
-`history`, `restore`, `save`, `library`, `use`, `assets`, `props`, `prop`, `make`, `look`, `looks`, `craft`, `hear`, `outline`, `write`, plus `mcp`,
+`history`, `restore`, `save`, `library`, `use`, `assets`, `props`, `prop`, `make`, `look`, `looks`, `craft`, `hear`, `soundtrack`, `sounds`, `outline`, `write`, `products`, `product`, `solo`, plus `mcp`,
 `serve` and `web`. Projects: `examples/tallyport` (shot types), `examples/tallyport-film`, `examples/lastgood` and `examples/even` (custom scenes,
 both formats).
 

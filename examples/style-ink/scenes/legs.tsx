@@ -17,7 +17,6 @@ const SAY: (Writing & { out: number; y?: number })[] = [
 const inPhase = (t: number) => t * 2.75;
 const inX = (t: number) => 20 + inPhase(Math.min(t, DOWN - 0.1)) * 0.24 * H; // one stride a step, or the feet slide
 const SET = inX(DOWN) + 0.62 * H; // where the thing is put down
-const chase = (t: number) => Math.max(0, t - GO);
 /** The thing's steps after it goes: two tries, then a run. */
 const runPhase = (t: number) => { const c = Math.min(t, STOP) - GO; return c <= 0 ? 0 : c < 0.9 ? c * 2.2 : 1.98 + (c - 0.9) * 5.4; };
 const PACE = [90, 206];

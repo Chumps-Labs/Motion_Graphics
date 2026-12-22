@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { createRequire } from 'node:module';
 import { dirname, isAbsolute, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CACHE, sha, tempDir } from '@mgs/engine';
+import { CACHE, recordings, sha, tempDir } from '@mgs/engine';
 import { MEDIA, type Medium, type MediumId } from '@mgs/spec';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url)).replace(/\\/g, '/');
@@ -29,7 +29,8 @@ export async function typeProblems(dir: string, files: string[]): Promise<string
 	const tmp = tempDir();
 	try {
 		writeFileSync(join(tmp.dir, 'files.d.ts'), ['svg', 'png', 'jpg'].map((x) => `declare module '*.${x}' { const url: string; export default url; }`).join('\n'));
-		writeFileSync(join(tmp.dir, 'tsconfig.json'), JSON.stringify({ compilerOptions: { ...OPTIONS, noEmit: true }, files: ['files.d.ts', ...files.map((f) => join(dir, f).replace(/\\/g, '/'))] }));
+		// Imports are found as the engine's bundler finds them, whatever folder the film is in: './draw' is as good as './draw.tsx'.
+		writeFileSync(join(tmp.dir, 'tsconfig.json'), JSON.stringify({ compilerOptions: { ...OPTIONS, module: 'esnext', moduleResolution: 'bundler', noEmit: true }, files: ['files.d.ts', ...files.map((f) => join(dir, f).replace(/\\/g, '/'))] }));
 		const out = await tsc(join(tmp.dir, 'tsconfig.json'));
 		const found: string[] = [];
 		for (const block of out.split(/\r?\n(?=\S)/)) {
@@ -180,7 +181,7 @@ export const kitsWithExamples = (): MediumId[] => readdirSync(KITS).filter((f) =
 export async function kitCard(ids: MediumId[], o: { examples?: boolean } = {}): Promise<string> {
 	const lib = await declared();
 	const of = (id: MediumId): Medium => MEDIA[id];
-	const product = ids.some(id => ['own', 'object', 'gloss', 'craft'].includes(id)) ? ['StudioLight', 'TurnedPart', 'spinUp', 'dialStep', 'Pic'] : [];
+	const product = ids.some(id => id === 'own' || id === 'object') ? ['StudioLight', 'TurnedPart', 'spinUp', 'dialStep', 'Pic'] : [];
 	const names2d = [...ALWAYS, ...product, ...ids.flatMap((id) => [...of(id).kit, ...(ALSO[id] ?? [])])];
 	const names3d = ids.flatMap((id) => [...(of(id).kit3d ?? []), ...(ALSO[id] ?? [])]);
 	const deep = ids.some((id) => of(id).kit3d);
@@ -188,7 +189,7 @@ export async function kitCard(ids: MediumId[], o: { examples?: boolean } = {}): 
 		...ids.flatMap((id) => [`# ${of(id).name} (${id})`, '', `${of(id).about}.`, `- Believable when: ${of(id).tells}.`, `- Fake when: ${of(id).breaks}.`, `- What is drawn or moved by hand changes ${of(id).hand} times a second${of(id).hand < 30 ? ': give it held(now)' : ''}.`, `- Heard in: ${of(id).heard}.`, '']),
 		'# What you can import from \'mgs\'', '', block(pick(lib.mgs, names2d)), '',
 		...(deep ? ['# What you can import from \'mgs/3d\'', '', IN_3D, '', block(pick(lib['mgs/3d'], names3d)), ''] : []),
-		'# Sound, from \'mgs\' too', '', 'A scene returns its sounds from `sound`. Give them the functions you draw with. Recorded physical actions go in cues: () => [foley(at, action)].', '', block([...pick(lib.mgs, SOUND), ...pick(lib.spec, ['Matter', 'Rub', 'MusicMarks'])]), '',
+		'# Sound, from \'mgs\' too', '', 'A scene returns its sounds from `sound`. Give them the functions you draw with. Recorded physical actions go in cues: () => [foley(at, name)], with one of these names and no other. If none of them is the sound you need, leave it out or make it with `sound`.', '', recordings().map((r) => `\`${r.action}\` ${r.is}`).join('; ') + '.', '', block([...pick(lib.mgs, SOUND), ...pick(lib.spec, ['Matter', 'Rub', 'MusicMarks'])]), '',
 		...(o.examples === false ? [] : ids.flatMap((id) => { const x = kitExample(id); return x ? [`# A finished example in ${of(id).name.toLowerCase()}, on another subject. Learn how it is built; don't copy what it shows`, '', '```tsx', x.trim(), '```', ''] : []; })),
 	].join('\n');
 }

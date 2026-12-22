@@ -8,7 +8,7 @@ import { brandIn, video } from './helpers.ts';
 import { SR } from '../src/sound/dsp.ts';
 import { archiveEntries, commonsEntries, digest, download, queryFor, rank, type Read } from '../src/sound/catalogue.ts';
 import { audition, decode } from '../src/sound/audition.ts';
-import { prepareSound } from '../src/sound/discovery.ts';
+import { findSounds, foundSounds, prepareSound } from '../src/sound/discovery.ts';
 
 const url = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Typewriter_ding.wav';
 function page(overrides: Record<string, string> = {}, src = url) {
@@ -65,40 +65,65 @@ test('transient selection isolates the loud event, continuous selection avoids q
 	assert.throws(() => audition(new Float32Array(SR), 1), /Inaudible/);
 });
 
-test('search only on misses, deduplicate an action, replay cached audio offline and detect corruption', async () => {
+/** Commons answers every search with one sound of that name; the archive is down. */
+const wav = readFileSync(join(import.meta.dirname, '../assets/foley/metal-tap-1.wav'));
+function web() {
+	const calls: string[] = [];
+	const read: Read = async link => {
+		calls.push(link);
+		if (link.startsWith('https://upload.wikimedia.org/')) return wav;
+		if (!link.includes('commons.wikimedia.org/w/api.php')) return Buffer.from('unverified');
+		const word = new URL(link).searchParams.get('gsrsearch')!.split('intitle:')[1];
+		return Buffer.from(JSON.stringify({ query: { pages: [{ ...page({}, `https://upload.wikimedia.org/wikipedia/commons/a/ab/${word}.wav`), title: `File:${word} ${WANTED.find(w => w.startsWith(word))?.split(' ')[1] ?? ''}.wav` }] } }));
+	};
+	return { calls, read };
+}
+const WANTED = ['typewriter ding', 'zebra whinny', 'gate squeal', 'cricket chirp', 'marimba plunk', 'harpoon twang', 'accordion wheeze', 'didgeridoo drone'];
+
+test('a render never goes online, and a project sounds the same every time, before and after its sounds are found', async () => {
+	const tmp = tempDir();
+	const { fetch } = globalThis;
+	globalThis.fetch = () => { throw new Error('went online'); };
+	try {
+		const { tl, music } = make(tmp.dir, [{ at: 0.05, action: 'clock.tick' }, ...WANTED.map((action, i) => ({ at: 0.2 + i * 0.2, action }))]);
+		const before = prepareSound(tl, music, []);
+		assert.equal(before.unmatched.length, 8);
+		assert.ok(before.searches.every(s => s.result === 'missing' && /mgs sounds/.test(s.reason!)));
+		// Asked to look, it finds all of them at once, however many there are, and keeps them in the project.
+		const { calls, read } = web();
+		const cache = join(tmp.dir, 'cache');
+		const found = await findSounds([tl], [], tmp.dir, { sources: 'online', read, cache });
+		assert.deepEqual(found.map(f => f.result), WANTED.map(() => 'downloaded'));
+		assert.equal(found[0].receipt?.originalSHA256, digest(wav));
+		const sounds = foundSounds(tmp.dir);
+		assert.ok(sounds.length === 8 && sounds.every(s => s.path.includes(join('sounds', 'found'))));
+		const [one, two] = [prepareSound(tl, music, sounds), prepareSound(tl, music, sounds)];
+		assert.equal(one.unmatched.length, 0);
+		assert.equal(one.events.filter(e => e.own?.receipt).length, 8);
+		assert.deepEqual(one.events, two.events);
+		// Nothing is asked for twice: not by this project, and not by the next one on this computer.
+		calls.length = 0;
+		assert.ok((await findSounds([tl], sounds, tmp.dir, { sources: 'online', read, cache })).every(f => f.result === 'kept'));
+		assert.ok((await findSounds([tl], [], join(tmp.dir, 'other'), { sources: 'offline', read, cache })).every(f => f.result === 'copied'));
+		assert.equal(calls.length, 0);
+	} finally { globalThis.fetch = fetch; await tmp.clean(); }
+});
+
+test('the same sound is looked for once, a damaged one is missing again, and the archive alone is asked unless told more', async () => {
 	const tmp = tempDir();
 	try {
-		const calls: string[] = [];
-		const wav = readFileSync(join(import.meta.dirname, '../assets/foley/metal-tap-1.wav'));
-		const read: Read = async link => {
-			calls.push(link);
-			if (link.includes('commons.wikimedia.org/w/api.php')) return Buffer.from(JSON.stringify({ query: { pages: [page()] } }));
-			if (link === url) return wav;
-			return Buffer.from('unverified');
-		};
-		const settings = { dir: tmp.dir, read };
-		const tick = { at: 0.05, action: 'clock.tick' };
-		const original = make(tmp.dir, [tick]);
-		await prepareSound(original.tl, original.music, [], false, settings);
-		assert.equal(calls.length, 0);
-		const { tl, music } = make(tmp.dir, [tick, cue, { ...cue, at: 1.2 }]);
-		const first = await prepareSound(tl, music, [], false, settings);
-		assert.equal(first.searches[0].result, 'download');
-		assert.equal(first.searches[0].receipt?.originalSHA256, digest(wav));
-		assert.equal(calls.filter(link => link === url).length, 1);
-		const downloaded = first.events.filter(e => e.own?.receipt);
-		assert.equal(downloaded.length, 2);
-		assert.equal(downloaded[0].file, downloaded[1].file);
+		const { tl, music } = make(tmp.dir, [cue, { ...cue, at: 1.2 }]);
+		const { calls, read } = web();
+		const cache = join(tmp.dir, 'cache');
+		assert.equal((await findSounds([tl], [], tmp.dir, { read, cache }))[0].result, 'missing');
+		assert.ok(calls.length && calls.every(c => c.startsWith('https://pdsounds.tuxfamily.org/')));
 		calls.length = 0;
-		const offline = await prepareSound(tl, { ...music, discovery: 'offline' }, [], false, settings);
-		assert.equal(offline.searches[0].result, 'cache');
-		writeFileSync(downloaded[0].file, 'corrupt');
-		const broken = await prepareSound(tl, { ...music, discovery: 'offline' }, [], false, settings);
-		assert.equal(broken.unmatched.length, 2);
-		assert.equal(calls.length, 0);
-		const archive = await prepareSound(tl, { ...music, discovery: 'archive' }, [], false, settings);
-		assert.equal(archive.unmatched.length, 2);
-		assert.ok(calls.every(c => c.startsWith('https://pdsounds.tuxfamily.org/')));
+		assert.equal((await findSounds([tl, tl], [], tmp.dir, { sources: 'online', read, cache })).length, 1);
+		assert.equal(calls.filter(link => link.startsWith('https://upload.')).length, 1);
+		const [sound] = foundSounds(tmp.dir);
+		assert.equal(prepareSound(tl, music, [sound]).events.filter(e => e.own?.receipt).length, 2);
+		writeFileSync(sound.path, 'corrupt');
+		assert.deepEqual(foundSounds(tmp.dir), []);
 	} finally { await tmp.clean(); }
 });
 
@@ -106,8 +131,8 @@ test('a failed search never substitutes music or an unrelated sample', async () 
 	const tmp = tempDir();
 	try {
 		const { tl, music } = make(tmp.dir);
-		await assert.rejects(prepareSound(tl, music, [], false, {
-			dir: tmp.dir, read: async () => { throw new Error('Source unavailable'); },
-		}), /No matching recorded actions/);
+		const read: Read = async () => { throw new Error('Source unavailable'); };
+		assert.deepEqual(await findSounds([tl], [], tmp.dir, { sources: 'online', read, cache: join(tmp.dir, 'cache') }), [{ description: 'typewriter ding', result: 'missing', reason: 'Source unavailable' }]);
+		assert.throws(() => prepareSound(tl, music, foundSounds(tmp.dir)), /No matching recorded actions/);
 	} finally { await tmp.clean(); }
 });

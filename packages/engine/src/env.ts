@@ -56,7 +56,8 @@ export function tempDir(): { dir: string; clean: () => Promise<void> } {
 	for (const d of readdirSync(TMP).filter((x) => x.startsWith('mgs-'))) {
 		const at = join(TMP, d);
 		const age = Date.now() - (statSync(at, { throwIfNoEntry: false })?.mtimeMs ?? Date.now());
-		const owner = Number(existsSync(join(at, OWNER)) ? readFileSync(join(at, OWNER), 'utf8') : NaN);
+		let owner = NaN;
+		try { owner = Number(readFileSync(join(at, OWNER), 'utf8')); } catch { /* not marked yet, or its own job is removing it this moment */ }
 		if (age > 3 * 36e5 || (owner > 0 && owner !== process.pid && !running(owner))) removed(at);
 	}
 	const dir = mkdtempSync(join(TMP, 'mgs-'));
