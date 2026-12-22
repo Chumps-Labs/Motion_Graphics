@@ -58,6 +58,8 @@ never goes online. Use `foley` as the score for exact recording IDs. [How it wor
 [Finished product films](docs/product-films.md) of a fan, a washer, a perfume and a pen, to study or to rename: `pnpm mgs product films/vela --kind fan --name VELA`.
 Every film of one kind has the same shots and timing.
 
+[Mechanical product ads](docs/geometry.md) use a model's own assembly, joint tracks and shot list. Run `pnpm mgs geometry films/study --about "Your brief"` for a 12-second film. `mgs geometry-guide` gives external agents the same vocabulary. No product template is selected.
+
 [One model, alone](docs/solo.md), writes a single 10 to 15 second scene from a brief: `pnpm mgs solo films/first --seconds 12 --about "..."`. It keeps every
 reply for inspection. Its first local trial did not reach a usable film.
 

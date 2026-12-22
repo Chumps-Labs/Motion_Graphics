@@ -109,7 +109,7 @@ function mirror(box: HTMLDivElement, scene: THREE.Scene, camera: THREE.Camera, f
  * set from `t` like everything else in a scene. It's transparent: put a backdrop under it and type over it, as DOM. Only with a lens or other
  * effects in it (`Macro`, `EffectComposer`) it is not, and hides what is under it. Never put one `<Three>` inside another.
  */
-export function Three({ f, t, children, exposure = 1, style }: { f: Size; t: number; children: ReactNode; exposure?: number; style?: CSSProperties }) {
+export function Three({ f, t, children, exposure = 1, style, probe }: { f: Size; t: number; children: ReactNode; exposure?: number; style?: CSSProperties; probe?: (gl:THREE.WebGLRenderer,scene:THREE.Scene,camera:THREE.Camera)=>unknown }) {
 	const box = useRef<HTMLDivElement>(null);
 	const slot = useRef<Slot | null>(null);
 	useLayoutEffect(() => {
@@ -133,6 +133,7 @@ export function Three({ f, t, children, exposure = 1, style }: { f: Size; t: num
 			advance(clock, true);
 			const st = store.getState();
 			mirror(box.current!, st.scene, st.camera, f);
+			if(probe && document.body.hasAttribute('data-mgs-probe')) box.current!.dataset.probe=JSON.stringify(probe(st.gl,st.scene,st.camera));
 		};
 		if (s.ready) paint();
 		else track(s.started.then(paint));

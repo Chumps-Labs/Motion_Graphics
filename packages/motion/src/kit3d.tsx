@@ -6,6 +6,7 @@ import { loadLibrary, setProps } from './library3d.tsx';
 export * from './three.tsx';
 export * from './devices3d.tsx';
 export * from './craft3d.tsx';
+export { assemblyScene, AssemblyView } from './assembly3d.tsx';
 export { DeviceShot, EndIcon, PropShot } from './shots3d.tsx';
 export { Hdri, Material, Model, Prop } from './library3d.tsx';
 

@@ -13,6 +13,8 @@ import { hear, soundtrack } from './hear.ts';
 import { recordings, sounds } from './sounds.ts';
 import { fix } from './fix.ts';
 import { blindReview } from './solo-review.ts';
+import { geometryGuide, makeGeometry, verifyGeometry } from './geometry.ts';
+import { inspectGeometry, validateGeometryFile } from './geometry-check.ts';
 import { solo, verifySolo } from './solo.ts';
 import { makeProduct, productFields, productList } from './products.ts';
 import { guide, TOPICS } from './guide.ts';
@@ -49,7 +51,7 @@ export interface Command<S extends z.ZodObject = z.ZodObject> {
 /** A command. One that edits keeps the project's version before it changes anything, so every edit can be undone. */
 const command = <S extends z.ZodObject>(c: Command<S>) => {
 	// Generators only create projects. They reject occupied folders without touching their history.
-	if (!c.edits || c.name === 'product' || c.name === 'solo' || c.name === 'solo-review') return c as unknown as Command;
+	if (!c.edits || c.name === 'product' || c.name === 'solo' || c.name === 'solo-review' || c.name === 'geometry') return c as unknown as Command;
 	const run = c.run;
 	return { ...c, run: (i, ctx) => {
 		const v = i as { project?: string; dryRun?: boolean; file?: string };
@@ -81,6 +83,36 @@ const failed = (fs: Finding[]) => fs.some((f) => f.level === 'error');
 export const listFindings = (fs: Finding[]) => fs.map((f) => `${f.level === 'error' ? 'ERROR  ' : 'warning'} ${f.format}  ${f.shot ? `${f.shot}${f.at !== undefined ? ` at ${f.at.toFixed(1)} s` : ''}: ` : ''}${f.problem}\n        fix: ${f.fix}`).join('\n');
 
 export const COMMANDS: Command[] = [
+	command({
+		name:'geometry',summary:'design, inspect and film an original mechanical product in a new folder, from a brief or a complete JSON assembly',args:['project'],edits:true,long:true,
+		input:z.strictObject({project,about:z.string().trim().min(5).max(2000).optional().describe('product brief for the configured model'),file:z.string().min(1).optional().describe('instead use a local assembly file with no model calls'),seconds:z.int().min(10).max(15).optional(),model:z.string().min(1).optional(),software,draft:z.boolean().optional(),workers:z.int().min(1).max(12).optional(),dryRun}),
+		run:async(i,ctx)=>{
+			const r=await makeGeometry(projectDir(i.project),{...i,gl:glOf(i.software),onLine:ctx.progress});
+			const text='videos' in r?[...r.errors,...r.warnings,listFindings(r.findings),...r.videos.map(v=>v.out)].filter(Boolean).join('\n'):'Would make a '+r.seconds+' s assembly film in '+r.dir;
+			return {data:r,text,code:r.ok?0:1};
+		},
+	}),
+	command({
+		name:'geometry-guide',summary:'modelling rules, joints, shot controls and complete geometry.json schema for agents',
+		input:z.strictObject({}),run:async()=>{const data=geometryGuide();return {data,text:JSON.stringify(data,null,2),code:0};},
+	}),
+	command({
+		name:'geometry-validate',summary:'check a geometry.json file and its animated joints offline without running a scene',args:['file'],
+		input:z.strictObject({file:z.string().min(1)}),run:async i=>{
+			const data=await validateGeometryFile(i.file);return {data,text:JSON.stringify(data,null,2),code:data.ok?0:1};
+		},
+	}),
+	command({
+		name:'geometry-inspect',summary:'check attachment, joint poses and visible pixels in a geometry film',args:['project'],long:true,
+		input:z.strictObject({project,software}),run:async i=>{
+			const data=await inspectGeometry(projectDir(i.project),glOf(i.software));
+			return {data,text:[...data.errors,...data.warnings,...data.evidence.map(e=>e.part+' at '+e.start+'s visible in '+e.visible+'/'+e.measured+' samples')].join('\n'),code:data.ok?0:1};
+		},
+	}),
+	command({
+		name:'geometry-verify',summary:'replay an assembly and its saved design replies without running a model',args:['project'],
+		input:z.strictObject({project}),run:async i=>{const data=verifyGeometry(projectDir(i.project));return {data,text:JSON.stringify(data,null,2),code:data.ok?0:1};},
+	}),
 	command({
 		name:'solo-review',summary:'let a vision model describe the finished film without its brief, then check the observations against its intended actions',args:['project'],edits:true,long:true,
 		input:z.strictObject({project,dryRun}),

@@ -189,6 +189,7 @@ function overview(): string {
 		'',
 		'- `mgs product <new-folder>`: a finished film of a fan, a washer, a perfume, a pen or a photographed product (`mgs products`). Every film of one kind has',
 		'  the same shots, cameras and timing: only name, line, colour and energy change. Good for a quick study; for a film of its own, take the way above.',
+		'- `mgs geometry <new-folder> --about "brief"`: for an original hard-surface product with moving parts, let the model specify an assembly, joints and shots. Use geometry-guide for the JSON vocabulary, --file for a model-free build, geometry-inspect for visibility and geometry-verify to replay.',
 		'- `mgs solo <new-folder> --about "brief"`: one model writes a single 10 to 15 second landscape scene alone. An experiment: look at what it made.',
 		'  `mgs solo-verify` compares the files with its saved replies, `mgs solo-review` has it describe the film blind.',
 		'',

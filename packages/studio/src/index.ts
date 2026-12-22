@@ -25,3 +25,5 @@ export * from './write.ts';
 export * from './products.ts';
 export * from './solo.ts';
 export * from './solo-review.ts';
+export * from './geometry.ts';
+export * from './geometry-check.ts';
