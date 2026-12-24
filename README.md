@@ -1,130 +1,115 @@
-# motion_saas (working name)
+<p align="center"><img src="docs/assets/readme/banner.png" alt="Chumps Motion" width="640"></p>
 
-An AI-native motion-graphics studio for product launch videos: SaaS and app launches, feature
-announcements, changelog videos, Product Hunt / X / LinkedIn launch posts, landing-page hero loops and
-App Store previews. It is an offshoot of Chumps Lab Studio.
+<p align="center"><b>Launch videos and motion graphics from a text file.</b><br>
+You, or an AI agent, write what each shot shows. Chumps Motion draws it, scores it, checks it and renders it.</p>
 
-Two front doors:
-1. **CLI, MCP server and REST API**: any AI agent can drive it end to end (brief → brand kit → script →
-   storyboard → render → check → export).
-2. **Subscription web app**: for founders and marketers who aren't editors.
+## Made with it
 
-> **Status:** one JSON file becomes a finished launch video with sound, in 2D and 3D; any agent can drive it (M4), and the web
-> app is built up to its exit test, which waits for the owner (M5, 2026-12-15). See [`docs/plan.md`](docs/plan.md) and [`docs/progress.md`](docs/progress.md).
+<table>
+<tr>
+<td width="33%"><a href="docs/assets/showcase/six-ways.mp4"><img src="docs/assets/showcase/six-ways.jpg" alt="Launch It"></a><br><sub><b>Launch It</b> · six media in one film</sub></td>
+<td width="33%"><a href="docs/assets/showcase/give-it-legs.mp4"><img src="docs/assets/showcase/give-it-legs.jpg" alt="Give It Legs"></a><br><sub><b>Give It Legs</b> · hand-drawn ink</sub></td>
+<td width="33%"><a href="docs/assets/showcase/pull-one-thread.mp4"><img src="docs/assets/showcase/pull-one-thread.jpg" alt="Pull One Thread"></a><br><sub><b>Pull One Thread</b> · embroidery</sub></td>
+</tr>
+<tr>
+<td><a href="docs/assets/showcase/twelve-a-second.mp4"><img src="docs/assets/showcase/twelve-a-second.jpg" alt="Twelve a Second"></a><br><sub><b>Twelve a Second</b> · printed animation</sub></td>
+<td><a href="docs/assets/showcase/once-upon-a-launch.mp4"><img src="docs/assets/showcase/once-upon-a-launch.jpg" alt="Once Upon a Launch"></a><br><sub><b>Once Upon a Launch</b> · handmade materials</sub></td>
+<td><a href="docs/assets/showcase/this-one-does-not-whisper.mp4"><img src="docs/assets/showcase/this-one-does-not-whisper.jpg" alt="This One Does Not Whisper"></a><br><sub><b>This One Does Not Whisper</b> · liquid gloss</sub></td>
+</tr>
+</table>
 
-## Latest showcase
+Click a picture to watch it. These are original renders made with this repository, and their editable source is in [`examples/`](examples/). More in [the showcase](docs/showcase.md).
 
-[Watch the December 2026 launch films and style studies](docs/showcase.md), with editable source projects and an index of earlier experiments.
+## What it does
 
-## Try it
+- **One file describes a video.** `video.json` lists the shots and how many beats each lasts. Colours and fonts come from the brand file. There are no pixel positions and no timeline to drag.
+- **Every format from the same file:** 16:9, 9:16, 1:1 and 4:5, with music and sound effects.
+- **It checks like an editor:** words gone before they can be read, low contrast, text outside the safe area, sound mistakes. Each problem says how to fix it.
+- **Not one house style.** 17 looks built from 8 kinds of medium, mix your own, or write a shot in code.
+- **A style of its own, drafted by a model:** describe the film shot by shot in `direction.md`, and `mgs outline` and `mgs write` draft the shot list and each scene.
+- **Free assets and 3D props,** licence-checked: `mgs library` finds them, `mgs use` adds one, `mgs make` models a prop from a description.
+- **Any agent can drive it:** a command line, an MCP server and an HTTP API, with a built-in guide the agent reads first. There is also a web app.
 
-You need [Node.js 24 or newer](https://nodejs.org), [pnpm](https://pnpm.io) and [FFmpeg](https://ffmpeg.org) on your PATH.
-The first run downloads a headless Chrome (about 120 MB). So far it has only been tested on Windows 11.
+## Quick start
+
+You need [Node.js](https://nodejs.org) 24 or newer, [pnpm](https://pnpm.io) and [FFmpeg](https://ffmpeg.org) on your PATH. The first run downloads a headless Chrome. So far it has only been tested on Windows 11.
 
 ```bash
+git clone https://github.com/ParthVarekar/Motion_Graphics.git
+cd Motion_Graphics
 pnpm install
-pnpm mgs check examples/tallyport      # finds problems before rendering
-pnpm mgs render examples/tallyport     # 16:9 and 9:16 videos; prints where they are
-pnpm mgs soundtrack examples/six-ways -o mix.wav  # audition the master without rendering frames
-pnpm mgs still examples/tallyport --at 5 -o frame.jpg
-pnpm mgs sheet examples/tallyport -o sheet.jpg   # the whole video in one picture
-pnpm mgs --help
+pnpm mgs new my-first-film
+pnpm mgs check my-first-film
+pnpm mgs render my-first-film
 ```
 
-Add `--software` on a computer without a graphics card. Videos, caches and temp files go to `~/.mgs`, or to the folder in
-`MGS_HOME`.
+`new` makes a starter project that renders as it is, and `render` prints where the MP4s went. **Next: [Getting started](docs/getting-started.md)** takes it from there.
 
-**How a video is described:** [`examples/tallyport/video.json`](examples/tallyport/video.json) says what each shot shows and
-for how many beats of the music. There are no pixel positions, colours or timings in it: those come from the brand file and
-the shot types. Tallyport is a fictional product.
+## A video, described
 
-**When the built-in shots can't show an idea,** a shot can be drawn by code in the project folder:
-[`docs/scenes.md`](docs/scenes.md) is the guide.
+```json
+{
+  "spec": 1,
+  "title": "Acme launch",
+  "formats": ["16:9", "9:16"],
+  "music": { "bpm": 120, "mood": "bright" },
+  "style": { "look": "playful" },
+  "shots": [
+    { "id": "hook", "type": "statement", "beats": 8, "lines": ["The old way", "is *slow*."] },
+    { "id": "end", "type": "end-card", "beats": 8, "cta": "Try it at acme.example" }
+  ]
+}
+```
 
-**Sound design** follows the material in each shot. [Shape the sound of a new style](docs/scenes.md#how-each-one-sounds)
-or listen to an older project with it using `soundtrack --designed`. [Research and listening notes](docs/research/sound-design.md)
-explain the choices and how to check a mix.
+Built-in shot types: `statement`, `ui`, `ui-layers`, `metric`, `clip`, `code`, `device`, `prop` and `end-card`. When none of them can show the idea, a shot is [`custom`](docs/scenes.md): a few lines of code that draw it.
 
-**Physical product ads** can use [automatic sound](docs/scenes.md#recorded-sounds). Set `music.score` to `auto`
-and describe the action at the instant it happens, e.g. `foley(0.4, 'small dial clicks into a notch')`.
-The engine selects field recordings and follows changes in speed, emphasis and distance. `mgs sounds <project>` says what each
-action really plays, and with `--find` it looks for the missing ones and keeps them in the project. Rendering
-never goes online. Use `foley` as the score for exact recording IDs. [How it works and how to add a collection](docs/research/automatic-foley.md).
+## How it works
 
-![Frames from the example video](docs/assets/m1-tallyport.jpg)
+```mermaid
+flowchart LR
+    V["video.json"] --> T["timeline<br>(exact times)"]
+    B["brand.json + logo"] --> T
+    T --> C["check"]
+    T --> P["headless Chrome<br>draws frames"]
+    T --> A["music and sound"]
+    P --> M["MP4"]
+    A --> M
+```
 
-## Two experiments
+The timeline is the one plan the checker, the renderer and the sound all read. Details: [docs/architecture.md](docs/architecture.md).
 
-[Finished product films](docs/product-films.md) of a fan, a washer, a perfume and a pen, to study or to rename: `pnpm mgs product films/vela --kind fan --name VELA`.
-Every film of one kind has the same shots and timing.
+## With an AI agent
 
-[Mechanical product ads](docs/geometry.md) use a model's own assembly, joint tracks and shot list. Run `pnpm mgs geometry films/study --about "Your brief"` for a 12-second film. `mgs geometry-guide` gives external agents the same vocabulary. No product template is selected.
+Tell your agent to run `pnpm mgs guide` and then make the video you describe. Or add it as an MCP server, so every command is a tool:
 
-[One model, alone](docs/solo.md), writes a single 10 to 15 second scene from a brief: `pnpm mgs solo films/first --seconds 12 --about "..."`. It keeps every
-reply for inspection. Its first local trial did not reach a usable film.
+```json
+{
+  "mcpServers": {
+    "chumps-motion": { "command": "node", "args": ["/path/to/Motion_Graphics/apps/cli/src/main.ts", "mcp"] }
+  }
+}
+```
 
-## The web app
+- **HTTP:** `pnpm mgs serve` answers on `http://127.0.0.1:5110/v1`.
+- **Web app:** `pnpm mgs web`, then open `http://127.0.0.1:5100`.
+- **Commands that use a model** (`plan`, `outline`, `write`, `make` and others) use a local one at `http://127.0.0.1:8081/v1`, or any OpenAI-compatible endpoint in `MGS_MODEL_URL`, with its key in `MGS_MODEL_KEY`.
 
-`pnpm mgs web`, then open http://127.0.0.1:5100: from a brief to a downloaded video in the browser, with the brand, the
-product's screens (from a website or uploaded screenshots), the plan, an editable storyboard, a live preview, renders and
-platform exports, and every version of the project kept.
+## Documentation
 
-## For AI agents
-
-`pnpm mgs guide` is everything an agent needs, with topics for the files, 3D, custom scenes, craft and the checks. Every
-command takes `--json`, and edits take `--dry-run`. The same commands are offered two more ways:
-
-- **MCP** (Claude, ChatGPT, Cursor, Codex and others): add a server that runs `node <this folder>/apps/cli/src/main.ts mcp`.
-  The guide comes as the server's instructions, and every command is a tool.
-- **HTTP:** `pnpm mgs serve` answers on `http://127.0.0.1:5110/v1` (GET it for the commands; `POST /v1/<command>` with a JSON
-  body runs one; renders become jobs at `/v1/jobs/<id>`).
-
-The product's screens come from a public page (`pnpm mgs capture <url> <project>`) or from a screenshot
-(`pnpm mgs screenshot <project> <image>`: a local model that can see finds the parts worth showing, or you give them as JSON).
-
-`pnpm mgs library "office chair"` searches free models, HDRIs, materials, icons, fonts and shader code on the internet;
-`pnpm mgs use <project> <ref> --as <name>` adds one, fetched when first used and checked for a licence that allows selling.
-
-When nothing in the library fits, make a 3D prop: `pnpm mgs props` lists templates (trophy, gift, lock, rocket, chart...),
-`pnpm mgs prop <project> <name> --from <template>` starts one, `pnpm mgs make <project> <name> --about "a coffee cup"` asks a
-model for one, and `pnpm mgs look <project> <name>` shows it from eight sides. `pnpm mgs guide props` is how to make them well.
-
-`pnpm mgs plan <project>` writes `video.json` from `brief.md` with a model: by default a local one at
-`http://127.0.0.1:8081/v1`, or any OpenAI-compatible endpoint in `MGS_MODEL_URL` (a key, if it needs one, in `MGS_MODEL_KEY`).
-
-For a film in a style of its own (drawn, printed, sewn, built on a table, wet gloss, steel, or one nobody has named), put it into words in `direction.md`, shot by
-shot. `pnpm mgs outline <project>` has the model make the shot list from it, and `pnpm mgs write <project> <shot>` has it write that shot's scene: it gets the exact
-tools of the medium, its mistakes in plain words, and its own frames to look at. `pnpm mgs guide style` explains the styles and how to direct one.
-
-## Contributing
-
-Run `pnpm check` before a pull request: it type-checks and runs every test (about five minutes, because it renders real
-video). The design and its reasons are in [`docs/plan.md`](docs/plan.md). There is no licence file yet, so please ask before
-reusing the code elsewhere.
-
-## Where things live
-
-| What | Where |
+| | |
 |---|---|
-| The brief (scope and ground rules; authoritative) | [`KICKOFF.md`](KICKOFF.md) |
-| **The plan**: engine, scene spec, quality bar, milestones | [`docs/plan.md`](docs/plan.md) |
-| How to write custom shots | [`docs/scenes.md`](docs/scenes.md) |
-| What may ship: licences | [`docs/legal/licences.md`](docs/legal/licences.md) |
-| Renderer test: one scene in three engines | [`bench/engine-test/`](bench/engine-test/) |
-| The engine: spec, motion, rendering and sound, project commands | [`packages/`](packages/) |
-| The command line | [`apps/cli/`](apps/cli/) |
-| Example projects | [`examples/tallyport/`](examples/tallyport/) (shot types), [`examples/tallyport-film/`](examples/tallyport-film/story.md) (a rebuild; the owner prefers the original, apart from its zipper), [`examples/lastgood/`](examples/lastgood/story.md) and [`examples/even/`](examples/even/story.md) (custom scenes, 16:9 and 9:16) |
-| Progress log | [`docs/progress.md`](docs/progress.md) |
-| Phase reports for the owner | [`docs/reports/`](docs/reports/) |
-| Research: Phase 1 hype corpus, Phase 2 craft + market | [`docs/research/`](docs/research/) |
-| Research tooling (video analysis, metrics pulls) | [`tools/research/`](tools/research/) |
-| Anything borrowed from Chumps Lab Studio, with its origin | [`docs/provenance.md`](docs/provenance.md) |
-| Heavy files: research videos, frames, renders, caches, venvs | `D:\MotionSaaS\{research,renders,cache,tmp}` (never in git) |
+| [Getting started](docs/getting-started.md) | install, your first video, exporting it |
+| [Commands](docs/commands.md) | every command and option |
+| [Custom scenes](docs/scenes.md) | draw your own shots, and [shape their sound](docs/scenes.md#how-each-one-sounds) |
+| [Architecture](docs/architecture.md) | how the engine is put together |
+| [All documentation](docs/README.md) | product films, mechanical ads, licences, research and the design record |
 
-## Ground rules (short form; KICKOFF.md wins on any conflict)
+## Status
 
-- No spending, accounts, API keys, public publishing or deploys, or emails without the owner's explicit OK.
-- Research footage stays research: never redistributed, and never used in the product, templates or demos.
-- `C:\Users\<you>\Desktop\vid_editor_claude` is read-only: copy ideas from it, never write to it.
-- Dev servers use ports 5100–5199. Never touch 8080, 4173–4176 or 4190. Never read or print `.env` files.
-- Renders and tests run with TEMP/TMP pointed at `D:\MotionSaaS\tmp` and clean up after themselves.
+The engine, the command line, the MCP and HTTP servers, the checks and the sound work. The web app is built but has not been through its user test. Some parts are experiments, marked as such in their guides. The package is still named `motion_saas`.
+
+## Contributing and licence
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). There is no licence file yet, so please ask before reusing the code elsewhere. What the engine is built from, and what may ship in a video: [docs/legal/licences.md](docs/legal/licences.md).
+
+Chumps Motion is a sibling of Chumps Lab Studio, a video editor for screen-recorded tutorials.
